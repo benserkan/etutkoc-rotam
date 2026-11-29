@@ -42,6 +42,7 @@ NO_LOGIN_AMBER = 3
 NO_LOGIN_RED = 5
 AVOID_MIN_TASKS = 4
 AVOID_GAP_POINTS = 30
+AVOID_RECENT_MIN = 3
 BULK_MIN_TASKS = 5
 BULK_MAX_MINUTES = 10
 BULK_MIN_DAYS = 3
@@ -76,7 +77,9 @@ def _subject_of(t: Task):
     for it in t.book_items:
         if it.book is not None and it.book.subject is not None:
             return it.book.subject
-    return None
+    # Kaynaksız (müfredat konusuna bağlı) test görevi: dersi konudan gelir — yoksa bu görevler
+    # ders dengesi uyarısında hiç görünmüyordu (weekly_progress ile aynı ders çözümü).
+    return gorev_stats.primary_subject(t)
 
 
 def _recent_gun_gun_switch(db, student_id: int, today):
@@ -255,6 +258,17 @@ def evaluate_flags(db: Session, student: User, today: date, projection=None,
         others = [t for t in tests28 if t not in ts]
         o_pct = round(100 * sum(1 for t in others if gorev_stats.gorev_done(t)) / len(others)) if others else overall
         if pct == 0 or o_pct - pct >= AVOID_GAP_POINTS:
+            # Yakın zaman kuralı (weekly_progress ile aynı): son 7 günde dersin en az 3 görevi var
+            # ve diğer derslere yetişmişse ders toparlamıştır → eski haftalar uyarıyı canlı tutmaz.
+            r_from = today - timedelta(days=7)
+            r_ts = [t for t in ts if t.date >= r_from]
+            if len(r_ts) >= AVOID_RECENT_MIN:
+                r_done = sum(1 for t in r_ts if gorev_stats.gorev_done(t))
+                r_oth = [t for t in others if t.date >= r_from]
+                r_o_pct = (round(100 * sum(1 for t in r_oth if gorev_stats.gorev_done(t)) / len(r_oth))
+                           if r_oth else o_pct)
+                if r_done > 0 and r_o_pct - round(100 * r_done / len(r_ts)) < AVOID_GAP_POINTS:
+                    continue
             avoided.add(sid_)
             _w = add("C", "red" if pct == 0 else "amber", f"subject_avoid_{sid_}",
                 f"{names[sid_]} dersinden kaçınıyor",

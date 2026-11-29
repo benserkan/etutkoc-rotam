@@ -50,6 +50,7 @@ class WPCard(BaseModel):
     trend_run: int = 0
     trend: bool = False
     verdict: str
+    recovered: bool = False  # ders dengesi: geride kalmıştı, son hafta toparladı
 
 
 class WPMissing(BaseModel):
@@ -115,6 +116,7 @@ class WPAction(BaseModel):
     cta_label: str
     cta_href: str
     agenda: str
+    tone: str = "warn"   # "info" = yalnız bilgi (ör. geride kalan ders toparladı)
 
 
 class WPLastWeek(BaseModel):

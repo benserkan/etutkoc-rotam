@@ -32,6 +32,7 @@ ONTIME_GRACE_H = 5        # 00:00–05:00 arası atılan tik önceki günün say
 NIGHT_START_H, NIGHT_END_H = 0, 5
 AVOID_GAP = 30            # ders, diğerlerinin bu kadar puan gerisindeyse "kaçınılan"
 AVOID_MIN_TASKS = 4
+AVOID_RECENT_MIN = 3      # "son hafta toparladı mı" kararı için o haftada dersin en az bu kadar görevi olmalı
 TR = timedelta(hours=3)
 
 DAY_SHORT = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"]
@@ -516,6 +517,7 @@ def build_weekly_progress(db: Session, student: User, *, today: date | None = No
     # Ders dengesi (son 3 tam hafta + bu hafta)
     recent = [w for w in history if w.end >= cur.start - timedelta(days=28)][-3:]
     subj_tot: dict[str, list[int]] = defaultdict(lambda: [0, 0])
+    per_week: list[tuple[str, dict[str, tuple[int, int]]]] = []  # eskiden yeniye, hafta hafta
     if cur.kind == "donem":
         # Havuzda yapılmayan kalem görev değildir → görev bazlı denge bırakılan dersi göremez.
         # Kapanmış dönemlerin kalem birimleri kullanılır; açık dönem yarım olduğu için girmez.
@@ -525,17 +527,27 @@ def build_weekly_progress(db: Session, student: User, *, today: date | None = No
             pp = pool_periods.get(w.program_id)
             if pp is None:
                 continue
+            wk: dict[str, tuple[int, int]] = {}
             for nm, (d_, t_) in pool_metrics.subject_units(db, pp).items():
                 subj_tot[nm][0] += d_
                 subj_tot[nm][1] += t_
+                wk[nm] = (d_, t_)
+            per_week.append((w.label, wk))
     else:
         for w in recent:
+            wk = {}
             for nm, d_, t_ in _metrics(tasks_in(w.start, w.end), [])["subjects"]:
                 subj_tot[nm][0] += d_
                 subj_tot[nm][1] += t_
+                wk[nm] = (d_, t_)
+            per_week.append((w.label, wk))
+        wk = {}
         for nm, d_, t_ in cur_m["subjects"]:
             subj_tot[nm][0] += d_
             subj_tot[nm][1] += t_
+            wk[nm] = (d_, t_)
+        per_week.append((cur.label, wk))
+    bal_unit = "birim" if cur.kind == "donem" else "görev"
     balance = None
     elig = {nm: v for nm, v in subj_tot.items() if v[1] >= AVOID_MIN_TASKS and nm != "Diğer"}
     if len(elig) >= 2:
@@ -545,7 +557,27 @@ def build_weekly_progress(db: Session, student: User, *, today: date | None = No
         ot = sum(v[1] for nm, v in elig.items() if nm != worst)
         wp, op = round(100 * wd / wt), round(100 * od / ot) if ot else 0
         avoided = wp <= op - AVOID_GAP or wd == 0
-        balance = {"subject": worst, "subject_pct": wp, "others_pct": op, "avoided": avoided}
+        # Hafta hafta döküm + YAKIN ZAMAN kuralı: toplam geride olsa da dersin yeterli görevi olan
+        # EN SON haftada ders diğerlerine yetişmişse "bırakılıyor" denmez — "toparladı" bilgisi verilir.
+        rows = [{"label": lb, "done": wk[worst][0], "total": wk[worst][1]}
+                for lb, wk in per_week if wk.get(worst, (0, 0))[1] > 0]
+        recovered, last = False, None
+        for lb, wk in reversed(per_week):
+            ld, lt = wk.get(worst, (0, 0))
+            if lt < AVOID_RECENT_MIN:
+                continue
+            lod = sum(v[0] for nm, v in wk.items() if nm != worst and nm in elig)
+            lot = sum(v[1] for nm, v in wk.items() if nm != worst and nm in elig)
+            lp = round(100 * ld / lt)
+            lop = round(100 * lod / lot) if lot else op
+            last = {"label": lb, "done": ld, "total": lt, "pct": lp, "others_pct": lop}
+            recovered = avoided and ld > 0 and lp > lop - AVOID_GAP
+            break
+        bad = [r["label"] for r in rows
+               if round(100 * r["done"] / r["total"]) <= op - AVOID_GAP and (not last or r["label"] != last["label"])]
+        balance = {"subject": worst, "subject_pct": wp, "others_pct": op,
+                   "avoided": avoided and not recovered, "recovered": recovered,
+                   "done": wd, "total": wt, "weeks": rows, "last": last, "bad_weeks": bad}
     cards.append({
         "key": "balance", "name": "Ders dengesi", "group": "risk", "unit": "%", "direction": 1,
         "hint": ("Son dönemlerde havuzda en çok bırakılan dersin tamamlanma oranı (kalem birimi)."
@@ -555,8 +587,11 @@ def build_weekly_progress(db: Session, student: User, *, today: date | None = No
         "prev": None, "prev_label": "—", "status": ("below" if balance and balance["avoided"] else
                                                      "info" if balance else "insufficient"),
         "low": None, "high": None, "baseline": [], "trend_run": 0, "trend": False,
-        "verdict": (f"Diğer derslerde %{balance['others_pct']} tamamlıyor; {balance['subject']} %{balance['subject_pct']} ile en geride."
+        "verdict": (_balance_text(balance, bal_unit) if balance and balance["recovered"] else
+                    f"Diğer derslerde %{balance['others_pct']} tamamlıyor; {balance['subject']} %{balance['subject_pct']} ile en geride."
+                    + (f" Hafta hafta: {_balance_weeks(balance)}." if balance["avoided"] else "")
                     if balance else "Kıyas için yeterli ders görevi yok."),
+        "recovered": bool(balance and balance["recovered"]),
     })
 
     # Deneme neti (karne/elle genel deneme, aynı seri) + yanlış arşivi + talep/devir
@@ -800,6 +835,20 @@ def _extra_cards(db: Session, student: User, cur: Week, k: int, ended: bool, pre
     return out
 
 
+def _balance_weeks(balance: dict) -> str:
+    return " · ".join(f"{r['label']} {r['done']}/{r['total']}" for r in balance["weeks"])
+
+
+def _balance_text(balance: dict, unit: str = "görev") -> str:
+    """Toparlanan ders: hangi haftalarda geride kaldı, son hafta ne oldu."""
+    last = balance["last"]
+    bad = balance["bad_weeks"]
+    when = (" ve ".join(bad) + (" haftalarında" if len(bad) > 1 else " haftasında")) if bad else "önceki haftalarda"
+    return (f"{balance['subject']} {when} geride kaldı (son haftalar toplamı {balance['done']}/{balance['total']} {unit}, "
+            f"%{balance['subject_pct']}; diğer dersler %{balance['others_pct']}). {last['label']} haftasında "
+            f"{last['done']}/{last['total']} ile toparladı. Hafta hafta: {_balance_weeks(balance)}.")
+
+
 def _actions(student: User, cards: list[dict], days: list[dict], balance: dict | None,
              projection: dict, week: dict, deneme: dict | None = None,
              brans: dict | None = None) -> list[dict]:
@@ -831,10 +880,21 @@ def _actions(student: User, cards: list[dict], days: list[dict], balance: dict |
     if balance and balance["avoided"]:
         out.append({
             "key": "avoid", "title": f"{balance['subject']} için seansta konuş, yükü ayarla",
-            "why": f"Son haftalarda en çok bırakılan ders: %{balance['subject_pct']} (diğer dersler %{balance['others_pct']}).",
+            "why": (f"Son haftalarda en çok bırakılan ders: {balance['done']}/{balance['total']} "
+                    f"{'birim' if week.get('kind') == 'donem' else 'görev'} (%{balance['subject_pct']}); "
+                    f"diğer dersler %{balance['others_pct']}. Hafta hafta: {_balance_weeks(balance)}."),
             "cta_label": (f"Havuzda {balance['subject']} kalemlerini aç" if week.get("kind") == "donem"
                           else f"{balance['subject']} görevlerini aç"), "cta_href": week_href,
             "agenda": f"{balance['subject']}: neden bırakılıyor? Yükü/kaynağı konuş.",
+        })
+    elif balance and balance.get("recovered"):
+        out.append({
+            "key": "avoid_recovered", "tone": "info",
+            "title": f"{balance['subject']}: geride kalmıştı, toparladı",
+            "why": _balance_text(balance, "birim" if week.get("kind") == "donem" else "görev"),
+            "cta_label": (f"Havuzda {balance['subject']} kalemlerini aç" if week.get("kind") == "donem"
+                          else f"{balance['subject']} görevlerini aç"), "cta_href": week_href,
+            "agenda": f"{balance['subject']}: önceki haftalarda yapılmayanlar neydi, kalan var mı?",
         })
     # 3. Gününde işaretleme / gece payı
     ont, night = by.get("ontime_pct"), by.get("night_pct")

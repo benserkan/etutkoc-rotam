@@ -48,7 +48,7 @@ export function StatusChip({ card }: { card: WPCard }) {
   let label = STATUS_LABEL[card.status] ?? card.status;
   let cls = "bg-slate-100 text-slate-700";
   if (card.key === "balance" && card.status === "below") label = "Kaçınılan ders";
-  if (card.key === "balance" && card.status === "info") label = "Dengeli";
+  if (card.key === "balance" && card.status === "info") label = card.recovered ? "Toparladı" : "Dengeli";
   if (card.key === "exam_net" && card.status === "above") label = "Yükseliyor";
   if (card.key === "exam_net" && card.status === "below") label = "Düştü";
   if (card.status === "critical") cls = "bg-rose-700 text-white";
@@ -391,7 +391,7 @@ function Priorities({ data, studentId }: { data: WeeklyProgressResponse; student
   const ov = data.overview;
   const items: PriorityItem[] = data.actions.map((a) => ({
     key: `wp:${a.key}`,
-    tone: "warn",
+    tone: a.tone ?? "warn",
     title: a.title,
     text: a.why,
     agenda: a.agenda,

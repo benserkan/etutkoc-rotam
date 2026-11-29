@@ -29,6 +29,7 @@ export interface WPCard {
   trend_run: number;
   trend: boolean;
   verdict: string;
+  recovered?: boolean;
 }
 
 export interface WPDay {
@@ -86,7 +87,7 @@ export interface WeeklyProgressResponse {
   } | null;
   groups: { key: string; name: string; desc: string }[];
   cards: WPCard[];
-  actions: { key: string; title: string; why: string; cta_label: string; cta_href: string; agenda: string }[];
+  actions: { key: string; title: string; why: string; cta_label: string; cta_href: string; agenda: string; tone?: string }[];
   deneme: DenemeAnalysisResponse | null;
   /** Haftanın 1. günü (kıyas yok): geçen haftanın tam sonucu, aynı kartlar. */
   last_week?: { label: string; start: string; end: string; kind?: string; cards: WPCard[] } | null;

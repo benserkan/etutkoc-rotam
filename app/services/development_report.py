@@ -411,6 +411,8 @@ def build_development_report(db: Session, student: User, *, series: str | None =
     actions: list[dict] = []
     wk_prio = {"carry": 1, "avoid": 1, "load": 2, "rhythm": 2, "accuracy": 2}
     for a in wp.get("actions", []) if has_program else []:
+        if a.get("tone") == "info":
+            continue  # yalnız bilgi (ör. ders toparladı) — aksiyon planına girmez
         if a["key"] == "brans":
             continue  # branş denemesi raporda veri kalitesi riski olarak zaten var (act:data:brans)
         if a["key"] == "carry" and week and week["ended"]:
