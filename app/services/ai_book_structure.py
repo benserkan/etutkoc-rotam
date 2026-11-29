@@ -465,10 +465,27 @@ def read_structure(files: list[tuple[bytes, str]]) -> dict[str, Any]:
     if estimated:
         # Sayfa numarası ve test sayısı olmayan satırlar bu düzende ünite
         # başlıklarıdır ("BASINÇ", "MADDE VE ENDÜSTRİ") — test bağlanmaz.
+        # Başlık TEK başına durur ve hemen ardından sayfalı konusu gelir. Art arda gelen
+        # sayfasız satırlar başlık DEĞİLDİR: o sayfanın numaraları okunamamıştır (fotoğrafta
+        # sağ kenar kırpılmış) — silinmez, test sayısı boş kalır (2026-11-29, Cafer: Atom 4D
+        # TYT Biyoloji'nin son içindekiler sayfasındaki 15 konu siliniyordu).
+        secs = result["sections"]
+
+        def _bare(x: dict[str, Any]) -> bool:
+            return x.get("test_count") is None and not x.get("page")
+
         headers = [
-            x for x in result["sections"]
-            if x.get("test_count") is None and not x.get("page")
+            x for i, x in enumerate(secs)
+            if _bare(x)
+            and not (i > 0 and _bare(secs[i - 1]))
+            and i + 1 < len(secs) and not _bare(secs[i + 1])
         ]
+        pageless = [x for x in secs if _bare(x) and x not in headers]
+        if pageless:
+            result["warnings"].append(
+                f"{len(pageless)} bölümün sayfa numarası okunamadı (fotoğrafta sayfanın sağ kenarı "
+                "kesilmiş olabilir) — bölümler listede, test sayılarını elle gir."
+            )
         if headers and len(headers) < len(result["sections"]) // 2:
             result["sections"] = [x for x in result["sections"] if x not in headers]
             result["warnings"].append(

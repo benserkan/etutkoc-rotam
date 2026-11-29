@@ -191,6 +191,29 @@ def main() -> int:
             str(res["warnings"]),
         )
 
+        # ===== 7b. Son sayfanın sayfa numaraları okunamadı (kenar kırpık) → konular SİLİNMEZ =====
+        # Cafer vakası (Atom 4D TYT Biyoloji, 2026-11-29): ilk sayfa sayfalı, son sayfanın 5 konusu
+        # sayfasız. Araya giren TEK sayfasız satır ("BASINÇ") gerçek başlıktır → o çıkar.
+        cropped = json.dumps({
+            "book_title": "X", "publisher": "Y", "subject_hint": None, "grade_hint": None,
+            "sections": (
+                [{"label": f"Konu {i}", "test_count": None, "page": 8 + 4 * i} for i in range(3)]
+                + [{"label": "BASINÇ", "test_count": None, "page": None}]
+                + [{"label": f"Konu {i}", "test_count": None, "page": 8 + 4 * i} for i in range(3, 8)]
+                + [{"label": f"Son sayfa konu {i}", "test_count": None, "page": None} for i in range(5)]
+            ),
+        }, ensure_ascii=False)
+        gemini.generate = lambda *a, **k: cropped  # type: ignore[assignment]
+        res = abs_svc.read_structure([(b"fakejpg", "image/jpeg")])
+        labels = [s["label"] for s in res["sections"]]
+        check(
+            "7b. sayfasız SON SAYFA konuları korunur (5), tek başına duran başlık çıkar",
+            len(labels) == 13 and sum(1 for x in labels if x.lower().startswith("son sayfa")) == 5
+            and not any("BASINÇ" in x.upper() for x in labels)
+            and any("sayfa numarası okunamadı" in w for w in res["warnings"]),
+            f"{labels} {res['warnings']}",
+        )
+
         # ===== 8. NotATocError (<2 bölüm) =====
         gemini.generate = lambda *a, **k: json.dumps(  # type: ignore[assignment]
             {"book_title": None, "publisher": None, "subject_hint": None,
