@@ -150,6 +150,33 @@ def find_matches(
     return search_catalog(db, publisher, limit=limit)
 
 
+_PUBLISHER_NOISE = ("yayinlari", "yayincilik", "yayinevi", "yayin", "akademi")
+
+
+def _publisher_core(s: str | None) -> str:
+    key = normalized_key(s)
+    for w in _PUBLISHER_NOISE:
+        key = key.replace(w, " ")
+    return "".join(key.split())
+
+
+def publisher_agrees(entry: BookTemplate, publisher: str | None) -> bool:
+    """Kapaktan okunan yayınevi bu katalog kaydıyla uyuşuyor mu?
+
+    "Türkçe Soru Bankası" gibi genel bir kapak adı her yayınevinin kitabıyla eşleşir; yayınevi
+    tutmuyorsa kayıt o kitap DEĞİLDİR (2026-11-29: Bilgi Sarmal kapağına Açı/Hız/Karekök kitapları
+    "katalogda var" diye gösterilip içindekiler okuması atlanıyordu). Kapakta yayınevi
+    okunamadıysa karar verilemez → uyuşuyor sayılır.
+    """
+    want = _publisher_core(publisher)
+    if len(want) < 2:
+        return True
+    have = _publisher_core(entry.publisher)
+    if have and (want in have or have in want):
+        return True
+    return want in (entry.name_normalized or "").replace(" ", "")
+
+
 def get_catalog_entry(
     db: Session, entry_id: int, *, statuses: tuple[str, ...] = (CATALOG_STATUS_VERIFIED,),
 ) -> BookTemplate:

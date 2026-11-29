@@ -1566,6 +1566,9 @@ def _scan_core(db: Session, user: User, prep: dict, force_read: bool,
         catalog_svc.find_matches(db, info.get("book_title"), info.get("publisher"))
         if info.get("book_title") else []
     )
+    # Yayınevi tutmayan kayıt "bu kitap katalogda var" diye gösterilmez; eşleşme kalmazsa
+    # içindekiler doğrudan okunur (koç ikinci kez yüklemek/düğmeye basmak zorunda kalmaz).
+    matches = [m for m in matches if catalog_svc.publisher_agrees(m, info.get("publisher"))]
 
     structure: StructureReadResult | None = None
     if force_read or not matches:

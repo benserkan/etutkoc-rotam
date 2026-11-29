@@ -620,6 +620,26 @@ def main() -> int:
             and any(m["id"] == contrib_id for m in body.get("catalog_matches", [])),
             f"status={r.status_code} body={str(body)[:200]}",
         )
+        # 26c2. Aynı ad, BAŞKA yayınevi → katalog kaydı o kitap değildir: eşleşme gösterilmez,
+        # içindekiler doğrudan okunur (Cafer vakası 2026-11-29).
+        _cover_same = abs_svc.identify_cover
+        abs_svc.identify_cover = lambda img, mt: {  # type: ignore[assignment]
+            "book_title": f"LGS Fen Bilimleri {PFX}", "publisher": "Bambaşka Yayınları",
+            "subject_hint": "Fen Bilimleri", "grade_hint": 8, "exam_hint": "LGS",
+        }
+        r = coach_b.post(
+            "/api/v2/teacher/library/book-structure/scan",
+            files=[("files", ("kapak.jpg", b"fake", "image/jpeg")),
+                   ("files", ("ic1.jpg", b"fake2", "image/jpeg"))],
+        )
+        body = r.json() if r.status_code == 200 else {}
+        check(
+            "26c2. scan: ad uyuyor ama yayınevi farklı → eşleşme YOK, içindekiler doğrudan okundu",
+            r.status_code == 200 and body.get("structure") is not None
+            and body.get("catalog_matches") == [],
+            f"status={r.status_code} body={str(body)[:200]}",
+        )
+        abs_svc.identify_cover = _cover_same
         r = coach_b.post(
             "/api/v2/teacher/library/book-structure/scan",
             files=[("files", ("kapak.jpg", b"fake", "image/jpeg"))],
