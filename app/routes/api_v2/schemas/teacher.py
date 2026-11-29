@@ -2578,6 +2578,12 @@ class TopicPerfRow(BaseModel):
     subject_id: int | None = None
     subject_name: str | None = None
     exam_only: bool = False
+    # Seviye, yeterli veri varsa son görevlerin doğruluğuna göre verilir (dönem toplamı yanında)
+    recent_correct: int = 0
+    recent_wrong: int = 0
+    recent_tasks: int = 0
+    recent_accuracy_pct: int | None = None
+    recent_trend: str | None = None    # toparladi | dustu
 
 
 class SubjectPerfRow(BaseModel):
@@ -2628,6 +2634,8 @@ def _topic_perf_row(t) -> "TopicPerfRow":
         session_tests=t.session_tests, exam_answered=t.exam_answered, exam_correct=t.exam_correct,
         exam_accuracy_pct=t.exam_accuracy_pct, level=t.level, loss_score=t.loss_score,
         subject_id=t.subject_id, subject_name=t.subject_name, exam_only=t.exam_only,
+        recent_correct=t.recent_correct, recent_wrong=t.recent_wrong, recent_tasks=t.recent_tasks,
+        recent_accuracy_pct=t.recent_accuracy_pct, recent_trend=t.recent_trend,
     )
 
 

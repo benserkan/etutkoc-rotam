@@ -83,6 +83,8 @@ export function ExamTopicAnalysis({
 
   const topics = bySubj(d.topics);
   const oppsAll = bySubj(d.opportunities);
+  const closedAll = bySubj(d.closed ?? []);
+  const recentN = d.recent_exam_count ?? 0;
   const opps = oppsAll.slice(0, oppLimit);
   const forgotten = bySubj(d.forgotten);
   const improved = bySubj(d.improved);
@@ -233,7 +235,9 @@ export function ExamTopicAnalysis({
         title={oppsAll.length ? `Bu konular kapanırsa deneme başına +${fmtNum(oppSum)} net` : "Net fırsatı yok"}
         desc={
           oppsAll.length
-            ? "Yanlış ve boşlar doğru olsaydı deneme başına kazanılacak net (yanlış, cezasıyla birlikte). En büyük fırsat en üstte — programda öncelik bu konulara verilir."
+            ? `Yanlış ve boşlar doğru olsaydı deneme başına kazanılacak net (yanlış, cezasıyla birlikte).${
+                recentN ? ` Son ${recentN} denemedeki kayıplar iki kat ağırlıkla sayılır; son ${recentN} denemede kayıp vermeyen konu listeden çıkar.` : ""
+              } En büyük fırsat en üstte.`
             : `${activeSubj || "Bu seri"} için en az 2 soru gelen konularda yanlış ya da boş yok.`
         }
       >
@@ -270,6 +274,13 @@ export function ExamTopicAnalysis({
                         <div className="mt-1 text-[11px] tabular-nums text-muted-foreground">
                           {o.wrong} yanlış · {o.blank} boş
                         </div>
+                        {recentN && o.recent_total != null ? (
+                          <div className="text-[11px] tabular-nums text-muted-foreground">
+                            {o.recent_total > 0
+                              ? `son ${recentN} denemede ${o.recent_total} soruda ${o.recent_lost ?? 0} kayıp`
+                              : `son ${recentN} denemede soru gelmedi`}
+                          </div>
+                        ) : null}
                       </td>
                       <td className="py-2 pr-2 text-center">
                         <span className={cn("inline-block min-w-12 rounded-md px-1.5 py-0.5 text-xs font-bold tabular-nums", ratioClass(o.accuracy))}>
@@ -302,6 +313,25 @@ export function ExamTopicAnalysis({
               />
             ) : null}
           </>
+        ) : null}
+        {closedAll.length ? (
+          <div className="mt-3 rounded-xl border border-emerald-600/40 px-3 py-2.5" data-section="exam-topics:closed">
+            <p className="text-sm font-semibold text-emerald-800">Kapanmış görünen konular ({closedAll.length})</p>
+            <p className="text-[12px] leading-relaxed text-muted-foreground">
+              Önceki denemelerde kayıp vardı; son {recentN} denemede soru geldi ve kayıp yok. Bu yüzden fırsat
+              listesinde değiller.
+            </p>
+            <ul className="mt-1.5 grid gap-x-4 gap-y-1 text-[13px] sm:grid-cols-2">
+              {closedAll.map((c) => (
+                <li key={c.topic_id} className="leading-snug">
+                  <b>{c.topic_name}</b> <span className="text-muted-foreground">· {c.subject_name}</span>
+                  <span className="block text-[11px] tabular-nums text-muted-foreground">
+                    önce {c.older_total} soruda {c.older_lost} kayıp · son {recentN} denemede {c.recent_total} soruda 0
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         ) : null}
       </OvSection>
 

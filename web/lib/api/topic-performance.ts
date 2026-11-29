@@ -26,6 +26,12 @@ export interface TopicPerfRow {
   subject_id?: number | null;
   subject_name?: string | null;
   exam_only?: boolean;
+  /** Seviye, yeterli veri varsa son görevlerin doğruluğuna göre verilir. */
+  recent_correct?: number;
+  recent_wrong?: number;
+  recent_tasks?: number;
+  recent_accuracy_pct?: number | null;
+  recent_trend?: "toparladi" | "dustu" | null;
 }
 export interface SubjectPerfRow {
   subject_id: number;

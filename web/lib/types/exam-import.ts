@@ -210,6 +210,21 @@ export interface AnalysisOpportunity {
   blank: number;
   accuracy: number;
   net_gain_per_exam: number;
+  recent_total?: number | null;
+  recent_lost?: number | null;
+  older_total?: number | null;
+  older_lost?: number | null;
+}
+
+/** Önceki denemelerde kayıp vardı; son denemelerde soru geldi, kayıp yok. */
+export interface AnalysisClosedTopic {
+  topic_id: number;
+  topic_name: string;
+  subject_name: string;
+  recent_total: number;
+  recent_lost: number;
+  older_total: number;
+  older_lost: number;
 }
 
 export interface AnalysisEvidenceQuestion {
@@ -266,6 +281,8 @@ export interface ExamTopicAnalysisResponse {
   opportunities: AnalysisOpportunity[];
   forgotten: AnalysisTrendTopic[];
   improved: AnalysisTrendTopic[];
+  closed?: AnalysisClosedTopic[];
+  recent_exam_count?: number;
   unmatched_questions: number;
   analyzed_question_count: number;
   /** İstenen seride PDF'ten aktarılmış deneme yok (başka seriye kaymaz). */

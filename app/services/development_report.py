@@ -64,22 +64,52 @@ def _item(key: str, tone: str, title: str, text: str, *, agenda: str | None = No
 def _program_deneme_stats(db: Session, student_id: int, today: date) -> dict:
     """Son 4 haftada programdan verilen denemeler: verilen / çözülen / sonucu girilen."""
     since = today - timedelta(days=BRANCH_WINDOW_DAYS)
-    rows = (db.query(TaskBookItem)
+    rows = (db.query(TaskBookItem, Task.date)
             .join(Task, Task.id == TaskBookItem.task_id)
             .filter(Task.student_id == student_id, Task.is_draft.is_(False),
                     Task.date >= since, Task.date < today,
                     TaskBookItem.exam_kind.isnot(None)).all())
     out = {"brans": {"given": 0, "solved": 0, "result": 0}, "genel": {"given": 0, "solved": 0, "result": 0}}
-    for it in rows:
+    # Hafta hafta döküm (eskiden yeniye, 7 günlük dilimler; son dilim = dün dahil son 7 gün)
+    n_weeks = max(1, BRANCH_WINDOW_DAYS // 7)
+    for b in out.values():
+        b["weeks"] = []
+        for i in range(n_weeks - 1, -1, -1):
+            hi = today - timedelta(days=1 + 7 * i)
+            b["weeks"].append({"label": _range_label(hi - timedelta(days=6), hi), "given": 0, "solved": 0})
+    for it, d in rows:
         b = out.get(it.exam_kind)
         if b is None:
             continue
         b["given"] += 1
-        if int(it.completed_count or 0) > 0:
+        solved = int(it.completed_count or 0) > 0
+        if solved:
             b["solved"] += 1
             if it.correct_count is not None or it.wrong_count is not None:
                 b["result"] += 1
+        idx = n_weeks - 1 - min(n_weeks - 1, ((today - d).days - 1) // 7)
+        b["weeks"][idx]["given"] += 1
+        b["weeks"][idx]["solved"] += 1 if solved else 0
+    for b in out.values():
+        last = b["weeks"][-1]
+        # Yakın zaman kuralı: son 7 günde en az 2 deneme verilmiş ve yarısı çözülmüşse toparlamıştır.
+        b["recovered"] = last["given"] >= 2 and last["solved"] >= last["given"] / 2
+        b["weeks_text"] = " · ".join(f"{w['label']} {w['solved']}/{w['given']}" for w in b["weeks"] if w["given"])
     return out
+
+
+_AY = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
+
+
+def _range_label(a: date, b: date) -> str:
+    if a.month == b.month:
+        return f"{a.day}–{b.day} {_AY[b.month - 1]}"
+    return f"{a.day} {_AY[a.month - 1]}–{b.day} {_AY[b.month - 1]}"
+
+
+def brans_avoiding(b: dict) -> bool:
+    """Branş denemesinden kaçınma uyarısı: 4 haftada yarıdan azı çözülmüş VE son hafta toparlamamış."""
+    return b.get("given", 0) >= 2 and b.get("solved", 0) < b["given"] / 2 and not b.get("recovered")
 
 
 def _last_activity(db: Session, student_id: int) -> dict:
@@ -390,11 +420,12 @@ def build_development_report(db: Session, student: User, *, series: str | None =
             agenda="Testlerde doğru/yanlış/boş girmeyi alışkanlık yap — zorlandığı konular ancak böyle görünür.",
             priority=1, cta_label="Konu performansı", cta_href=f"/teacher/students/{sid}#topics"))
     b = pdn["brans"]
-    if b["given"] >= 2 and b["solved"] < b["given"] / 2:
+    if brans_avoiding(b):
         risks.append(_item(
             "data:brans", "warn", "Branş denemelerinden kaçınıyor",
             f"Son 4 haftada programa {b['given']} branş denemesi kondu, {b['solved']} tanesi çözüldü"
-            f"{f', {b['result']} tanesinin sonucu girildi' if b['solved'] else ''}.",
+            f"{f', {b['result']} tanesinin sonucu girildi' if b['solved'] else ''}."
+            f" Hafta hafta: {b['weeks_text']}.",
             agenda="Branş denemeleri neden çözülmüyor? Süre/zorluk mu, kaynak mı — birlikte planla.",
             priority=1, cta_label="Branş denemeleri", cta_href=f"/teacher/students/{sid}#program-exams"))
     elif b["solved"] >= 2 and b["result"] < b["solved"] / 2:

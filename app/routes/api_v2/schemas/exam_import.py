@@ -196,7 +196,22 @@ class AnalysisOpportunity(BaseModel):
     wrong: int
     blank: int
     accuracy: float
-    net_gain_per_exam: float
+    net_gain_per_exam: float       # 4+ denemede son 3 deneme iki kat ağırlıklı
+    recent_total: int | None = None   # son denemelerde bu konudan gelen soru
+    recent_lost: int | None = None    # son denemelerde yanlış + boş
+    older_total: int | None = None
+    older_lost: int | None = None
+
+
+class AnalysisClosedTopic(BaseModel):
+    """Önceki denemelerde kayıp vardı; son denemelerde soru geldi, kayıp yok."""
+    topic_id: int
+    topic_name: str
+    subject_name: str
+    recent_total: int
+    recent_lost: int
+    older_total: int
+    older_lost: int
 
 
 class AnalysisEvidenceQuestion(BaseModel):
@@ -254,6 +269,8 @@ class ExamTopicAnalysisResponse(BaseModel):
     opportunities: list[AnalysisOpportunity]
     forgotten: list[AnalysisTrendTopic]
     improved: list[AnalysisTrendTopic]
+    closed: list[AnalysisClosedTopic] = []
+    recent_exam_count: int = 0             # >0 ise net fırsatı son N denemeye ağırlık verir
     unmatched_questions: int
     analyzed_question_count: int
     # İstenen seride soru-satırlı (karneden okunmuş) deneme yok — başka seriye geçilmedi

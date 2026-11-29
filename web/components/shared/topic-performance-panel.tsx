@@ -286,6 +286,7 @@ function FocusList({ focus, audience, coverage }: { focus: TopicPerfRow[]; audie
                     <span className="tabular-nums">({t.answered} soru)</span>
                   </span>
                 ) : null}
+                <RecentNote t={t} />
                 {(t.exam_answered ?? 0) > 0 ? (
                   <span className="inline-flex items-center gap-1">
                     <GraduationCap className="size-3.5" aria-hidden />
@@ -302,6 +303,24 @@ function FocusList({ focus, audience, coverage }: { focus: TopicPerfRow[]; audie
         </ol>
       )}
     </section>
+  );
+}
+
+/** Son görevlerin doğruluğu — seviye buna göre verilir; dönem toplamından ayrışıyorsa söylenir. */
+function RecentNote({ t }: { t: TopicPerfRow }) {
+  if (t.recent_accuracy_pct == null || !t.recent_tasks) return null;
+  const n = (t.recent_correct ?? 0) + (t.recent_wrong ?? 0);
+  return (
+    <span data-testid="topic-perf-recent">
+      son {t.recent_tasks} görevde{" "}
+      <strong className={cn("tabular-nums", accText(t.recent_accuracy_pct))}>%{t.recent_accuracy_pct}</strong>{" "}
+      <span className="tabular-nums">({n} soru)</span>
+      {t.recent_trend === "toparladi" ? (
+        <span className="ml-1.5 rounded bg-emerald-700 px-1.5 py-0.5 text-[11px] font-semibold text-white">toparladı</span>
+      ) : t.recent_trend === "dustu" ? (
+        <span className="ml-1.5 rounded bg-rose-700 px-1.5 py-0.5 text-[11px] font-semibold text-white">son görevlerde düştü</span>
+      ) : null}
+    </span>
   );
 }
 
@@ -372,6 +391,9 @@ function SubjectCard({ s }: { s: SubjectPerfRow }) {
                     {tp.last_solved_at ? ` · son: ${fmtDate(tp.last_solved_at)}` : ""}
                     {(tp.exam_answered ?? 0) > 0 ? ` · denemede %${tp.exam_accuracy_pct} (${tp.exam_answered} soru)` : ""}
                   </p>
+                  <p className="text-[11.5px] text-muted-foreground empty:hidden">
+                    <RecentNote t={tp} />
+                  </p>
                 </div>
                 <div className="flex flex-col justify-center gap-1">
                   <DybBar c={tp.correct} w={tp.wrong} b={tp.blank ?? 0} />
@@ -407,6 +429,7 @@ function Legend() {
       <ul className="mt-2 list-disc space-y-1 pl-5">
         <li><strong className="text-foreground">Doğruluk</strong> = doğru ÷ (doğru + yanlış). Boş ayrıca gösterilir, doğruluğa girmez.</li>
         <li><strong className="text-foreground">Seviye:</strong> en az 8 soruda sonuç girilmişse — %50 altı zayıf, %50–69 dikkat, %70+ iyi. Son 90 gün denemede en az 3 soruda %40 altı ise konu en az “dikkat” olur.</li>
+        <li><strong className="text-foreground">Yakın zaman:</strong> konuda eski ve yeni görevler ayrışacak kadar sonuç varsa seviye son görevlerin (en az 2 görev, 8 soru) doğruluğuna göre verilir; dönem toplamı yanında yazar. Toparlayan konu işaretli kalmaz, son görevlerde düşen konu “iyi” görünmez.</li>
         <li><strong className="text-foreground">Kaybedilen soru</strong> = görevde yanlış + boş + denemede yanlışın iki katı (deneme gerçek sınav koşulu).</li>
         <li>Kitaplı ve kaynaksız (konuya bağlı) görevler sayılır; koçun seansta işaretlediği testler test sayısına girer ama sonuç taşımaz. Deneme kitapları burada sayılmaz.</li>
       </ul>

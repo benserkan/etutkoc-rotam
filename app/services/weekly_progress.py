@@ -933,11 +933,13 @@ def _actions(student: User, cards: list[dict], days: list[dict], balance: dict |
         })
     # 5b. Branş denemelerinden kaçınma / sonucunu girmeme (son 4 hafta; Gelişim Raporu ile aynı ölçü)
     b = brans or {}
-    if b.get("given", 0) >= 2 and b.get("solved", 0) < b["given"] / 2:
+    from app.services.development_report import brans_avoiding
+    if brans_avoiding(b):
         out.append({
             "key": "brans", "title": "Branş denemelerini konuş",
             "why": (f"Son 4 haftada programa {b['given']} branş denemesi kondu, {b['solved']} tanesi çözüldü"
-                    + (f", {b['result']} tanesinin sonucu girildi." if b.get("solved") else ".")),
+                    + (f", {b['result']} tanesinin sonucu girildi." if b.get("solved") else ".")
+                    + (f" Hafta hafta: {b['weeks_text']}." if b.get("weeks_text") else "")),
             "cta_label": "Branş denemeleri", "cta_href": f"/teacher/students/{sid}#program-exams",
             "agenda": "Branş denemeleri neden çözülmüyor? Süre/zorluk mu, kaynak mı — birlikte planla.",
         })

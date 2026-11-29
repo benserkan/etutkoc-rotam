@@ -59,6 +59,13 @@ class TopicPerf:
     subject_id: int | None = None
     subject_name: str | None = None
     exam_only: bool = False            # görevi yok, yalnız denemede görünen konu
+    # Yakın zaman (2026-11-29): seviye, yeterli veri varsa SON görevlerin doğruluğuna göre verilir;
+    # dönem toplamı yanında gösterilir (eskiden toparlayan konu dönem ortalamasıyla işaretli kalıyordu).
+    recent_correct: int = 0
+    recent_wrong: int = 0
+    recent_tasks: int = 0              # son doğruluğun dayandığı görev kalemi sayısı
+    recent_accuracy_pct: int | None = None
+    recent_trend: str | None = None    # toparladi | dustu | None
 
 
 @dataclass
@@ -217,7 +224,7 @@ def compute_topic_performance(
         return subj["topics"].setdefault(
             key,
             {"topic_id": tid, "name": (tlabel or "—").strip(), "tests": 0, "correct": 0,
-             "wrong": 0, "blank": 0, "with_result": 0, "session": 0, "last": None},
+             "wrong": 0, "blank": 0, "with_result": 0, "session": 0, "last": None, "rows": []},
         )
 
     for r in _task_rows(db, student_id, start, end):
@@ -232,6 +239,8 @@ def compute_topic_performance(
             t["with_result"] += n
         if r.completed_at is not None and (t["last"] is None or r.completed_at > t["last"]):
             t["last"] = r.completed_at
+        if int(r.correct_count or 0) + int(r.wrong_count or 0) > 0:
+            t["rows"].append((r.completed_at, int(r.correct_count or 0), int(r.wrong_count or 0)))
 
     for r in _session_rows(db, student_id, start, end):
         t = _topic(r["subject_id"], r["subject_name"], r["subject_order"], r["topic_id"], r["topic_label"])
@@ -279,9 +288,36 @@ def compute_topic_performance(
     return out
 
 
+def recent_result(rows: list[tuple]) -> tuple[int, int, int] | None:
+    """Son görevlerin doğru/yanlış toplamı: en yeniden geriye, en az 2 kalem ve MIN_ANSWERED soru
+    dolana kadar. Geride daha eski kalem kalmıyorsa (yani 'son' = tüm dönem) None."""
+    def _ts(r):
+        at = r[0]
+        return (0, 0.0) if at is None else (1, at.replace(tzinfo=None).timestamp())
+    ordered = sorted(rows, key=_ts)
+    rc = rw = n = 0
+    for _, c, w in reversed(ordered):
+        rc += c
+        rw += w
+        n += 1
+        if n >= 2 and rc + rw >= MIN_ANSWERED:
+            break
+    if n >= len(ordered) or rc + rw < MIN_ANSWERED:
+        return None
+    return rc, rw, n
+
+
 def _make_topic(t: dict, ex: dict | None, sid: int, sname: str) -> TopicPerf:
     acc = _acc(t["correct"], t["wrong"])
     answered = t["correct"] + t["wrong"]
+    rec = recent_result(t.get("rows") or [])
+    r_acc = _acc(rec[0], rec[1]) if rec else None
+    trend = None
+    if rec and acc is not None:
+        if acc < WATCH_PCT <= r_acc:
+            trend = "toparladi"
+        elif r_acc < WATCH_PCT <= acc:
+            trend = "dustu"
     ex_ans = int(ex["answered"]) if ex else 0
     ex_cor = int(ex["correct"]) if ex else 0
     ex_acc = int(round(100 * ex_cor / ex_ans)) if ex_ans else None
@@ -290,9 +326,12 @@ def _make_topic(t: dict, ex: dict | None, sid: int, sname: str) -> TopicPerf:
         correct=t["correct"], wrong=t["wrong"], answered=answered, accuracy_pct=acc,
         last_solved_at=t["last"], blank=t["blank"], tests_with_result=t["with_result"],
         session_tests=t["session"], exam_answered=ex_ans, exam_correct=ex_cor,
-        exam_accuracy_pct=ex_acc, level=topic_level(acc, answered, ex_acc, ex_ans),
+        exam_accuracy_pct=ex_acc,
+        level=topic_level(r_acc if rec else acc, answered, ex_acc, ex_ans),
         loss_score=t["wrong"] + t["blank"] + 2 * (ex_ans - ex_cor),
         subject_id=sid, subject_name=sname,
+        recent_correct=rec[0] if rec else 0, recent_wrong=rec[1] if rec else 0,
+        recent_tasks=rec[2] if rec else 0, recent_accuracy_pct=r_acc, recent_trend=trend,
     )
 
 

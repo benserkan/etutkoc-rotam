@@ -37,6 +37,12 @@ _MIN_TOPIC_QUESTIONS = 2
 # unutulan/gelişen eşiği: iki yarı arasındaki doğruluk farkı
 _TREND_DELTA = 0.34
 _TREND_MIN_SIDE = 2  # her yarıda en az bu kadar soru
+# Net fırsatında YAKIN ZAMAN ağırlığı (2026-11-29 denetimi): 12 denemeyi tek toplamda eritmek
+# kapanmış konuyu listede tutuyor, yeni açılan kaybı listeye sokmuyordu.
+RECENT_EXAMS = 3          # "son denemeler" penceresi
+RECENT_WEIGHT = 2         # son denemelerdeki kayıp bu kat ağırlıkla sayılır
+RECENCY_MIN_EXAMS = 4     # bundan az denemede ağırlık/kapanma kuralı uygulanmaz (düz ortalama)
+_CLOSED_MIN_QUESTIONS = 2  # son denemelerde en az bu kadar soru gelip hiç kayıp yoksa "kapanmış"
 
 
 def _acc(c: int, n: int) -> float:
@@ -155,7 +161,7 @@ def build_exam_topic_analysis(
         "section_label": (_opt["label"] if _opt else (EXAM_SECTION_LABELS[sec] if sec else None)),
         "section_options": section_options,
         "exams": [], "topics": [], "opportunities": [],
-        "forgotten": [], "improved": [],
+        "forgotten": [], "improved": [], "closed": [], "recent_exam_count": 0,
         "unmatched_questions": 0, "analyzed_question_count": 0,
         "series_missing": series_missing,
         # Boş sonuçta da dönem bilgisi gitmeli — UI seçiciyi çizebilsin.
@@ -240,6 +246,10 @@ def build_exam_topic_analysis(
     opportunities: list[dict] = []
     forgotten: list[dict] = []
     improved: list[dict] = []
+    closed: list[dict] = []
+    use_recency = len(exams) >= RECENCY_MIN_EXAMS
+    recent_ids = {e.id for e in exams[-RECENT_EXAMS:]} if use_recency else set()
+    w_sum = (RECENT_WEIGHT * len(recent_ids) + (len(exams) - len(recent_ids))) if use_recency else len(exams)
     for tid, a in agg.items():
         tp = topic_meta[tid]
         base = {
@@ -262,14 +272,30 @@ def build_exam_topic_analysis(
 
         # NET FIRSAT: yanlış→doğru = +1 + ceza iadesi (1/penalty); boş→doğru = +1.
         # Deneme başına normalize edilir → "bu konu kapanırsa deneme başına +X net".
+        # 4+ denemede son RECENT_EXAMS deneme RECENT_WEIGHT kat ağırlıklı; son denemelerde soru gelip
+        # hiç kayıp verilmeyen konu fırsat listesinden çıkar, "kapanmış görünüyor" listesine iner.
         if a["total"] >= _MIN_TOPIC_QUESTIONS and (a["wrong"] or a["blank"]):
-            gain = (a["wrong"] * (1 + 1 / penalty) + a["blank"]) / len(exams)
-            opportunities.append({
-                **base,
-                "total": a["total"], "wrong": a["wrong"], "blank": a["blank"],
-                "accuracy": _acc(a["correct"], a["total"]),
-                "net_gain_per_exam": round(gain, 2),
-            })
+            r_cells = [c for eid, c in a["cells"].items() if eid in recent_ids]
+            r_total = sum(c["total"] for c in r_cells)
+            r_wrong = sum(c["wrong"] for c in r_cells)
+            r_blank = sum(c["blank"] for c in r_cells)
+            o_wrong, o_blank = a["wrong"] - r_wrong, a["blank"] - r_blank
+            recency = {"recent_total": r_total, "recent_lost": r_wrong + r_blank,
+                       "older_total": a["total"] - r_total, "older_lost": o_wrong + o_blank}
+            if use_recency and r_total >= _CLOSED_MIN_QUESTIONS and r_wrong + r_blank == 0:
+                closed.append({**base, **recency})
+            else:
+                loss_recent = r_wrong * (1 + 1 / penalty) + r_blank
+                loss_older = o_wrong * (1 + 1 / penalty) + o_blank
+                gain = ((RECENT_WEIGHT * loss_recent + loss_older) / w_sum if use_recency
+                        else (loss_recent + loss_older) / len(exams))
+                opportunities.append({
+                    **base,
+                    "total": a["total"], "wrong": a["wrong"], "blank": a["blank"],
+                    "accuracy": _acc(a["correct"], a["total"]),
+                    "net_gain_per_exam": round(gain, 2),
+                    **(recency if use_recency else {}),
+                })
 
         # UNUTULAN / GELİŞEN: iki yarı kıyası (her yarıda yeterli örnek şart)
         (c1, n1), (c2, n2) = a["halves"]
@@ -287,6 +313,7 @@ def build_exam_topic_analysis(
     opportunities.sort(key=lambda o: (-o["net_gain_per_exam"], o["subject_name"], o["topic_name"]))
     forgotten.sort(key=lambda t: t["last_accuracy"] - t["first_accuracy"])
     improved.sort(key=lambda t: (t["first_accuracy"] - t["last_accuracy"]))
+    closed.sort(key=lambda c: (-c["older_lost"], c["subject_name"], c["topic_name"]))
 
     return {
         "section": skey,
@@ -300,6 +327,8 @@ def build_exam_topic_analysis(
         "opportunities": opportunities,
         "forgotten": forgotten,
         "improved": improved,
+        "closed": closed,
+        "recent_exam_count": len(recent_ids),
         "unmatched_questions": unmatched,
         "analyzed_question_count": analyzed,
         "series_missing": False,
