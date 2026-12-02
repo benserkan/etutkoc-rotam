@@ -6,6 +6,25 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 
 ---
 
+## HAVUZ DÖNEMİ KENDİLİĞİNDEN KAPANIR (2026-12-02, YERELDE — commit/deploy kullanıcı onayı bekliyor, migration YOK)
+
+- **Vaka (Taha #84):** 1 Kas'ta açılan dönemde "Seansı bitir" unutuldu → dönem 32 gün açık kaldı, öğrenci detayı
+  "Gün gün" 32 boş kutu çizdi, 33 birim müfredatta "Planlandı" görünmeye devam etti. Eski karar (K57: otomatik
+  kapanış yok) kullanıcı tarafından değiştirildi.
+- **Kural (kullanıcı):** beklenen seans gününden 7 gün (`AUTO_CLOSE_AFTER_DAYS`) geçince gece işi (`pool_daily_close`)
+  dönemi `PERIOD_AUTO_CLOSED="otomatik"` ("Kendiliğinden kapandı") durumuyla, **beklenen seans günü tarihiyle** kapatır.
+  Öğrenci kaba görev aldıysa / koç kalem eklediyse ya da seans işareti girdiyse süre o son hareketten sayılır
+  (`pool_mode.last_activity_on` · `auto_close_due` · `auto_close_period`). Beklenen gün girilmemişse açılış + 7.
+- **Sonuç:** kalemler SİLİNMEZ (dönem geçmişinde kalır) · **devir listesi çıkmaz** (`carry_candidates`; seansla kapanan
+  dönemde devir aynen sürer) · müfredat "Planlandı" + kitap "havuzda" açık dönem olmadığı için düşer · tempo tabanı,
+  kâğıt-öğrencisi tespiti ve kurum "son dönem %" bu dönemi saymaz · kapanış uyarı görüntüsü yazılmaz · tek uyarı
+  kırmızı `pool_no_period` "Programı yok" · koça push · editörde amber "Son dönem kendiliğinden kapandı" bandı
+  (`PoolBundleResponse.auto_closed_on`).
+- Test YENİ `test_pool_auto_close.py` 14/14 · foundation 53 · flags 47 · session 23 · editor 41 · student 29 · step6 26 ·
+  step7 30 · kurum 15 · h1_h5 27 · mode switch 22 · weekly_progress 26 · web tsc+eslint temiz.
+- **Deploy'da ilk gece kapanacaklar (canlı, 2 Ara):** Boran #157 (25 Eki) · Taha #84 (8 Kas) · Beren #227 (14 Kas —
+  son kap işlemi). Mobilde ek metin yok (öğrenci genel "havuz henüz yazılmadı" metnini görür).
+
 ## KURUM YÖNETİCİSİ HAFTALIK ÖZETİ v2 + VELİ MAİLİ v2 (2026-11-12, CANLI)
 
 - **Kullanıcı kararları:** pilot/onay düğmesi/gölge dönem YOK; fark çıkarsa bölüm atılmaz → sorun giderilir

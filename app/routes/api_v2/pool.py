@@ -305,7 +305,11 @@ def get_pool(student_id: int, user: User = Depends(_require_teacher),
     carry_out: list = []
     carry_src = None
     on_break = None
+    auto_closed_on = None
     if period is None:
+        _last = pm.latest_closed_period(db, student.id)
+        if _last is not None and _last.status == "otomatik" and _last.closed_on:
+            auto_closed_on = _last.closed_on.isoformat()
         from app.routes.api_v2.schemas.pool import PoolBreakOut, PoolCarryCandidate
         src, cands = pm.carry_candidates(db, student.id)
         if src is not None and cands:
@@ -324,6 +328,7 @@ def get_pool(student_id: int, user: User = Depends(_require_teacher),
     db.commit()  # sync_item_progress yazmış olabilir
     return PoolBundleResponse(
         carry_candidates=carry_out, carry_source_period_id=carry_src, on_break=on_break,
+        auto_closed_on=auto_closed_on,
         periods_total=int(periods_total),
         student=PoolStudentOut(
             id=student.id, full_name=student.full_name, program_mode=pm.mode_of(student),

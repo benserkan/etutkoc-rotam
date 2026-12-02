@@ -33,7 +33,7 @@ from sqlalchemy.orm import Session, joinedload
 from app.models import Subject, Task, TaskStatus, User, UserRole
 from app.models.appointment import APPT_STATUS_PENDING, APPT_STATUS_SCHEDULED, CoachingAppointment
 from app.models.pool import (
-    APPROVAL_PENDING, APPROVAL_REJECTED, PERIOD_BREAK, PERIOD_NO_SESSION_RED_DAYS, PERIOD_OPEN,
+    APPROVAL_PENDING, APPROVAL_REJECTED, PERIOD_AUTO_CLOSED, PERIOD_BREAK, PERIOD_NO_SESSION_RED_DAYS, PERIOD_OPEN,
     PROGRAM_MODE_HAVUZ, SOURCE_CARRY, SOURCE_STUDENT, UNIT_ETKINLIK, ClassGroup, StudyPeriod,
 )
 from app.services import pool_mode as pm
@@ -89,7 +89,7 @@ def _last_closed(db: Session, student_id: int) -> StudyPeriod | None:
     """En son kapanmış dönem — ARA (tatil) hariç (K42 baseline ile aynı kural)."""
     return (db.query(StudyPeriod).options(joinedload(StudyPeriod.items))
             .filter(StudyPeriod.student_id == student_id, StudyPeriod.status != PERIOD_OPEN,
-                    StudyPeriod.status != PERIOD_BREAK)
+                    StudyPeriod.status.notin_((PERIOD_BREAK, PERIOD_AUTO_CLOSED)))
             .order_by(StudyPeriod.closed_on.desc(), StudyPeriod.id.desc()).first())
 
 
@@ -334,7 +334,7 @@ def _trend(db: Session, student_ids: list[int], today: date) -> list[dict]:
     start = today - timedelta(days=today.weekday()) - timedelta(weeks=TREND_WEEKS - 1)
     rows = (db.query(StudyPeriod).options(joinedload(StudyPeriod.items))
             .filter(StudyPeriod.student_id.in_(student_ids), StudyPeriod.status != PERIOD_OPEN,
-                    StudyPeriod.status != PERIOD_BREAK, StudyPeriod.closed_on >= start).all())
+                    StudyPeriod.status.notin_((PERIOD_BREAK, PERIOD_AUTO_CLOSED)), StudyPeriod.closed_on >= start).all())
     buckets: dict[date, list[int]] = {start + timedelta(weeks=i): [] for i in range(TREND_WEEKS)}
     for p in rows:
         s = pm.period_summary(db, p, today)

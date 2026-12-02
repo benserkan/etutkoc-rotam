@@ -45,12 +45,17 @@ PERIOD_OPEN = "acik"
 PERIOD_CLOSED = "kapandi"
 PERIOD_BREAK = "ara"               # tatil / ara (K61)
 PERIOD_CLOSED_NO_SESSION = "gorusmesiz"  # 14+ gün seans yok, rehber görüşmesiz kapattı (K57)
-PERIOD_STATUSES = (PERIOD_OPEN, PERIOD_CLOSED, PERIOD_BREAK, PERIOD_CLOSED_NO_SESSION)
+# Seans kaydı girilmeden beklenen seans günü AUTO_CLOSE_AFTER_DAYS gün geçildi -> gece işi kapatır.
+# Devir listesi çıkmaz, tempo/eğilim tabanına girmez (2026-12-02).
+PERIOD_AUTO_CLOSED = "otomatik"
+AUTO_CLOSE_AFTER_DAYS = 7
+PERIOD_STATUSES = (PERIOD_OPEN, PERIOD_CLOSED, PERIOD_BREAK, PERIOD_CLOSED_NO_SESSION, PERIOD_AUTO_CLOSED)
 PERIOD_STATUS_LABELS: dict[str, str] = {
     PERIOD_OPEN: "Açık",
     PERIOD_CLOSED: "Kapandı",
     PERIOD_BREAK: "Ara",
     PERIOD_CLOSED_NO_SESSION: "Görüşmesiz kapandı",
+    PERIOD_AUTO_CLOSED: "Kendiliğinden kapandı",
 }
 PERIOD_MAX_DAYS = 14               # K6: dönem en çok 14 gün beklenir
 PERIOD_NO_SESSION_RED_DAYS = 14    # K57: 14 gün seans yok → kırmızı

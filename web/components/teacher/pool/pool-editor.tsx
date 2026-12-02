@@ -335,6 +335,13 @@ function PeriodBar({ studentId, data }: { studentId: number; data: PoolBundleRes
             <span className="ml-auto text-xs opacity-80">Aradan dönmek için aşağıdan dönem aç; kalan kalemleri devredebilirsin.</span>
           </div>
         )}
+        {data.auto_closed_on && (
+          <div className="mb-3 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900" data-section="pool:auto-closed">
+            <span className="font-semibold">Son dönem kendiliğinden kapandı.</span>{" "}
+            Seans kaydı girilmediği için dönem {fmtDate(data.auto_closed_on)} tarihiyle kapatıldı ve havuz boşaltıldı; devir listesi çıkmaz.
+            Öğrencinin bu arada kaynaklardan çözdüklerini Kitaplar sekmesinden işaretle, sonra yeni dönemi aç.
+          </div>
+        )}
         <div className="flex flex-wrap items-end gap-3">
           <label className="text-sm">
             <span className="block text-xs text-muted-foreground">Seans günü (dönem başlar)</span>

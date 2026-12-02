@@ -49,7 +49,7 @@ def _havuz_students_with_open_period(db: Session) -> list[tuple[User, StudyPerio
 def daily_close(db: Session, *, now: datetime | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     yesterday = _tr(now).date() - timedelta(days=1)
-    n_students = removed = shrunk = 0
+    n_students = removed = shrunk = auto_closed = 0
     for student, _p in _havuz_students_with_open_period(db):
         try:
             res = pm.close_day(db, student=student, day=yesterday)
@@ -57,10 +57,22 @@ def daily_close(db: Session, *, now: datetime | None = None) -> dict:
             n_students += 1
             removed += res["removed"]
             shrunk += res["shrunk"]
+            # Seans kaydı unutulan dönem: beklenen seanstan 7 gün sonra kendiliğinden kapanır.
+            closed_on = pm.auto_close_period(db, _p, _tr(now).date())
+            if closed_on is not None:
+                db.commit()
+                auto_closed += 1
+                if student.teacher_id:
+                    from app.services.push_notifications import safe_push
+                    safe_push(db, user_id=student.teacher_id, title=f"{student.full_name}: dönem kapandı",
+                              body="Seans kaydı girilmediği için havuz dönemi kendiliğinden kapandı. "
+                                   "Seansta yeni dönemi açabilirsin.",
+                              data={"type": "coach_student", "student_id": student.id})
         except Exception:  # noqa: BLE001 — bir öğrenci diğerini durdurmasın
             db.rollback()
             logger.warning("pool daily_close failed for student %s", student.id, exc_info=True)
-    out = {"day": yesterday.isoformat(), "students": n_students, "removed": removed, "shrunk": shrunk}
+    out = {"day": yesterday.isoformat(), "students": n_students, "removed": removed, "shrunk": shrunk,
+           "auto_closed": auto_closed}
     logger.info("pool daily_close: %s", out)
     return out
 

@@ -131,6 +131,7 @@ export interface PoolBundleResponse {
   flags: PoolFlagsOut;
   carry_candidates: PoolCarryCandidate[];   // Adım 6: dönem açarken devir adayları (son kapanmış dönem)
   carry_source_period_id: number | null;
+  auto_closed_on?: string | null;           // son dönem seans kaydı girilmediği için kendiliğinden kapandı
   on_break: PoolBreakOut | null;            // K61 ara (tatil)
   periods_total: number;                    // K60
   units: PoolUnit[];

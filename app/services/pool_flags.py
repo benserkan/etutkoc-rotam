@@ -33,7 +33,7 @@ from sqlalchemy.orm import Session, joinedload
 
 from app.models import PanelVisitEvent, PoolItem, StudyPeriod, Subject, Task, TaskBookItem, TaskStatus, User
 from app.models.pool import (
-    PERIOD_BREAK, PERIOD_NO_SESSION_RED_DAYS, PERIOD_OPEN, SOURCE_CARRY, UNIT_ETKINLIK, UNIT_TEST,
+    PERIOD_AUTO_CLOSED, PERIOD_BREAK, PERIOD_NO_SESSION_RED_DAYS, PERIOD_OPEN, SOURCE_CARRY, UNIT_ETKINLIK, UNIT_TEST,
 )
 from app.services import pool_mode as pm
 from app.services.student_flags import LEVEL_RANK, FlagReport
@@ -111,8 +111,8 @@ def _counts_filter():
 def _closed_periods(db: Session, student_id: int, *, before: StudyPeriod | None, limit: int) -> list[StudyPeriod]:
     """Kapanmış dönemler (en yeni önce); 'ara' (tatil) tempo/eğilim hesabına girmez."""
     q = (db.query(StudyPeriod).options(joinedload(StudyPeriod.items))
-         .filter(StudyPeriod.student_id == student_id, StudyPeriod.status != PERIOD_OPEN,
-                 StudyPeriod.status != PERIOD_BREAK))
+         .filter(StudyPeriod.student_id == student_id,
+                 StudyPeriod.status.notin_((PERIOD_OPEN, PERIOD_BREAK, PERIOD_AUTO_CLOSED))))
     if before is not None:
         q = q.filter(StudyPeriod.opened_on <= before.opened_on, StudyPeriod.id != before.id)
     # Boş dönem (yüzdeye giren kalemi yok) tempo/eğilim bilgisi taşımaz: 0 birim/gün olarak girerse
@@ -149,7 +149,8 @@ def is_paper_student(db: Session, student: User, period: StudyPeriod | None) -> 
     if student.last_active_at is None:
         return True
     closed = (db.query(StudyPeriod.id)
-              .filter(StudyPeriod.student_id == student.id, StudyPeriod.status != PERIOD_OPEN,
+              .filter(StudyPeriod.student_id == student.id,
+                      StudyPeriod.status.notin_((PERIOD_OPEN, PERIOD_AUTO_CLOSED)),
                       StudyPeriod.items.any(and_(PoolItem.removed_at.is_(None), _counts_filter())))
               .first())
     return closed is not None
@@ -297,7 +298,13 @@ def evaluate_pool_flags(db: Session, student: User, today: date, *,
             rep.headline = "Ara (tatil) — takip duraklatıldı"
             return rep
         if age is None or age >= ONBOARDING_GRACE_DAYS:
-            if last:
+            if last and last[0].status == PERIOD_AUTO_CLOSED:
+                add("P", "red", "pool_no_period", "Programı yok",
+                    f"Seans kaydı girilmediği için dönem {_dstr(last[0].closed_on)} tarihiyle kendiliğinden "
+                    "kapandı ve havuz boşaltıldı. Seansta kaynaklardan çözülenleri işaretle, yeni dönemi aç.",
+                    [("Son dönem", _dstr(last[0].opened_on) + " – " + _dstr(last[0].closed_on)),
+                     ("Kapanış", "kendiliğinden (seans kaydı yok)")])
+            elif last:
                 gap = (today - (last[0].closed_on or last[0].opened_on)).days
                 add("P", "red", "pool_no_period", "Açık dönem yok",
                     f"Son dönem {_dstr(last[0].closed_on or last[0].opened_on)} tarihinde kapandı; {gap} gündür "

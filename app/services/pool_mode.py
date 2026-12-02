@@ -33,7 +33,8 @@ from app.models.curriculum import ExamSection
 from app.models.pool import (
     APPROVAL_APPROVED, APPROVAL_NA, APPROVAL_PENDING, APPROVAL_REJECTED,
     CARRY_AVOID_THRESHOLD, CUP_AVOID_THRESHOLD, LATE_ENTRY_DAYS,
-    PERIOD_BREAK, PERIOD_CLOSED, PERIOD_CLOSED_NO_SESSION, PERIOD_OPEN, PERIOD_STATUSES,
+    AUTO_CLOSE_AFTER_DAYS, PERIOD_AUTO_CLOSED, PERIOD_BREAK, PERIOD_CLOSED, PERIOD_CLOSED_NO_SESSION, PERIOD_OPEN,
+    PERIOD_STATUSES,
     POOL_SOURCES, POOL_UNITS, PROGRAM_MODE_GUN_GUN, PROGRAM_MODE_HAVUZ, PROGRAM_MODES,
     SOURCE_CARRY, SOURCE_COACH, SOURCE_STUDENT, TOPIC_REQUIRED_EXEMPT_SOURCES, TOPIC_REQUIRED_UNITS,
     UNIT_DENEME, UNIT_ETKINLIK, UNIT_SAYFA, UNIT_SORU, UNIT_TEST,
@@ -161,6 +162,10 @@ def carry_candidates(db: Session, student_id: int) -> tuple[StudyPeriod | None, 
     src = latest_closed_period(db, student_id)
     if src is None:
         return None, []
+    if src.status == PERIOD_AUTO_CLOSED:
+        # Kendiliğinden kapanan dönemden devir çıkmaz: öğrenci o konuları çoktan geçmiş olabilir;
+        # koç seansta kaynaktan çözülenleri işaretleyip güncel yerden devam eder.
+        return src, []
     out = []
     for it in src.items:
         if it.removed_at is not None or not it.counts_toward_pool:
@@ -363,7 +368,7 @@ def close_period(
     status: str = PERIOD_CLOSED,
 ) -> list[PoolItem]:
     """Dönemi kapatır; kalanı olan kalemleri (devir adayları, K22) döndürür. Kalemlere dokunmaz."""
-    if status not in (PERIOD_CLOSED, PERIOD_BREAK, PERIOD_CLOSED_NO_SESSION):
+    if status not in (PERIOD_CLOSED, PERIOD_BREAK, PERIOD_CLOSED_NO_SESSION, PERIOD_AUTO_CLOSED):
         raise PoolError("bad_status", "Geçersiz kapanış durumu.")
     if not period.is_open:
         raise PoolError("not_open", "Dönem zaten kapalı.")
@@ -373,9 +378,13 @@ def close_period(
         sync_item_progress(db, it)
     db.flush()
     try:  # H2: kapanış anındaki uyarılar saklanır (yeni dönem açılınca kaybolmasın) — best-effort
+        if status == PERIOD_AUTO_CLOSED:
+            raise LookupError  # kendiliğinden kapanışta uyarı taşınmaz (doğrulanmamış hafta)
         from app.services import pool_flags
         student = period.student or db.get(User, period.student_id)
         period.closing_flags_json = pool_flags.closing_snapshot(db, student, period, closed_on)
+    except LookupError:
+        period.closing_flags_json = None
     except Exception:  # noqa: BLE001 — kapanışı asla bloklamaz
         import logging
         logging.getLogger(__name__).exception("closing flags snapshot fail period=%s", period.id)
@@ -384,6 +393,53 @@ def close_period(
     period.status = status
     db.flush()
     return [it for it in period.items if it.removed_at is None and it.remaining > 0]
+
+
+def planned_end(period: StudyPeriod) -> date:
+    """Dönemin planlanan son günü = beklenen seans günü (girilmediyse açılış + 7)."""
+    return period.expected_next_on or (period.opened_on + timedelta(days=7))
+
+
+def last_activity_on(db: Session, period: StudyPeriod) -> date | None:
+    """Dönemde son hareket: öğrencinin kaba aldığı görev, koçun seans işareti ya da kalem eklemesi."""
+    ids = [it.id for it in period.items]
+    days: list[date] = []
+    if ids:
+        d = db.query(func.max(Task.date)).filter(Task.pool_item_id.in_(ids)).scalar()
+        if d is not None:
+            days.append(d)
+    for it in period.items:
+        for ts in (it.session_marked_at, it.created_at if it.removed_at is None else None):
+            if ts is not None:
+                days.append(tr_date(ts))
+    return max(days) if days else None
+
+
+def auto_close_due(db: Session, period: StudyPeriod, today: date) -> date | None:
+    """Kendiliğinden kapanış kuralı (2026-12-02): beklenen seans gününden (ya da dönemdeki son
+    hareketten, hangisi sonraysa) AUTO_CLOSE_AFTER_DAYS gün geçtiyse kapanış gününü döner.
+    Öğrenci kaptan çalışmaya devam ediyorsa süre son hareketten sayılır — havuzu elinden alınmaz."""
+    if not period.is_open:
+        return None
+    anchor = planned_end(period)
+    last = last_activity_on(db, period)
+    if last is not None and last > anchor:
+        anchor = min(last, today)
+    return anchor if (today - anchor).days >= AUTO_CLOSE_AFTER_DAYS else None
+
+
+def auto_close_period(db: Session, period: StudyPeriod, today: date) -> date | None:
+    """Kural tutuyorsa dönemi 'otomatik' kapatır. Kalemler dönem geçmişinde kalır; canlı etkileri
+    (müfredatta planlandı, kitapta havuzda, uyarılar) açık dönem olmadığı için kendiliğinden düşer."""
+    closed_on = auto_close_due(db, period, today)
+    if closed_on is None:
+        return None
+    close_period(db, period, closed_on=closed_on, status=PERIOD_AUTO_CLOSED)
+    stamp = (f"Seans kaydı girilmediği için {AUTO_CLOSE_AFTER_DAYS} gün sonra kendiliğinden kapandı "
+             f"({today.strftime('%d.%m.%Y')}).")
+    period.note = f"{period.note}\n{stamp}" if period.note else stamp
+    db.flush()
+    return closed_on
 
 
 def days_without_session(period: StudyPeriod, today: date) -> int:

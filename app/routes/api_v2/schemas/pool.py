@@ -152,6 +152,7 @@ class PoolBundleResponse(BaseModel):
     carry_candidates: list[PoolCarryCandidate] = []   # Adım 6: dönem açarken devir adayları
     carry_source_period_id: int | None = None
     on_break: PoolBreakOut | None = None               # K61
+    auto_closed_on: str | None = None                  # son dönem kendiliğinden kapandıysa kapanış günü
     periods_total: int = 0                             # K60: toplam dönem (geçmiş sayfalı)
     units: list[str] = []
     today: str
