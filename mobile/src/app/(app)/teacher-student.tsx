@@ -1,8 +1,8 @@
 import * as React from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { router, useLocalSearchParams } from "expo-router";
-import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from "react-native";
+import { router, useLocalSearchParams, useNavigation } from "expo-router";
+import { ActivityIndicator, Alert, BackHandler, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { CurriculumTab } from "@/components/teacher/curriculum-tab";
@@ -37,6 +37,16 @@ export default function TeacherStudentRoute() {
   const [waOpen, setWaOpen] = React.useState(false);
   const [toggling, setToggling] = React.useState(false);
   const qc = useQueryClient();
+  // Görüşme modu: öğrenci ekranı görüyor → geri (öğrenci listesi) kapalı, koça özel bölümler gizli.
+  const [focus, setFocus] = React.useState(false);
+  const navigation = useNavigation();
+  React.useEffect(() => {
+    navigation.setOptions({ gestureEnabled: !focus });
+    if (!focus) return;
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => true);
+    return () => sub.remove();
+  }, [focus, navigation]);
+  const shownTab: Tab = focus && tab === "seanslar" ? "genel" : tab;
 
   const q = useQuery({
     queryKey: teacherKeys.student(studentId),
@@ -78,23 +88,46 @@ export default function TeacherStudentRoute() {
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-slate-50">
       <View className="flex-row items-center gap-1 px-2 py-2">
+        {focus ? (
+          <View className="size-10 items-center justify-center">
+            <Ionicons name="people" size={22} color="#0e7490" />
+          </View>
+        ) : (
+          <Pressable
+            onPress={() => router.back()}
+            hitSlop={8}
+            className="size-10 items-center justify-center rounded-full active:bg-slate-200"
+            accessibilityLabel="Geri"
+          >
+            <Ionicons name="chevron-back" size={26} color="#334155" />
+          </Pressable>
+        )}
+        <View className="flex-1">
+          <Text className="text-base font-semibold text-slate-800">
+            {q.data?.student.full_name ?? "Öğrenci"}
+          </Text>
+          {focus ? <Text className="text-[11px] font-semibold text-brand-700">görüşme modu</Text> : null}
+        </View>
         <Pressable
-          onPress={() => router.back()}
-          hitSlop={8}
-          className="size-10 items-center justify-center rounded-full active:bg-slate-200"
-          accessibilityLabel="Geri"
+          onPress={() => setFocus((v) => !v)}
+          hitSlop={6}
+          accessibilityLabel={focus ? "Görüşme modundan çık" : "Görüşme modu"}
+          className={cn(
+            "mr-1 flex-row items-center gap-1.5 rounded-full px-3 py-2",
+            focus ? "bg-brand-700 active:bg-brand-800" : "border border-brand-700 active:bg-brand-50",
+          )}
         >
-          <Ionicons name="chevron-back" size={26} color="#334155" />
+          <Ionicons name={focus ? "exit-outline" : "people-outline"} size={16} color={focus ? "#fff" : "#0e7490"} />
+          <Text className={cn("text-xs font-semibold", focus ? "text-white" : "text-brand-700")}>
+            {focus ? "Çık" : "Görüşme modu"}
+          </Text>
         </Pressable>
-        <Text className="text-base font-semibold text-slate-800" numberOfLines={1}>
-          {q.data?.student.full_name ?? "Öğrenci"}
-        </Text>
       </View>
 
       {/* Sekmeler */}
       <View className="flex-row gap-1 border-b border-slate-200 px-3">
-        {TABS.map((t) => {
-          const active = t.key === tab;
+        {TABS.filter((t) => !(focus && t.key === "seanslar")).map((t) => {
+          const active = t.key === shownTab;
           return (
             <Pressable key={t.key} onPress={() => setTab(t.key)} className="flex-1 items-center py-2.5">
               <Text
@@ -121,23 +154,24 @@ export default function TeacherStudentRoute() {
             <Text className="font-semibold text-white">Tekrar dene</Text>
           </Pressable>
         </View>
-      ) : tab === "genel" ? (
+      ) : shownTab === "genel" ? (
         <StudentDetailView
           data={q.data}
+          focus={focus}
           onOpenDev={() => router.push({ pathname: "/teacher-student-dev", params: { id: String(studentId) } })}
           onOpenTopics={() => router.push({ pathname: "/topic-performance", params: { source: "teacher", id: String(studentId) } })}
           onOpenPool={q.data.student.program_mode === "havuz" ? () => setTab("program") : undefined}
           onOpenHistory={() => router.push({ pathname: "/program-history", params: { student: String(studentId) } })}
-          onSendWa={() => setWaOpen(true)}
-          onToggleActive={toggleActive}
+          onSendWa={focus ? undefined : () => setWaOpen(true)}
+          onToggleActive={focus ? undefined : toggleActive}
           togglingActive={toggling}
         />
-      ) : tab === "program" ? (
+      ) : shownTab === "program" ? (
         // Havuz modundaki öğrencide gün-gün editör yerine havuz İzle görünümü (web editörünün "İzle" modu).
-        q.data.student.program_mode === "havuz" ? <PoolWatchView studentId={studentId} /> : <ProgramTab studentId={studentId} />
-      ) : tab === "mufredat" ? (
+        q.data.student.program_mode === "havuz" ? <PoolWatchView studentId={studentId} hideFlags={focus} /> : <ProgramTab studentId={studentId} />
+      ) : shownTab === "mufredat" ? (
         <CurriculumTab studentId={studentId} />
-      ) : tab === "denemeler" ? (
+      ) : shownTab === "denemeler" ? (
         <ScrollView className="flex-1 bg-slate-50">
           <ExamsTab studentId={studentId} />
         </ScrollView>

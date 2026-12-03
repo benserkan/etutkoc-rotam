@@ -211,7 +211,7 @@ function Badge({ text, cls }: { text: string; cls: string }) {
   );
 }
 
-export function PoolWatchView({ studentId }: { studentId: number }) {
+export function PoolWatchView({ studentId, hideFlags = false }: { studentId: number; hideFlags?: boolean }) {
   const qc = useQueryClient();
   const bundle = useQuery({ queryKey: teacherPoolKeys.bundle(studentId), queryFn: () => getTeacherPool(studentId) });
   const periodId = bundle.data?.period?.id ?? null;
@@ -273,7 +273,7 @@ export function PoolWatchView({ studentId }: { studentId: number }) {
   const groups = new Map<string, PoolPeriodDetailItem[]>();
   for (const it of open) groups.set(it.subject_name, [...(groups.get(it.subject_name) ?? []), it]);
   const grouped = [...groups.entries()].sort((a, b2) => (order.get(a[0]) ?? 99) - (order.get(b2[0]) ?? 99));
-  const flag = b.flags.primary[0];
+  const flag = hideFlags ? undefined : b.flags.primary[0];
 
   return (
     <ScrollView

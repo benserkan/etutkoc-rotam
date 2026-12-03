@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useFocusStudent } from "@/lib/hooks/use-focus-student";
 import { AlertTriangle, CheckCircle2, ChevronDown, Info, OctagonAlert } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -13,9 +14,12 @@ import type { PoolFlagOut, PoolFlagsOut } from "@/lib/api/pool";
  */
 export function PoolFlagsCard({ flags, compact = false }: { flags: PoolFlagsOut; compact?: boolean }) {
   const [open, setOpen] = React.useState(false);
+  const focus = useFocusStudent();
   const primary = flags.primary[0] ?? null;
   const extra = flags.secondary;
   const good = flags.good;
+  // Görüşme modunda (öğrenci ekranı görüyor) koça özel uyarı kartı gösterilmez.
+  if (focus) return null;
   if (!primary && extra.length === 0 && good.length === 0) {
     return (
       <div

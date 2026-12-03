@@ -2,7 +2,9 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useFocusStudent } from "@/lib/hooks/use-focus-student";
+import { FocusModeBar } from "@/components/teacher/focus-mode-bar";
 import { usePanelVisitTracker } from "@/lib/hooks/use-panel-visit-tracker";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -156,15 +158,37 @@ export function TeacherShell({ user, institution, brand, children }: Props) {
   usePanelVisitTracker();
   const logout = useLogout();
   const [navOpen, setNavOpen] = React.useState(false);
+  const router = useRouter();
+  const focus = useFocusStudent();
+  // Görüşme modu: panel tek öğrenciye kilitli — onun sayfaları ve kitap sayfaları dışına çıkılmaz.
+  const focusAllowed =
+    !focus ||
+    pathname === `/teacher/students/${focus.id}` ||
+    pathname.startsWith(`/teacher/students/${focus.id}/`) ||
+    pathname.startsWith("/teacher/library/books/");
+  React.useEffect(() => {
+    if (focus && !focusAllowed) router.replace(`/teacher/students/${focus.id}`);
+  }, [focus, focusAllowed, router]);
 
   const groups = visibleGroups(!!institution);
   const badges = useQuery<TeacherBadgesResponse>({
     queryKey: teacherKeys.badges(),
     queryFn: () => getTeacherBadges(),
-    enabled: user.role === "teacher",
+    enabled: user.role === "teacher" && !focus,
     refetchInterval: 60_000,
     staleTime: 30_000,
   });
+
+  if (focus) {
+    return (
+      <div className="min-h-screen bg-background" data-focus-mode>
+        <FocusModeBar focus={focus} />
+        <main className="min-w-0">
+          <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8">{focusAllowed ? children : null}</div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background flex flex-col lg:flex-row">

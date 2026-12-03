@@ -8,6 +8,7 @@
  * Veri: GET /teacher/students/{id}/weekly-progress (app/services/weekly_progress.py).
  */
 import * as React from "react";
+import { useFocusStudent } from "@/lib/hooks/use-focus-student";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, CalendarDays, Info, Plus } from "lucide-react";
@@ -982,6 +983,7 @@ function Deneme({ data, studentId }: { data: WeeklyProgressResponse; studentId: 
 // ---------------------------------------------------------------- kök
 
 export function StudentWeeklyProgress({ studentId, studentName }: { studentId: number; studentName?: string | null }) {
+  const inFocus = useFocusStudent()?.id === studentId;
   const q = useQuery({
     queryKey: weeklyProgressKeys.detail(studentId),
     queryFn: () => getWeeklyProgress(studentId),
@@ -1014,9 +1016,10 @@ export function StudentWeeklyProgress({ studentId, studentName }: { studentId: n
   return (
     <div className="flex flex-col gap-10" data-section="student:weekly-progress">
       <ThisWeek data={data} studentId={studentId} />
-      <Priorities data={data} studentId={studentId} />
+      {/* Görüşme modunda (öğrenci ekranı görüyor) koça özel bölümler gizli */}
+      {inFocus ? null : <Priorities data={data} studentId={studentId} />}
       <Trend data={data} />
-      <ParentWeeklyShareBar studentId={studentId} studentName={studentName} />
+      {inFocus ? null : <ParentWeeklyShareBar studentId={studentId} studentName={studentName} />}
       <Metrics data={data} />
       <Deneme data={data} studentId={studentId} />
     </div>

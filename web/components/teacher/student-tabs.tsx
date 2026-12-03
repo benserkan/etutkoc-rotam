@@ -30,10 +30,12 @@ import {
   RefreshCw,
   Sparkles,
   Target,
+  Users,
   Video,
 } from "lucide-react";
 
 import { teacherKeys } from "@/lib/api/teacher";
+import { enterFocus, useFocusStudent } from "@/lib/hooks/use-focus-student";
 import { useTeacherStudent } from "@/lib/hooks/use-teacher-queries";
 import {
   useSetWeekAnchor,
@@ -112,6 +114,9 @@ type TabKey =
  * Koçluk · Aile), her sekmede simge. "Gelişim" YENİ: başlıktaki dört renkli
  * düğme (Hedefler/Tekrar/DNA/Odak) buraya, kart + özet ölçü olarak taşındı.
  */
+/** Görüşme modunda gizlenen sekmeler: koç notları / yapay zekâ içgörüsü, anket yorumları, veli bağları. */
+const FOCUS_HIDDEN_TABS = new Set<string>(["sessions", "surveys", "parents"]);
+
 const TAB_GROUPS: Array<{
   label: string | null;
   tabs: Array<{ key: TabKey; label: string; icon: LucideIcon }>;
@@ -200,10 +205,15 @@ export function StudentTabs({ studentId, initial, openBreak = false }: Props) {
   const rawActive = useHashTab();
   // "#exams-report" / "#exams-target" (2026-11-14): Denemeler → Rapor & Puan alt sekmesi
   // (hedefte hedef penceresi açık) — "Hedefi düzenle" gibi bağlantılar doğrudan yerine gitsin.
+  // Görüşme modu: öğrenci ekranı görüyor → koça özel sekmeler ve kartlar gizlenir.
+  const focus = useFocusStudent();
+  const inFocus = focus?.id === studentId;
   const active: TabKey =
     rawActive === "program-exams" || rawActive === "exams-report" || rawActive === "exams-target"
       ? "exams"
-      : rawActive;
+      : inFocus && FOCUS_HIDDEN_TABS.has(rawActive)
+        ? "summary"
+        : rawActive;
   const qc = useQueryClient();
   // Sayfanın aşağısındaki bir bağlantıyla sekme değişince yeni içerik ekranın dışında kalmasın.
   const prevTab = React.useRef(rawActive);
@@ -239,6 +249,7 @@ export function StudentTabs({ studentId, initial, openBreak = false }: Props) {
           eylem (Haftalık Program, WhatsApp) + "İşlemler" menüsü. Gelişim
           araçları "Gelişim" sekmesine taşındı. */}
       <header className="rounded-xl border border-border bg-card px-4 py-3 sm:px-5" data-student-header>
+        {inFocus ? null : (
         <p className="text-[11px] uppercase tracking-wide text-muted-foreground">
           <Link href="/teacher/students" className="hover:underline">
             ← Öğrenciler
@@ -246,6 +257,7 @@ export function StudentTabs({ studentId, initial, openBreak = false }: Props) {
           {" · "}
           {s.is_active ? "Aktif" : "Pasif"}
         </p>
+        )}
         <div className="mt-1.5 flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex min-w-0 flex-1 items-start gap-3">
             <Avatar name={s.full_name} level={data.worst_warning_level} />
@@ -254,11 +266,13 @@ export function StudentTabs({ studentId, initial, openBreak = false }: Props) {
                 <h1 className="break-words font-display text-2xl font-semibold leading-tight tracking-tight">
                   {s.full_name}
                 </h1>
+                {inFocus ? null : (
                 <StatusPill
                   level={data.worst_warning_level}
                   onClick={() => selectTab("summary")}
                 />
-                {s.is_paused ? (
+                )}
+                {s.is_paused && !inFocus ? (
                   <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800">
                     <PauseCircle className="size-3.5" aria-hidden /> Molada{s.pause_label && s.pause_label !== "Mola" ? ` · ${s.pause_label.toLocaleLowerCase("tr")}` : ""}
                   </span>
@@ -274,6 +288,7 @@ export function StudentTabs({ studentId, initial, openBreak = false }: Props) {
             isGraduate={s.is_graduate}
             isPaused={s.is_paused ?? false}
             openBreak={openBreak && !(s.is_paused ?? false)}
+            focusMode={inFocus}
             profile={s}
             onRefresh={refreshAll}
             isRefreshing={q.isFetching}
@@ -288,7 +303,10 @@ export function StudentTabs({ studentId, initial, openBreak = false }: Props) {
         className="flex flex-wrap items-end gap-x-1 gap-y-1.5 border-b border-border"
         data-tab-groups
       >
-        {TAB_GROUPS.map((g, gi) => (
+        {(inFocus
+          ? TAB_GROUPS.map((g) => ({ ...g, tabs: g.tabs.filter((t) => !FOCUS_HIDDEN_TABS.has(t.key)) })).filter((g) => g.tabs.length > 0)
+          : TAB_GROUPS
+        ).map((g, gi) => (
           <div
             key={gi}
             className={cn(
@@ -355,7 +373,7 @@ export function StudentTabs({ studentId, initial, openBreak = false }: Props) {
               Eski üst özet şeridi kaldırıldı; uyarı ve ayar kartları en altta katlı. */}
           <StudentWeeklyProgress studentId={studentId} studentName={s.full_name} />
 
-          <details className="group rounded-2xl border border-border bg-card px-5 py-4">
+          <details hidden={inFocus} className="group rounded-2xl border border-border bg-card px-5 py-4">
             <summary className="flex min-h-[28px] cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-bold">
               Diğer sinyaller ve öğrenci kartları
               <span className="text-xs font-normal text-muted-foreground group-open:hidden">
@@ -699,6 +717,7 @@ function QuickActions({
   isGraduate,
   isPaused,
   openBreak = false,
+  focusMode = false,
   profile,
   onRefresh,
   isRefreshing,
@@ -708,6 +727,7 @@ function QuickActions({
   isGraduate: boolean;
   isPaused: boolean;
   openBreak?: boolean;
+  focusMode?: boolean;
   profile: StudentBriefProfile;
   onRefresh: () => void;
   isRefreshing: boolean;
@@ -795,6 +815,18 @@ function QuickActions({
         <History className="size-4" aria-hidden />
         Program geçmişi
       </a>
+      {focusMode ? null : (
+        <>
+      <button
+        type="button"
+        onClick={() => enterFocus({ id: studentId, name: studentName })}
+        title="Öğrenciyle birlikte bakarken: menü, öğrenci listesi ve koça özel uyarılar gizlenir"
+        className="inline-flex items-center gap-1.5 rounded-md border border-cyan-700 px-3 py-2 text-sm font-medium text-cyan-800 transition hover:bg-cyan-700 hover:text-white"
+        data-testid="enter-focus"
+      >
+        <Users className="size-4" aria-hidden />
+        Görüşme modu
+      </button>
       <button
         type="button"
         onClick={() => setWaOpen(true)}
@@ -876,6 +908,8 @@ function QuickActions({
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+        </>
+      )}
 
       <EditStudentProfileDialog
         open={editOpen}

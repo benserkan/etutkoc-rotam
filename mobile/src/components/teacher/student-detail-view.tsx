@@ -58,7 +58,10 @@ export function StudentDetailView({
   onSendWa,
   onToggleActive,
   togglingActive = false,
+  focus = false,
 }: {
+  /** Görüşme modu: öğrenci ekranı görüyor → durum rozeti, uyarılar, bekleyen talep gizli. */
+  focus?: boolean;
   data: TeacherStudentDetail;
   onOpenDev?: () => void;
   onOpenTopics?: () => void;
@@ -81,17 +84,19 @@ export function StudentDetailView({
       <View className="rounded-2xl bg-brand-700 p-5">
         <View className="flex-row items-center justify-between">
           <Text className="text-lg font-bold text-white">{s.full_name}</Text>
+          {focus ? null : (
           <View className="flex-row items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1">
             <View className={cn("size-2 rounded-full", w.dot)} />
             <Text className="text-xs font-semibold text-white">{w.label}</Text>
           </View>
+          )}
         </View>
         <Text className="mt-0.5 text-xs text-brand-100">
           {grade}
           {s.track_label ? ` · ${s.track_label}` : ""}
           {!s.is_active ? " · pasif" : ""}
         </Text>
-        {data.pending_request_count > 0 ? (
+        {data.pending_request_count > 0 && !focus ? (
           <View className="mt-3 self-start rounded-full bg-amber-400 px-2.5 py-1">
             <Text className="text-xs font-semibold text-amber-950">{data.pending_request_count} bekleyen talep</Text>
           </View>
@@ -106,8 +111,8 @@ export function StudentDetailView({
         </View>
       ) : null}
 
-      {/* Durum özeti */}
-      <View className="gap-2">
+      {/* Durum özeti (görüşme modunda gizli) */}
+      <View className={cn("gap-2", focus && "hidden")}>
         <Text className="px-1 text-sm font-semibold text-slate-700">Durum</Text>
         {reds.length === 0 ? (
           <View className="rounded-xl border border-l-4 border-l-emerald-500 border-slate-200 bg-white p-3">

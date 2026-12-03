@@ -6,6 +6,23 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 
 ---
 
+## GÖRÜŞME MODU — öğrenciyle yan yana / ekran paylaşırken (2026-12-03, YERELDE — commit/deploy/OTA onay bekliyor, migration YOK)
+
+- **Sorun (koç):** öğrenci ekranı görürken öğrenci listesi (kaç öğrenci var, başkalarının adı/durumu), pano, tahsilat
+  görünüyordu. Çözüm liste makyajı değil: öğrenci o sayfaları hiç görmez.
+- **Web:** `lib/hooks/use-focus-student.ts` (sessionStorage — sekmeye özel, sekme kapanınca biter; `enterFocus/exitFocus`) ·
+  `teacher/focus-mode-bar.tsx` (üstte "Ad · görüşme modu" + "Öğrenci değiştir" [Ctrl+K; liste YOK, ≥2 harf yazınca yalnız
+  uyan öğrenci] + "Çık") · `teacher-shell`: modda sol menü, rozet sorgusu, deneme/telefon bantları yok; öğrencinin sayfaları
+  (`/teacher/students/{id}/…`) ve kitap sayfaları dışındaki her adres öğrenciye geri yönlenir (pano içeriği hiç çizilmez) ·
+  öğrenci başlığında "Görüşme modu" düğmesi. **Modda gizlenenler:** Seanslar · Anketler · Veliler sekmeleri, durum rozeti,
+  mola rozeti, "← Öğrenciler", WhatsApp, İşlemler, "Diğer sinyaller" kutusu, Genel'de "Bu hafta konuşulacaklar" +
+  "Veliye haftalık rapor", havuz uyarı kartı (`PoolFlagsCard`).
+- **Mobil (JS-only → OTA):** `teacher-student.tsx` başlıkta "Görüşme modu" ↔ "Çık"; modda geri düğmesi yok, Android donanım
+  geri tuşu ve iOS kaydırarak geri kapalı, Seanslar sekmesi + durum rozeti + uyarılar + bekleyen talep + WhatsApp/pasife al +
+  havuz uyarı kartı gizli. Mobilde öğrenci değiştirme yok (çık → liste).
+- Test YENİ `scripts/live_focus_mode.py [BASE]` 18/18 (gerçek tarayıcı; `.shots/focus_*.png`) · web tsc+eslint · mobil tsc
+  (yalnız eski `app/preview`). **KURAL: koça özel yeni kart/sekme eklenince görüşme modunda gizlenir (`useFocusStudent`).**
+
 ## GENEL MOLA + TAKİP BİÇİMİ KURALI (2026-12-03, CANLI — commit `1fe283bd`, yedek `pre_mola_takip_20261203.dump`, migration YOK)
 
 - **Kullanıcı kararları:** mola = "şu an koçluk almıyor ama dönebilir" (yaz molasından geniş; pasiften farklı: hesap açık,
