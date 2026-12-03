@@ -513,7 +513,7 @@ def _build_brief_profile(student: User) -> StudentBriefProfile:
         email=student.email,
         grade_level=student.grade_level,
         is_active=bool(student.is_active),
-        is_paused=bool(getattr(student, "is_paused", False)),
+        is_paused=_pause_silences(student),
         is_graduate=bool(getattr(student, "is_graduate", False)),
         class_group=student.class_group,
         institution_id=student.institution_id,
@@ -618,7 +618,7 @@ def teacher_dashboard_v2(
     risk_assessments = bulk_risk_assessment(db, students=active_students, today=today)
     visible_at_risk = [
         a for a in filter_at_risk(risk_assessments, min_level="medium")
-        if a.student.id not in muted_ids and not a.student.is_paused
+        if a.student.id not in muted_ids and not _pause_silences(a.student)
     ]
     at_risk_count = len(visible_at_risk)
     at_risk_critical = sum(1 for a in visible_at_risk if a.level == "critical")
@@ -628,7 +628,8 @@ def teacher_dashboard_v2(
     # muted→ok. Kritik=critical · Uyarı=medium+high · Yolunda=ok. Böylece kart
     # sayısı = tıklanan liste (eski worst_warning_level uyuşmazlığı giderildi).
     _risk_lv = {
-        a.student.id: ("ok" if (a.student.id in muted_ids or a.student.is_paused) else a.level)
+        a.student.id: ("ok" if (a.student.id in muted_ids or _pause_silences(a.student))
+                       else _silent_floor(a.student, a.level))
         for a in risk_assessments
     }
     fleet_red = sum(1 for lv in _risk_lv.values() if lv == "critical")
@@ -792,11 +793,11 @@ def teacher_students_v2(
         # bulk_risk_assessment yalnız aktiflere çalışır; pasifler "ok" sayılır
         assessments = bulk_risk_assessment(db, students=actives, today=today)
         for a in assessments:
-            if a.student.id in muted_ids or a.student.is_paused:
-                # mute VEYA mola modu → risk drilldown'da "ok" (uyarı susar)
+            if a.student.id in muted_ids or _pause_silences(a.student):
+                # mute VEYA koçun koyduğu mola → risk drilldown'da "ok" (uyarı susar)
                 risk_levels_by_id[a.student.id] = "ok"
             else:
-                risk_levels_by_id[a.student.id] = a.level
+                risk_levels_by_id[a.student.id] = _silent_floor(a.student, a.level)
 
     # Bekleyen talebi olan öğrenciler — tek sorgu (satır başına sorgu yerine)
     _all_ids = [s.id for s in students]
@@ -891,7 +892,7 @@ def teacher_students_v2(
             email=s.email,
             grade_level=s.grade_level,
             is_active=bool(s.is_active),
-            is_paused=bool(s.is_paused),
+            is_paused=_pause_silences(s),
             is_graduate=bool(getattr(s, "is_graduate", False)),
             last_login_at=s.last_active_at,
             class_group=s.class_group,
@@ -970,6 +971,19 @@ def _pool_exam_cross(db: Session, *, student: User, exam_id: int, actor: User) -
         logging.getLogger(__name__).warning("pool exam cross-check failed", exc_info=True)
 
 
+def _pause_silences(student) -> bool:
+    """Koçun elle koyduğu mola uyarıları susturur; sistemin hareketsizlik duraklatması SUSTURMAZ
+    (öğrenci tam o anda ekrandan kaybolmasın — 2026-12-03)."""
+    return bool(student.is_paused) and getattr(student, "pause_reason", None) != "auto_inactivity"
+
+
+def _silent_floor(student, level: str) -> str:
+    """Hareketsizlikten duraklatılan öğrenci en az 'Uyarı' kümesinde görünür."""
+    if student.is_paused and level == "ok":
+        return "medium"
+    return level
+
+
 def warning_link(student_id: int, code: str) -> tuple[str, str]:
     """Uyarı kodu → kanıt sayfası (tek merkez: durum özeti + uyarı akışı)."""
     suffix, label = _WARN_LINK.get(code, ("week", "Programı incele"))
@@ -978,7 +992,7 @@ def warning_link(student_id: int, code: str) -> tuple[str, str]:
     if code.startswith(("exam_behind_", "exam_stalled_")):
         suffix, label = "#analytics", "Sınava hazırlık tablosunu gör"
     # Havuz modu sinyalleri (pool_flags, Adım 4): dönem/havuz → editör, gerisi → seans ekranı
-    if code in ("pool_no_period", "pool_empty"):
+    if code in ("pool_no_period", "pool_empty", "pool_inactive_paused"):
         suffix, label = "pool", "Havuzu yaz"
     elif code.startswith("pool_"):
         suffix, label = "pool/session", "Seans ekranını aç"
@@ -11415,7 +11429,7 @@ def teacher_dashboard_warnings_feed_v2(
         link, label = warning_link(s.id, w.code)
         row = DashboardWarningRow(
             student_id=s.id, student_name=s.full_name, level=w.level, code=w.code,
-            title=w.title, detail=w.detail, is_paused=bool(s.is_paused),
+            title=w.title, detail=w.detail, is_paused=_pause_silences(s),
             age_days=age_days, snoozed=is_snoozed, snooze_until=st.snooze_until,
             evidence=warning_evidence(w), link=link, link_label=label,
         )

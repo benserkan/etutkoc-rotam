@@ -90,6 +90,43 @@ def _recent_gun_gun_switch(db, student_id: int, today):
         return None
 
 
+def _silent_card(db: Session, student: User, today: date, rep: "FlagReport") -> None:
+    """Hareketsizlik nedeniyle sistemce duraklatılan öğrenci (2026-12-03): diğer uyarılar ve veli
+    bildirimleri susar ama öğrenci koçun ekranından KAYBOLMAZ — tek kırmızı kart kalır. Koçun elle
+    koyduğu mola (yaz molası / elle duraklatma) sessiz kalmaya devam eder."""
+    from app.services.analytics import Warning, _d
+    from app.services.pause import get_last_activity_signal
+
+    last = _aw(get_last_activity_signal(db, student))
+    last_day = (last + timedelta(hours=3)).date() if last else None
+    days = (today - last_day).days if last_day else None
+    havuz = getattr(student, "program_mode", "gun_gun") == "havuz"
+    no_program = False
+    if havuz:
+        from app.services import pool_mode as pm
+        no_program = pm.get_open_period(db, student.id) is None
+    else:
+        no_program = (db.query(Task.id).filter(Task.student_id == student.id, Task.is_draft.is_(False),
+                                               Task.date >= today).first() is None)
+    title = f"{days} gündür sessiz" if days is not None else "Hiç giriş yapmadı"
+    if no_program:
+        title += " · programı yok"
+    detail = ("Öğrenci uzun süredir giriş yapmadığı ve görev işaretlemediği için takip duraklatıldı; "
+              "diğer uyarılar ve veli bildirimleri susuyor. Öğrenci giriş yapınca takip kendiliğinden açılır."
+              + (" Şu an geçerli bir programı da yok." if no_program else ""))
+    w = Warning(level="red", code="pool_inactive_paused" if havuz else "inactive_paused",
+                title=title, detail=detail,
+                evidence=[("Son hareket", _d(last_day) if last_day else "yok"),
+                          ("Duraklatma", _d((_aw(student.paused_at) + timedelta(hours=3)).date())
+                           if student.paused_at else "—"),
+                          ("Program", "yok" if no_program else "var")])
+    w.layer = "B"
+    w.coach_only = True
+    rep.primary = [w]
+    rep.level = "red"
+    rep.headline = title
+
+
 def evaluate_flags(db: Session, student: User, today: date, projection=None,
                    *, include_goal: bool = True) -> FlagReport:
     from app.services.analytics import Warning, _d, legacy_warnings
@@ -97,6 +134,8 @@ def evaluate_flags(db: Session, student: User, today: date, projection=None,
     rep = FlagReport()
     if getattr(student, "is_paused", False) or not student.is_active:
         rep.headline = "Takip duraklatıldı" if getattr(student, "is_paused", False) else ""
+        if student.is_active and getattr(student, "pause_reason", None) == "auto_inactivity":
+            _silent_card(db, student, today, rep)
         return rep
     # Haftalık görev havuzu modu (2026-10-12): bu motorun program/katılım katmanları
     # gün-gün programın görev tarihlerini varsayar; havuz öğrencisinde "programı yok /

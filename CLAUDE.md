@@ -22,8 +22,17 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
   (`PoolBundleResponse.auto_closed_on`).
 - Test YENİ `test_pool_auto_close.py` 14/14 · foundation 53 · flags 47 · session 23 · editor 41 · student 29 · step6 26 ·
   step7 30 · kurum 15 · h1_h5 27 · mode switch 22 · weekly_progress 26 · web tsc+eslint temiz.
-- **Deploy'da ilk gece kapanacaklar (canlı, 2 Ara):** Boran #157 (25 Eki) · Taha #84 (8 Kas) · Beren #227 (14 Kas —
-  son kap işlemi). Mobilde ek metin yok (öğrenci genel "havuz henüz yazılmadı" metnini görür).
+- **CANLI (2026-12-02/03, commit `323c64da` + `f695e05f`):** ilk gece yalnız Beren #227 kapandı — gece işi uyarıları
+  duraklatılmış (`is_paused`) öğrencileri atlıyordu; kendiliğinden kapanış artık onları da kapsar. Taha #84 (8 Kas) ve
+  Boran #157 (25 Eki) elle (aynı kuralla) kapatıldı. İade denetimi: rezerv 0, sayaç sapması 0, açık kap görevi 0.
+- **SESSİZ ÖĞRENCİ KAYBOLMAZ (2026-12-03):** sistemin 21 günlük hareketsizlik duraklatması (`auto_inactivity`) koç
+  uyarılarını tümden susturuyor, öğrenciyi "yolunda" sayıyor ve arayüzde "Yaz molasında" gösteriyordu (Taha, Boran,
+  Yiğit, Elif… en riskli an ekrandan kayboluyordu). Artık `student_flags._silent_card` tek kırmızı kart üretir:
+  "N gündür sessiz [· programı yok]" (`inactive_paused` / havuzda `pool_inactive_paused` → havuz sayfası); diğer
+  uyarılar ve veli bildirimleri susmaya devam eder. Pano/liste: `teacher._pause_silences` (yalnız koçun koyduğu mola
+  susturur) + en az "Uyarı" kümesi; koç arayüzünde `is_paused` = yalnız koçun molası. Yaz molası / elle duraklatma
+  aynen sessiz. Test YENİ `test_silent_paused_card.py` 9/9 · student_flags 24 · summer_break 13 · warning_ack 11.
+  **KURAL: otomatik duraklatma veliye/bildirime yöneliktir; koçun görünürlüğünü kapatmaz.**
 
 ## KURUM YÖNETİCİSİ HAFTALIK ÖZETİ v2 + VELİ MAİLİ v2 (2026-11-12, CANLI)
 
