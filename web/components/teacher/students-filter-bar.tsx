@@ -12,7 +12,7 @@ export interface FilterValues {
   risk: "all" | "ok" | "medium" | "high" | "critical" | "at_risk";
   /** Varsayılan "aktif" — pasifler (pratik/eski kayıtlar) listeyi
    *  kalabalıklaştırmasın; filtreyle açılır (2026-08-11 saha isteği). */
-  status: "aktif" | "pasif" | "tum";
+  status: "aktif" | "molada" | "pasif" | "tum";
   /** "" = tüm şubeler · "__none__" = şubesiz · diğer = şube adı */
   class_group: string;
   page_size: 25 | 50 | 100;
@@ -25,6 +25,7 @@ interface Props {
 
 const STATUS_OPTIONS: Array<{ value: FilterValues["status"]; label: string }> = [
   { value: "aktif", label: "Aktif" },
+  { value: "molada", label: "Molada" },
   { value: "pasif", label: "Pasif" },
   { value: "tum", label: "Tümü" },
 ];
@@ -230,7 +231,7 @@ export function StudentsFilterBar({ initial, classGroups = [] }: Props) {
           ) : null}
           {initial.status !== "aktif" ? (
             <Chip
-              label={initial.status === "pasif" ? "Pasifler" : "Tüm durumlar"}
+              label={initial.status === "pasif" ? "Pasifler" : initial.status === "molada" ? "Moladakiler" : "Tüm durumlar"}
               onRemove={() => setParam("status", "")}
             />
           ) : null}

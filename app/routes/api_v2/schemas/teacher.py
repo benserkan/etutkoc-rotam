@@ -107,6 +107,7 @@ class TeacherStudentListItem(BaseModel):
     grade_level: int | None
     is_active: bool
     is_paused: bool = False             # mola modu (takip duraklatıldı — uyarı susar)
+    pause_label: str | None = None      # mola gerekçesi ("Koçluğa ara verdi" · "Yaz molası"…)
     is_graduate: bool = False
     last_login_at: datetime | None
     class_group: str | None = None      # şube ("10-A") — süzme + toplu işlem anahtarı
@@ -195,6 +196,9 @@ class StudentBriefProfile(BaseModel):
     grade_level: int | None
     is_active: bool
     is_paused: bool = False             # mola modu (takip duraklatıldı — uyarı susar)
+    pause_label: str | None = None      # mola gerekçesi
+    pause_reason: str | None = None
+    paused_at: datetime | None = None
     is_graduate: bool
     class_group: str | None = None
     institution_id: int | None
@@ -218,6 +222,11 @@ class StudentBriefProfile(BaseModel):
     # Havuz modu (2026-10-12): 'gun_gun' (varsayılan) | 'havuz' — başlıktaki
     # "Haftalık Program" düğmesi havuz öğrencisinde havuz editörüne gider.
     program_mode: str = "gun_gun"
+
+
+class StudentPauseBody(BaseModel):
+    """Mola gerekçesi; gövdesiz istek = yaz molası (eski istemci)."""
+    reason: str = Field(default="summer_break", pattern="^(break|summer_break|not_started|other_break)$")
 
 
 class StudentPauseResult(BaseModel):

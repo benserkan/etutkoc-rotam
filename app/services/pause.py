@@ -61,6 +61,75 @@ REASON_AUTO_INACTIVITY = "auto_inactivity"
 # giriş yapsa bile mola SÜRER (koç "Takibe devam" ile açar). UI rozeti bu reason'a
 # göre "Yaz molası" gösterebilir.
 REASON_SUMMER_BREAK = "summer_break"
+# Genel mola (2026-12-03): öğrenci şu an koçluk almıyor ama dönebilir. Pasife almaktan farklı —
+# hesap açık kalır, veri silinmez, paket kotasında sayılır.
+REASON_BREAK = "break"
+REASON_NOT_STARTED = "not_started"
+REASON_OTHER_BREAK = "other_break"
+COACH_BREAK_REASONS = (REASON_BREAK, REASON_SUMMER_BREAK, REASON_NOT_STARTED, REASON_OTHER_BREAK)
+BREAK_LABELS: dict[str, str] = {
+    REASON_BREAK: "Koçluğa ara verdi",
+    REASON_SUMMER_BREAK: "Yaz molası",
+    REASON_NOT_STARTED: "Henüz başlamadı",
+    REASON_OTHER_BREAK: "Mola",
+    REASON_MANUAL: "Mola",
+}
+
+
+def is_coach_break(user: User) -> bool:
+    """Koçun koyduğu mola mı (sistemin hareketsizlik duraklatması değil)."""
+    return bool(user.is_paused) and (user.pause_reason or "") != REASON_AUTO_INACTIVITY
+
+
+def break_label(user: User) -> str | None:
+    if not is_coach_break(user):
+        return None
+    return BREAK_LABELS.get(user.pause_reason or "", "Mola")
+
+
+def set_break(db: Session, target: User, *, actor: User, reason: str) -> None:
+    """Koç öğrenciyi molaya alır / gerekçeyi değiştirir. Sistem duraklatmasının üzerine yazar."""
+    if reason not in COACH_BREAK_REASONS:
+        raise ValueError("bad_reason")
+    if not target.is_paused or (target.pause_reason or "") == REASON_AUTO_INACTIVITY:
+        target.paused_at = _now()
+    target.is_paused = True
+    target.paused_by_id = actor.id
+    target.pause_reason = reason
+    db.flush()
+
+
+def notify_coach_break_login(db: Session, user: User) -> bool:
+    """Moladaki öğrenci giriş yaptı → koça günde en çok bir bildirim (mola koçun kararıyla biter)."""
+    if user.role != UserRole.STUDENT or not is_coach_break(user) or not user.teacher_id:
+        return False
+    from app.models.moment_event import MomentEvent
+    from app.services.push_notifications import safe_push
+    day = (_now() + timedelta(hours=3)).date().isoformat()
+    if (db.query(MomentEvent.id).filter(MomentEvent.user_id == user.id, MomentEvent.moment_key == "break_login",
+                                        MomentEvent.day == day).first() is not None):
+        return False
+    db.add(MomentEvent(user_id=user.id, moment_key="break_login", day=day, occurred_at=_now()))
+    db.commit()   # damga önce: bildirim açık işlem içinde gönderilmez
+    safe_push(db, user_id=user.teacher_id, title=f"{user.full_name} giriş yaptı",
+              body="Öğrenci molada görünüyor. Koçluğa devam edecekseniz molayı bitirin ya da program yayınlayın.",
+              data={"type": "coach_student", "student_id": user.id})
+    return True
+
+
+def resume_on_program(db: Session, student: User) -> bool:
+    """Moladaki öğrenciye program yayınlandı / havuz dönemi açıldı → mola kendiliğinden biter
+    (koç 'Takibe devam'a basmayı unutsa da takip başlar). Commit çağırana aittir."""
+    if not student.is_paused:
+        return False
+    logger.info("resume_on_program: user=%s prev_reason=%s", student.id, student.pause_reason)
+    student.is_paused = False
+    student.paused_at = None
+    student.paused_by_id = None
+    student.pause_reason = None
+    student.last_manual_resume_at = _now()   # hareketsizlik işi 7 gün yeniden duraklatmasın
+    db.flush()
+    return True
 
 
 # ---------------------------- Yardımcılar ----------------------------
@@ -113,6 +182,20 @@ def get_last_activity_signal(db: Session, user: User) -> datetime | None:
         )
         if latest and latest[0]:
             signals.append(_as_utc(latest[0]))
+        # Koçun deneme girmesi / seans kaydetmesi de "takip sürüyor" sinyalidir (2026-12-03):
+        # öğrenci uygulamaya girmese de hareketsiz sayılıp duraklatılmaz.
+        try:
+            from sqlalchemy import func as _f
+            from app.models.coaching_session import CoachingSession
+            from app.models.exam_result import ExamResult
+            ex = db.query(_f.max(ExamResult.created_at)).filter(ExamResult.student_id == user.id).scalar()
+            if ex:
+                signals.append(_as_utc(ex))
+            se = db.query(_f.max(CoachingSession.session_date)).filter(CoachingSession.student_id == user.id).scalar()
+            if se:
+                signals.append(datetime(se.year, se.month, se.day, tzinfo=timezone.utc))
+        except Exception:  # noqa: BLE001
+            pass
     elif user.role == UserRole.TEACHER:
         # Öğretmenin son aktivitesi: en son hangi öğrencisinin görevini yarattı
         latest = (

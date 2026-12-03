@@ -220,6 +220,19 @@ def compute_risk_score(
     # Havuz modu (2026-10-12): "programsız / boş gün / düşük haftalık tamamlama"
     # göstergeleri gün-gün görev tarihlerini varsayar → havuz öğrencisinde yanlış
     # alarm. Havuz risk göstergeleri pool_flags'tan (K42–K51, Adım 4) türetilir.
+    # Takip biçimi (2026-12-03): yalnız denemeyle / seansla takip edilen ya da uzun süredir hiçbir
+    # şey yapılmayan öğrencide "programsız / giriş yok / boş gün" göstergeleri yanlış alarmdır.
+    try:
+        from app.services import tracking_mode as _tm
+        _mode = _tm.resolve(db, student, today).mode
+        if _mode in (_tm.MODE_EXAM, _tm.MODE_SESSION) or (
+                _mode == _tm.MODE_NONE and (account_age_days or 0) >= _tm.PROGRAM_FRESH_DAYS):
+            return RiskAssessment(
+                student=student, score=0, level="ok",
+                level_label=LEVEL_LABELS_TR["ok"], level_emoji=LEVEL_EMOJIS["ok"],
+            )
+    except Exception:  # noqa: BLE001 — risk hesabı asla düşmez
+        pass
     if getattr(student, "program_mode", "gun_gun") == "havuz":
         return _pool_risk(db, student, today, now)
 

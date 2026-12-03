@@ -51,7 +51,7 @@ export default async function TeacherStudentsPage({ searchParams }: PageProps) {
   const page = toInt(firstStr(sp.page)) ?? 1;
   const statusRaw = firstStr(sp.status);
   const status: FilterValues["status"] =
-    statusRaw === "pasif" || statusRaw === "tum" ? statusRaw : "aktif";
+    statusRaw === "pasif" || statusRaw === "tum" || statusRaw === "molada" ? statusRaw : "aktif";
 
   const classGroup = (firstStr(sp.class_group) ?? "").slice(0, 60);
   const initialFilters: FilterValues = {

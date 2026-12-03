@@ -561,6 +561,12 @@ def _complete_login(
     except Exception:
         logger.exception("device link record fail user=%s", user.id)
     db.commit()
+    try:  # moladaki öğrenci giriş yaptı → koça bildirim (işlem kapandıktan sonra)
+        from app.services.pause import notify_coach_break_login
+        notify_coach_break_login(db, user)
+    except Exception:
+        db.rollback()
+        logger.exception("break login notify fail user=%s", user.id)
 
     if user.role.value == "super_admin":
         try:

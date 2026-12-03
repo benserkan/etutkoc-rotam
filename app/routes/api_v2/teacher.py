@@ -66,7 +66,7 @@ from typing import Literal
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request, status
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
-from sqlalchemy import func, or_
+from sqlalchemy import and_, func, or_
 from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.deps import get_db
@@ -238,6 +238,7 @@ from app.routes.api_v2.schemas.teacher import (
     StudentCreateBody,
     StudentCreateResult,
     StudentParentsResponse,
+    StudentPauseBody,
     StudentPauseResult,
     StudentPatchBody,
     StudentProgramSummary,
@@ -514,6 +515,9 @@ def _build_brief_profile(student: User) -> StudentBriefProfile:
         grade_level=student.grade_level,
         is_active=bool(student.is_active),
         is_paused=_pause_silences(student),
+        pause_label=_break_label(student),
+        pause_reason=student.pause_reason if _pause_silences(student) else None,
+        paused_at=student.paused_at if _pause_silences(student) else None,
         is_graduate=bool(getattr(student, "is_graduate", False)),
         class_group=student.class_group,
         institution_id=student.institution_id,
@@ -629,7 +633,7 @@ def teacher_dashboard_v2(
     # sayısı = tıklanan liste (eski worst_warning_level uyuşmazlığı giderildi).
     _risk_lv = {
         a.student.id: ("ok" if (a.student.id in muted_ids or _pause_silences(a.student))
-                       else _silent_floor(a.student, a.level))
+                       else _silent_floor(a.student, a.level, db, today))
         for a in risk_assessments
     }
     fleet_red = sum(1 for lv in _risk_lv.values() if lv == "critical")
@@ -715,8 +719,8 @@ def teacher_students_v2(
     grade_level: int | None = Query(None, ge=5, le=13),
     risk: str | None = Query(None, description="all / ok / medium / high / critical / at_risk"),
     status_filter: str | None = Query(
-        None, alias="status", pattern="^(aktif|pasif|tum)$",
-        description="aktif / pasif / tum (verilmezse tum — geriye uyum)",
+        None, alias="status", pattern="^(aktif|pasif|molada|tum)$",
+        description="aktif (moladakiler hariç) / molada / pasif / tum (verilmezse tum — geriye uyum)",
     ),
     class_group: str | None = Query(
         None, max_length=60, description="Şube; '__none__' = şubesiz öğrenciler",
@@ -751,8 +755,12 @@ def teacher_students_v2(
     # Durum filtresi: web varsayılanı "aktif" gönderir (pasifler gözden uzak —
     # pratik/eski kayıtlar listeyi kalabalıklaştırmasın); parametresiz = tum
     # (mobil + eski istemciler etkilenmez).
+    _on_break = and_(User.is_paused.is_(True), func.coalesce(User.pause_reason, "") != "auto_inactivity")
     if status_filter == "aktif":
-        base_q = base_q.filter(User.is_active.is_(True))
+        # Moladaki öğrenciler varsayılan listede yer kaplamaz; "Molada" süzgecinde görünür.
+        base_q = base_q.filter(User.is_active.is_(True), ~_on_break)
+    elif status_filter == "molada":
+        base_q = base_q.filter(User.is_active.is_(True), _on_break)
     elif status_filter == "pasif":
         base_q = base_q.filter(User.is_active.is_(False))
     # Şube seçicisi sayımı — şube/sınıf/arama süzgecinden ÖNCE (seçici daralmasın)
@@ -797,7 +805,7 @@ def teacher_students_v2(
                 # mute VEYA koçun koyduğu mola → risk drilldown'da "ok" (uyarı susar)
                 risk_levels_by_id[a.student.id] = "ok"
             else:
-                risk_levels_by_id[a.student.id] = _silent_floor(a.student, a.level)
+                risk_levels_by_id[a.student.id] = _silent_floor(a.student, a.level, db, today)
 
     # Bekleyen talebi olan öğrenciler — tek sorgu (satır başına sorgu yerine)
     _all_ids = [s.id for s in students]
@@ -811,12 +819,18 @@ def teacher_students_v2(
             .all()
         }
 
+    on_break_total = (
+        db.query(func.count(User.id))
+        .filter(User.teacher_id == user.id, User.role == UserRole.STUDENT, User.is_active.is_(True),
+                User.is_paused.is_(True), func.coalesce(User.pause_reason, "") != "auto_inactivity")
+        .scalar() or 0
+    )
     # Özet — risk filtresinden ÖNCE (kutudaki sayı = tıklanınca açılan liste)
     summary = StudentListSummary(
         critical=sum(1 for s in actives if risk_levels_by_id.get(s.id, "ok") == "critical"),
         warning=sum(1 for s in actives if risk_levels_by_id.get(s.id, "ok") in ("medium", "high")),
         ok=sum(1 for s in actives if risk_levels_by_id.get(s.id, "ok") == "ok"),
-        paused=sum(1 for s in actives if s.is_paused),
+        paused=on_break_total,
         inactive=sum(1 for s in students if not s.is_active),
         pending_requests=sum(1 for s in students if s.id in pending_ids),
     )
@@ -893,6 +907,7 @@ def teacher_students_v2(
             grade_level=s.grade_level,
             is_active=bool(s.is_active),
             is_paused=_pause_silences(s),
+            pause_label=_break_label(s),
             is_graduate=bool(getattr(s, "is_graduate", False)),
             last_login_at=s.last_active_at,
             class_group=s.class_group,
@@ -971,21 +986,40 @@ def _pool_exam_cross(db: Session, *, student: User, exam_id: int, actor: User) -
         logging.getLogger(__name__).warning("pool exam cross-check failed", exc_info=True)
 
 
+def _break_label(student) -> str | None:
+    from app.services.pause import break_label
+    return break_label(student)
+
+
 def _pause_silences(student) -> bool:
     """Koçun elle koyduğu mola uyarıları susturur; sistemin hareketsizlik duraklatması SUSTURMAZ
     (öğrenci tam o anda ekrandan kaybolmasın — 2026-12-03)."""
     return bool(student.is_paused) and getattr(student, "pause_reason", None) != "auto_inactivity"
 
 
-def _silent_floor(student, level: str) -> str:
-    """Hareketsizlikten duraklatılan öğrenci en az 'Uyarı' kümesinde görünür."""
-    if student.is_paused and level == "ok":
+def _silent_floor(student, level: str, db=None, today=None) -> str:
+    """Kartı olan ama risk puanı üretmeyen öğrenci en az 'Uyarı' kümesinde görünür:
+    programı varken hareketsizlikten duraklatılan ya da uzun süredir hiçbir şey yapılmayan (mola önerisi)."""
+    if level != "ok" or db is None:
+        return level
+    try:
+        from app.services import tracking_mode as tm
+        mode = tm.resolve(db, student, today or date.today()).mode
+    except Exception:  # noqa: BLE001
+        return level
+    if mode == tm.MODE_NONE:
+        return "medium"
+    if mode == tm.MODE_PROGRAM and student.is_paused:
         return "medium"
     return level
 
 
 def warning_link(student_id: int, code: str) -> tuple[str, str]:
     """Uyarı kodu → kanıt sayfası (tek merkez: durum özeti + uyarı akışı)."""
+    if code == "break_suggest":
+        return f"/teacher/students/{student_id}?mola=1", "Molaya al"
+    if code in ("exam_gap", "tracking_light"):
+        return f"/teacher/students/{student_id}#exams", "Denemeleri aç"
     suffix, label = _WARN_LINK.get(code, ("week", "Programı incele"))
     if code.startswith("subject_avoid_"):
         suffix, label = "week", "Bu dersin görevlerini incele"
@@ -4857,6 +4891,10 @@ def _create_task_with_items(
     )
     db.add(task)
     db.flush()
+    if not is_draft_value:
+        # Moladaki öğrenciye yayınlanmış görev verildi → mola kendiliğinden biter
+        from app.services.pause import resume_on_program
+        resume_on_program(db, student)
 
     for it in items:
         if it.book_id is None:
@@ -8301,6 +8339,7 @@ def teacher_student_data_delete_cancel_v2(
 )
 def teacher_pause_student_v2(
     student_id: int,
+    body: StudentPauseBody | None = None,
     user: User = Depends(_require_teacher),
     db: Session = Depends(get_db),
 ):
@@ -8312,11 +8351,11 @@ def teacher_pause_student_v2(
     atlar). Ek olarak bugüne kadarki yapılmamış görevlerin ölü rezervi HEMEN
     serbest bırakılır → koç kitabı 'Kaldır'abilir / üniteyi yeniden atayabilir.
     """
-    from app.services.pause import REASON_SUMMER_BREAK, pause_user
+    from app.services.pause import REASON_SUMMER_BREAK, set_break
     from app.services.task_service import release_due_reservations_for_pause
 
     student = _get_owned_student(db, student_id, user.id)
-    pause_user(db, student, actor=user, reason=REASON_SUMMER_BREAK)
+    set_break(db, student, actor=user, reason=body.reason if body else REASON_SUMMER_BREAK)
     released = release_due_reservations_for_pause(db, student_id=student.id)
     db.commit()
     db.refresh(student)

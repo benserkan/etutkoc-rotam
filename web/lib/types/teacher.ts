@@ -145,6 +145,7 @@ export interface TeacherStudentListItem {
   grade_level: number | null;
   is_active: boolean;
   is_paused?: boolean;        // mola modu (takip duraklatıldı)
+  pause_label?: string | null; // mola gerekçesi
   is_graduate?: boolean;
   last_login_at: string | null;
   /** Şube ("10-A") — süzme + toplu işlem anahtarı. */
@@ -206,7 +207,10 @@ export interface StudentBriefProfile {
   email: string;
   grade_level: number | null;
   is_active: boolean;
-  is_paused?: boolean;        // mola modu (takip duraklatıldı — yaz molası)
+  is_paused?: boolean;        // mola modu (koçun koyduğu mola)
+  pause_label?: string | null; // "Koçluğa ara verdi" · "Yaz molası" · "Henüz başlamadı"
+  pause_reason?: string | null;
+  paused_at?: string | null;
   /** Program modu: gün-gün (varsayılan) ya da haftalık görev havuzu (dershane) */
   program_mode?: "gun_gun" | "havuz";
   is_graduate: boolean;

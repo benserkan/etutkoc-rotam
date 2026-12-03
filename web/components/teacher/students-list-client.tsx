@@ -312,7 +312,7 @@ function StatusTiles({
       key: "ok",
       count: summary.ok,
       title: "Yolunda",
-      hint: summary.paused > 0 ? `${summary.paused} öğrenci molada` : "Programı yürüyor",
+      hint: summary.paused > 0 ? `ayrıca ${summary.paused} öğrenci molada` : "Programı yürüyor",
       icon: CheckCircle2,
       tone: "text-emerald-700",
       active: "border-emerald-500 ring-2 ring-emerald-500/30 bg-emerald-50",
@@ -439,7 +439,7 @@ function StudentRow({
             {!s.is_active ? (
               <Badge className="bg-slate-500">pasif</Badge>
             ) : s.is_paused ? (
-              <Badge className="bg-amber-700">molada</Badge>
+              <Badge className="bg-amber-700">molada{s.pause_label && s.pause_label !== "Mola" ? ` · ${s.pause_label.toLocaleLowerCase("tr")}` : ""}</Badge>
             ) : null}
             {s.has_pending_request ? (
               <Link href={`/teacher/requests?student_id=${s.id}`}>
@@ -1174,7 +1174,7 @@ function ClassGroupBar({
 // ---------------------------------------------------------------- Yardımcılar
 
 function statusWord(s: FilterValues["status"]): string {
-  return s === "aktif" ? "· aktif" : s === "pasif" ? "· koçluğu sonlandırılmış" : "· tüm durumlar";
+  return s === "aktif" ? "· aktif" : s === "molada" ? "· molada" : s === "pasif" ? "· koçluğu sonlandırılmış" : "· tüm durumlar";
 }
 
 function hasFilter(f: FilterValues): boolean {
@@ -1201,7 +1201,7 @@ function readFilters(sp: URLSearchParams, fallback: FilterValues): FilterValues 
   const risk = (sp.get("risk") ?? "all") as FilterValues["risk"];
   const rawStatus = sp.get("status");
   const status = (
-    rawStatus === "pasif" || rawStatus === "tum" ? rawStatus : "aktif"
+    rawStatus === "pasif" || rawStatus === "tum" || rawStatus === "molada" ? rawStatus : "aktif"
   ) as FilterValues["status"];
   const ps = Number(sp.get("page_size") ?? fallback.page_size);
   const pageSize = (ps === 50 || ps === 100 ? ps : 25) as 25 | 50 | 100;

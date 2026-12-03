@@ -282,6 +282,12 @@ def main() -> int:
                  ("none", "break", "empty", "over", "late", "main", "one", "idle", "nocup", "notick", "dy", "paper", "hollow")}
 
             # ---- P. dönem
+            # Takip biçimi kuralı (2026-12-03): 45 gündür hiçbir kaydı olmayan öğrenci mola önerisi alır;
+            # "dönem yok" kırmızısı yakın tarihte programı olan öğrenci içindir.
+            from app.models import Task as _T, TaskStatus as _TS
+            db.add(_T(student_id=S["none"].id, date=today - timedelta(days=20), title="Eski program", type="other",
+                      is_draft=False, status=_TS.COMPLETED))
+            db.commit()
             r = evaluate_flags(db, S["none"], today)
             pr, _, _ = codes(r)
             check("P1 açık dönem yok → pool_no_period KIRMIZI (rehber aksiyonu, coach_only)",

@@ -1062,11 +1062,11 @@ export function useReactivateStudent(studentId: number) {
 /** Mola modu (yaz molası): takibi duraklat + ölü rezervi serbest bırak. */
 export function usePauseStudent(studentId: number) {
   const qc = useQueryClient();
-  return useMutation<MutationResponse<StudentPauseResult>, ApiError, void>({
-    mutationFn: () =>
+  return useMutation<MutationResponse<StudentPauseResult>, ApiError, string>({
+    mutationFn: (reason) =>
       api<MutationResponse<StudentPauseResult>>(
         `/api/v2/teacher/students/${studentId}/pause`,
-        { method: "POST" },
+        { method: "POST", body: JSON.stringify({ reason }) },
       ),
     onError: (err) => showError(err, "Mola moduna alınamadı"),
     onSuccess: (res) => {
@@ -1074,8 +1074,8 @@ export function usePauseStudent(studentId: number) {
       const n = res.data.released_tests;
       toast.success(
         n > 0
-          ? `Yaz molası açıldı — ${n} test rezervi serbest bırakıldı`
-          : "Yaz molası açıldı — uyarılar durduruldu",
+          ? `Öğrenci molaya alındı — ${n} test rezervi serbest bırakıldı`
+          : "Öğrenci molaya alındı — uyarılar durduruldu",
       );
     },
   });

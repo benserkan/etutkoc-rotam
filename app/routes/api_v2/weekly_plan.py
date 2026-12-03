@@ -363,6 +363,9 @@ def publish_day(
     for t in drafts:
         t.is_draft = False
         t.published_at = now
+    if drafts:
+        from app.services.pause import resume_on_program
+        resume_on_program(db, student)   # moladaki öğrenciye program yayınlandı → mola biter
     db.commit()
     week_start = target - timedelta(days=target.weekday())
     return MutationResponse[PublishResult](
@@ -405,6 +408,9 @@ def publish_week(
     for t in drafts:
         t.is_draft = False
         t.published_at = now
+    if drafts:
+        from app.services.pause import resume_on_program
+        resume_on_program(db, student)   # moladaki öğrenciye program yayınlandı → mola biter
     db.commit()
 
     # Hafta yayınlanınca velilere "yeni haftalık program" maili tetikle

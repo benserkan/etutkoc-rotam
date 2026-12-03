@@ -15,6 +15,7 @@ export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: Promise<{ id: string }>;
+  searchParams?: Promise<{ mola?: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps) {
@@ -22,8 +23,9 @@ export async function generateMetadata({ params }: PageProps) {
   return { title: `Öğrenci #${id}` };
 }
 
-export default async function TeacherStudentDetailPage({ params }: PageProps) {
+export default async function TeacherStudentDetailPage({ params, searchParams }: PageProps) {
   const { id } = await params;
+  const openBreak = (await searchParams)?.mola === "1";
   const numericId = Number(id);
   if (!Number.isInteger(numericId) || numericId <= 0) {
     notFound();
@@ -39,5 +41,5 @@ export default async function TeacherStudentDetailPage({ params }: PageProps) {
     }
     throw e;
   }
-  return <StudentTabs studentId={numericId} initial={data} />;
+  return <StudentTabs studentId={numericId} initial={data} openBreak={openBreak} />;
 }

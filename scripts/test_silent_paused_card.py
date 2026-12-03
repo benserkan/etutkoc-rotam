@@ -44,6 +44,11 @@ def main() -> int:
         check("2 baslik gun sayisini soyler", "gündür sessiz" in r.headline, r.headline)
         check("3 diger uyarilar susar + veli rengi yesil", not r.secondary and r.parent_level == "green")
         _pause(d["gg"], "auto_inactivity")
+        with SessionLocal() as db:   # yakin tarihte programi vardi (yoksa mola onerisi cikar)
+            from app.models import Task, TaskStatus
+            db.add(Task(student_id=d["gg"], date=TODAY - timedelta(days=20), title="Eski program", type="other",
+                        is_draft=False, status=TaskStatus.COMPLETED))
+            db.commit()
         r = _rep(d["gg"])
         check("4 gun gun ogrenci: inactive_paused + programi yok", [w.code for w in r.primary] == ["inactive_paused"] and "programı yok" in r.headline, r.headline)
         _pause(d["st"], "summer_break")

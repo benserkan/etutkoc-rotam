@@ -6,6 +6,34 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 
 ---
 
+## GENEL MOLA + TAKİP BİÇİMİ KURALI (2026-12-03, YERELDE — commit/deploy kullanıcı onayı bekliyor, migration YOK)
+
+- **Kullanıcı kararları:** mola = "şu an koçluk almıyor ama dönebilir" (yaz molasından geniş; pasiften farklı: hesap açık,
+  veri silinmez, **paket kotasında sayılır**) · Taha gibi ihtiyaç oldukça desteklenen öğrenci program yokken molaya alınır ·
+  **moladaki öğrenciye program yayınlanınca mola kendiliğinden biter** · **program hazırlanmaması tek başına mola/alarm
+  nedeni DEĞİL** (bazı koçlar sistemi yalnız deneme analizi için kullanır).
+- **Mola:** `pause.COACH_BREAK_REASONS` = break (Koçluğa ara verdi) · not_started (Henüz başlamadı) · summer_break ·
+  other_break; `set_break` (sistem duraklatmasının üzerine yazar, gerekçe değiştirilebilir) · `break_label` ·
+  `resume_on_program` (yayınlanmış görev oluşturma, publish-day/week, `pool_mode.open_period`; taslak bitirmez) ·
+  `notify_coach_break_login` (moladaki öğrenci girince koça günde 1 bildirim; mola sürer). POST `/teacher/students/{id}/pause`
+  gövdesi `{reason}` (gövdesiz = yaz molası). Liste `status=molada`; `aktif` moladakileri göstermez; yanıtlarda `pause_label`.
+  Web: İşlemler → "Molaya al" (gerekçe penceresi; `?mola=1` ile açık gelir) · rozet "Molada · gerekçe" · süzgeç "Molada".
+- **Takip biçimi `app/services/tracking_mode.py` (TEK MERKEZ, ayar yok):** program (geçerli program ya da son 14 günde
+  program; deneme/seans yoksa son 45 gün) · deneme (14+ gündür program yok, son 45 günde karne/elle deneme) · seans (yalnız
+  seans kaydı) · yok (45 gündür hiçbiri). `student_flags.evaluate_flags` girişinde: deneme/seans → `_light_report` (program,
+  katılım, "sessiz" uyarıları YOK; `exam_drop` + YENİ `exam_gap` [olağan aralığın 2 katı, ≥21 gün]; bilgi satırı
+  `tracking_light`) · yok (hesap ≥14 gün) → tek SARI `break_suggest` "N gündür program ve deneme yok" → molaya alma
+  penceresi · program + sistem duraklatması → kırmızı "sessiz" kartı. `risk_analysis` deneme/seans/yok'ta puan üretmez;
+  `pause.get_last_activity_signal` deneme girişi + seans kaydını canlı sinyal sayar (koç çalışıyorsa öğrenci
+  hareketsizlikten duraklatılmaz). Havuz dönemleri her modda program sayılır.
+- **Canlı önizleme (2 Ara verisi):** Taha → Deneme takibi · Yiğit, Elif, Merve + Hatice'nin 4 öğrencisi → sarı mola önerisi ·
+  Boran → 45. güne kadar kırmızı "sessiz · programı yok" · Abdussamed #253, Beren #227 → Deneme takibi · Açı'da Emir Mete,
+  Doğa Kurtoğlu → kırmızı "sessiz" (programı var, öğrenci yok).
+- Test YENİ `test_tracking_mode.py` 14/14 · YENİ `test_student_break.py` 14/14 · silent_card 9 · student_flags 24 ·
+  pool_flags 47 · foundation 53 (üç testin tohumuna yakın tarihli program eklendi — yeni sözleşme) · alert_correctness 9 ·
+  action_center 8+11 · mode switch 22/20 · web tsc+eslint. Mobil: yeni rozet/süzgeç yok (uçlar geriye uyumlu).
+- **KURAL: "programı yok / giriş yok / boş gün" üreten yeni yüzey önce `tracking_mode.resolve`'a bakar.**
+
 ## HAVUZ DÖNEMİ KENDİLİĞİNDEN KAPANIR (2026-12-02, YERELDE — commit/deploy kullanıcı onayı bekliyor, migration YOK)
 
 - **Vaka (Taha #84):** 1 Kas'ta açılan dönemde "Seansı bitir" unutuldu → dönem 32 gün açık kaldı, öğrenci detayı

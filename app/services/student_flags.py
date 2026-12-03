@@ -127,15 +127,132 @@ def _silent_card(db: Session, student: User, today: date, rep: "FlagReport") -> 
     rep.headline = title
 
 
+def _mk(level, code, title, detail, evidence, layer):
+    from app.services.analytics import Warning
+    w = Warning(level=level, code=code, title=title, detail=detail, evidence=evidence)
+    w.layer = layer
+    w.coach_only = True
+    return w
+
+
+def _light_report(db: Session, student: User, today: date, track, rep: "FlagReport") -> "FlagReport":
+    """Deneme / seans takibi: program ve katılım uyarıları üretilmez; yalnız deneme uyarıları."""
+    from app.services import tracking_mode as tm
+    from app.services.analytics import _d
+
+    flags: list = []
+
+    def add(layer, level, code, title, detail, evidence, **kw):
+        w = _mk(level, code, title, detail, evidence, layer)
+        w.coach_only = False
+        flags.append(w)
+        return w
+
+    is_exam = track.mode == tm.MODE_EXAM
+    if is_exam:
+        _exam_flags(db, student, today, add)
+        # Deneme ritmi: olağan aralığın 2 katı (en az 21 gün) deneme girilmediyse
+        from app.models.exam_result import analysis_exam_filter
+        days_ = [r[0] for r in (db.query(ExamResult.exam_date)
+                                .filter(ExamResult.student_id == student.id, analysis_exam_filter(),
+                                        ExamResult.exam_date >= today - timedelta(days=120),
+                                        ExamResult.exam_date <= today)
+                                .distinct().order_by(ExamResult.exam_date).all())]
+        if len(days_) >= 3:
+            gaps = sorted((b - a).days for a, b in zip(days_, days_[1:]))
+            usual = gaps[len(gaps) // 2]
+            since = (today - days_[-1]).days
+            if since >= max(21, 2 * usual):
+                add("D", "amber", "exam_gap", f"{since} gündür deneme girilmedi",
+                    f"Bu öğrencide denemeler genelde {usual} günde bir giriliyordu; son deneme {_d(days_[-1])}.",
+                    [("Son deneme", _d(days_[-1])), ("Olağan aralık", f"{usual} gün")])
+    for w in flags:
+        (rep.good if w.layer == "G" else rep.primary).append(w)
+    label = "Deneme takibi" if is_exam else "Seans takibi"
+    last = track.last_exam_on if is_exam else track.last_session_on
+    rep.secondary.append(_mk(
+        "green", "tracking_light", label,
+        ("Bu öğrenciye son haftalarda program yayınlanmadı ama " + ("deneme giriliyor" if is_exam else "seans kaydediliyor")
+         + "; program ve katılım uyarıları üretilmiyor. Program yayınladığında normal takip kendiliğinden başlar."),
+        [("Son " + ("deneme" if is_exam else "seans"), _d(last) if last else "—"),
+         ("Son program", _d(track.last_program_on) if track.last_program_on else "yok")], "A"))
+    if rep.primary:
+        rep.primary.sort(key=lambda w: LEVEL_RANK.get(w.level, 9))
+        rep.level = rep.primary[0].level
+        rep.parent_level = rep.level
+        rep.headline = " · ".join(w.title for w in rep.primary[:2])
+    else:
+        rep.headline = label
+    return rep
+
+
+def _break_suggestion(student: User, today: date, track, rep: "FlagReport") -> "FlagReport":
+    """Uzun süredir program, deneme, seans yok → kırmızı değil; tek sarı kart: molaya al?"""
+    from app.services import tracking_mode as tm
+    from app.services.analytics import _d
+
+    last = track.last_any
+    days = (today - last).days if last else None
+    title = (f"{days} gündür program ve deneme yok" if days is not None else "Henüz program ya da deneme yok")
+    rep.primary = [_mk(
+        "amber", "break_suggest", title,
+        f"Son {tm.WINDOW_DAYS} günde bu öğrenciye program yayınlanmadı, deneme girilmedi, seans kaydedilmedi. "
+        "Şu an koçluk almıyorsa molaya al: uyarılar durur, veriler silinmez, döndüğünde kaldığı yerden devam eder.",
+        [("Son program", _d(track.last_program_on) if track.last_program_on else "yok"),
+         ("Son deneme", _d(track.last_exam_on) if track.last_exam_on else "yok"),
+         ("Son seans", _d(track.last_session_on) if track.last_session_on else "yok")], "A")]
+    rep.level = "amber"
+    rep.headline = title
+    return rep
+
+
+def _exam_flags(db: Session, student: User, today: date, add) -> None:
+    """Deneme katmanı: aynı seride net düşüşü / yükselişi (program ve deneme takibinde ortak)."""
+    from app.services.analytics import _d
+    exams = (db.query(ExamResult).filter(ExamResult.student_id == student.id)
+             .order_by(ExamResult.exam_date.desc(), ExamResult.created_at.desc()).limit(12).all())
+    if exams and exams[0].exam_date and (today - exams[0].exam_date).days <= 30:
+        from app.services import exam_scope
+        _k = exam_scope.series_key(exams[0])
+        same = [e for e in exams if exam_scope.series_key(e) == _k]
+        if len(same) >= 2 and same[1].net is not None and same[0].net is not None:
+            diff = float(same[0].net) - float(same[1].net)
+            thr = max(2.0, abs(float(same[1].net)) * 0.1)
+            if diff <= -thr:
+                add("D", "amber", "exam_drop", "Deneme netinde düşüş",
+                    f"Son denemede net {float(same[1].net):.2f} → {float(same[0].net):.2f}.",
+                    [("Önceki", f"{_d(same[1].exam_date)} · {same[1].title} · {float(same[1].net):.2f}"),
+                     ("Son", f"{_d(same[0].exam_date)} · {same[0].title} · {float(same[0].net):.2f}"),
+                     ("Kıyas", "aynı sınav türü ve kapsamı (genel/branş) içinde")])
+            elif diff >= thr:
+                add("G", "green", "good_net_up", "Deneme neti yükseliyor",
+                    f"Net {float(same[1].net):.2f} → {float(same[0].net):.2f} (+{diff:.2f}).",
+                    [("Önceki", f"{_d(same[1].exam_date)} · {float(same[1].net):.2f}"),
+                     ("Son", f"{_d(same[0].exam_date)} · {float(same[0].net):.2f}")])
+
+
 def evaluate_flags(db: Session, student: User, today: date, projection=None,
                    *, include_goal: bool = True) -> FlagReport:
     from app.services.analytics import Warning, _d, legacy_warnings
 
     rep = FlagReport()
-    if getattr(student, "is_paused", False) or not student.is_active:
+    auto_paused = bool(student.is_active and getattr(student, "is_paused", False)
+                       and getattr(student, "pause_reason", None) == "auto_inactivity")
+    if (getattr(student, "is_paused", False) and not auto_paused) or not student.is_active:
         rep.headline = "Takip duraklatıldı" if getattr(student, "is_paused", False) else ""
-        if student.is_active and getattr(student, "pause_reason", None) == "auto_inactivity":
-            _silent_card(db, student, today, rep)
+        return rep
+    # Takip biçimi (2026-12-03): program hazırlanmaması tek başına alarm değildir.
+    from app.services import tracking_mode as tm
+    track = tm.resolve(db, student, today)
+    _created = _aw(student.created_at)
+    _age = (datetime.now(timezone.utc) - _created).days if _created else None
+    if track.mode in (tm.MODE_EXAM, tm.MODE_SESSION):
+        return _light_report(db, student, today, track, rep)
+    if track.mode == tm.MODE_NONE and (_age is None or _age >= tm.PROGRAM_FRESH_DAYS):
+        return _break_suggestion(student, today, track, rep)
+    if auto_paused:
+        rep.headline = "Takip duraklatıldı"
+        _silent_card(db, student, today, rep)
         return rep
     # Haftalık görev havuzu modu (2026-10-12): bu motorun program/katılım katmanları
     # gün-gün programın görev tarihlerini varsayar; havuz öğrencisinde "programı yok /
@@ -335,26 +452,7 @@ def evaluate_flags(db: Session, student: User, today: date, projection=None,
                 [("Deneme görevi", f"{dd}/{len(den)} yapıldı"),
                  ("Yapılmayanlar", ", ".join(f"{_d(t.date)} {t.title}" for t in den if not gorev_stats.gorev_done(t))[:300]),
                  ("Görünürlük", "yalnız koç — veliye gitmez")])
-    exams = (db.query(ExamResult).filter(ExamResult.student_id == student.id)
-             .order_by(ExamResult.exam_date.desc(), ExamResult.created_at.desc()).limit(12).all())
-    if exams and exams[0].exam_date and (today - exams[0].exam_date).days <= 30:
-        from app.services import exam_scope
-        _k = exam_scope.series_key(exams[0])
-        same = [e for e in exams if exam_scope.series_key(e) == _k]
-        if len(same) >= 2 and same[1].net is not None and same[0].net is not None:
-            diff = float(same[0].net) - float(same[1].net)
-            thr = max(2.0, abs(float(same[1].net)) * 0.1)
-            if diff <= -thr:
-                add("D", "amber", "exam_drop", "Deneme netinde düşüş",
-                    f"Son denemede net {float(same[1].net):.2f} → {float(same[0].net):.2f}.",
-                    [("Önceki", f"{_d(same[1].exam_date)} · {same[1].title} · {float(same[1].net):.2f}"),
-                     ("Son", f"{_d(same[0].exam_date)} · {same[0].title} · {float(same[0].net):.2f}"),
-                     ("Kıyas", "aynı sınav türü ve kapsamı (genel/branş) içinde")])
-            elif diff >= thr:
-                add("G", "green", "good_net_up", "Deneme neti yükseliyor",
-                    f"Net {float(same[1].net):.2f} → {float(same[0].net):.2f} (+{diff:.2f}).",
-                    [("Önceki", f"{_d(same[1].exam_date)} · {float(same[1].net):.2f}"),
-                     ("Son", f"{_d(same[0].exam_date)} · {float(same[0].net):.2f}")])
+    _exam_flags(db, student, today, add)
 
     # ---------------------------------------------------------------- E. Sınav hedefi
     def _dy(d):

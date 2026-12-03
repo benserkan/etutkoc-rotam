@@ -344,6 +344,11 @@ def main() -> int:
             chk("10a havuz öğrencisi bayrak motorunda gün-gün alarmı almaz (yalnız pool_* kodları, Adım 4)",
                 not any(c.startswith(("program_", "empty_streak", "completion_", "no_login")) for c in _codes_h)
                 and all(c.startswith("pool_") for c in _codes_h) and rep_h.parent_level == "green", str(_codes_h))
+            # Takip biçimi kuralı (2026-12-03): "Programı yok" yakın tarihte programı olan öğrenci içindir
+            from app.models import Task as _T, TaskStatus as _TS
+            db.add(_T(student_id=s_g.id, date=today - timedelta(days=20), title="Eski program", type="other",
+                      is_draft=False, status=_TS.COMPLETED))
+            db.flush()
             rep_g = evaluate_flags(db, s_g, today)
             chk("10b gün-gün öğrencisi (programsız, 40 gün) hâlâ 'Programı yok' kırmızısı alır",
                 any(w.code == "program_none" for w in rep_g.primary), f"{[w.code for w in rep_g.primary]}")

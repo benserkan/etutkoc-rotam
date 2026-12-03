@@ -146,6 +146,8 @@ def open_period(
     )
     db.add(p)
     db.flush()
+    from app.services.pause import resume_on_program
+    resume_on_program(db, student)   # moladaki öğrenciye havuz dönemi açıldı → mola biter
     for item_id, qty in (carry or []):
         carry_item(db, item=by_id[item_id], target=p, student=student, coach=coach or student, quantity=qty)
     return p

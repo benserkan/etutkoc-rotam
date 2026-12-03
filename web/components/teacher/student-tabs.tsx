@@ -176,6 +176,8 @@ function isValidTab(v: string): v is TabKey {
 interface Props {
   studentId: number;
   initial: TeacherStudentDetailResponse;
+  /** `?mola=1` ile gelindi (mola önerisi kartı) — molaya alma penceresi açık gelir. */
+  openBreak?: boolean;
 }
 
 /**
@@ -189,7 +191,7 @@ interface Props {
  * Hash-bazlı tab kontrol (#summary default). React 19 useSyncExternalStore ile
  * dış kaynak senkron.
  */
-export function StudentTabs({ studentId, initial }: Props) {
+export function StudentTabs({ studentId, initial, openBreak = false }: Props) {
   const q = useTeacherStudent(studentId, initial);
   const data = q.data ?? initial;
   // "#program-exams" ayrı sekme DEĞİL (2026-10-20, kullanıcı: menüyü iki satıra itiyordu):
@@ -258,7 +260,7 @@ export function StudentTabs({ studentId, initial }: Props) {
                 />
                 {s.is_paused ? (
                   <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800">
-                    <PauseCircle className="size-3.5" aria-hidden /> Yaz molasında
+                    <PauseCircle className="size-3.5" aria-hidden /> Molada{s.pause_label && s.pause_label !== "Mola" ? ` · ${s.pause_label.toLocaleLowerCase("tr")}` : ""}
                   </span>
                 ) : null}
               </div>
@@ -271,6 +273,7 @@ export function StudentTabs({ studentId, initial }: Props) {
             studentName={s.full_name}
             isGraduate={s.is_graduate}
             isPaused={s.is_paused ?? false}
+            openBreak={openBreak && !(s.is_paused ?? false)}
             profile={s}
             onRefresh={refreshAll}
             isRefreshing={q.isFetching}
@@ -695,6 +698,7 @@ function QuickActions({
   studentName,
   isGraduate,
   isPaused,
+  openBreak = false,
   profile,
   onRefresh,
   isRefreshing,
@@ -703,12 +707,15 @@ function QuickActions({
   studentName: string;
   isGraduate: boolean;
   isPaused: boolean;
+  openBreak?: boolean;
   profile: StudentBriefProfile;
   onRefresh: () => void;
   isRefreshing: boolean;
 }) {
   const [waOpen, setWaOpen] = React.useState(false);
   const [editOpen, setEditOpen] = React.useState(false);
+  const [breakOpen, setBreakOpen] = React.useState(openBreak);
+  const [breakReason, setBreakReason] = React.useState("break");
   const pauseMut = usePauseStudent(studentId);
   const resumeMut = useResumeStudent(studentId);
   const busy = pauseMut.isPending || resumeMut.isPending;
@@ -718,21 +725,58 @@ function QuickActions({
       resumeMut.mutate();
       return;
     }
-    if (
-      window.confirm(
-        "Bu öğrenciyi yaz molasına al?\n\n" +
-          "• Koçluk uyarıları (durum/risk/boş gün) ve veli bildirimleri durur.\n" +
-          "• Bugüne kadarki yapılmamış görevlerin rezervi serbest bırakılır " +
-          "(kitabı kaldırabilir/yeniden atayabilirsin).\n" +
-          "• Öğrenci giriş yapabilir; istediğinde 'Takibe devam' ile geri açarsın.",
-      )
-    ) {
-      pauseMut.mutate();
-    }
+    setBreakOpen(true);
   }
 
   return (
     <div className="flex shrink-0 flex-wrap items-center gap-2" data-quick-actions>
+      <Dialog open={breakOpen} onOpenChange={setBreakOpen}>
+        <DialogContent className="max-w-md" data-section="student:break-dialog">
+          <DialogHeader>
+            <DialogTitle>{studentName} molaya alınsın mı?</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3 text-sm">
+            <p className="text-muted-foreground">
+              Mola, koçluğu sonlandırmak değildir: hesap açık kalır, hiçbir veri silinmez, öğrenci paketindeki
+              yerini korur. Yalnız koçluk uyarıları ve veli bildirimleri durur; bugüne kadar yapılmamış
+              görevlerin rezervi serbest kalır.
+            </p>
+            <fieldset className="space-y-1.5">
+              <legend className="mb-1 text-xs font-medium text-muted-foreground">Gerekçe</legend>
+              {[
+                ["break", "Koçluğa ara verdi", "şu an destek almıyor, ileride dönebilir"],
+                ["not_started", "Henüz başlamadı", "kaydı var, çalışmaya sonra başlanacak"],
+                ["summer_break", "Yaz molası", "tatil dönemi"],
+                ["other_break", "Diğer", ""],
+              ].map(([v, l, h]) => (
+                <label key={v} className={cn("flex cursor-pointer items-start gap-2 rounded-md border p-2",
+                  breakReason === v ? "border-amber-500 bg-amber-500/10" : "border-border")}>
+                  <input type="radio" name="break-reason" className="mt-1" value={v}
+                    checked={breakReason === v} onChange={() => setBreakReason(v)} />
+                  <span>
+                    <span className="font-medium">{l}</span>
+                    {h ? <span className="block text-xs text-muted-foreground">{h}</span> : null}
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+            <p className="text-xs text-muted-foreground">
+              Öğrenciye program yayınladığında ya da havuz dönemi açtığında mola kendiliğinden biter.
+              İstediğin an İşlemler → “Takibe devam” ile de bitirebilirsin.
+            </p>
+          </div>
+          <DialogFooter>
+            <button type="button" className="rounded-md border px-3 py-2 text-sm" onClick={() => setBreakOpen(false)}>
+              Vazgeç
+            </button>
+            <button type="button" disabled={busy}
+              className="rounded-md bg-amber-700 px-3 py-2 text-sm font-medium text-white hover:bg-amber-800 disabled:opacity-60"
+              onClick={() => pauseMut.mutate(breakReason, { onSuccess: () => setBreakOpen(false) })}>
+              Molaya al
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       <Link
         href={`/teacher/students/${studentId}/${profile.program_mode === "havuz" ? "pool" : "week"}`}
         className="inline-flex items-center gap-1.5 rounded-md bg-foreground px-3 py-2 text-sm font-medium text-background transition hover:bg-foreground/90"
@@ -812,11 +856,11 @@ function QuickActions({
           <DropdownMenuItem onSelect={togglePause} disabled={busy}>
             {isPaused ? <PlayCircle aria-hidden /> : <PauseCircle aria-hidden />}
             <span className="flex flex-col">
-              <span>{isPaused ? "Takibe devam" : "Yaz molası"}</span>
+              <span>{isPaused ? "Takibe devam" : "Molaya al"}</span>
               <span className="text-[11px] text-muted-foreground">
                 {isPaused
-                  ? "mola modunu kapat, koçluk takibi sürsün"
-                  : "takibi duraklat, ölü rezervi serbest bırak"}
+                  ? "molayı bitir, koçluk takibi sürsün"
+                  : "şu an koçluk almıyor ama dönebilir · veriler silinmez"}
               </span>
             </span>
           </DropdownMenuItem>
@@ -939,11 +983,13 @@ function StatusSummary({
         {paused ? (
           <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-900">
             <p className="font-semibold flex items-center gap-1.5">
-              <PauseCircle className="size-4" aria-hidden /> Yaz molasında — takip duraklatıldı
+              <PauseCircle className="size-4" aria-hidden /> Molada
+              {data.student.pause_label && data.student.pause_label !== "Mola" ? ` · ${data.student.pause_label.toLocaleLowerCase("tr")}` : ""} — takip duraklatıldı
             </p>
             <p className="mt-0.5 text-sm opacity-90">
               Koçluk uyarıları ve veli bildirimleri bu öğrenci için durduruldu.
-              Üstteki <strong>“Takibe devam”</strong> ile geri açabilirsin.
+              Program yayınladığında ya da havuz dönemi açtığında mola kendiliğinden biter;
+              İşlemler → <strong>“Takibe devam”</strong> ile de bitirebilirsin.
             </p>
           </div>
         ) : (
