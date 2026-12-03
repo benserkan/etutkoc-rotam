@@ -67,7 +67,13 @@ def main() -> int:
 
         with SessionLocal() as db:
             sig_before = pm.topic_pool_signals(db, d["st"])
+        with SessionLocal() as db:   # uyarilari duraklatilmis ogrencide de kapanmali (Taha/Boran vakasi)
+            db.get(User, d["st"]).is_paused = True
+            db.commit()
         out = pool_cron.daily_close(SessionLocal(), now=NOW)
+        with SessionLocal() as db:
+            db.get(User, d["st"]).is_paused = False
+            db.commit()
         with SessionLocal() as db:
             p = db.get(StudyPeriod, d["pid"])
             check("B1 gece isi donemi 'otomatik' kapatir", p.status == "otomatik" and out["auto_closed"] >= 1, str(out))

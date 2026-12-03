@@ -57,20 +57,30 @@ def daily_close(db: Session, *, now: datetime | None = None) -> dict:
             n_students += 1
             removed += res["removed"]
             shrunk += res["shrunk"]
-            # Seans kaydı unutulan dönem: beklenen seanstan 7 gün sonra kendiliğinden kapanır.
-            closed_on = pm.auto_close_period(db, _p, _tr(now).date())
-            if closed_on is not None:
-                db.commit()
-                auto_closed += 1
-                if student.teacher_id:
-                    from app.services.push_notifications import safe_push
-                    safe_push(db, user_id=student.teacher_id, title=f"{student.full_name}: dönem kapandı",
-                              body="Seans kaydı girilmediği için havuz dönemi kendiliğinden kapandı. "
-                                   "Seansta yeni dönemi açabilirsin.",
-                              data={"type": "coach_student", "student_id": student.id})
         except Exception:  # noqa: BLE001 — bir öğrenci diğerini durdurmasın
             db.rollback()
             logger.warning("pool daily_close failed for student %s", student.id, exc_info=True)
+    # Seans kaydı unutulan dönem: beklenen seanstan 7 gün sonra kendiliğinden kapanır. Uyarıları
+    # duraklatılmış (hareketsizlik / mola) öğrenciler de dahil — bayat dönem en çok onlarda kalır.
+    today = _tr(now).date()
+    stale = (db.query(User, StudyPeriod).join(StudyPeriod, StudyPeriod.student_id == User.id)
+             .filter(User.program_mode == PROGRAM_MODE_HAVUZ, User.is_active.is_(True),
+                     StudyPeriod.status == PERIOD_OPEN).all())
+    for student, period in stale:
+        try:
+            if pm.auto_close_period(db, period, today) is None:
+                continue
+            db.commit()
+            auto_closed += 1
+            if student.teacher_id:
+                from app.services.push_notifications import safe_push
+                safe_push(db, user_id=student.teacher_id, title=f"{student.full_name}: dönem kapandı",
+                          body="Seans kaydı girilmediği için havuz dönemi kendiliğinden kapandı. "
+                               "Seansta yeni dönemi açabilirsin.",
+                          data={"type": "coach_student", "student_id": student.id})
+        except Exception:  # noqa: BLE001
+            db.rollback()
+            logger.warning("pool auto_close failed for student %s", student.id, exc_info=True)
     out = {"day": yesterday.isoformat(), "students": n_students, "removed": removed, "shrunk": shrunk,
            "auto_closed": auto_closed}
     logger.info("pool daily_close: %s", out)
