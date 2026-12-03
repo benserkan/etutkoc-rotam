@@ -6,7 +6,7 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 
 ---
 
-## GENEL MOLA + TAKİP BİÇİMİ KURALI (2026-12-03, YERELDE — commit/deploy kullanıcı onayı bekliyor, migration YOK)
+## GENEL MOLA + TAKİP BİÇİMİ KURALI (2026-12-03, CANLI — commit `1fe283bd`, yedek `pre_mola_takip_20261203.dump`, migration YOK)
 
 - **Kullanıcı kararları:** mola = "şu an koçluk almıyor ama dönebilir" (yaz molasından geniş; pasiften farklı: hesap açık,
   veri silinmez, **paket kotasında sayılır**) · Taha gibi ihtiyaç oldukça desteklenen öğrenci program yokken molaya alınır ·
@@ -34,7 +34,7 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
   action_center 8+11 · mode switch 22/20 · web tsc+eslint. Mobil: yeni rozet/süzgeç yok (uçlar geriye uyumlu).
 - **KURAL: "programı yok / giriş yok / boş gün" üreten yeni yüzey önce `tracking_mode.resolve`'a bakar.**
 
-## HAVUZ DÖNEMİ KENDİLİĞİNDEN KAPANIR (2026-12-02, YERELDE — commit/deploy kullanıcı onayı bekliyor, migration YOK)
+## HAVUZ DÖNEMİ KENDİLİĞİNDEN KAPANIR (2026-12-02, CANLI, migration YOK)
 
 - **Vaka (Taha #84):** 1 Kas'ta açılan dönemde "Seansı bitir" unutuldu → dönem 32 gün açık kaldı, öğrenci detayı
   "Gün gün" 32 boş kutu çizdi, 33 birim müfredatta "Planlandı" görünmeye devam etti. Eski karar (K57: otomatik
