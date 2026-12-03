@@ -300,7 +300,11 @@ export function StudentTabs({ studentId, initial, openBreak = false }: Props) {
       <div
         role="tablist"
         aria-label="Öğrenci paneli sekmeleri"
-        className="flex flex-wrap items-end gap-x-1 gap-y-1.5 border-b border-border"
+        className={cn(
+          "flex flex-wrap items-end gap-x-1 gap-y-1.5 border-b border-border",
+          // Görüşme modunda sekme sayısı az: menü sayfanın iki kenarına yayılır, sıkışmaz.
+          inFocus && "justify-between",
+        )}
         data-tab-groups
       >
         {(inFocus
@@ -320,7 +324,7 @@ export function StudentTabs({ studentId, initial, openBreak = false }: Props) {
             <span className="px-2 text-[9.5px] font-semibold uppercase leading-none tracking-wider text-muted-foreground/70">
               {g.label ?? "\u00a0"}
             </span>
-            <div className="-mb-px flex flex-wrap items-center gap-0.5">
+            <div className={cn("-mb-px flex flex-wrap items-center", inFocus ? "gap-0.5 sm:gap-2" : "gap-0.5")}>
               {g.tabs.map((t) => {
                 const isActive = active === t.key;
                 const Icon = t.icon;
@@ -334,7 +338,8 @@ export function StudentTabs({ studentId, initial, openBreak = false }: Props) {
                     id={`tab-${t.key}`}
                     onClick={() => selectTab(t.key)}
                     className={cn(
-                      "flex items-center gap-1.5 whitespace-nowrap border-b-2 px-1.5 py-1.5 text-[13px] transition-colors",
+                      "flex items-center gap-1.5 whitespace-nowrap border-b-2 py-1.5 transition-colors",
+                      inFocus ? "px-1.5 text-[13px] sm:px-2.5 sm:text-[15px]" : "px-1.5 text-[13px]",
                       isActive
                         ? "border-foreground font-medium text-foreground"
                         : "border-transparent text-muted-foreground hover:text-foreground",
