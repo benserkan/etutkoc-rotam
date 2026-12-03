@@ -35,12 +35,23 @@ export function rowSeries(r: ExamResultRow): string {
   return r.series_key || r.section;
 }
 
+/** Birleşik AYT görünümü (sunucu: exam_scope.AYT_ALL_KEY): tam deneme + oturumlar + branşlar, ders ders. */
+export const AYT_ALL_SERIES = "ayt~tum";
+const AYT_FAMILY: ReadonlySet<string> = new Set(["ayt_say", "ayt_ea", "ayt_soz", "gis_12"]);
+
+/** Deneme seçili seride mi (birleşik görünümde tüm AYT ailesi). */
+export function inExamSeries(r: ExamResultRow, key: string | null): boolean {
+  if (key === AYT_ALL_SERIES) return AYT_FAMILY.has(r.section);
+  return key != null && rowSeries(r) === key;
+}
+
 export interface ExamSeriesOption {
   value: string;
   label: string;
   count: number;
   isBranch: boolean;
   isSchool?: boolean;
+  isMixed?: boolean;
 }
 
 /** Seri seçenekleri — genel denemeler önce (sayıya göre; okul yazılısı sınav serilerinin
@@ -60,12 +71,25 @@ export function examSeriesOptions(rows: ExamResultRow[]): ExamSeriesOption[] {
         isSchool: r.section === "okul",
       });
   }
-  return [...map.values()].sort(
+  const out = [...map.values()].sort(
     (a, b) =>
       Number(a.isBranch) - Number(b.isBranch) ||
       Number(!!a.isSchool) - Number(!!b.isSchool) ||
       b.count - a.count,
   );
+  // AYT denemeleri birden çok seriye dağıldıysa ders ders birleşik görünüm (genel serilerden sonra)
+  const fam = rows.filter((r) => AYT_FAMILY.has(r.section));
+  if (new Set(fam.map(rowSeries)).size >= 2) {
+    const pos = out.filter((o) => !o.isBranch).length;
+    out.splice(pos, 0, {
+      value: AYT_ALL_SERIES,
+      label: "AYT · tüm denemeler (ders ders)",
+      count: fam.length,
+      isBranch: true,
+      isMixed: true,
+    });
+  }
+  return out;
 }
 
 export function previousExam(rows: ExamResultRow[], row: ExamResultRow): ExamResultRow | null {

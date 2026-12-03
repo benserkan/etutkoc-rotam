@@ -2526,7 +2526,7 @@ class ExamResultRow(BaseModel):
     # 2026-10-06: genel/branş ayrımı (exam_scope) — netler yalnız AYNI seride kıyaslanır
     scope: str = "genel"                    # "genel" | "brans"
     scope_subject: str | None = None        # branşta ders ("Matematik")
-    scope_session: str | None = None        # LGS tek oturum: "sozel" | "sayisal"
+    scope_session: str | None = None        # tek oturum: LGS "sozel" | "sayisal" · AYT "mat" | "fen" | "edsos1" | "sos2"
     scope_forced: bool = False              # koç elle işaretlediyse
     series_key: str = ""                    # "lgs" | "lgs~matematik"
     series_label: str = ""                  # "LGS (genel deneme)" | "LGS · Matematik branş"

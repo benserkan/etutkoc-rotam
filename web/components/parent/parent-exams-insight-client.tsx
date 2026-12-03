@@ -31,7 +31,7 @@ import type { ExamResultRow } from "@/lib/types/teacher";
 import { cn } from "@/lib/utils";
 import {
   countExams, ExamKindSwitch, ProgramExamsSection } from "@/components/shared/program-exams-section";
-import { examSeriesOptions, rowSeries } from "@/lib/exam-format";
+import { examSeriesOptions, inExamSeries, rowSeries } from "@/lib/exam-format";
 
 const SECTION_TONE: Record<string, string> = {
   lgs: "bg-cyan-50 text-cyan-800",
@@ -64,8 +64,8 @@ export function ParentExamsInsightClient({ studentId, studentName }: { studentId
   const sectionsInfo = React.useMemo(() => examSeriesOptions(rows), [rows]);
   const [selSection, setSelSection] = React.useState<string | null>(null);
   const activeSection =
-    selSection && sectionsInfo.some((s) => s.value === selSection) ? selSection : sectionsInfo[0]?.value ?? null;
-  const sectionRows = React.useMemo(() => rows.filter((r) => rowSeries(r) === activeSection), [rows, activeSection]);
+    selSection && sectionsInfo.some((s) => s.value === selSection) ? selSection : (sectionsInfo.find((x) => !x.isMixed) ?? sectionsInfo[0])?.value ?? null;
+  const sectionRows = React.useMemo(() => rows.filter((r) => inExamSeries(r, activeSection)), [rows, activeSection]);
   const detailRow = detailId != null ? rows.find((r) => r.id === detailId) ?? null : null;
   const detailPrev = detailRow ? previousExam(rows.filter((r) => rowSeries(r) === rowSeries(detailRow)), detailRow) : null;
 

@@ -28,7 +28,7 @@ import { getStudentExams, studentKeys } from "@/lib/api/student";
 import type { StudentExamsResponse } from "@/lib/types/student";
 import type { ExamResultRow } from "@/lib/types/teacher";
 import { cn } from "@/lib/utils";
-import { examSeriesOptions, rowSeries } from "@/lib/exam-format";
+import { examSeriesOptions, inExamSeries, rowSeries } from "@/lib/exam-format";
 
 /**
  * Denemelerim (Faz 2b) — öğrenci yüzeyi: deneme listesi (salt-okuma) +
@@ -89,9 +89,9 @@ export function StudentExamsClient({ initial }: { initial: StudentExamsResponse 
   const activeSection =
     selSection && sectionsInfo.some((s) => s.value === selSection)
       ? selSection
-      : sectionsInfo[0]?.value ?? null;
+      : (sectionsInfo.find((x) => !x.isMixed) ?? sectionsInfo[0])?.value ?? null;
   const sectionRows = React.useMemo(
-    () => rows.filter((r) => rowSeries(r) === activeSection),
+    () => rows.filter((r) => inExamSeries(r, activeSection)),
     [rows, activeSection],
   );
   const [tab, setTab] = React.useState<Tab>("overview");

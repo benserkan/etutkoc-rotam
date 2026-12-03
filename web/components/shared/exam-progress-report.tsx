@@ -105,6 +105,14 @@ export function ExamProgressReport({
   });
   const [targetOpen, setTargetOpen] = React.useState(openTarget);
 
+  if (section === "ayt~tum") {
+    return (
+      <p className="rounded-2xl border border-border bg-card p-4 text-sm leading-relaxed text-muted-foreground">
+        Gelişim raporu ve hedef net tek bir seri için hazırlanır. Birleşik AYT görünümünde denemelerin soru sayısı
+        farklı olduğu için rapor üretilmez; yukarıdan tam deneme serisini ya da bir oturum serisini seçin.
+      </p>
+    );
+  }
   if (q.isLoading) return <p className="text-sm text-muted-foreground">Gelişim raporu hazırlanıyor…</p>;
   if (q.isError || !q.data) {
     return <p className="text-sm text-rose-700">Gelişim raporu yüklenemedi.</p>;

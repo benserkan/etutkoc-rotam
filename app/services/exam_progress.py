@@ -454,11 +454,11 @@ def _commentary(stats, series, subjects, tinfo, penalty) -> list[dict]:
     if ups:
         best = max(ups, key=lambda s: s["change"])
         out.append({"tone": "good", "text": f"En çok gelişen ders {best['name']} "
-                    f"({_fmt(best['first'])} → {_fmt(best['last'])} net)."})
+                    f"({_fmt(best['first'])} → {_fmt(best['first'] + best['change'])} net)."})
     if downs:
         worst = min(downs, key=lambda s: s["change"])
         out.append({"tone": "warn", "text": f"En çok gerileyen ders {worst['name']} "
-                    f"({_fmt(worst['first'])} → {_fmt(worst['last'])} net)."})
+                    f"({_fmt(worst['first'])} → {_fmt(worst['first'] + worst['change'])} net)."})
     if last["questions"]:
         br = last["blank"] / last["questions"]
         answered = last["correct"] + last["wrong"]

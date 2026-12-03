@@ -186,6 +186,83 @@ def lgs_session(exam: ExamResult) -> str | None:
     return None
 
 
+# ---------------------------------------------------------------- AYT oturumu (2026-12-03)
+# AYT dört testtir (her biri 40 soru): Matematik · Fen Bilimleri · Türk Dili ve Edebiyatı-Sosyal
+# Bilimler 1 · Sosyal Bilimler 2. Öğrenci alanına göre ikisini çözer (SAY: Mat + Fen · EA: Mat +
+# Ed-Sos1 · SÖZ: Ed-Sos1 + Sos2). Okullar çoğu kez AYT'yi OTURUM OTURUM yapar (yalnız matematik,
+# yalnız fen); yayınevi tek kitapçıkta verir. Tek oturumluk deneme branş değil, kendi serisi olan
+# oturumdur ve tür etiketinden (AYT Sayısal / 12. Sınıf Gelişim İzleme) BAĞIMSIZ aynı seride buluşur.
+# Tam AYT (genel) serisine KARIŞMAZ: hedef net ve puan tahmini yalnız tam denemeden.
+AYT_FAMILY = frozenset({"ayt_say", "ayt_ea", "ayt_soz", "gis_12"})
+AYT_PREFIX = "ayt"
+AYT_ALL_KEY = f"{AYT_PREFIX}{SEP}tum"       # birleşik görünüm: tüm AYT denemeleri, ders ders
+AYT_SESSION_LABELS = {
+    "mat": "AYT Matematik oturumu",
+    "fen": "AYT Fen Bilimleri oturumu",
+    "edsos1": "AYT Edebiyat-Sosyal Bilimler 1 oturumu",
+    "sos2": "AYT Sosyal Bilimler 2 oturumu",
+}
+AYT_SESSION_MAX_QUESTIONS = 50
+_AYT_SUBJECT_PATTERNS: list[tuple[str, str]] = [
+    (r"matematik|\bmat\b|geometri|\bgeo\b", "mat"),
+    (r"fizik|\bfiz\b", "fizik"), (r"kimya|\bkim\b", "kimya"), (r"biyoloji|\bbiy", "biyoloji"),
+    (r"edebiyat|turk dili|\btde\b", "edb"),
+    (r"cografya|\bcog", "cografya"),
+    (r"felsefe|psikoloji|sosyoloji|mantik", "fel"),
+    (r"\bdin\b|din kultur|\bdkab\b", "din"),
+    (r"tarih|\btar\b|inkilap", "tarih"),
+]
+_AYT_FEN = frozenset({"fizik", "kimya", "biyoloji"})
+_AYT_EDSOS1 = frozenset({"edb", "tarih", "cografya"})
+_AYT_SOS2 = frozenset({"tarih", "cografya", "fel", "din"})
+
+
+def ayt_subject_key(name: str | None) -> str | None:
+    low = _ascii(name or "")
+    for pat, key in _AYT_SUBJECT_PATTERNS:
+        if re.search(pat, low):
+            return key
+    return None
+
+
+def is_ayt_family(exam: ExamResult) -> bool:
+    return _section_value(exam.section) in AYT_FAMILY
+
+
+def ayt_session(exam: ExamResult) -> str | None:
+    """AYT ailesindeki deneme tek oturum mu? 'mat' | 'fen' | 'edsos1' | 'sos2' | None.
+    Ders kırılımından; tanınmayan ders varsa ya da 50 sorudan büyükse karar verilmez.
+    Programdaki deneme görevinden gelen kayıtlar (kendi branş serileri var) kapsam dışı."""
+    if not is_ayt_family(exam):
+        return None
+    from app.models.exam_result import is_program_exam
+    if is_program_exam(exam):
+        return None
+    rows = _subject_rows(exam)
+    if not rows or sum(r["q"] for r in rows) > AYT_SESSION_MAX_QUESTIONS:
+        return None
+    keys = set()
+    for r in rows:
+        k = ayt_subject_key(r["name"])
+        if k is None:
+            return None
+        keys.add(k)
+    if keys == {"mat"}:
+        return "mat"
+    if keys <= _AYT_FEN and len(keys) >= 2:
+        return "fen"
+    if "edb" in keys and keys <= _AYT_EDSOS1 and len(keys) >= 2:
+        return "edsos1"
+    if keys <= _AYT_SOS2 and len(keys) >= 2:
+        return "sos2"
+    return None
+
+
+def is_mixed_key(key: str | None) -> bool:
+    """Birleşik görünüm: farklı soru sayılı denemeler bir arada — toplam net kıyaslanmaz, ders ders okunur."""
+    return key == AYT_ALL_KEY
+
+
 def _skey(label: str) -> str:
     return re.sub(r"[^a-z0-9çğıöşü]+", "-", _low(label)).strip("-") or "ders"
 
@@ -241,6 +318,8 @@ def is_varying_section(section) -> bool:
 
 def classify(exam: ExamResult) -> str:
     """'genel' | 'brans'."""
+    if _meta_scope(exam) != "genel" and ayt_session(exam):
+        return "brans"          # AYT oturumu: tam AYT serisine karışmaz
     if is_varying_section(exam.section):
         return "genel"
     forced = _meta_scope(exam)
@@ -264,6 +343,11 @@ def classify(exam: ExamResult) -> str:
 def exam_scope(exam: ExamResult) -> ExamScope:
     sec = _section_value(exam.section)
     label = _section_label(exam.section)
+    ases = ayt_session(exam) if _meta_scope(exam) != "genel" else None
+    if ases:
+        lab = AYT_SESSION_LABELS[ases]
+        # subject = oturum adı ("AYT Fen Bilimleri"); arayüz "… oturumu" ekini kendi koyar
+        return ExamScope("brans", lab.removesuffix(" oturumu"), f"{AYT_PREFIX}{SEP}{ases}", lab, ases)
     if is_varying_section(exam.section):
         return ExamScope("genel", None, sec, label)
     if classify(exam) == "genel":
@@ -297,8 +381,11 @@ def series_key(exam: ExamResult) -> str:
 
 
 def section_of_key(key: str) -> str:
-    """'lgs~matematik' → 'lgs'."""
-    return (key or "").split(SEP, 1)[0]
+    """'lgs~matematik' → 'lgs'. AYT oturum/birleşik anahtarları ('ayt~fen') tür değeri olarak
+    'ayt_say' döner: çağıranlar bunu yalnız ceza katsayısı ve AYT ailesi kontrolü için kullanır
+    (tüm AYT türlerinde aynı); etiket seri seçeneğinden gelir."""
+    head = (key or "").split(SEP, 1)[0]
+    return "ayt_say" if head == AYT_PREFIX else head
 
 
 def is_general_key(key: str | None) -> bool:
@@ -318,8 +405,15 @@ def series_options(exams: list[ExamResult]) -> list[dict]:
         kinds[s.series_key] = s.kind
     ordered = sorted(counts.items(), key=lambda x: (kinds[x[0]] != "genel",
                                                     section_of_key(x[0]) == "okul", -x[1]))
-    return [{"value": k, "label": labels[k], "count": n, "kind": kinds[k],
-             "section": section_of_key(k)} for k, n in ordered]
+    out = [{"value": k, "label": labels[k], "count": n, "kind": kinds[k],
+            "section": section_of_key(k)} for k, n in ordered]
+    # AYT denemeleri birden çok seriye dağıldıysa (tam + oturumlar + branş) ders ders birleşik görünüm
+    fam = [e for e in exams if is_ayt_family(e)]
+    if len({exam_scope(e).series_key for e in fam}) >= 2:
+        pos = sum(1 for o in out if o["kind"] == "genel")
+        out.insert(pos, {"value": AYT_ALL_KEY, "label": "AYT · tüm denemeler (ders ders)", "count": len(fam),
+                         "kind": "birlesik", "section": "ayt_say"})
+    return out
 
 
 def primary_general_key(exams: list[ExamResult]) -> str | None:
@@ -336,9 +430,10 @@ def resolve_series(requested: str | None, options: list[dict]) -> str | None:
     Eski istemciler `section=lgs` gönderir → 'lgs' genel serisi varsa o, yoksa
     o türün ilk serisi (ör. yalnız branş denemesi olan öğrenci).
     """
-    values = [o["value"] for o in options]
-    if requested in values:
+    if requested in [o["value"] for o in options]:
         return requested
+    # varsayılan seçimde birleşik görünüm (ayt~tum) gerçek serilerin arkasında kalır
+    values = [o["value"] for o in sorted(options, key=lambda o: o.get("kind") == "birlesik")]
     if requested:
         sec = section_of_key(requested)
         for v in values:
@@ -348,4 +443,6 @@ def resolve_series(requested: str | None, options: list[dict]) -> str | None:
 
 
 def in_series(exam: ExamResult, key: str | None) -> bool:
+    if key == AYT_ALL_KEY:
+        return is_ayt_family(exam)
     return key is not None and series_key(exam) == key

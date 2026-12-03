@@ -276,6 +276,7 @@ class ExamOverviewResponse(BaseModel):
     series_label: str | None = None
     series_options: list[dict] = []
     is_general: bool = False
+    mixed: bool = False            # birleşik AYT görünümü: toplam net kıyaslanmaz, ders ders okunur
     count: int = 0
     period: dict | None = None
     last: dict | None = None

@@ -73,12 +73,27 @@ export function ExamOverviewTab({
 
   return (
     <div className="flex flex-col gap-4" data-section="exam-overview">
+      {d.mixed ? (
+        <OvSection
+          eyebrow="AYT · TÜM DENEMELER"
+          title="Ders ders okuma: tam deneme, oturum ve branş denemeleri bir arada"
+          dataSection="exam-overview:mixed"
+        >
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Bu görünümde denemelerin soru sayısı farklıdır (tam AYT 80 soru, tek oturum 40 soru). Bu yüzden toplam net
+            kıyaslanmaz; her dersin gidişatı o dersi içeren bütün AYT denemelerinden okunur. Hedef net ve puan tahmini
+            yalnız tam deneme serisinden hesaplanır.
+          </p>
+        </OvSection>
+      ) : null}
+      {d.mixed ? null : (
       <div className="grid gap-4 lg:grid-cols-2">
         <LastExamHero d={d} lastRow={lastRow} prevRow={prevRow} source={source} studentName={studentName} onOpenDetail={onOpenDetail} />
         <LossCard d={d} />
       </div>
+      )}
 
-      {lastRow && lastRow.subjects.length ? (
+      {!d.mixed && lastRow && lastRow.subjects.length ? (
         <details className="group rounded-2xl border border-border bg-card" data-section="exam-overview:last-table">
           <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 text-sm font-semibold">
             <span>
@@ -100,6 +115,7 @@ export function ExamOverviewTab({
         </details>
       ) : null}
 
+      {d.mixed ? null : (
       <OvSection
         eyebrow="GİDİŞAT"
         title={
@@ -145,6 +161,7 @@ export function ExamOverviewTab({
           <p className="text-xs text-muted-foreground">Öğrencinin normal aralığı 4 denemeden sonra gösterilir.</p>
         ) : null}
       </OvSection>
+      )}
 
       {d.subjects.length ? (
         <OvSection

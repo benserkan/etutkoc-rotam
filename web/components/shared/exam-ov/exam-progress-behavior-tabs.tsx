@@ -25,6 +25,37 @@ export function ExamProgressTab({ source, series, period }: { source: ProgressSo
   const d = q.data;
   if (!d.trend) return null;
   const t = d.trend;
+  if (d.mixed) {
+    return (
+      <div className="flex flex-col gap-4" data-section="exam-progress-v2">
+        <OvSection
+          eyebrow="AYT · TÜM DENEMELER"
+          title="Ders ders okuma: tam deneme, oturum ve branş denemeleri bir arada"
+          dataSection="exam-progress:mixed"
+        >
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Bu görünümde denemelerin soru sayısı farklıdır (tam AYT 80 soru, tek oturum 40 soru). Bu yüzden toplam net
+            kıyaslanmaz; her dersin gidişatı o dersi içeren bütün AYT denemelerinden okunur. Hedef net ve puan tahmini
+            yalnız tam deneme serisinden hesaplanır.
+          </p>
+        </OvSection>
+        {d.subjects.length ? (
+          <>
+            <OvSection eyebrow="DERS DERS" title="Her dersin gidişatı" desc="Kartta son net / soru, ilk denemeye göre fark ve deneme deneme çizgi. Dersin yer almadığı denemeler boş geçilir.">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                {d.subjects.map((s) => (
+                  <SubjectSpark key={s.name} s={s} />
+                ))}
+              </div>
+            </OvSection>
+            <OvSection eyebrow="DERS × DENEME" title="Tablo görünümü" right={<RatioLegend />}>
+              <SubjectMatrix rows={d.subjects} labels={t.points.map((p) => p.label)} />
+            </OvSection>
+          </>
+        ) : null}
+      </div>
+    );
+  }
   if (t.points.length < 2) {
     return (
       <OvSection eyebrow="NET GELİŞİMİ" title="İkinci denemeden sonra gelişim çizilir">

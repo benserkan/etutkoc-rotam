@@ -152,6 +152,8 @@ def build_exam_overview(db: Session, student: User, *, series: str | None = None
     out: dict = {
         "series": skey, "series_label": opt["label"] if opt else None, "series_options": options,
         "is_general": exam_scope.is_general_key(skey), "count": len(exams),
+        # Birleşik AYT görünümü: farklı soru sayılı denemeler → toplam net kıyaslanmaz, ders ders okunur
+        "mixed": exam_scope.is_mixed_key(skey),
         "period": grade_period_service.build_filter_meta(db, student.id, win),
         "last": None, "loss": None, "trend": None, "subjects": [], "topics": None,
         "behavior": None, "score": None, "agenda": [],
@@ -233,6 +235,13 @@ def build_exam_overview(db: Session, student: User, *, series: str | None = None
         "target": (rep.get("target") or {}).get("target_net") if rep.get("target") else None,
         "readings": readings,
     }
+
+    if out["mixed"]:
+        # Birleşik görünüm: denemelerin soru sayısı farklı (tam 80 · oturum 40) → toplam net
+        # kıyası, eğim, tahmin ve "rekor" üretilmez; okuma ders ders yapılır.
+        out["last"].update({"delta": None, "prev_net": None, "is_record": False})
+        out["trend"].update({"slope": None, "projection": None, "band_low": None, "band_high": None,
+                             "target": None, "readings": []})
 
     # ---------------------------------------------------------------- 3 ders × deneme
     out["subjects"] = _subject_matrix(exams, pen)

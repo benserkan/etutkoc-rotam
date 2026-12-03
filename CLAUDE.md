@@ -6,6 +6,27 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 
 ---
 
+## AYT OTURUM SERİLERİ + BİRLEŞİK "DERS DERS" GÖRÜNÜM (2026-12-03, YERELDE — commit/deploy kullanıcı onayı bekliyor, migration YOK)
+
+- **Vaka (Taha #84):** okul AYT'yi oturum oturum yapıyor (Matematik 40 · Fen 40), yayınevi tek kitapçık (80). Dört AYT
+  denemesi üç seriye dağılmıştı ("12. Sınıf Gelişim İzleme" ×2 · "AYT Sayısal genel" ×1 · "AYT · Fizik + Kimya branş" ×1);
+  aynı içerikli iki fen oturumu farklı seride kalıyor, hiçbir seride kıyas noktası oluşmuyordu.
+- **Kural (`exam_scope`, TEK MERKEZ):** AYT ailesi = ayt_say · ayt_ea · ayt_soz · gis_12. ≤50 soruluk ve ders kırılımı tek
+  teste oturan deneme TÜR ETİKETİNDEN BAĞIMSIZ oturum serisine girer: `ayt~mat` (Matematik+Geometri) · `ayt~fen` (Fizik/
+  Kimya/Biyoloji'den ≥2) · `ayt~edsos1` (Edebiyat + Tarih-1/Coğrafya-1) · `ayt~sos2` (Tarih-2/Coğrafya-2/Felsefe/Din'den ≥2).
+  Sayısal, eşit ağırlık ve sözel aynı kuralla çalışır. Tek ders → eskisi gibi branş; programdan gelen deneme kapsam dışı.
+  Oturum `kind="brans"` → tam AYT serisine, **hedef nete ve puan tahminine GİRMEZ** (kullanıcı kararı). Koç "Genel deneme"
+  işaretiyle oturumu geri alabilir. `section_of_key("ayt~…")` = "ayt_say" (yalnız ceza katsayısı/aile kontrolü için).
+- **Birleşik görünüm `ayt~tum`** ("AYT · tüm denemeler (ders ders)"): AYT denemeleri ≥2 seriye dağıldıysa seçenek olarak
+  çıkar (genel serilerden sonra; varsayılan seçilmez). Tüm AYT denemeleri tek ders×deneme tablosunda; toplam net kıyası,
+  eğim, tahmin, rekor, hedef ÜRETİLMEZ (`overview.mixed`). Web: Genel Bakış + Net Gelişimi ders ders düzen, Rapor sekmesi
+  "tek seri seç" notu; istemci `lib/exam-format.ts` `AYT_ALL_SERIES` / `inExamSeries` (koç + öğrenci + veli).
+  Mobilde oturum serileri kendiliğinden gelir; birleşik görünüm mobilde YOK.
+- Yan düzeltme: gelişim raporu yorumu, ders son denemede yoksa boş değerle çöküyordu (`exam_progress._commentary`).
+- Test YENİ `test_exam_ayt_sessions.py` 21/21 · exam_scope 21 (AYT 40 soru Mat+Geo artık oturum) · exam_overview 461 ·
+  progress 31 · topic_analysis 15 · faz3 32 · teacher_exams 23 · gis 13 · exam_import 97 · web tsc+eslint.
+  **Tarayıcıda görsel kontrol yapılmadı.**
+
 ## GÖRÜŞME MODU — öğrenciyle yan yana / ekran paylaşırken (2026-12-03, WEB CANLI commit `7c6495c0` · MOBİL kodu repoda, OTA yayınlanmadı — kullanıcı onayı bekliyor; migration YOK)
 
 - **Sorun (koç):** öğrenci ekranı görürken öğrenci listesi (kaç öğrenci var, başkalarının adı/durumu), pano, tahsilat

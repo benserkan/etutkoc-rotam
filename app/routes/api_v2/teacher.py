@@ -1465,7 +1465,7 @@ def exam_list_summary(exams: list[ExamResult]) -> ExamListSummary:
     if key is None:
         # Tam deneme yok (yalnız oturum/branş): en çok denemesi olan seri — sözel ile sayısal
         # oturum netleri ASLA birlikte ortalanmaz (2026-11-11).
-        opts = exam_scope.series_options(exams)
+        opts = [o for o in exam_scope.series_options(exams) if o["kind"] != "birlesik"]
         key = opts[0]["value"] if opts else None
     ser = [e for e in exams if exam_scope.series_key(e) == key] if key else list(exams)
     nets = [e.net for e in ser]

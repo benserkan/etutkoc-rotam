@@ -60,8 +60,9 @@ check("başlıkta 'branş' → branş, ders başlıktan", exam_scope.exam_scope(
 a = mk("KAL KDS 11.SINIF (MATEMATİK)", ExamSection.AYT_SAY, 20, 10, 10,
        [{"name": "AYT Matematik", "correct": 15, "wrong": 8, "blank": 7, "net": 13},
         {"name": "AYT Geometri", "correct": 5, "wrong": 2, "blank": 3, "net": 4.5}])
-check("AYT 40 soru Mat+Geo → tek Matematik branşı", exam_scope.exam_scope(a).subject == "Matematik",
-      exam_scope.exam_scope(a).subject)
+check("AYT 40 soru Mat+Geo → AYT Matematik oturumu (2026-12-03)",
+      exam_scope.series_key(a) == "ayt~mat" and exam_scope.classify(a) == "brans",
+      exam_scope.series_key(a))
 tyt = mk("10 SINIF GİS-1", ExamSection.TYT, 50, 20, 30)
 check("TYT 100 soru → genel", exam_scope.classify(tyt) == "genel")
 f = mk("Genel ama kısa", ExamSection.LGS, 10, 5, 5, meta={"scope": "genel"})

@@ -185,6 +185,7 @@ export interface ExamOverviewResponse {
   series_label: string | null;
   series_options: OvSeriesOption[];
   is_general: boolean;
+  mixed?: boolean;
   count: number;
   period: PeriodFilterMeta | null;
   last: OvLast | null;

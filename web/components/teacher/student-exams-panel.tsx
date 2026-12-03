@@ -36,7 +36,7 @@ import { ExamOverviewTab } from "@/components/shared/exam-ov/exam-overview-tab";
 import { ExamParentAnnounceDialog } from "@/components/teacher/exam-parent-announce-dialog";
 import { ExamParentWhatsAppDialog, previousExam } from "@/components/teacher/exams/exam-analytics";
 import { ExamBehaviorTab, ExamProgressTab } from "@/components/shared/exam-ov/exam-progress-behavior-tabs";
-import { examSeriesOptions, rowSeries } from "@/lib/exam-format";
+import { examSeriesOptions, inExamSeries, rowSeries } from "@/lib/exam-format";
 import { ExamDetailDialog } from "@/components/teacher/exams/exam-detail-dialog";
 import { ExamStudentShareButton } from "@/components/teacher/exams/exam-student-share";
 import { ScoreEstimatePanel } from "@/components/shared/exam-faz3";
@@ -228,9 +228,9 @@ export function StudentExamsPanel({ studentId, studentName, branchView, onBranch
   const activeSeries =
     selSection && sectionsInfo.some((s) => s.value === selSection)
       ? selSection
-      : sectionsInfo[0]?.value ?? null;
+      : (sectionsInfo.find((x) => !x.isMixed) ?? sectionsInfo[0])?.value ?? null;
   const sectionRows = React.useMemo(
-    () => rows.filter((r) => rowSeries(r) === activeSeries),
+    () => rows.filter((r) => inExamSeries(r, activeSeries)),
     [rows, activeSeries],
   );
   // detay penceresi: satır + aynı seride bir önceki deneme
