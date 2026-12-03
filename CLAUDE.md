@@ -6,7 +6,7 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 
 ---
 
-## GÖRÜŞME MODU — öğrenciyle yan yana / ekran paylaşırken (2026-12-03, YERELDE — commit/deploy/OTA onay bekliyor, migration YOK)
+## GÖRÜŞME MODU — öğrenciyle yan yana / ekran paylaşırken (2026-12-03, WEB CANLI commit `7c6495c0` · MOBİL kodu repoda, OTA yayınlanmadı — kullanıcı onayı bekliyor; migration YOK)
 
 - **Sorun (koç):** öğrenci ekranı görürken öğrenci listesi (kaç öğrenci var, başkalarının adı/durumu), pano, tahsilat
   görünüyordu. Çözüm liste makyajı değil: öğrenci o sayfaları hiç görmez.
