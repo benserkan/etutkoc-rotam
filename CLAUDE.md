@@ -6,6 +6,17 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 
 ---
 
+## APPLE KURUMSAL DÖNÜŞÜM — başvuru yeniden gönderildi (2026-12-04)
+
+- Hesap "Individual" olarak bekliyordu; "Continue migration" formu doldurulmamıştı (Apple'ın doğrulayacağı başvuru yoktu,
+  üyelik hakları kapalı). 4 Ara'da form gönderildi: **Enrollment ID `YJ5BPXXPHD`** · unvan + D-U-N-S 448959103 eşleşti ·
+  yetki = **owner/founder** (Serkan %33 ortak; önceki denemede "şirket yetki verdi" yolu aramaya takılmıştı) ·
+  iş e-postası serkan@etutkoc.com · tel +90 505 673 85 61 · site https://etutkoc.com.
+- Durum: "Your enrollment is being processed" — Apple yetkiyi doğrulayınca e-posta gönderecek. Belge isterse: ortaklığı
+  gösteren ticaret sicil gazetesi / faaliyet belgesi (İngilizce çevirileri hazır). 1 hafta ses çıkmazsa Enrollment ID ile
+  destek kaydı: aramayı e-posta ya da tercümanla yapma talebi. Onaydan sonra sıra: Paid Apps → banka/vergi → 3 abonelik →
+  RevenueCat ürün bağlama → iOS build 9 → yeniden gönderim.
+
 ## AYT OTURUM SERİLERİ + BİRLEŞİK "DERS DERS" GÖRÜNÜM (2026-12-03, YERELDE — commit/deploy kullanıcı onayı bekliyor, migration YOK)
 
 - **Vaka (Taha #84):** okul AYT'yi oturum oturum yapıyor (Matematik 40 · Fen 40), yayınevi tek kitapçık (80). Dört AYT
