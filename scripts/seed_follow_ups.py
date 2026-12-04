@@ -124,6 +124,18 @@ SEEDS = [
             "içerik farkları tablosu; sonra tekleştirme planı kullanıcı onayıyla."
         ),
     ),
+    dict(
+        key="apple-org-enrollment-check-1",
+        title="Apple kurumsal hesap başvurusu — yanıt geldi mi?",
+        due_on=date(2026, 12, 11), category="urun", priority="high",
+        description=(
+            "4 Aralık'ta bireysel → kurumsal dönüşüm formu yeniden gönderildi (Enrollment ID YJ5BPXXPHD, "
+            "yetki: kurucu/sahip, iş e-postası serkan@etutkoc.com). Apple'dan e-posta ya da arama geldi mi? "
+            "Gelmediyse başvuru numarasıyla destek kaydı aç: aramanın e-postayla ya da tercümanla yapılmasını iste. "
+            "Onay geldiyse sıra: Ücretli Uygulamalar sözleşmesi → banka/vergi → 3 abonelik ürünü → "
+            "RevenueCat ürün bağlama → iOS build 9 → App Store'a yeniden gönderim."
+        ),
+    ),
 ]
 
 def main() -> int:
