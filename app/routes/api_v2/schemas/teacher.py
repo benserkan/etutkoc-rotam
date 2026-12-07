@@ -1421,6 +1421,10 @@ class TaskSingleItemEditBody(BaseModel):
     # "çözüldü" sayacı düşer, yeni bölümünki artar). Yeni sayı çözülenin
     # altındaysa çözülen yeni sayıya kırpılır. (2026-10-08)
     move_completed: bool = False
+    # Koç çözüleni aynı pencereden düzeltir (2026-12-07; Beril vakası: sayı 1→20
+    # düzeltilince tamamlanmış görev 1/20'ye düşüyordu). None = dokunma.
+    # 0..planned_count; kaynak değişiyorsa yok sayılır.
+    completed_count: int | None = Field(default=None, ge=0)
 
 
 class BulkTaskItem(BaseModel):

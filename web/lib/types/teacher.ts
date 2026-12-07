@@ -469,6 +469,8 @@ export interface TaskSingleItemEditBody {
   allow_over_capacity?: boolean;
   /** Kaynak değişiyorsa çözülen testleri de yeni bölüme taşı (2026-10-08). */
   move_completed?: boolean;
+  /** Koçun düzelttiği çözülen sayısı (0..planned). Gönderilmezse dokunulmaz. */
+  completed_count?: number | null;
 }
 
 export type TaskPeriod = "morning" | "noon" | "evening";

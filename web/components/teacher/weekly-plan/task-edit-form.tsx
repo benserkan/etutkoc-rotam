@@ -130,6 +130,10 @@ export function TaskRichEditForm({
   const [count, setCount] = React.useState<string>(String(item.planned_count));
   const [notes, setNotes] = React.useState(task.notes ?? "");
   const [moveCompleted, setMoveCompleted] = React.useState(true);
+  // Çözülen sayısı aynı pencereden düzeltilir. Görev tam bitmişse "tamamını yaptı"
+  // işaretli gelir → miktar değişince görev tamamlanmış kalır (Beril vakası 2026-12-07).
+  const [allDone, setAllDone] = React.useState(done > 0 && done >= item.planned_count);
+  const [doneInput, setDoneInput] = React.useState<string>(String(done));
 
   // Tüm dersler (kitabı olanlar önde, işaretli) — kaynaksız görev her derste verilebilir.
   const allQ = useQuery<SubjectListResponse>({
@@ -197,7 +201,13 @@ export function TaskRichEditForm({
   const pt = Number(pageTo);
   const rangeValid = pageMode && pageFrom !== "" && pageTo !== "" && pf >= 1 && pt >= pf;
   const qty = pageMode ? (rangeValid ? pt - pf + 1 : 0) : Number(count);
-  const countBelow = Number.isFinite(qty) && qty > 0 && qty < done && !(canMove && moveCompleted);
+  const showDone = done > 0 || task.date <= new Date().toLocaleDateString("sv-SE");
+  const doneNum = Number(doneInput);
+  const doneValid = allDone || (doneInput !== "" && Number.isInteger(doneNum) && doneNum >= 0);
+  const effectiveDone = allDone ? qty : doneValid ? doneNum : done;
+  const sendDone = showDone && !canMove && !crossBlocked;
+  const countBelow =
+    Number.isFinite(qty) && qty > 0 && qty < (sendDone ? effectiveDone : done) && !(canMove && moveCompleted);
   const ready =
     subjectId !== "" &&
     (sourceless ? topicId !== "" : realBookId !== null && sectionId !== "") &&
@@ -227,6 +237,7 @@ export function TaskRichEditForm({
       period,
       notes: notes.trim() || null,
       planned_count: qty,
+      ...(sendDone && doneValid ? { completed_count: effectiveDone } : {}),
     };
     const body = sourceless
       ? {
@@ -484,6 +495,53 @@ export function TaskRichEditForm({
           </p>
         )}
 
+        {sendDone ? (
+          <div className="rounded-md border border-border px-3 py-2.5" data-section="task-edit:done">
+            <p className="text-[12px] font-semibold text-foreground">Öğrencinin yaptığı</p>
+            <label className="mt-1.5 flex items-start gap-2 text-[13px] text-foreground">
+              <input
+                type="checkbox"
+                checked={allDone}
+                onChange={(e) => {
+                  setAllDone(e.target.checked);
+                  if (!e.target.checked) setDoneInput(String(Math.min(done, qty > 0 ? qty : done)));
+                }}
+                className="mt-0.5"
+                aria-label="Öğrenci görevin tamamını yaptı"
+              />
+              <span>
+                Tamamını yaptı
+                {qty > 0 ? (
+                  <b className="ml-1 tabular-nums">
+                    ({qty}/{qty} {unitWord})
+                  </b>
+                ) : null}
+              </span>
+            </label>
+            {!allDone ? (
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-[13px] text-foreground">
+                <label htmlFor={id("done")}>Yaptığı miktar ({unitWord})</label>
+                <input
+                  id={id("done")}
+                  type="number"
+                  min={0}
+                  max={qty > 0 ? qty : undefined}
+                  value={doneInput}
+                  onChange={(e) => setDoneInput(e.target.value)}
+                  className="h-9 w-24 rounded-md border border-input bg-background px-2.5 text-right text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-ring"
+                />
+                <span className="text-[12px] text-muted-foreground">şu an kayıtlı: {done}</span>
+              </div>
+            ) : null}
+            {allDone && qty !== item.planned_count && done > 0 ? (
+              <p className="mt-1.5 text-[12px] text-muted-foreground">
+                Miktarı değiştirdin; görev tamamlanmış kalır. Öğrenci yalnız bir kısmını yaptıysa
+                işareti kaldırıp yaptığı miktarı yaz.
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+
         {crossBlocked ? (
           <p className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-[12px] text-rose-800">
             Çözülen kısım olduğu için kitaplı ↔ kaynaksız geçiş yapılamaz. Yeni görev oluşturup
@@ -506,7 +564,7 @@ export function TaskRichEditForm({
         ) : null}
         {countBelow ? (
           <p className="text-[12px] text-rose-700">
-            Yeni miktar ({qty}) yapılan miktardan ({done}) küçük olamaz.
+            Miktar ({qty}) yapılan miktardan ({sendDone ? effectiveDone : done}) küçük olamaz.
           </p>
         ) : null}
       </Section>

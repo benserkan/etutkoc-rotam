@@ -966,6 +966,7 @@ _WARN_LINK = {
     "exam_drop": ("#exams", "Denemeleri incele"),
     "bulk_marking": ("day", "Günü incele"),
     "dy_missing": ("day", "Günü incele"),
+    "book_overflow": ("#books", "Kitabın test sayılarını düzelt"),
     "good_net_up": ("#exams", "Denemeleri gör"),
 }
 
@@ -6926,6 +6927,15 @@ def teacher_patch_task_single_item_v2(
                 ),
             },
         )
+    # Koç çözüleni AZALTIYORSA önce onu uygula (eski planlananla; kitap sayacı
+    # çözülen→rezerv döner), sonra sayı/rezerv dengelemesi azalmış değerle yürür.
+    if (body.completed_count is not None and not source_changed
+            and body.completed_count < item.completed_count):
+        try:
+            svc_set_item_completion(db, item, int(body.completed_count))
+        except ReservationError as e:
+            db.rollback()
+            raise _reservation_to_http(e)
     if body.planned_count < item.completed_count and not move_completed:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
@@ -7048,6 +7058,8 @@ def teacher_patch_task_single_item_v2(
     if new_book and new_section:
         task.title = _compose_single_item_title(new_book, new_section, body.planned_count)
 
+    _apply_coach_completed(db, task, item, body, source_changed=source_changed)
+
     db.commit()
     db.refresh(task)
     return MutationResponse[TeacherTask](
@@ -7055,6 +7067,32 @@ def teacher_patch_task_single_item_v2(
         invalidate=_invalidate_for_task(task, user.id),
         warnings=single_warnings,
     )
+
+
+def _apply_coach_completed(db, task, item, body, *, source_changed: bool = False) -> None:
+    """Düzenleme penceresinden gelen 'çözülen' sayısını uygula + görev durumunu yenile.
+
+    Kitaplı kalemde kitap sayacı `set_item_completion` ile dengelenir. Sayfa biriminde
+    D/Y/B anlamsız; diğerlerinde mevcut D/Y/B korunur (çözülen 0'a inerse silinir).
+    """
+    if body.completed_count is not None and not source_changed:
+        target = min(int(body.completed_count), int(item.planned_count))
+        if target != int(item.completed_count or 0):
+            try:
+                svc_set_item_completion(db, item, target)
+            except ReservationError as e:
+                db.rollback()
+                raise _reservation_to_http(e)
+    done = int(item.completed_count or 0)
+    if done >= item.planned_count and item.planned_count > 0:
+        if task.status != TaskStatus.COMPLETED or task.completed_at is None:
+            task.completed_at = task.completed_at or datetime.now(timezone.utc)
+        task.status = TaskStatus.COMPLETED
+    elif done > 0:
+        task.status = TaskStatus.PARTIAL
+    else:
+        task.status = TaskStatus.PENDING
+        task.completed_at = None
 
 
 def _patch_single_item_sourceless(db, user, task, item, body, new_date, new_sched, new_type):
@@ -7082,6 +7120,9 @@ def _patch_single_item_sourceless(db, user, task, item, body, new_date, new_sche
         )
     _normalize_item_unit(body)  # sayfada adet aralıktan; ters aralık 422
     _ensure_count_positive(body.planned_count)
+    if (body.completed_count is not None and item.book_id is None
+            and body.completed_count < item.completed_count):
+        item.completed_count = int(body.completed_count)  # kaynaksız: sayaç yok
     if body.planned_count < item.completed_count:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
@@ -7127,12 +7168,7 @@ def _patch_single_item_sourceless(db, user, task, item, body, new_date, new_sche
         except ValueError:
             raise _invalid_link_http()
     task.title = sourceless_title(topic.name if topic else item.label, item)
-    if item.completed_count >= item.planned_count and item.planned_count > 0:
-        task.status = TaskStatus.COMPLETED
-    elif item.completed_count > 0:
-        task.status = TaskStatus.PARTIAL
-    elif task.status == TaskStatus.COMPLETED:
-        task.status = TaskStatus.PENDING
+    _apply_coach_completed(db, task, item, body)
     db.commit()
     db.refresh(task)
     return MutationResponse[TeacherTask](

@@ -69,7 +69,7 @@ DAY_HEAVY_NO_BASELINE = 25
 
 COACH_ONLY_CODES = ("pool_no_period", "pool_empty", "pool_session_overdue", "pool_session_late",
                     "pool_dy_missing", "pool_avoided", "pool_exam_cross", "pool_bulk_mark",
-                    "pool_prev_period")
+                    "pool_prev_period", "book_overflow")
 # H2 (2026-11-01, Taha #84): bayraklar yalnız açık dönemden hesaplanıyordu; seans kapanınca
 # önceki dönemin uyarıları iz bırakmadan kayboluyordu. Kapanışta anlık görüntü saklanır ve
 # yeni dönemin ilk PREV_PERIOD_DAYS gününde koça tek kart olarak taşınır.
@@ -431,6 +431,14 @@ def evaluate_pool_flags(db: Session, student: User, today: date, *,
         if bulk:
             add("F", "amber", "pool_bulk_mark", "Toplu işaretleme — seansta kaynağa bak",
                 bulk["detail"], bulk["evidence"])
+
+    try:
+        from app.services.book_overflow import overflow_flag
+        of = overflow_flag(db, student.id)
+        if of:
+            add("F", "green", "book_overflow", of[0], of[1], of[2])
+    except Exception:  # noqa: BLE001 — bilgi satırı; raporu düşürmez
+        pass
 
     # ---------------------------------------------------------------- E. deneme çaprazı (K47)
     strip = pm.exam_strip(db, student=student, period=period)

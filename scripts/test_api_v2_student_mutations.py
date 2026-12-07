@@ -7,7 +7,7 @@ Senaryolar (12):
    2. complete idempotent → zaten COMPLETED + tekrar 200 (event tetiklenmesin)
    3. complete gelecek tarihli görev → 400 future_task_blocked
    4. complete başkasının görevi → 404 task_not_found
-   5. complete kapasite ihlali → 422 RESERVE_OVER_CAPACITY
+   5. complete kapasite dolu → 200 (2026-12-07: kitap sayısı öğrencinin kaydını engellemez)
    6. uncomplete COMPLETED → PENDING (completed_count=0, rezerv iadesi)
    7. uncomplete geçmiş tarihli görev → 200 (gelecek bloğu yok)
    8. items set-completed kısmi → PARTIAL
@@ -317,15 +317,12 @@ def main() -> int:
             f"status={r.status_code} code={body.get('detail', {}).get('code')}",
         )
 
-        # ===== 5. complete kapasite ihlali → 422 RESERVE_OVER_CAPACITY =====
+        # ===== 5. kapasite dolu olsa da tamamlama kaydedilir (2026-12-07) =====
         r = client.post(f"/api/v2/student/tasks/{seed['task_full_cap_id']}/complete")
         body = r.json() if r.text else {}
-        ok = (
-            r.status_code == 422
-            and body.get("detail", {}).get("code") == "RESERVE_OVER_CAPACITY"
-        )
+        ok = r.status_code == 200
         check(
-            "5. complete kapasite → 422",
+            "5. complete kapasite dolu → 200 (engel yok)",
             ok,
             f"status={r.status_code} code={body.get('detail', {}).get('code')}",
         )

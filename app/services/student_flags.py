@@ -49,7 +49,7 @@ BULK_MIN_DAYS = 3
 GOOD_STREAK_DAYS = 5
 
 # Veliye gitmeyen bayraklar (koç kararı: toplu işaretleme + deneme aksatma koça özel)
-COACH_ONLY_PREFIXES = ("bulk_marking", "dy_missing", "deneme_skipped")
+COACH_ONLY_PREFIXES = ("bulk_marking", "dy_missing", "deneme_skipped", "book_overflow")
 
 
 @dataclass
@@ -512,6 +512,14 @@ def evaluate_flags(db: Session, student: User, today: date, projection=None,
             add("F", "green", "dy_missing", "Doğru/yanlış girilmiyor",
                 f"Son 14 günde çözülen {len(items)} test kaleminin {miss} tanesinde D/Y boş; doğruluk ölçülemiyor.",
                 [("D/Y boş", f"{miss}/{len(items)} kalem")])
+
+    try:
+        from app.services.book_overflow import overflow_flag
+        of = overflow_flag(db, student.id)
+        if of:
+            add("F", "green", "book_overflow", of[0], of[1], of[2])
+    except Exception:  # noqa: BLE001 — bilgi satırı; raporu düşürmez
+        pass
 
     # ---------------------------------------------------------------- G. İyi gidenler
     good_streak = 0

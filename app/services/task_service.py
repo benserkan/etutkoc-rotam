@@ -493,29 +493,17 @@ def complete_task(
             # Rezervi serbest bırakılmış (reconcile/cron) kalem: bekleyen kısmı
             # SAYAÇTA DEĞİL → reserved_count'tan düşme (başka görevlerin canlı
             # rezervini çalar). Boş kapasiteden doğrudan tamamla.
-            if (
-                progress.reserved_count + progress.completed_count + to_complete
-                > section.test_count
-            ):
-                kalan = section.test_count - progress.reserved_count - progress.completed_count
-                raise ReservationError(
-                    f"Tamamlama kapasiteyi aşıyor (kalan {kalan})."
-                )
+            # Kitabın test sayısı YARDIMCIDIR: öğrencinin çözdüğü test her zaman
+            # kaydedilir (2026-12-07; Taha vakası — bölüm 10 test tanımlı, havuzda 15
+            # verilmiş, 7. test işaretlenemiyordu). Aşım koça `book_overflow`
+            # bilgisiyle gösterilir.
             progress.completed_count += to_complete
             it.completed_count = it.planned_count
             continue
         # Güvenlik: rezerv yetersizse rezerv kapasitesi izin veriyorsa ekle
         needed_reserve = to_complete - progress.reserved_count
         if needed_reserve > 0:
-            if (
-                progress.reserved_count + progress.completed_count + needed_reserve
-                > section.test_count
-            ):
-                kalan = section.test_count - progress.reserved_count - progress.completed_count
-                raise ReservationError(
-                    f"Tamamlama kapasiteyi aşıyor (kalan {kalan})."
-                )
-            progress.reserved_count += needed_reserve
+            progress.reserved_count += needed_reserve  # sayı aşılsa da kayıt engellenmez
         progress.reserved_count -= to_complete
         progress.completed_count += to_complete
         it.completed_count = it.planned_count
@@ -613,28 +601,12 @@ def set_item_completion(
         # Released kalem (rezervi reconcile ile serbest bırakılmış): bekleyeni
         # sayaçta değil → reserved_count'a DOKUNMA (iki yönde de). Artışta boş
         # kapasite kontrolü yapılır; azalışta kapasite boşta kalır.
-        if delta > 0 and (
-            progress.reserved_count + progress.completed_count + delta
-            > section.test_count
-        ):
-            kalan = section.test_count - progress.reserved_count - progress.completed_count
-            raise ReservationError(
-                f"Tamamlama kapasiteyi aşıyor (kalan {kalan})."
-            )
         progress.completed_count = max(0, progress.completed_count + delta)
     elif delta > 0:
         # completed'i artır, reserved'den al (yetmiyorsa kapasiteyi kontrol et)
         needed_reserve = delta - progress.reserved_count
         if needed_reserve > 0:
-            if (
-                progress.reserved_count + progress.completed_count + needed_reserve
-                > section.test_count
-            ):
-                kalan = section.test_count - progress.reserved_count - progress.completed_count
-                raise ReservationError(
-                    f"Tamamlama kapasiteyi aşıyor (kalan {kalan})."
-                )
-            progress.reserved_count += needed_reserve
+            progress.reserved_count += needed_reserve  # sayı aşılsa da kayıt engellenmez
         progress.reserved_count -= delta
         progress.completed_count += delta
     else:
