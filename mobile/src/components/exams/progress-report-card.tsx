@@ -146,7 +146,10 @@ export function ProgressReportCard({
       <Card title="Gelişim özeti" icon="trending-up-outline">
         <View className="flex-row flex-wrap">
           {[
-            { l: "İlk → son", v: `${fmtNet(s.first_net)} → ${fmtNet(s.last_net)}`, sub: `${fmtSigned(s.change)} net` },
+            s.phase
+              ? { l: `İlk ${s.phase.k} → son ${s.phase.k} ort.`, v: `${fmtNet(s.phase.start_avg)} → ${fmtNet(s.phase.recent_avg)}`, sub: `${fmtSigned(s.phase.change)} net` }
+              : { l: "Son net", v: fmtNet(s.last_net), sub: "kıyas için 4 deneme" },
+            ...(s.band ? [{ l: "Olağan aralık", v: `${fmtNet(s.band.low)}–${fmtNet(s.band.high)}`, sub: `son ${fmtNet(s.last_net)}` }] : []),
             { l: "Son 3 ortalama", v: fmtNet(s.avg_last3), sub: `Genel ${fmtNet(s.avg_net)}` },
             { l: "En iyi", v: fmtNet(s.best_net), sub: `${s.count} deneme` },
             { l: "Eğim", v: s.slope == null ? "—" : fmtSigned(s.slope), sub: "net / deneme" },

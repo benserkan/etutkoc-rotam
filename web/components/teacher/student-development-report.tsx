@@ -451,7 +451,9 @@ function PeriodSummary({ d }: { d: DRReport }) {
   }
   if (main?.stats) {
     parts.push(
-      `${label} neti ${fmtNet(main.stats.first_net)} → ${fmtNet(main.stats.last_net)}` +
+      (main.stats.phase
+        ? `${label} neti ilk ${main.stats.phase.k} deneme ortalaması ${fmtNet(main.stats.phase.start_avg)} → son ${main.stats.phase.k} deneme ortalaması ${fmtNet(main.stats.phase.recent_avg)}`
+        : `${label} son net ${fmtNet(main.stats.last_net)}`) +
         (slope == null ? "" : slope >= 0.5 ? " (yükseliyor)" : slope <= -0.5 ? " (düşüyor)" : " (yatay)"),
     );
   }
@@ -469,7 +471,11 @@ function PeriodSummary({ d }: { d: DRReport }) {
       <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {j ? (
           <>
-            <Stat label="Tamamlanan hafta" value={`${j.weeks} hafta`} sub={`${j.tests_total} test çözüldü`} />
+            <Stat
+              label="Tamamlanan hafta"
+              value={`${j.weeks} hafta`}
+              sub={j.work && j.work.gorev_total ? `${j.work.gorev_done}/${j.work.gorev_total} görev yapıldı` : `${j.tests_total} test çözüldü`}
+            />
             <Stat
               label="Görev uyumu"
               value={`${pct(j.start_gorev_pct)} → ${pct(j.recent_gorev_pct)}`}
@@ -486,16 +492,26 @@ function PeriodSummary({ d }: { d: DRReport }) {
         {main?.stats ? (
           <Stat
             label={`${label} neti`}
-            value={`${fmtNet(main.stats.first_net)} → ${fmtNet(main.stats.last_net)}`}
+            value={
+              main.stats.phase
+                ? `${fmtNet(main.stats.phase.start_avg)} → ${fmtNet(main.stats.phase.recent_avg)}`
+                : fmtNet(main.stats.last_net)
+            }
             sub={
-              main.target
-                ? `hedef ${fmtNet(main.target.target_net)} · son 3 ort. ${fmtNet(main.stats.avg_last3)}`
-                : `son 3 ortalama ${fmtNet(main.stats.avg_last3)}`
+              (main.stats.phase ? `ilk ${main.stats.phase.k} → son ${main.stats.phase.k} deneme ortalaması` : "son net · kıyas için 4 deneme gerekir") +
+              (main.stats.band ? ` · olağan ${fmtNet(main.stats.band.low)}–${fmtNet(main.stats.band.high)}` : "") +
+              (main.target ? ` · hedef ${fmtNet(main.target.target_net)}` : "")
             }
             tone={slope == null ? null : slope >= 0.5 ? "good" : slope <= -0.5 ? "bad" : null}
           />
         ) : null}
       </div>
+      {j?.work && j.work.kinds.length ? (
+        <p className="mt-3 text-sm text-foreground" data-testid="dev-report-work">
+          <span className="font-semibold">Dönemde yapılan iş (yapılan / verilen):</span>{" "}
+          {j.work.kinds.map((k) => `${k.done}/${k.planned} ${k.unit}`).join(" · ")}
+        </p>
+      ) : null}
     </section>
   );
 }
@@ -527,13 +543,16 @@ function netPct(net: number, q?: number | null): number | null {
 
 function ExamSeriesCard({ x }: { x: DRExamSeries }) {
   const st = x.stats;
-  const first = x.exams[0];
   const last = x.exams[x.exams.length - 1];
   const pctMode = x.varying_questions;
-  const fp = first ? netPct(first.net, first.questions) : null;
   const lp = last ? netPct(last.net, last.questions) : null;
-  const pctChange = fp != null && lp != null ? lp - fp : null;
   const pcts = x.exams.map((e) => netPct(e.net, e.questions)).filter((v): v is number => v != null);
+  // Dönem kıyası: tek denemeye değil ilk k ↔ son k ortalamasına (6+ → 3, 4–5 → 2).
+  const pk = pcts.length >= 6 ? 3 : pcts.length >= 4 ? 2 : 0;
+  const avgOf = (a: number[]) => Math.round(a.reduce((p, c) => p + c, 0) / a.length);
+  const pStart = pk ? avgOf(pcts.slice(0, pk)) : null;
+  const pRecent = pk ? avgOf(pcts.slice(-pk)) : null;
+  const pctChange = pStart != null && pRecent != null ? pRecent - pStart : null;
   const last3 = pcts.slice(-3);
   const avgPct = last3.length ? Math.round(last3.reduce((a, b) => a + b, 0) / last3.length) : null;
   return (
@@ -548,17 +567,23 @@ function ExamSeriesCard({ x }: { x: DRExamSeries }) {
         <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
           {pctMode ? (
             <Stat
-              label="Net yüzdesi (ilk → son)"
-              value={`%${fp ?? "—"} → %${lp ?? "—"}`}
+              label={pk ? `Net yüzdesi (ilk ${pk} → son ${pk} ort.)` : "Net yüzdesi (son)"}
+              value={pk ? `%${pStart} → %${pRecent}` : `%${lp ?? "—"}`}
               sub={`son: ${fmtNet(last.net)} net / ${last.questions ?? "?"} soru`}
               tone={pctChange == null ? null : pctChange >= 3 ? "good" : pctChange <= -3 ? "bad" : null}
             />
           ) : (
             <Stat
-              label="Net (ilk → son)"
-              value={`${fmtNet(st.first_net)} → ${fmtNet(st.last_net)}`}
-              sub={st.slope != null ? `deneme başına ${fmtSigned(st.slope)}` : undefined}
-              tone={st.change >= 1 ? "good" : st.change <= -1 ? "bad" : null}
+              label={st.phase ? `Net (ilk ${st.phase.k} → son ${st.phase.k} ort.)` : "Son net"}
+              value={st.phase ? `${fmtNet(st.phase.start_avg)} → ${fmtNet(st.phase.recent_avg)}` : fmtNet(st.last_net)}
+              sub={
+                st.band
+                  ? `olağan aralık ${fmtNet(st.band.low)}–${fmtNet(st.band.high)} · son ${fmtNet(st.last_net)}`
+                  : st.slope != null
+                    ? `deneme başına ${fmtSigned(st.slope)}`
+                    : undefined
+              }
+              tone={st.phase ? (st.phase.change >= 1 ? "good" : st.phase.change <= -1 ? "bad" : null) : null}
             />
           )}
           {pctMode ? (

@@ -125,6 +125,25 @@ def _last_activity(db: Session, student_id: int) -> dict:
 
 # ---------------------------------------------------------------- ana
 
+def _period_work(db: Session, student: User, start) -> dict | None:
+    """Dönem boyunca yapılan iş — tür tür, kendi birimiyle (work_summary; 2026-12-07)."""
+    try:
+        from datetime import date as _date
+        from app.services import work_summary as _ws
+
+        d0 = _date.fromisoformat(start) if isinstance(start, str) else start
+        days = max(1, (_date.today() - d0).days + 1)
+        w = _ws.compute_work(db, student, days=days)
+        t = w.total
+        return {
+            "gorev_total": t.gorev_total, "gorev_done": t.gorev_done, "gorev_pct": t.gorev_pct,
+            "kinds": [{"key": k.key, "label": k.label, "unit": k.unit, "planned": k.planned, "done": k.done}
+                      for k in t.kind_list()],
+        }
+    except Exception:  # noqa: BLE001 — ek blok
+        return None
+
+
 def build_development_report(db: Session, student: User, *, series: str | None = None,
                              period: str | None = None, today: date | None = None) -> dict:
     from app.services.exam_progress import build_progress_report
@@ -209,6 +228,7 @@ def build_development_report(db: Session, student: User, *, series: str | None =
             "start_tests_per_week": _avg([w["test_done"] for w in first_ph]),
             "recent_tests_per_week": _avg([w["test_done"] for w in last_ph]),
             "tests_total": tests_total,
+            "work": _period_work(db, student, full[0]["start"]) if full else None,
             "median_gorev_pct": (wp.get("period_summary") or {}).get("median"),
             "best_week": (wp.get("period_summary") or {}).get("best"),
             "worst_week": (wp.get("period_summary") or {}).get("worst"),
@@ -268,8 +288,16 @@ def build_development_report(db: Session, student: User, *, series: str | None =
         st = ep.get("stats")
         if st:
             lbl = ep.get("section_label") or "Deneme"
-            txt = (f"{st['count']} denemede net {_num(st['first_net'])} → {_num(st['last_net'])} "
-                   f"({_signed(st['change'])}); son 3 ortalama {_num(st['avg_last3'])}, en iyi {_num(st['best_net'])}.")
+            ph_, bd_ = st.get("phase"), st.get("band")
+            if ph_:
+                txt = (f"{st['count']} denemede ilk {ph_['k']} denemenin ortalaması {_num(ph_['start_avg'])}, "
+                       f"son {ph_['k']} denemenin ortalaması {_num(ph_['recent_avg'])} net ({_signed(ph_['change'])}).")
+                if bd_:
+                    txt += f" Olağan aralığı {_num(bd_['low'])}–{_num(bd_['high'])} net; son deneme {_num(st['last_net'])}."
+                txt += f" En iyi {_num(st['best_net'])}."
+            else:
+                txt = (f"{st['count']} deneme; son net {_num(st['last_net'])}, en iyi {_num(st['best_net'])}. "
+                       "Gelişim kıyası için en az 4 deneme gerekir.")
             state.append(_item(f"state:exam{ks}", "info", f"{lbl} denemeleri", txt))
         tgt = ep.get("target")
         if tgt and tgt.get("gap") is not None:
@@ -285,7 +313,7 @@ def build_development_report(db: Session, student: User, *, series: str | None =
         # deneme yorumları → güçlü / risk / durum
         for i, c in enumerate(ep.get("commentary") or []):
             t = c["text"]
-            if " denemede net " in t and "→" in t:
+            if (" denemede ilk " in t and "ortalaması" in t) or t.startswith(f"{(st or {}).get('count')} deneme: "):
                 continue  # ilk→son deneme "Mevcut durum"da; ilk deneme uç değerse yanıltıcı ayrıca söylenmez
             title = _exam_title(t)
             if c["tone"] == "good":

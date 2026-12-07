@@ -29,6 +29,9 @@ DROP_EXPLAIN_MIN = 3.0   # bu kadar net düşüşte "neden" cümlesi kurulur
 TRIM_OTHERS_AFTER = 4    # kaçan net listesinde ilk N ders, gerisi "diğer"
 
 
+from app.services import trend_compare as _tc  # noqa: E402
+
+
 def _fmt(v: float | None, plus: bool = False) -> str:
     if v is None:
         return "—"
@@ -234,6 +237,8 @@ def build_exam_overview(db: Session, student: User, *, series: str | None = None
         "projection": projection, "band_low": band[0], "band_high": band[1],
         "target": (rep.get("target") or {}).get("target_net") if rep.get("target") else None,
         "readings": readings,
+        "phase": stats.get("phase"), "last_position": stats.get("last_position"),
+        "slope_points": stats.get("slope_points") or [],
     }
 
     if out["mixed"]:
@@ -391,6 +396,8 @@ def _subject_matrix(exams: list[ExamResult], pen: int) -> list[dict]:
         rows.append({
             "name": n, "questions": qmax[n], "cells": cells,
             "change": round(lastc["net"] - first["net"], 2) if len(present) >= 2 else None,
+            "phase": _tc.phase_compare([c["net"] for c in present]),
+            "avg_net": round(sum(c["net"] for c in present) / len(present), 2),
             "unmatched": n in unm,
             "reading": ("Bu soruların konusu müfredata bağlanmadı; deneme satırında "
                         "\"Soru satırlarını düzelt\" ile bağlanınca doğru derse geçer."

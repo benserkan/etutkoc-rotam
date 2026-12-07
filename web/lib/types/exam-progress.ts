@@ -11,6 +11,18 @@ export interface ProgressExamPoint {
   questions: number;
 }
 
+export interface PhaseCompare {
+  k: number;
+  start_avg: number;
+  recent_avg: number;
+  change: number;
+}
+export interface NormalBand {
+  low: number;
+  high: number;
+  median: number;
+}
+
 export interface ProgressStats {
   count: number;
   first_net: number;
@@ -22,6 +34,11 @@ export interface ProgressStats {
   slope: number | null;
   last_date: string;
   days_since_last: number;
+  /** İlk k ↔ son k deneme ortalaması (≥4 deneme). */
+  phase?: PhaseCompare | null;
+  band?: NormalBand | null;
+  last_position?: "below" | "within" | "above" | null;
+  slope_points?: { exam_date: string; title: string; net: number }[];
 }
 
 export interface ProgressSubject {
@@ -31,6 +48,8 @@ export interface ProgressSubject {
   last: number | null;
   avg: number | null;
   change: number | null;
+  phase?: PhaseCompare | null;
+  band?: NormalBand | null;
   slope: number | null;
   last_correct: number | null;
   last_wrong: number | null;

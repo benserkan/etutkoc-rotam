@@ -84,6 +84,9 @@ export interface OvTrend {
   band_high: number | null;
   target: number | null;
   readings: OvReading[];
+  phase?: { k: number; start_avg: number; recent_avg: number; change: number } | null;
+  last_position?: "below" | "within" | "above" | null;
+  slope_points?: { exam_date: string; title: string; net: number }[];
 }
 
 export interface OvCell {
@@ -100,6 +103,10 @@ export interface OvSubjectRow {
   questions: number;
   cells: (OvCell | null)[];
   change: number | null;
+  /** İlk k ↔ son k deneme ortalaması (≥4 deneme). */
+  phase?: { k: number; start_avg: number; recent_avg: number; change: number } | null;
+  /** Dersin tüm denemelerdeki ortalama neti. */
+  avg_net?: number;
   reading: string;
   total_wrong: number;
   total_blank: number;

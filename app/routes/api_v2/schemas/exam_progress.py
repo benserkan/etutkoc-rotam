@@ -35,6 +35,11 @@ class ProgressStats(BaseModel):
     last_date: str
     days_since_last: int
     rhythm_applies: bool = True
+    # Dönem kıyası (ilk k ↔ son k ortalaması) + olağan aralık + eğimin kanıtı (2026-12-07)
+    phase: dict | None = None            # {k, start_avg, recent_avg, change}
+    band: dict | None = None             # {low, high, median}
+    last_position: str | None = None     # below | within | above
+    slope_points: list[dict] = Field(default_factory=list)
 
 
 class ProgressSubject(BaseModel):
@@ -44,6 +49,8 @@ class ProgressSubject(BaseModel):
     last: float | None = None
     avg: float | None = None
     change: float | None = None
+    phase: dict | None = None
+    band: dict | None = None
     slope: float | None = None
     last_correct: int | None = None
     last_wrong: int | None = None

@@ -41,7 +41,7 @@ export function ExamProgressTab({ source, series, period }: { source: ProgressSo
         </OvSection>
         {d.subjects.length ? (
           <>
-            <OvSection eyebrow="DERS DERS" title="Her dersin gidişatı" desc="Kartta son net / soru, ilk denemeye göre fark ve deneme deneme çizgi. Dersin yer almadığı denemeler boş geçilir.">
+            <OvSection eyebrow="DERS DERS" title="Her dersin gidişatı" desc="Kartta son net / soru, ortalama, ilk denemeler ↔ son denemeler ortalaması ve deneme deneme çizgi. Dersin yer almadığı denemeler boş geçilir.">
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                 {d.subjects.map((s) => (
                   <SubjectSpark key={s.name} s={s} />
@@ -71,11 +71,19 @@ export function ExamProgressTab({ source, series, period }: { source: ProgressSo
     <div className="flex flex-col gap-4" data-section="exam-progress-v2">
       <OvSection
         eyebrow="NET GELİŞİMİ"
-        title={`${t.points.length} denemede ${fmtNum(t.first_net)} → ${fmtNum(t.last_net)} net`}
+        title={
+          t.phase
+            ? `${t.points.length} deneme · ilk ${t.phase.k} ortalaması ${fmtNum(t.phase.start_avg)} → son ${t.phase.k} ortalaması ${fmtNum(t.phase.recent_avg)} net`
+            : `${t.points.length} deneme · son net ${fmtNum(t.last_net)}`
+        }
         desc="Noktanın üzerine gelince deneme adı ve D/Y/B. Gölgeli alan öğrencinin normal aralığı (denemelerinin ortadaki yarısı); turuncu nokta normalin altında kalan deneme."
       >
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-          <Mini label="İlk" value={fmtNum(t.first_net)} />
+          <Mini
+            label={t.phase ? `İlk ${t.phase.k} → son ${t.phase.k} ort.` : "Dönem kıyası"}
+            value={t.phase ? fmtNum(t.phase.change, { plus: true }) : "—"}
+            tone={t.phase ? (t.phase.change >= 1 ? "good" : undefined) : undefined}
+          />
           <Mini label="Son" value={fmtNum(t.last_net)} />
           <Mini label="En iyi" value={fmtNum(t.best_net)} tone="good" />
           <Mini label="En düşük" value={fmtNum(t.worst_net)} />
@@ -150,7 +158,7 @@ export function ExamProgressTab({ source, series, period }: { source: ProgressSo
 
       {d.subjects.length ? (
         <>
-          <OvSection eyebrow="DERS DERS" title="Her dersin gidişatı" desc="Kartta son net / soru, ilk denemeye göre fark ve deneme deneme çizgi. Renk son denemedeki oranı gösterir.">
+          <OvSection eyebrow="DERS DERS" title="Her dersin gidişatı" desc="Kartta son net / soru, ortalama, ilk denemeler ↔ son denemeler ortalaması ve deneme deneme çizgi. Renk son denemedeki oranı gösterir.">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {d.subjects.map((s) => (
                 <SubjectSpark key={s.name} s={s} />
@@ -209,14 +217,21 @@ function SubjectSpark({ s }: { s: OvSubjectRow }) {
         ))}
       </svg>
       <div className="flex items-center justify-between text-xs">
-        <span className="text-muted-foreground">ilk → son</span>
+        <span className="text-muted-foreground">ortalama</span>
+        <span className="font-bold tabular-nums">{s.avg_net == null ? "—" : fmtNum(s.avg_net)}</span>
+      </div>
+      <div className="flex items-center justify-between gap-2 text-xs">
+        <span className="text-muted-foreground">
+          {s.phase ? `ilk ${s.phase.k} → son ${s.phase.k} ort.` : "dönem kıyası"}
+        </span>
         <span
           className={cn(
             "font-bold tabular-nums",
-            s.change == null ? "text-muted-foreground" : s.change > 0 ? "text-emerald-700" : s.change < 0 ? "text-rose-700" : "",
+            !s.phase ? "text-muted-foreground" : s.phase.change > 0 ? "text-emerald-700" : s.phase.change < 0 ? "text-rose-700" : "",
           )}
+          title={s.phase ? `İlk ${s.phase.k} denemenin ortalaması ${fmtNum(s.phase.start_avg)}, son ${s.phase.k} denemenin ortalaması ${fmtNum(s.phase.recent_avg)}` : "Kıyas için en az 4 deneme gerekir"}
         >
-          {s.change == null ? "—" : fmtNum(s.change, { plus: true })}
+          {s.phase ? `${fmtNum(s.phase.start_avg)} → ${fmtNum(s.phase.recent_avg)} (${fmtNum(s.phase.change, { plus: true })})` : "en az 4 deneme"}
         </span>
       </div>
       {s.reading ? <p className="text-xs leading-snug text-muted-foreground">{s.reading}</p> : null}

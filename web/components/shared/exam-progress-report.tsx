@@ -149,17 +149,32 @@ export function ExamProgressReport({
       <ExamSection
         icon={TrendingUp}
         title="Gelişim özeti"
-        description="Bu türdeki tüm denemelerden; eğim = son 5 denemede deneme başına ortalama net değişimi."
+        description="Kıyas tek denemeye değil dönem ortalamalarına dayanır (ilk denemeler ↔ son denemeler). Olağan aralık = denemelerin ortadaki yarısı. Eğim = son 5 denemede deneme başına ortalama net değişimi."
       >
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Stat label="İlk → son net" value={`${fmtNet(d.stats.first_net)} → ${fmtNet(d.stats.last_net)}`}
-            sub={`${fmtSigned(d.stats.change)} net`} tone={d.stats.change >= 1 ? "good" : d.stats.change <= -1 ? "bad" : null} />
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {d.stats.phase ? (
+            <Stat label={`İlk ${d.stats.phase.k} → son ${d.stats.phase.k} deneme ortalaması`}
+              value={`${fmtNet(d.stats.phase.start_avg)} → ${fmtNet(d.stats.phase.recent_avg)}`}
+              sub={`${fmtSigned(d.stats.phase.change)} net`}
+              tone={d.stats.phase.change >= 1 ? "good" : d.stats.phase.change <= -1 ? "bad" : null} />
+          ) : (
+            <Stat label="Son net" value={fmtNet(d.stats.last_net)} sub="Kıyas için en az 4 deneme gerekir" />
+          )}
+          {d.stats.band ? (
+            <Stat label="Olağan aralık"
+              value={`${fmtNet(d.stats.band.low)} – ${fmtNet(d.stats.band.high)}`}
+              sub={`Son deneme ${fmtNet(d.stats.last_net)} · ${d.stats.last_position === "below" ? "aralığın altında" : d.stats.last_position === "above" ? "aralığın üstünde" : "aralıkta"}`}
+              tone={d.stats.last_position === "below" ? "bad" : d.stats.last_position === "above" ? "good" : null} />
+          ) : null}
           <Stat label="Son 3 deneme ortalaması" value={fmtNet(d.stats.avg_last3)}
             sub={`Genel ortalama ${fmtNet(d.stats.avg_net)}`} />
           <Stat label="En iyi net" value={fmtNet(d.stats.best_net)} sub={`${d.stats.count} deneme içinde`} />
           <Stat label="Eğim (deneme başına)"
             value={d.stats.slope == null ? "—" : `${fmtSigned(d.stats.slope)}`}
-            sub={d.stats.slope == null ? "En az 3 deneme gerekir" : "net / deneme"}
+            sub={d.stats.slope == null ? "En az 3 deneme gerekir"
+              : (d.stats.slope_points ?? []).length
+                ? `son ${d.stats.slope_points!.length} deneme: ${d.stats.slope_points!.map((p) => fmtNet(p.net)).join(" · ")}`
+                : "net / deneme"}
             tone={d.stats.slope == null ? null : d.stats.slope >= 0.5 ? "good" : d.stats.slope <= -0.5 ? "bad" : null} />
         </div>
       </ExamSection>
@@ -682,7 +697,11 @@ export function buildProgressShareText(d: ExamProgressResponse, studentName?: st
   lines.push(`*${studentName ? `${studentName} — ` : ""}${d.section_label} gelişim raporu*`);
   lines.push(`${s.count} deneme · son deneme ${fmtTRDate(s.last_date)}`);
   lines.push("");
-  lines.push(`Net: ${fmtNet(s.first_net)} → ${fmtNet(s.last_net)} (${fmtSigned(s.change)})`);
+  lines.push(
+    s.phase
+      ? `İlk ${s.phase.k} deneme ortalaması ${fmtNet(s.phase.start_avg)} → son ${s.phase.k} deneme ortalaması ${fmtNet(s.phase.recent_avg)} (${fmtSigned(s.phase.change)})`
+      : `Son net: ${fmtNet(s.last_net)}`,
+  );
   lines.push(`Son 3 deneme ortalaması: ${fmtNet(s.avg_last3)} · en iyi: ${fmtNet(s.best_net)}`);
   if (d.target) {
     lines.push(
@@ -717,7 +736,7 @@ function ReportShare({
   const s = data.stats;
   const parentMessage = s
     ? `Merhaba,
-${trGenitive(firstNameOf(studentName))} ${(data.section_label ?? "").replace(" (genel deneme)", "")} denemelerindeki gelişim raporunu hazırladım: ${s.count} denemede net ${fmtNet(s.first_net)} → ${fmtNet(s.last_net)}.
+${trGenitive(firstNameOf(studentName))} ${(data.section_label ?? "").replace(" (genel deneme)", "")} denemelerindeki gelişim raporunu hazırladım: ${s.count} deneme; ${s.phase ? `son ${s.phase.k} denemenin ortalaması ${fmtNet(s.phase.recent_avg)} net` : `son net ${fmtNet(s.last_net)}`}.
 Ders ders gidişat ve öneriler raporda; sesli olarak da dinleyebilirsiniz.`
     : "";
   return (

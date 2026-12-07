@@ -246,8 +246,11 @@ export function SubjectMatrix({
                 {l}
               </th>
             ))}
-            <th scope="col" className="px-2 font-semibold">
-              İlk → son
+            <th scope="col" className="px-2 font-semibold" title="Dersin tüm denemelerdeki ortalama neti">
+              Ortalama
+            </th>
+            <th scope="col" className="px-2 font-semibold" title="İlk denemelerin ortalaması ile son denemelerin ortalaması arasındaki fark (6+ denemede 3'er, 4–5 denemede 2'şer deneme)">
+              İlk → son dönem
             </th>
             {showReading ? (
               <th scope="col" className="px-2 text-left font-semibold">
@@ -280,18 +283,30 @@ export function SubjectMatrix({
                 </td>
               ))}
               <td
+                className="px-2 text-center font-bold tabular-nums"
+                title={`${r.cells.filter(Boolean).length} denemenin ortalaması: ${r.cells.filter(Boolean).map((c) => fmtNum(c!.net)).join(" · ")}`}
+                data-testid="subject-avg"
+              >
+                {r.avg_net == null ? "—" : fmtNum(r.avg_net)}
+              </td>
+              <td
                 className={cn(
-                  "px-2 text-center font-bold tabular-nums",
-                  r.change == null
+                  "whitespace-nowrap px-2 text-center font-bold tabular-nums",
+                  !r.phase
                     ? "text-muted-foreground"
-                    : r.change > 0
+                    : r.phase.change > 0
                       ? "text-emerald-700"
-                      : r.change < 0
+                      : r.phase.change < 0
                         ? "text-rose-700"
                         : "text-muted-foreground",
                 )}
+                title={
+                  r.phase
+                    ? `İlk ${r.phase.k} denemenin ortalaması ${fmtNum(r.phase.start_avg)}, son ${r.phase.k} denemenin ortalaması ${fmtNum(r.phase.recent_avg)}`
+                    : "Kıyas için en az 4 deneme gerekir"
+                }
               >
-                {r.change == null ? "—" : fmtNum(r.change, { plus: true })}
+                {r.phase ? fmtNum(r.phase.change, { plus: true }) : "—"}
               </td>
               {showReading ? (
                 <td className="min-w-[220px] px-2 text-[13px] leading-snug text-foreground">{r.reading}</td>

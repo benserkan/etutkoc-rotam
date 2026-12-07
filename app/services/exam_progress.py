@@ -242,6 +242,8 @@ def clear_share(exam: ExamResult) -> None:
 
 # ---------------------------------------------------------------- gelişim raporu
 
+from app.services import trend_compare as _tc  # noqa: E402
+
 def _slope(values: list[float]) -> float | None:
     """Doğrusal eğim (deneme başına net değişimi); <3 noktada None."""
     n = len(values)
@@ -337,6 +339,11 @@ def build_progress_report(db: Session, student: User, *, section: str | None = N
         "avg_last3": round(sum(last3) / len(last3), 2),
         "change": round(last["net"] - first["net"], 2),
         "slope": _slope(nets[-SLOPE_WINDOW:]),
+        # Eğimin KANITI: hangi denemelerden hesaplandı (kartta gösterilir).
+        "slope_points": [{"exam_date": x["exam_date"], "title": x["title"], "net": x["net"]}
+                         for x in series[-SLOPE_WINDOW:]] if len(series) >= 3 else [],
+        # Dönem kıyası + olağan aralık (trend_compare; "ilk → son" tek uç değere bağlıydı).
+        **_tc.describe(nets),
         "last_date": last["exam_date"],
         "days_since_last": (date.today() - exams[-1].exam_date).days,
         # Ritim uyarısı yalnız BUGÜNE uzanan görünümde anlamlı; geçmiş bir dönem
@@ -370,6 +377,8 @@ def build_progress_report(db: Session, student: User, *, section: str | None = N
             "last": lastd["net"] if lastd else None,
             "avg": round(sum(vals) / len(vals), 2) if vals else None,
             "change": round(vals[-1] - vals[0], 2) if len(vals) >= 2 else None,
+            "phase": _tc.phase_compare(vals),
+            "band": _tc.normal_band(vals),
             "slope": _slope(vals[-SLOPE_WINDOW:]),
             "last_correct": lastd.get("correct") if lastd else None,
             "last_wrong": lastd.get("wrong") if lastd else None,
@@ -434,10 +443,21 @@ def _commentary(stats, series, subjects, tinfo, penalty) -> list[dict]:
         out.append({"tone": "info", "text": f"Bu türde ilk deneme: {_fmt(last['net'])} net. "
                     "Gidişatı görmek için aynı türden en az üç deneme gerekir."})
     else:
-        ch = stats["change"]
-        tone = "good" if ch >= 1 else "warn" if ch <= -1 else "info"
-        out.append({"tone": tone, "text": f"{n} denemede net {_fmt(stats['first_net'])} → "
-                    f"{_fmt(stats['last_net'])} ({_signed(ch)}). En iyi net {_fmt(stats['best_net'])}."})
+        ph, band = stats.get("phase"), stats.get("band")
+        if ph:
+            ch = ph["change"]
+            tone = "good" if ch >= 1 else "warn" if ch <= -1 else "info"
+            txt = (f"{n} denemede ilk {ph['k']} denemenin ortalaması {_fmt(ph['start_avg'])}, "
+                   f"son {ph['k']} denemenin ortalaması {_fmt(ph['recent_avg'])} net ({_signed(ch)}).")
+            if band:
+                txt += (f" Olağan aralığı {_fmt(band['low'])}–{_fmt(band['high'])} net; son deneme "
+                        f"{_fmt(stats['last_net'])} ile {_tc.POSITION_TR[stats['last_position']]}.")
+            txt += f" En iyi net {_fmt(stats['best_net'])}."
+        else:
+            tone = "info"
+            txt = (f"{n} deneme: " + ", ".join(_fmt(x["net"]) for x in series) +
+                   " net. Gelişim kıyası için aynı türden en az 4 deneme gerekir.")
+        out.append({"tone": tone, "text": txt})
         sl = stats["slope"]
         if sl is not None:
             if sl >= 0.5:
@@ -449,16 +469,19 @@ def _commentary(stats, series, subjects, tinfo, penalty) -> list[dict]:
             else:
                 out.append({"tone": "info", "text": "Son denemelerde net yatay seyrediyor — "
                             "yeni bir sıçrama için çalışma biçiminde değişiklik gerekebilir."})
-    ups = [s for s in subjects if s["change"] is not None and s["change"] >= 2]
-    downs = [s for s in subjects if s["change"] is not None and s["change"] <= -2]
+    # Ders kıyası da dönem ortalamalarıyla (ilk k ↔ son k); eşik 1,5 net.
+    ups = [s for s in subjects if s.get("phase") and s["phase"]["change"] >= 1.5]
+    downs = [s for s in subjects if s.get("phase") and s["phase"]["change"] <= -1.5]
     if ups:
-        best = max(ups, key=lambda s: s["change"])
-        out.append({"tone": "good", "text": f"En çok gelişen ders {best['name']} "
-                    f"({_fmt(best['first'])} → {_fmt(best['first'] + best['change'])} net)."})
+        best = max(ups, key=lambda s: s["phase"]["change"])
+        p_ = best["phase"]
+        out.append({"tone": "good", "text": f"En çok gelişen ders {best['name']}: ilk {p_['k']} denemede ortalama "
+                    f"{_fmt(p_['start_avg'])}, son {p_['k']} denemede {_fmt(p_['recent_avg'])} net ({_signed(p_['change'])})."})
     if downs:
-        worst = min(downs, key=lambda s: s["change"])
-        out.append({"tone": "warn", "text": f"En çok gerileyen ders {worst['name']} "
-                    f"({_fmt(worst['first'])} → {_fmt(worst['first'] + worst['change'])} net)."})
+        worst = min(downs, key=lambda s: s["phase"]["change"])
+        p_ = worst["phase"]
+        out.append({"tone": "warn", "text": f"En çok gerileyen ders {worst['name']}: ilk {p_['k']} denemede ortalama "
+                    f"{_fmt(p_['start_avg'])}, son {p_['k']} denemede {_fmt(p_['recent_avg'])} net ({_signed(p_['change'])})."})
     if last["questions"]:
         br = last["blank"] / last["questions"]
         answered = last["correct"] + last["wrong"]

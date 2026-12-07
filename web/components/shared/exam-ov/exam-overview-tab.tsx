@@ -120,7 +120,9 @@ export function ExamOverviewTab({
         eyebrow="GİDİŞAT"
         title={
           d.trend.points.length > 1
-            ? `${d.trend.points.length} denemede ${fmtNum(d.trend.first_net)} → ${fmtNum(d.trend.last_net)} net`
+            ? d.trend.phase
+              ? `${d.trend.points.length} deneme · ilk ${d.trend.phase.k} ortalaması ${fmtNum(d.trend.phase.start_avg)} → son ${d.trend.phase.k} ortalaması ${fmtNum(d.trend.phase.recent_avg)} net`
+              : `${d.trend.points.length} deneme · son net ${fmtNum(d.trend.last_net)}`
             : `İlk deneme: ${fmtNum(d.trend.last_net)} net`
         }
         dataSection="exam-overview:trend"

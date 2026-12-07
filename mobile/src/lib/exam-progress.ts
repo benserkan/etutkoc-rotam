@@ -19,6 +19,9 @@ export interface ProgressStats {
   slope: number | null;
   last_date: string;
   days_since_last: number;
+  phase?: { k: number; start_avg: number; recent_avg: number; change: number } | null;
+  band?: { low: number; high: number; median: number } | null;
+  last_position?: "below" | "within" | "above" | null;
 }
 
 export interface ProgressSubject {

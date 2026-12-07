@@ -113,6 +113,9 @@ export interface DRExamStats {
   slope: number | null;
   last_date: string;
   days_since_last: number;
+  phase?: { k: number; start_avg: number; recent_avg: number; change: number } | null;
+  band?: { low: number; high: number; median: number } | null;
+  last_position?: "below" | "within" | "above" | null;
 }
 
 export interface DRReport {
@@ -146,6 +149,13 @@ export interface DRReport {
     start_tests_per_week: number | null;
     recent_tests_per_week: number | null;
     tests_total: number;
+    /** Dönemde yapılan iş, tür tür (test · soru · sayfa · deneme · video · etkinlik). */
+    work?: {
+      gorev_total: number;
+      gorev_done: number;
+      gorev_pct: number | null;
+      kinds: { key: string; label: string; unit: string; planned: number; done: number }[];
+    } | null;
     median_gorev_pct: number | null;
     best_week: { value: number; label: string } | null;
     worst_week: { value: number; label: string } | null;
