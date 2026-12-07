@@ -340,6 +340,8 @@ from app.routes.api_v2.schemas.teacher import (
     AnalyticsDowAll,
     AnalyticsMix,
     AnalyticsSubjectWork,
+    AnalyticsWork,
+    AnalyticsWorkKind,
     TeacherStudentDayResponse,
     TeacherStudentDetailResponse,
     TeacherStudentListItem,
@@ -11239,6 +11241,38 @@ def build_student_analytics(db: Session, student: User, coach_id: int | None):
         )
         for w in mx.subjects
     ]
+    # --- 2026-12-07: tür tür çalışma (test · soru · sayfa · deneme · video · etkinlik) ---
+    from app.services import work_summary as _ws
+
+    def _work_out(bucket, days_, dominant=None):
+        return AnalyticsWork(
+            window_days=days_, gorev_total=bucket.gorev_total, gorev_done=bucket.gorev_done,
+            gorev_pct=bucket.gorev_pct, extra_questions=bucket.extra_questions, dominant=dominant,
+            kinds=[AnalyticsWorkKind(key=k.key, label=k.label, unit=k.unit, planned=k.planned,
+                                     done=k.done, tasks=k.tasks, tasks_done=k.tasks_done)
+                   for k in bucket.kind_list()],
+        )
+
+    work_out = work7_out = None
+    try:
+        w30 = _ws.compute_work(db, student, today=today, days=30)
+        w7 = _ws.compute_work(db, student, today=today, days=7)
+        work_out = _work_out(w30.total, 30, w30.dominant.key if w30.dominant else None)
+        work7_out = _work_out(w7.total, 7, w7.dominant.key if w7.dominant else None)
+        by_sid = {sw.subject_id: sw for sw in subject_work}
+        for row in w30.subjects:
+            sw = by_sid.get(row.subject_id)
+            if sw is None:
+                sw = AnalyticsSubjectWork(
+                    subject_id=row.subject_id, name=row.name, book_tests=0, sourceless_tests=0,
+                    session_tests=0, total=0, planned=0, correct=0, wrong=0, blank=0, tests_with_result=0)
+                subject_work.append(sw)
+            sw.work = _work_out(row.bucket, 30)
+        subject_work.sort(key=lambda x: (x.subject_id == 0, -(x.work.gorev_total if x.work else 0), -x.total, x.name.lower()))
+    except Exception:  # noqa: BLE001 — ek blok; analitiği düşürmez
+        import logging
+        logging.getLogger(__name__).exception("work_summary hesaplanamadı")
+
     dow_all = [
         AnalyticsDowAll(weekday=r.weekday, label=_DOW[r.weekday], avg_completed=r.avg_completed,
                         hit_pct=r.hit_pct, programmed_days=r.programmed_days)
@@ -11266,6 +11300,8 @@ def build_student_analytics(db: Session, student: User, coach_id: int | None):
         curriculum_out = None
 
     return TeacherStudentAnalyticsResponse(
+        work=work_out,
+        work_7d=work7_out,
         mix=mix_out,
         subject_work=subject_work,
         dow_all=dow_all,

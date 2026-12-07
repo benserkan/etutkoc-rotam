@@ -2255,6 +2255,8 @@ class TeacherStudentAnalyticsResponse(BaseModel):
     dow_all: list["AnalyticsDowAll"] = []
     curriculum: "AnalyticsCurriculum | None" = None
     program_mode: str = "gun_gun"
+    work: "AnalyticsWork | None" = None       # son 30 gün, tüm görev türleri
+    work_7d: "AnalyticsWork | None" = None    # son 7 gün
 
 
 class AnalyticsMix(BaseModel):
@@ -2271,6 +2273,28 @@ class AnalyticsMix(BaseModel):
     tests_with_result: int
     result_coverage_pct: int | None = None
     accuracy_pct: int | None = None
+
+
+class AnalyticsWorkKind(BaseModel):
+    """Bir görev türünün hacmi — KENDİ biriminde (test/soru/sayfa/deneme/video/etkinlik)."""
+    key: str
+    label: str
+    unit: str
+    planned: int
+    done: int
+    tasks: int
+    tasks_done: int
+
+
+class AnalyticsWork(BaseModel):
+    """Tür tür çalışma özeti (2026-12-07): ortak ölçü görev + her tür kendi birimiyle."""
+    window_days: int
+    gorev_total: int
+    gorev_done: int
+    gorev_pct: int | None = None
+    kinds: list[AnalyticsWorkKind] = []
+    extra_questions: int = 0
+    dominant: str | None = None
 
 
 class AnalyticsSubjectWork(BaseModel):
@@ -2291,6 +2315,7 @@ class AnalyticsSubjectWork(BaseModel):
     total_topics: int = 0
     next_topic: str | None = None
     last_topic: str | None = None
+    work: AnalyticsWork | None = None   # bu dersteki tüm görev türleri (son 30 gün)
 
 
 class AnalyticsDowAll(BaseModel):

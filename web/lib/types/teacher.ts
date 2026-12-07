@@ -2110,6 +2110,8 @@ export interface TeacherStudentAnalyticsResponse {
   // 2026-10-15 — kaynak ayrımlı çalışma + müfredat
   mix?: AnalyticsMix | null;
   subject_work?: AnalyticsSubjectWork[];
+  work?: AnalyticsWork | null;
+  work_7d?: AnalyticsWork | null;
   dow_all?: AnalyticsDowAll[];
   curriculum?: AnalyticsCurriculum | null;
   program_mode?: string;
@@ -2132,7 +2134,30 @@ export interface AnalyticsMix {
   accuracy_pct: number | null;
 }
 
+/** Bir görev türünün hacmi — kendi biriminde. */
+export interface AnalyticsWorkKind {
+  key: "test" | "soru" | "sayfa" | "deneme" | "video" | "etkinlik";
+  label: string;
+  unit: string;
+  planned: number;
+  done: number;
+  tasks: number;
+  tasks_done: number;
+}
+
+/** Tür tür çalışma özeti: ortak ölçü görev + her tür kendi birimiyle. */
+export interface AnalyticsWork {
+  window_days: number;
+  gorev_total: number;
+  gorev_done: number;
+  gorev_pct: number | null;
+  kinds: AnalyticsWorkKind[];
+  extra_questions: number;
+  dominant: string | null;
+}
+
 export interface AnalyticsSubjectWork {
+  work?: AnalyticsWork | null;
   subject_id: number;
   name: string;
   book_tests: number;

@@ -42,6 +42,8 @@ import type {
   AnalyticsMix,
   AnalyticsSubjectRow,
   AnalyticsSubjectWork,
+  AnalyticsWork,
+  AnalyticsWorkKind,
   AnalyticsSummary,
   AnalyticsTrendPoint,
   AnalyticsWarningItem,
@@ -98,11 +100,13 @@ export function StudentAnalyticsPanel({ studentId }: { studentId: number }) {
   return (
     <div className="space-y-4" data-section="analytics">
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(300px,420px)]">
-        {d.mix ? <MixHero mix={d.mix} summary={d.summary} /> : null}
+        {d.work ? <WorkHero work={d.work} /> : d.mix ? <MixHero mix={d.mix} summary={d.summary} /> : null}
         <Insights d={d} />
       </div>
 
-      <PaceStrip s={d.summary} />
+      {d.work && d.mix && hasKind(d.work, "test") ? <MixHero mix={d.mix} summary={d.summary} /> : null}
+
+      <PaceStrip s={d.summary} work7={d.work_7d ?? null} work30={d.work ?? null} />
 
       <div className="grid gap-4 lg:grid-cols-2">
         <DailyTrendCard trend={d.trend.slice(firstActive)} windowDays={d.window_days} />
@@ -187,6 +191,79 @@ function Panel({
 
 /* ============================================================== kaynak dağılımı */
 
+function hasKind(w: AnalyticsWork | null | undefined, key: string): boolean {
+  return !!w && w.kinds.some((k) => k.key === key && k.planned > 0);
+}
+
+const KIND_BAR: Record<string, string> = {
+  test: "bg-cyan-700",
+  soru: "bg-violet-700",
+  sayfa: "bg-amber-600",
+  deneme: "bg-indigo-700",
+  video: "bg-rose-600",
+  etkinlik: "bg-emerald-700",
+};
+
+/** "19 / 31 test" — türün kendi birimiyle; video/etkinlikte birim görev adedidir. */
+function kindAmount(k: AnalyticsWorkKind): string {
+  return `${k.done} / ${k.planned} ${k.unit}`;
+}
+
+function workLine(w: AnalyticsWork): string {
+  return w.kinds.map((k) => `${k.done}/${k.planned} ${k.unit}`).join(" · ");
+}
+
+function WorkHero({ work }: { work: AnalyticsWork }) {
+  return (
+    <section className="rounded-xl border border-border bg-card p-4" data-section="analytics:work">
+      <p className="text-[12px] font-medium text-muted-foreground">
+        Son {work.window_days} gün · verilen tüm görevler (test, soru, deneme, video ve diğerleri)
+      </p>
+      {work.gorev_total === 0 ? (
+        <p className="mt-2 text-sm text-muted-foreground">Bu dönemde yayınlanmış görev yok.</p>
+      ) : (
+        <>
+          <div className="mt-1 flex flex-wrap items-end gap-x-4 gap-y-1">
+            <p className="text-4xl font-extrabold tabular-nums text-foreground">
+              {work.gorev_done}
+              <span className="text-2xl font-bold text-muted-foreground"> / {work.gorev_total}</span>
+              <span className="ml-1.5 text-base font-semibold text-muted-foreground">görev yapıldı</span>
+            </p>
+            <p className="pb-1 text-lg font-bold tabular-nums text-foreground">%{work.gorev_pct ?? 0}</p>
+          </div>
+          <p className="mt-0.5 text-[12px] text-muted-foreground">
+            Görev, her türü kapsayan ortak ölçüdür. Aşağıda her tür kendi birimiyle: yapılan / verilen.
+          </p>
+          <ul className="mt-3 space-y-2" data-testid="analytics-work-kinds">
+            {work.kinds.map((k) => {
+              const pct = k.planned > 0 ? Math.min(100, Math.round((100 * k.done) / k.planned)) : 0;
+              return (
+                <li key={k.key} className="grid grid-cols-[minmax(0,9.5rem)_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5">
+                  <span className="text-[13px] font-medium text-foreground">{k.label}</span>
+                  <span className="h-2.5 overflow-hidden rounded-full bg-muted" aria-hidden>
+                    <span className={cn("block h-full rounded-full", KIND_BAR[k.key] ?? "bg-slate-600")} style={{ width: `${pct}%` }} />
+                  </span>
+                  <span className="text-right text-[13px] font-semibold tabular-nums text-foreground">{kindAmount(k)}</span>
+                  {k.unit !== "video" && k.unit !== "etkinlik" && k.unit !== "deneme" ? (
+                    <span className="col-span-3 text-[11.5px] text-muted-foreground">
+                      {k.tasks} görevin {k.tasks_done} tanesi tamamlandı
+                    </span>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+          {work.extra_questions > 0 ? (
+            <p className="mt-2 text-[12px] text-muted-foreground">
+              Ayrıca etkinlik görevlerinde öğrencinin yazdığı <strong className="tabular-nums text-foreground">{work.extra_questions}</strong> çözülen soru var.
+            </p>
+          ) : null}
+        </>
+      )}
+    </section>
+  );
+}
+
 function MixHero({ mix, summary }: { mix: AnalyticsMix; summary: AnalyticsSummary }) {
   const total = mix.total_tests;
   const parts = [
@@ -254,7 +331,22 @@ function buildInsights(d: TeacherStudentAnalyticsResponse): { tone: "good" | "wa
   const s = d.summary;
   const mix = d.mix;
   const started = daysSinceStart(d.trend);
-  if (started > 0 && started < 14) {
+  const w7 = d.work_7d ?? null;
+  // Son 7 günde test verilmediyse test temposu cümleleri yanıltır ("0 test" → çalışmıyor
+  // izlenimi). O zaman öğrencinin gerçekten aldığı görev türleriyle konuşulur.
+  const testsThisWeek = w7 ? hasKind(w7, "test") : true;
+  if (w7 && w7.gorev_total > 0) {
+    const pct = w7.gorev_pct ?? 0;
+    out.push({
+      tone: pct >= 80 ? "good" : pct < 50 ? "warn" : "info",
+      text: `Son 7 günde ${w7.gorev_done}/${w7.gorev_total} görev yapıldı (%${pct}): ${workLine(w7)}.`,
+    });
+  } else if (w7) {
+    out.push({ tone: "info", text: "Son 7 günde yayınlanmış görev yok." });
+  }
+  if (!testsThisWeek) {
+    // test cümleleri atlanır
+  } else if (started > 0 && started < 14) {
     out.push({ tone: "info", text: `Programa ${started} gün önce başladı — tempo kıyası için en az 2 hafta veri gerekir; şimdilik günde ${fmt(s.rate_7d)} test.` });
   } else if (s.rate_30d > 0 || s.rate_7d > 0) {
     if (s.rate_30d > 0 && s.rate_7d >= s.rate_30d * 1.3)
@@ -263,7 +355,9 @@ function buildInsights(d: TeacherStudentAnalyticsResponse): { tone: "good" | "wa
       out.push({ tone: "warn", text: `Tempo düşüyor: son 7 günde günde ${fmt(s.rate_7d)} test (30 günlük ortalama ${fmt(s.rate_30d)}).` });
     else out.push({ tone: "info", text: `Günde ortalama ${fmt(s.rate_7d)} test çözüyor (son 7 gün).` });
   }
-  if (s.hit_rate_7d_pct > 0 && s.hit_rate_7d_pct < 60)
+  if (!testsThisWeek) {
+    // tutturma oranı test üzerinden — bu hafta test yok
+  } else if (s.hit_rate_7d_pct > 0 && s.hit_rate_7d_pct < 60)
     out.push({ tone: "warn", text: `Son 7 günde planlanan testlerin yapılma oranı %${s.hit_rate_7d_pct} — program yükü ya da zamanlama konuşulmalı.` });
   else if (s.hit_rate_7d_pct >= 85)
     out.push({ tone: "good", text: `Son 7 günde planlanan testlerin yapılma oranı %${s.hit_rate_7d_pct}.` });
@@ -278,9 +372,11 @@ function buildInsights(d: TeacherStudentAnalyticsResponse): { tone: "good" | "wa
       out.push({ tone: "info", text: `Kaynaksız (konuya bağlı) çalışmanın payı %${share} — bu testler kitap sayacına değil müfredat haritasına yazılır.` });
     }
   }
-  const idle = (d.subject_work ?? []).filter((w) => w.planned > 0 && w.total === 0).map((w) => w.name);
+  const idle = (d.subject_work ?? [])
+    .filter((w) => w.planned > 0 && w.total === 0 && (w.work ? w.work.gorev_done === 0 : true))
+    .map((w) => w.name);
   if (idle.length > 0)
-    out.push({ tone: "warn", text: `${idle.join(", ")} için görev verildi ama son 30 günde hiç test çözülmedi.` });
+    out.push({ tone: "warn", text: `${idle.join(", ")} için görev verildi ama son 30 günde hiçbiri yapılmadı.` });
   const dows = (d.dow_all ?? []).filter((r) => r.programmed_days > 0 && r.hit_pct != null);
   if (dows.length >= 3) {
     const worst = [...dows].sort((a, b) => (a.hit_pct ?? 0) - (b.hit_pct ?? 0))[0];
@@ -322,17 +418,38 @@ function Insights({ d }: { d: TeacherStudentAnalyticsResponse }) {
 
 /* ============================================================== tempo şeridi */
 
-function PaceStrip({ s }: { s: AnalyticsSummary }) {
-  const tiles = [
-    { label: "Hız · 7 gün", value: fmt(s.rate_7d), unit: "test/gün", note: "son 7 günde günlük ortalama çözülen test" },
-    { label: "Hız · 30 gün", value: fmt(s.rate_30d), unit: "test/gün", note: "son 30 günün günlük ortalaması" },
-    { label: "Tutturma · 7 gün", value: `%${s.hit_rate_7d_pct}`, note: "planlanan testin ne kadarı çözüldü",
-      tone: s.hit_rate_7d_pct >= 80 ? "text-emerald-700" : s.hit_rate_7d_pct >= 50 ? "text-amber-700" : "text-rose-700" },
+function PaceStrip({ s, work7, work30 }: { s: AnalyticsSummary; work7: AnalyticsWork | null; work30: AnalyticsWork | null }) {
+  type Tile = { label: string; value: string; unit?: string; note: string; tone?: string };
+  const tiles: Tile[] = [];
+  const pctTone = (p: number) => (p >= 80 ? "text-emerald-700" : p >= 50 ? "text-amber-700" : "text-rose-700");
+  if (work7) {
+    tiles.push({
+      label: "Görev · 7 gün",
+      value: work7.gorev_total ? `${work7.gorev_done}/${work7.gorev_total}` : "—",
+      unit: work7.gorev_total ? "görev" : undefined,
+      note: work7.gorev_total ? `%${work7.gorev_pct ?? 0} · her tür görev dahil` : "son 7 günde görev verilmedi",
+      tone: work7.gorev_total ? pctTone(work7.gorev_pct ?? 0) : undefined,
+    });
+  }
+  // Test hızı yalnız test verilen öğrencide anlamlı.
+  const tests30 = work30 ? hasKind(work30, "test") : true;
+  const tests7 = work7 ? hasKind(work7, "test") : true;
+  if (tests30) {
+    tiles.push({ label: "Test hızı · 7 gün", value: fmt(s.rate_7d), unit: "test/gün", note: tests7 ? "son 7 günde günlük ortalama çözülen test" : "son 7 günde test verilmedi" });
+    tiles.push({ label: "Test hızı · 30 gün", value: fmt(s.rate_30d), unit: "test/gün", note: "son 30 günün günlük ortalaması" });
+  }
+  if (tests7 && tests30) {
+    tiles.push({ label: "Test tutturma · 7 gün", value: `%${s.hit_rate_7d_pct}`, note: "planlanan testin ne kadarı çözüldü", tone: pctTone(s.hit_rate_7d_pct) });
+  }
+  for (const k of (work7?.kinds ?? []).filter((k) => k.key !== "test" && k.planned > 0).slice(0, 2)) {
+    tiles.push({ label: `${k.label} · 7 gün`, value: `${k.done}/${k.planned}`, unit: k.unit, note: "yapılan / verilen" });
+  }
+  tiles.push(
     { label: "İstikrar · 7 gün", value: `%${s.consistency_7d_pct}`, note: "programlı günlerin kaçında en az bir işaret var" },
     { label: "Aktif gün · 30 gün", value: `${s.active_days_30}`, unit: "gün", note: `en uzun kesintisiz seri ${s.longest_streak_30} gün` },
-  ];
+  );
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5" data-section="analytics:pace">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6" data-section="analytics:pace">
       {tiles.map((t) => (
         <div key={t.label} className="rounded-xl border border-border bg-card px-3 py-2.5">
           <p className="text-[12px] font-medium text-muted-foreground">{t.label}</p>
@@ -451,7 +568,7 @@ function SubjectWorkCard({ rows }: { rows: AnalyticsSubjectWork[] }) {
     <Panel
       icon={Layers}
       title="Derslere göre çalışma ve müfredat"
-      desc="Son 30 günde çözülen test (kaynağa göre renkli), doğruluk ve müfredat haritasında konuların ne kadarına girildiği. Görevi olup hiç çözülmeyen ders kırmızı yazılır."
+      desc="Son 30 günde her derste yapılan iş: testler (kaynağa göre renkli çubuk), soru sayılı görevler, denemeler, videolar ve diğer etkinlikler ayrı ayrı; doğruluk ve müfredat haritası. Görevi olup hiçbiri yapılmayan ders kırmızı yazılır."
       section="analytics:subjects"
     >
       <div className="mb-3 flex flex-wrap gap-3 text-[11.5px] text-muted-foreground">
@@ -464,7 +581,9 @@ function SubjectWorkCard({ rows }: { rows: AnalyticsSubjectWork[] }) {
       <ul className="divide-y divide-border">
         {rows.map((r) => {
           const c = subjectColors(r.name);
-          const idle = r.planned > 0 && r.total === 0;
+          const w = r.work ?? null;
+          const others = (w?.kinds ?? []).filter((k) => k.key !== "test");
+          const idle = w ? w.gorev_total > 0 && w.gorev_done === 0 : r.planned > 0 && r.total === 0;
           return (
             <li
               key={r.subject_id}
@@ -476,7 +595,13 @@ function SubjectWorkCard({ rows }: { rows: AnalyticsSubjectWork[] }) {
                 <div className="min-w-0">
                   <p className="text-[13px] font-semibold text-foreground">{r.name}</p>
                   <p className={cn("text-[11.5px]", idle ? "font-semibold text-rose-700" : "text-muted-foreground")}>
-                    {idle ? `${r.planned} test verildi, çözülmedi` : `${r.total} test · plan ${r.planned}`}
+                    {w
+                      ? idle
+                        ? `${w.gorev_total} görev verildi, hiçbiri yapılmadı`
+                        : `${w.gorev_done}/${w.gorev_total} görev yapıldı`
+                      : idle
+                        ? `${r.planned} test verildi, çözülmedi`
+                        : `${r.total} test çözüldü · ${r.planned} test planlandı`}
                   </p>
                 </div>
               </div>
@@ -486,6 +611,22 @@ function SubjectWorkCard({ rows }: { rows: AnalyticsSubjectWork[] }) {
                   {r.sourceless_tests > 0 ? <span className={SRC.sourceless.bar} style={{ width: `${(100 * r.sourceless_tests) / max}%` }} /> : null}
                   {r.session_tests > 0 ? <span className={SRC.session.bar} style={{ width: `${(100 * r.session_tests) / max}%` }} /> : null}
                 </div>
+                {r.planned > 0 || r.total > 0 ? (
+                  <p className="text-[12px] tabular-nums text-foreground">
+                    <strong>{r.total}</strong> test çözüldü · {r.planned} test planlandı
+                  </p>
+                ) : null}
+                {others.length > 0 ? (
+                  <p className="flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] tabular-nums text-foreground" data-testid="analytics-subject-kinds">
+                    {others.map((k) => (
+                      <span key={k.key} className="inline-flex items-center gap-1">
+                        <span className={cn("size-2 rounded-sm", KIND_BAR[k.key] ?? "bg-slate-600")} aria-hidden />
+                        {k.label}: <strong>{k.done}</strong>/{k.planned} {k.unit}
+                      </span>
+                    ))}
+                  </p>
+                ) : null}
+{r.planned > 0 || r.total > 0 ? (
                 <p className="text-[11.5px] tabular-nums text-muted-foreground">
                   {[r.book_tests ? `kitaplı ${r.book_tests}` : null, r.sourceless_tests ? `kaynaksız ${r.sourceless_tests}` : null, r.session_tests ? `seansta ${r.session_tests}` : null]
                     .filter(Boolean)
@@ -494,6 +635,7 @@ function SubjectWorkCard({ rows }: { rows: AnalyticsSubjectWork[] }) {
                   doğruluk{" "}
                   <strong className={cn("font-semibold", accText(r.accuracy_pct))}>{r.accuracy_pct == null ? "—" : `%${r.accuracy_pct}`}</strong>
                 </p>
+                ) : null}
               </div>
               <div className="min-w-0 space-y-1">
                 {r.total_topics > 0 ? (
