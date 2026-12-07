@@ -141,6 +141,14 @@ def _missing_topics(db: Session, student: User, start: date, end: date) -> list[
     return seen
 
 
+# "Kalan görev" veli mesajının kapanışı haftadan haftaya döner (aynı cümle üst üste gitmesin).
+_CARRY_ASKS = (
+    "evde günlük programını sormanız çok destek olur.",
+    "çalışma saatinin sabit kalmasına yardımcı olabilirseniz kalanlar daha kolay toparlanır.",
+    "hangi görevde zorlandığını sormanız bana da yol gösterir.",
+)
+
+
 def build_for_student(db: Session, student: User, today: date | None = None) -> list[Suggestion]:
     """Bir öğrenci için bugünün aday mesajları (karar verilmiş olanlar dahil — süzme ayrıca).
 
@@ -183,7 +191,7 @@ def build_for_student(db: Session, student: User, today: date | None = None) -> 
             title=f"Bu hafta {n} görev yapılmadı", reason=tl or carry.get("why", ""),
             text=(f"Merhaba, {gen} bu haftaki programından kısa bir bilgi: {n} görev yapılmadan kaldı"
                   + (f". Aksayan konular: {tl}." if tl else ".")
-                  + f" Kalanları birlikte planlayacağız; evde günlük programını sormanız çok destek olur.\n{more}"),
+                  + f" Kalanları birlikte planlayacağız; {_CARRY_ASKS[today.isocalendar()[1] % len(_CARRY_ASKS)]}\n{more}"),
             order=8,
         ))
         out.append(Suggestion(
@@ -389,11 +397,26 @@ def build_for_student(db: Session, student: User, today: date | None = None) -> 
                                             Task.date <= we, Task.is_draft.is_(False)).first()
         if has_week:
             label = f"{ws.day}–{we.day} {_month(we)}" if ws.month == we.month else f"{ws.day} {_month(ws)} – {we.day} {_month(we)}"
+            # O haftaya özgü gündem (2026-12-07): her hafta aynı cümle gitmesin.
+            try:
+                from app.services import week_agenda
+
+                ag = week_agenda.for_student(db, student, ws, today=today)
+            except Exception:  # noqa: BLE001
+                ag = {"sentence": "", "ask": "", "items": []}
+            if ag.get("sentence"):
+                body = (f"Merhaba, {gen} {label} haftasının raporu hazır. {ag['sentence']}"
+                        + (f" {ag['ask']}" if ag.get("ask") else "")
+                        + f"\nAyrıntılar ve sesli özet:\n{LINK_TOKEN}")
+                why = " · ".join(i["text"] for i in ag["items"])
+            else:
+                body = (f"Merhaba, {gen} {label} haftasının raporu hazır: görev uyumu, ders ders durum, denemeler ve "
+                        f"gelecek hafta. Sesli olarak da dinleyebilirsiniz:\n{LINK_TOKEN}")
+                why = "Geçen haftanın görev uyumu, dersleri ve önerileri"
             out.append(Suggestion(
                 key=f"report_weekly:{ws.isoformat()}", audience="parent", kind="report",
-                title=f"Haftalık rapor hazır ({label})", reason="Geçen haftanın görev uyumu, dersleri ve önerileri",
-                text=(f"Merhaba, {gen} {label} haftasının raporu hazır: görev uyumu, ders ders durum, denemeler ve "
-                      f"gelecek hafta. Sesli olarak da dinleyebilirsiniz:\n{LINK_TOKEN}"),
+                title=f"Haftalık rapor hazır ({label})", reason=why,
+                text=body,
                 report={"kind": "weekly", "week_start": ws.isoformat()}, order=6,
             ))
     out.sort(key=lambda s: s.order)

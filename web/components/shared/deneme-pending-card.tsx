@@ -88,49 +88,9 @@ export function DenemePendingCard({ audience }: { audience: Audience }) {
   const data = q.data;
   if (!data || data.count === 0) return null;
   const isCoach = audience.kind === "coach";
+  const sig = `${audience.kind === "coach" ? audience.studentId : "me"}:${Math.max(...data.rows.map((r) => r.item_id))}`;
   return (
-    <section
-      data-section="deneme-pending"
-      className="rounded-xl border border-amber-300 bg-amber-50 p-4"
-    >
-      <div className="flex items-start gap-3">
-        <ClipboardList className="mt-0.5 size-5 shrink-0 text-amber-700" aria-hidden />
-        <div className="min-w-0 flex-1">
-          <h3 className="text-sm font-semibold text-amber-950">
-            Sonucu girilmemiş {data.count} deneme
-          </h3>
-          <p className="mt-0.5 text-xs text-amber-900">
-            {isCoach
-              ? "Öğrenci bu denemeleri çözdü ama doğru/yanlışını girmedi. Seansta birlikte girebilirsin; girilen sonuç Denemeler'e ve net grafiğine işlenir."
-              : "Bu denemeleri çözdün ama doğru/yanlışını girmedin. Sonucu girince Denemelerim'e ve net grafiğine işlenir."}
-          </p>
-          <ul className="mt-3 space-y-2">
-            {data.rows.map((r) => (
-              <li
-                key={r.item_id}
-                data-testid="deneme-pending-row"
-                className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-card px-3 py-2 ring-1 ring-amber-200"
-              >
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium break-words text-foreground">{r.label}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {fmtDate(r.date)} · {waitText(r.days_waiting)}
-                    {r.question_count ? ` · ${r.question_count} soru` : ""}
-                  </p>
-                </div>
-                <Button
-                  type="button"
-                  size="sm"
-                  onClick={() => setOpenRow(r)}
-                  className="bg-cyan-700 text-white hover:bg-cyan-800"
-                >
-                  Sonucu gir
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+    <PendingBody key={sig} sig={sig} data={data} isCoach={isCoach} onOpen={setOpenRow}>
       <DenemeResultDialog
         open={openRow != null}
         onClose={() => setOpenRow(null)}
@@ -156,6 +116,172 @@ export function DenemePendingCard({ audience }: { audience: Audience }) {
         }
         onSubmit={(rows) => openRow && save.mutate({ row: openRow, rows })}
       />
+    </PendingBody>
+  );
+}
+
+const FRESH_DAYS = 14; // bundan eski denemeler "eskiler" bölümünde katlı durur
+const QUIET_AFTER = 3; // koç aynı listeyi bu kadar kez gördüyse kart tek satıra iner
+const SHOW_STEP = 5;
+
+function seenCount(sig: string): number {
+  try {
+    return Number(window.localStorage.getItem(`rotam:deneme-pending:${sig}`) || 0);
+  } catch {
+    return 0;
+  }
+}
+
+interface Group {
+  label: string;
+  rows: DenemePendingRow[];
+}
+
+function groupRows(rows: DenemePendingRow[]): Group[] {
+  const m = new Map<string, Group>();
+  for (const r of rows) {
+    const g = m.get(r.label) ?? { label: r.label, rows: [] };
+    g.rows.push(r);
+    m.set(r.label, g);
+  }
+  // en yeni denemesi olan grup üstte
+  return [...m.values()].sort((a, z) => (a.rows[a.rows.length - 1].date < z.rows[z.rows.length - 1].date ? 1 : -1));
+}
+
+/**
+ * Kısa ve öncelikli liste (2026-12-07): 48 satırlık liste sayfanın geri kalanını
+ * görünmez yapıyordu. Aynı adlı denemeler tek satırda toplanır, son 14 gün önde,
+ * eskiler katlı; koç aynı listeyi 3 kez gördüyse kart tek satıra iner (yeni bir
+ * sonuçsuz deneme gelince yeniden açılır).
+ */
+function PendingBody({
+  sig,
+  data,
+  isCoach,
+  onOpen,
+  children,
+}: {
+  sig: string;
+  data: DenemePendingResponse;
+  isCoach: boolean;
+  onOpen: (r: DenemePendingRow) => void;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = React.useState(() => !(isCoach && seenCount(sig) >= QUIET_AFTER));
+  const [quietAtStart] = React.useState(() => !open);
+  const [limit, setLimit] = React.useState(SHOW_STEP);
+  const [showOld, setShowOld] = React.useState(false);
+  React.useEffect(() => {
+    if (!isCoach) return;
+    try {
+      window.localStorage.setItem(`rotam:deneme-pending:${sig}`, String(seenCount(sig) + 1));
+    } catch {
+      /* depolama kapalıysa kart hep açık kalır */
+    }
+  }, [sig, isCoach]);
+
+  const fresh = groupRows(data.rows.filter((r) => r.days_waiting <= FRESH_DAYS));
+  const old = groupRows(data.rows.filter((r) => r.days_waiting > FRESH_DAYS));
+  const freshN = fresh.reduce((a, g) => a + g.rows.length, 0);
+  const oldN = data.count - freshN;
+  const oldest = Math.max(...data.rows.map((r) => r.days_waiting));
+
+  return (
+    <section data-section="deneme-pending" className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <ClipboardList className="size-5 shrink-0 text-amber-700" aria-hidden />
+        <h3 className="text-sm font-semibold text-amber-950">Sonucu girilmemiş {data.count} deneme</h3>
+        <span className="text-xs text-amber-900">
+          son {FRESH_DAYS} günde {freshN} · daha eski {oldN} · en eskisi {oldest} gün önce
+        </span>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className="ml-auto rounded-md border border-amber-400 bg-card px-2.5 py-1 text-xs font-semibold text-amber-950 hover:bg-amber-100"
+        >
+          {open ? "Gizle" : "Listeyi aç"}
+        </button>
+      </div>
+      {!open ? (
+        quietAtStart ? (
+          <p className="mt-1 text-xs text-amber-900">
+            Bu listeyi {QUIET_AFTER} kez gördüğün için küçültüldü. Yeni bir sonuçsuz deneme olunca kendiliğinden açılır.
+          </p>
+        ) : null
+      ) : (
+        <>
+          <p className="mt-1 text-xs text-amber-900">
+            {isCoach
+              ? "Öğrenci bu denemeleri çözdü ama doğru/yanlışını girmedi. Seansta birlikte girebilirsin; girilen sonuç Denemeler'e ve net grafiğine işlenir."
+              : "Bu denemeleri çözdün ama doğru/yanlışını girmedin. Sonucu girince Denemelerim'e ve net grafiğine işlenir."}
+          </p>
+          {fresh.length ? (
+            <GroupList groups={fresh.slice(0, limit)} onOpen={onOpen} />
+          ) : (
+            <p className="mt-2 text-xs text-amber-900">Son {FRESH_DAYS} günde sonucu eksik deneme yok.</p>
+          )}
+          {fresh.length > limit ? (
+            <button type="button" onClick={() => setLimit(fresh.length)} className="mt-2 text-xs font-semibold text-cyan-800 underline">
+              Son {FRESH_DAYS} günün tümünü göster ({fresh.length - limit} satır daha)
+            </button>
+          ) : null}
+          {old.length ? (
+            <div className="mt-3 border-t border-amber-200 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowOld((v) => !v)}
+                aria-expanded={showOld}
+                className="text-xs font-semibold text-amber-950 underline"
+              >
+                {showOld ? "Eskileri gizle" : `${FRESH_DAYS} günden eski ${oldN} deneme — göster`}
+              </button>
+              {showOld ? <GroupList groups={old} onOpen={onOpen} /> : null}
+            </div>
+          ) : null}
+        </>
+      )}
+      {children}
     </section>
+  );
+}
+
+function GroupList({ groups, onOpen }: { groups: Group[]; onOpen: (r: DenemePendingRow) => void }) {
+  return (
+    <ul className="mt-2 grid gap-1.5 lg:grid-cols-2">
+      {groups.map((g) => {
+        const first = g.rows[0];
+        const last = g.rows[g.rows.length - 1];
+        return (
+          <li
+            key={g.label}
+            data-testid="deneme-pending-row"
+            className="flex items-center gap-2 rounded-lg bg-card px-3 py-1.5 ring-1 ring-amber-200"
+          >
+            <div className="min-w-0 flex-1">
+              <p className="break-words text-[13px] font-medium leading-snug text-foreground">{g.label}</p>
+              <p className="text-[11px] text-muted-foreground">
+                {g.rows.length > 1
+                  ? `${g.rows.length} deneme · ${fmtDate(first.date)} – ${fmtDate(last.date)}`
+                  : `${fmtDate(first.date)} · ${waitText(first.days_waiting)}`}
+                {first.question_count ? ` · ${first.question_count} soru` : ""}
+              </p>
+            </div>
+            {g.rows.length > 1 ? (
+              <span className="shrink-0 rounded-full bg-amber-600 px-2 py-0.5 text-[11px] font-bold text-white">×{g.rows.length}</span>
+            ) : null}
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => onOpen(first)}
+              title={g.rows.length > 1 ? "En eski denemeden başlar; kaydedince sıradaki gelir" : undefined}
+              className="h-7 shrink-0 bg-cyan-700 px-2.5 text-xs text-white hover:bg-cyan-800"
+            >
+              Sonucu gir
+            </Button>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

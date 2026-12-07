@@ -11,7 +11,7 @@ Subject: {{ student_gen or (student_name ~ ' için') }} haftası · {{ week_labe
 {% set nr = normal or {} %}
 {% macro h2(t) %}<div style="font-size:16px;font-weight:800;color:#0f172a;margin:0 0 6px;">{{ t }}</div>{% endmacro %}
 <body style="margin:0;padding:0;background:#eef2f5;">
-<div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:#eef2f5;">{{ verdict_text }}</div>
+<div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:#eef2f5;">{{ highlights_sentence or verdict_text }}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef2f5;">
 <tr><td align="center" style="padding:20px 10px;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #d5dbe1;border-radius:12px;font-family:'Segoe UI',Arial,sans-serif;color:#0f172a;">
@@ -31,6 +31,18 @@ Subject: {{ student_gen or (student_name ~ ' için') }} haftası · {{ week_labe
   <tr><td style="padding:14px 16px;">
     <div style="font-size:12px;font-weight:700;letter-spacing:.04em;color:{% if verdict_level == 'good' %}#047857{% elif verdict_level == 'bad' %}#b91c1c{% else %}#b45309{% endif %};">HAFTANIN ÖZETİ</div>
     <div style="font-size:15px;line-height:1.55;color:#0f172a;margin-top:4px;">{{ verdict_text }}</div>
+    {% if highlights %}
+    <div style="font-size:12px;font-weight:700;letter-spacing:.04em;color:#334155;margin-top:12px;">BU HAFTA ÖNE ÇIKANLAR</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:4px;">
+    {% for h in highlights %}
+      <tr>
+        <td width="14" valign="top" style="font-size:15px;line-height:1.5;color:{% if h.tone == 'good' %}#047857{% elif h.tone == 'warn' %}#b45309{% else %}#0e7490{% endif %};">&bull;</td>
+        <td style="font-size:14px;line-height:1.5;color:#0f172a;">{{ h.text }}.</td>
+      </tr>
+    {% endfor %}
+    </table>
+    {% if parent_ask %}<div style="font-size:14px;line-height:1.5;color:#334155;margin-top:8px;">{{ parent_ask }}</div>{% endif %}
+    {% endif %}
   </td></tr></table>
 </td></tr>
 

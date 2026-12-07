@@ -199,8 +199,20 @@ def build_mail_payload(db: Session, parent: User | None, student: User, *, today
     done_all = [s for s in rep["subjects"] if s["planned"] > 0 and s["completed"] >= s["planned"]]
 
     first = (student.full_name or "").split()[0] if student.full_name else "Öğrenci"
+    # Haftanın gündemi: o haftaya özgü öne çıkanlar + geçen haftayla bağ (2026-12-07)
+    try:
+        from app.services import week_agenda
+        from app.services.parent_weekly_report import build_weekly_report_for_student as _wr
+
+        p1 = _wr(db, student, mon - timedelta(days=7), today=today)
+        agenda = week_agenda.build_agenda(rep, p1 if p1.get("gorev_total") else None)
+    except Exception:  # noqa: BLE001 — gündem best-effort; rapor düşmesin
+        agenda = {"items": [], "sentence": "", "ask_key": None, "ask": ""}
     return {
         "__template": "parent_weekly_report",
+        "highlights": agenda["items"],
+        "highlights_sentence": agenda["sentence"],
+        "parent_ask": agenda["ask"],
         "version": 2,
         "student_id": student.id,
         "student_name": student.full_name,

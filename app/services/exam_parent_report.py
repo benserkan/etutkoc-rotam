@@ -543,6 +543,8 @@ def build_weekly_data(db: Session, student: User, week_start: date) -> dict:
     data["hero"] = {
         "big": f"%{pct}", "unit": "görev uyumu",
         "headline": pl.get("verdict_text") or "",
+        "highlights": [h["text"] + "." for h in (pl.get("highlights") or [])],
+        "ask": pl.get("parent_ask") or "",
         "trend_text": trend_text, "trend_dir": trend_dir,
         "stats": [{"label": "Görev", "value": f"{pl.get('gorev_done', 0)}/{pl.get('gorev_total', 0)}"},
                   {"label": "Çözülen test", "value": str(pl.get("test_completed") or 0)},
@@ -635,6 +637,8 @@ def build_weekly_data(db: Session, student: User, week_start: date) -> dict:
               pl.get("verdict_text") or ""]
     if trend_text:
         speech.append(trend_text + ".")
+    if pl.get("highlights_sentence"):
+        speech.append(pl["highlights_sentence"])
     weak = [x["name"] for x in lv if x["level"] == "support"]
     if weak:
         speech.append("Eksik kalan dersler: " + ", ".join(weak) + ".")
@@ -695,7 +699,8 @@ def report_html(data: dict) -> str:
     hero = data.get("hero") or {}
     h.append(f'<div class="hero"><p class="big">{_e(hero.get("big"))} {_e(hero.get("unit"))}</p>'
              f'<p>{_e(hero.get("headline"))}</p>'
-             + (f'<p>{_e(hero["trend_text"])}</p>' if hero.get("trend_text") else "") + "</div>")
+             + (f'<p>{_e(hero["trend_text"])}</p>' if hero.get("trend_text") else "")
+             + ("".join(f"<p>• {_e(t)}</p>" for t in hero.get("highlights") or [])) + "</div>")
     if hero.get("stats"):
         h.append('<p class="muted">' + " · ".join(f'{_e(s["label"])}: {_e(s["value"])}' for s in hero["stats"]) + "</p>")
     for sec in data.get("sections") or []:

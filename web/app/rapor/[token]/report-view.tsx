@@ -44,6 +44,8 @@ export interface ExamReport {
     big: string;
     unit: string;
     headline: string;
+    highlights?: string[];
+    ask?: string;
     trend_text: string;
     trend_dir: "up" | "down" | "flat" | null;
     stats: { label: string; value: string }[];
@@ -85,6 +87,17 @@ export function ReportView({ token, report: r }: { token: string; report: ExamRe
             {h.big} {h.unit ? <span className="text-xl font-bold">{h.unit}</span> : null}
           </p>
           {h.headline ? <p className="mt-2 text-base leading-snug">{h.headline}</p> : null}
+          {h.highlights?.length ? (
+            <div className="mt-3 rounded-xl bg-white/10 p-3">
+              <p className="text-xs font-bold uppercase tracking-wide text-cyan-100">Bu hafta öne çıkanlar</p>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm leading-snug">
+                {h.highlights.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              {h.ask ? <p className="mt-2 text-sm text-cyan-50">{h.ask}</p> : null}
+            </div>
+          ) : null}
           {h.trend_text ? (
             <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-sm font-semibold">
               <TrendIcon className="size-4 shrink-0" aria-hidden />

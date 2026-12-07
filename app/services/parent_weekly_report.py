@@ -335,8 +335,12 @@ def build_weekly_report_for_student(
         .all()
     )
     exams: list[dict[str, Any]] = []
+    from app.services import exam_scope as _es
     for r in exam_rows:
+        _sc = _es.exam_scope(r)
         exams.append({
+            "series_label": _sc.series_label,
+            "is_general": _sc.kind == "genel",
             "title": r.title,
             "exam_date": r.exam_date.isoformat() if r.exam_date else None,
             "section_label": _section_label(r.section),
