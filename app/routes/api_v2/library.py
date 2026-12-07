@@ -1398,12 +1398,16 @@ def _catalog_exam_group(subject: Subject | None, tpl: BookTemplate) -> str:
     """Katalog tarayıcısı sınav grubu: lgs | tyt | ayt | okul."""
     sec = getattr(subject, "exam_section", None) if subject is not None else None
     val = getattr(sec, "value", sec) or ""
-    if val == "tyt":
-        return "tyt"
-    if str(val).startswith("ayt"):
-        return "ayt"
     model = getattr(subject, "curriculum_model", None) if subject is not None else None
     model_val = str(getattr(model, "value", model) or "")
+    # Okul dersleri (Maarif/Klasik) seed'de sınav türü taşır (Fizik → ayt_say);
+    # TYT/AYT rozeti yalnız sınav müfredatı (modelsiz) derslerinde gösterilir.
+    is_school = model_val.lower() in ("maarif_lise", "klasik_lise")
+    if not is_school:
+        if val == "tyt":
+            return "tyt"
+        if str(val).startswith("ayt"):
+            return "ayt"
     if val == "lgs" or model_val.lower() == "lgs":
         return "lgs"
     if tpl.target_grade_max is not None and tpl.target_grade_max <= 8 and not tpl.target_graduate:

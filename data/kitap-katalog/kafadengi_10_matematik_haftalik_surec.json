@@ -1,0 +1,167 @@
+{
+  "name": "KafaDengi 10. Sınıf Matematik KOD Haftalık Süreç Uygulamaları",
+  "publisher": "Kafa Dengi Yayınları",
+  "type": "soru_bankasi",
+  "target_graduate": false,
+  "target_grade_min": 10,
+  "target_grade_max": 10,
+  "curriculum_model": "maarif_lise",
+  "subject": "Matematik",
+  "sections": [
+    {
+      "label": "Hafta 1",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 2",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 3",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 4",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 5",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 6",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 7",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 8",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 9",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 10",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 11",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 12",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 13",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 14",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 15",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 16",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 17",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 18",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 19",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 20",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 21",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 22",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 23",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 24",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 25",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 26",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 27",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 28",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 29",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hafta 30",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "İçindekiler yayınlanmamış; kapaktaki '30 haftalık uygulama' bilgisine göre her hafta 1 test sayıldı (koç kararı).",
+    "Haftaların konuları bilinmediği için müfredat bağı kurulmadı."
+  ],
+  "evidence": "Kapak görseli (30 haftalık uygulama · tam 790 soru · Maarif modeli); içindekiler sayfası görülmedi."
+}

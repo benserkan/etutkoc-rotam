@@ -1,0 +1,197 @@
+{
+  "name": "KafaDengi 10. Sınıf Extra Kimya Soru Bankası",
+  "publisher": "KafaDengi Yayınları",
+  "type": "soru_bankasi",
+  "target_graduate": false,
+  "target_grade_min": 10,
+  "target_grade_max": 10,
+  "curriculum_model": "maarif_lise",
+  "subject": "Kimya",
+  "sections": [
+    {
+      "label": "Kimyasal Değişimler / Tepkimelerin Oluşumu",
+      "test_count": 3,
+      "topic": "Kimyasal Tepkimelerin Oluşumu"
+    },
+    {
+      "label": "Kimyasal Tepkime Türleri",
+      "test_count": 3,
+      "topic": "Kimyasal Tepkime Türleri"
+    },
+    {
+      "label": "Bölüm Tarama — Tepkimelerin Oluşumu ve Tepkime Türleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Mol Kavramı",
+      "test_count": 3,
+      "topic": "Mol Kavramı"
+    },
+    {
+      "label": "Mol Hesaplamaları",
+      "test_count": 3,
+      "topic": "Mol Kavramı"
+    },
+    {
+      "label": "Bölüm Tarama — Mol Kavramı ve Mol Hesaplamaları",
+      "test_count": 2,
+      "topic": "Mol Kavramı"
+    },
+    {
+      "label": "Kimyasal Tepkimeler (Denkleştirme)",
+      "test_count": 3,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Kimyasal Hesaplamalar",
+      "test_count": 3,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Bölüm Tarama — Kimyasal Tepkimeler ve Hesaplamalar",
+      "test_count": 2,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Gazların Özellikleri",
+      "test_count": 3,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "Gazların Kinetik Moleküler Teorisi - Gaz Yasaları",
+      "test_count": 3,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "Bölüm Tarama — Gazların Özellikleri ve Gaz Yasaları",
+      "test_count": 2,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "İdeal Gaz Yasası",
+      "test_count": 3,
+      "topic": "İdeal Gaz Yasası"
+    },
+    {
+      "label": "Gazlarda Difüzyon ve Efüzyon",
+      "test_count": 3,
+      "topic": "Difüzyon ve Efüzyon"
+    },
+    {
+      "label": "Bölüm Tarama — İdeal Gaz Yasası, Difüzyon ve Efüzyon",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "1. Tema Tarama Testleri — Etkileşim",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Deneme Sınavı - 1",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Çözünme Süreci",
+      "test_count": 3,
+      "topic": "Çözünme Süreci ve Çözünürlük"
+    },
+    {
+      "label": "Maddelerin Birbiri İçindeki Çözünebilirliği",
+      "test_count": 3,
+      "topic": "Çözünme Süreci ve Çözünürlük"
+    },
+    {
+      "label": "Bölüm Tarama — Çözünme Süreci ve Çözünebilirlik",
+      "test_count": 2,
+      "topic": "Çözünme Süreci ve Çözünürlük"
+    },
+    {
+      "label": "Çözünme Olayının Sınıflandırılması",
+      "test_count": 3,
+      "topic": "Çözünme Süreci ve Çözünürlük"
+    },
+    {
+      "label": "Çözünürlük",
+      "test_count": 3,
+      "topic": "Çözünme Süreci ve Çözünürlük"
+    },
+    {
+      "label": "Çözünürlüğe Etki Eden Faktörler",
+      "test_count": 3,
+      "topic": "Çözünürlüğe Etki Eden Faktörler"
+    },
+    {
+      "label": "Bölüm Tarama — Çözünürlük ve Etki Eden Faktörler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Çözeltilerin Sınıflandırılması",
+      "test_count": 3,
+      "topic": "Çözeltilerin Sınıflandırılması"
+    },
+    {
+      "label": "Derişim Birimleri (Molarite, ppm)",
+      "test_count": 3,
+      "topic": "Derişim Birimleri (Molarite, ppm)"
+    },
+    {
+      "label": "Bölüm Tarama — Çözeltilerin Sınıflandırılması ve Derişim Birimleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Koligatif Özellikler",
+      "test_count": 3,
+      "topic": "Koligatif Özellikler"
+    },
+    {
+      "label": "Bölüm Tarama — Koligatif Özellikler",
+      "test_count": 2,
+      "topic": "Koligatif Özellikler"
+    },
+    {
+      "label": "2. Tema Tarama Testleri — Çeşitlilik",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Deneme Sınavı - 2",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Yeşil Kimya / Çevresel ve Ekolojik Sürdürülebilirlik",
+      "test_count": 2,
+      "topic": "Yeşil Kimya ve Atmosferdeki Tepkimeler"
+    },
+    {
+      "label": "Atmosferdeki Tepkimeler / Küresel Sorunlar",
+      "test_count": 3,
+      "topic": "Yeşil Kimya ve Atmosferdeki Tepkimeler"
+    },
+    {
+      "label": "Bölüm Tarama — Sürdürülebilirlik",
+      "test_count": 2,
+      "topic": "Yeşil Kimya ve Atmosferdeki Tepkimeler"
+    },
+    {
+      "label": "3. Tema Tarama Testleri — Sürdürülebilirlik",
+      "test_count": 2,
+      "topic": "Yeşil Kimya ve Atmosferdeki Tepkimeler"
+    },
+    {
+      "label": "Sarmal Deneme Sınavı - 3",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Test sayıları içindekilerdeki sayfa aralıklarından hesaplandı (n sayfa → ⌈n/2⌉ test). Kural 5 açılışta test rozetleriyle doğrulandı (11-15 → 3 test, 24-27 → 2, 200-201 → Tema Tarama 1, 215-217 → 2); tüm kitap sayfa sayfa taranmadı.",
+    "Extra Yazılı 1-3, Extra Bilgi ve Extra Etkinlik sayfaları teste sayılmadı."
+  ],
+  "evidence": "fliphtml5 (online.fliphtml5.com/fxsej/thoy, 240 s.) — yalnız içindekiler sayfası ve 5 örnek açılışın üst başlığı okundu. Aynı serinin TDE kitabı (taranmış PDF) tüm sayfalarıyla aynı kuralı doğruladı."
+}

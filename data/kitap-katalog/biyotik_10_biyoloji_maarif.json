@@ -1,0 +1,119 @@
+{
+  "name": "Biyotik 10. Sınıf Biyoloji Soru Bankası (Maarif)",
+  "publisher": "Biyotik Yayınları",
+  "type": "soru_bankasi",
+  "target_graduate": false,
+  "target_grade_min": 10,
+  "target_grade_max": 10,
+  "curriculum_model": "maarif_lise",
+  "subject": "Biyoloji",
+  "sections": [
+    {
+      "label": "Canlılık İçin Enerjinin Önemi ve ATP",
+      "test_count": 3,
+      "topic": "Canlılıkta Enerji ve ATP"
+    },
+    {
+      "label": "Bölüm Değerlendirme — Canlılık İçin Enerjinin Önemi",
+      "test_count": 2,
+      "topic": "Canlılıkta Enerji ve ATP"
+    },
+    {
+      "label": "Fotosentez",
+      "test_count": 10,
+      "topic": "Fotosentez"
+    },
+    {
+      "label": "Fotosentez ve Kemosentez",
+      "test_count": 3,
+      "topic": "Kemosentez"
+    },
+    {
+      "label": "Bölüm Değerlendirme — Fotosentez ve Kemosentez",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Canlılarda Sindirim ve Sindirim Yapıları",
+      "test_count": 4,
+      "topic": "Sindirim Sistemleri"
+    },
+    {
+      "label": "İnsanda Sindirim",
+      "test_count": 7,
+      "topic": "Sindirim Sistemleri"
+    },
+    {
+      "label": "Bölüm Değerlendirme — Canlılarda Sindirim",
+      "test_count": 5,
+      "topic": "Sindirim Sistemleri"
+    },
+    {
+      "label": "Oksijenli Solunum",
+      "test_count": 7,
+      "topic": "Hücresel Solunum (Oksijenli Solunum)"
+    },
+    {
+      "label": "Oksijenli Solunum ve Fermantasyon",
+      "test_count": 6,
+      "topic": "Fermantasyon"
+    },
+    {
+      "label": "Bölüm Değerlendirme — Hücresel Solunum ve Fermantasyon",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Ekosistemin Bileşenleri: Cansız (Abiyotik) ve Canlı (Biyotik) Bileşenler",
+      "test_count": 3,
+      "topic": "Ekosistemin Bileşenleri"
+    },
+    {
+      "label": "Komünitelerde ve Popülasyonlarda Görülen Etkileşimler: Komünite",
+      "test_count": 5,
+      "topic": "Komünite ve Popülasyon Ekolojisi"
+    },
+    {
+      "label": "Komünitelerde ve Popülasyonlarda Görülen Etkileşimler: Popülasyon",
+      "test_count": 4,
+      "topic": "Komünite ve Popülasyon Ekolojisi"
+    },
+    {
+      "label": "Bölüm Değerlendirme — Ekosistemin Bileşenleri, Komüniteler ve Popülasyonlar",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Ekosistemdeki Madde ve Enerji Akışı",
+      "test_count": 6,
+      "topic": "Madde Döngüleri ve Enerji Akışı"
+    },
+    {
+      "label": "Ekosistemdeki Madde ve Enerji Akışı, Madde Döngüleri",
+      "test_count": 7,
+      "topic": "Madde Döngüleri ve Enerji Akışı"
+    },
+    {
+      "label": "Bölüm Değerlendirme — Ekosistemdeki Madde ve Enerji Akışı",
+      "test_count": 4,
+      "topic": "Madde Döngüleri ve Enerji Akışı"
+    },
+    {
+      "label": "Ekolojik Sürdürülebilirlik, Ekolojik Ayak İzi",
+      "test_count": 6,
+      "topic": "Ekolojik Sürdürülebilirlik ve Çevre Sorunları"
+    },
+    {
+      "label": "Doğal Kaynakların ve Biyoçeşitliliğin Korunması, Atık Yönetimi",
+      "test_count": 2,
+      "topic": "Biyoçeşitliliğin Korunması"
+    },
+    {
+      "label": "Bölüm Değerlendirme — Ekolojik Sürdürülebilirlik",
+      "test_count": 3,
+      "topic": ""
+    }
+  ],
+  "warnings": [],
+  "evidence": "Taranmış PDF (224 s.). İçindekiler + tüm sayfaların üst şeridi (ANALİZ / SENTEZ test numaraları) okundu: her test 2 sayfa, numara bölüm içinde kesintisiz (ANALİZ konu testleri → SENTEZ bölüm değerlendirme). Zincirlerde boşluk yok; 99 test × 2 sayfa = 198 sayfa."
+}

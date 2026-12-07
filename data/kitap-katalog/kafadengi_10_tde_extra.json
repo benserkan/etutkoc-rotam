@@ -1,0 +1,293 @@
+{
+  "name": "KafaDengi 10. Sınıf Extra Türk Dili ve Edebiyatı Soru Bankası",
+  "publisher": "KafaDengi Yayınları",
+  "type": "soru_bankasi",
+  "target_graduate": false,
+  "target_grade_min": 10,
+  "target_grade_max": 10,
+  "curriculum_model": "maarif_lise",
+  "subject": "Türk Dili ve Edebiyatı",
+  "sections": [
+    {
+      "label": "Şiirde Ahenk",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sözlü Dönem Şiiri",
+      "test_count": 1,
+      "topic": "Koşuk"
+    },
+    {
+      "label": "Halk Şiiri - I - II",
+      "test_count": 1,
+      "topic": "Koşma"
+    },
+    {
+      "label": "Halk Şiiri - III",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Masal",
+      "test_count": 1,
+      "topic": "Masal"
+    },
+    {
+      "label": "1. Tema I. Bölüm Tarama Testi (Edebiyat)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "İsimler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Sıfatlar",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "İsim Tamlamaları",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Sıfat Tamlaması",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Yazım Kuralları - I",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Noktalama İşaretleri - I",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Kelimede Anlam",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "1. Tema II. Bölüm Tarama Testleri (Dil Bilgisi, Yazım ve Noktalama)",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "1. Tema Tarama Testi — Sözün Ezgisi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Deneme Sınavı - 1",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Divan Şiiri",
+      "test_count": 4,
+      "topic": "Gazel"
+    },
+    {
+      "label": "Saf (Öz) Şiir",
+      "test_count": 1,
+      "topic": "Saf Şiir"
+    },
+    {
+      "label": "Sohbet - Podcast",
+      "test_count": 1,
+      "topic": "Söyleşi"
+    },
+    {
+      "label": "Zamirler (Adıllar)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Edat - Bağlaç - Ünlem",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Yazım Kuralları - II",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Noktalama İşaretleri - II",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Paragrafta Anlam",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Anlatım Biçimleri - Düşünceyi Geliştirme Yolları",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Cümlede Anlam - I",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "2. Tema Tarama Testleri — Kelimelerin Ritmi",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Deneme Sınavı - 2",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Destanlar",
+      "test_count": 2,
+      "topic": "Destan"
+    },
+    {
+      "label": "Mesnevi",
+      "test_count": 1,
+      "topic": "Mesnevi"
+    },
+    {
+      "label": "Halk Hikâyeleri",
+      "test_count": 1,
+      "topic": "Halk Hikâyesi"
+    },
+    {
+      "label": "Fabl",
+      "test_count": 1,
+      "topic": "Fabl"
+    },
+    {
+      "label": "Zarflar",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Yazım Kuralları - III",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Noktalama İşaretleri - III",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Paragrafta Yapı (3. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Cümlede Anlam - II",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "3. Tema Bölüm Tarama Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "3. Tema Tarama Testi — Dünden Bugüne",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Deneme Sınavı - 3",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Türk Edebiyatının Tarihsel Gelişim Süreci ve Temel Nitelikleri",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Dede Korkut Hikâyeleri",
+      "test_count": 1,
+      "topic": "Dede Korkut Hikâyeleri"
+    },
+    {
+      "label": "Türk Edebiyatında Hikâyenin Tarihsel Süreci",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Tanzimat Dönemi Şiiri",
+      "test_count": 1,
+      "topic": "Tanzimat ve Servetifünun Edebiyatı"
+    },
+    {
+      "label": "Millî Edebiyat Dönemi Hikâyesi",
+      "test_count": 1,
+      "topic": "Millî Edebiyat"
+    },
+    {
+      "label": "4. Tema I. Bölüm Tarama Testi (Edebiyat)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Fiiller",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Yazım Kuralları - IV",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Noktalama İşaretleri - IV",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "4. Tema II. Bölüm Tarama Testi (Dil Bilgisi, Yazım ve Noktalama)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Cümlede Anlam - III",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Paragrafta Yapı (4. Tema)",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "4. Tema III. Bölüm Tarama Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "4. Tema Tarama Testi — Nesillerin Mirası",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Deneme Sınavı - 4",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Mensur Şiir ve Radyo Tiyatrosu bölümlerinde konu testi yok (yalnız Extra Bilgi + Etkinlik) — satır açılmadı.",
+    "Extra Yazılı 1-4 (açık uçlu yazılı provaları), Extra Bilgi ve Extra Etkinlik sayfaları teste sayılmadı.",
+    "Dil bilgisi / yazım / paragraf bölümlerinin Maarif TDE müfredatında alt başlığı yok — eşleştirmesiz bırakıldı."
+  ],
+  "evidence": "Taranmış PDF (256 s.). İçindekiler + tüm sayfaların üst şeridindeki test rozetleri okundu. Test sayısı = konu başına en büyük TEST numarası (bir test 1 ya da 2 sayfa; aralık n sayfa → ⌈n/2⌉ test kuralı her bölümde rozetlerle tuttu)."
+}

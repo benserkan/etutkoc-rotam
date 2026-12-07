@@ -1,0 +1,194 @@
+{
+  "name": "Orijinal 9. Sınıf Matematik Soru Bankası",
+  "publisher": "Orijinal Yayınları",
+  "type": "soru_bankasi",
+  "target_graduate": false,
+  "target_grade_min": 9,
+  "target_grade_max": 9,
+  "curriculum_model": "maarif_lise",
+  "subject": "Matematik",
+  "sections": [
+    {
+      "label": "Temel Kabul Soruları — Sayılar",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Gerçek Sayıların Üslü Gösterimi",
+      "test_count": 10,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Gerçek Sayıların Köklü Gösterimi",
+      "test_count": 9,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Gerçek Sayılarda Küme",
+      "test_count": 3,
+      "topic": "Gerçek Sayı Aralıkları"
+    },
+    {
+      "label": "Gerçek Sayılarda Sayı Aralıkları",
+      "test_count": 2,
+      "topic": "Gerçek Sayı Aralıkları"
+    },
+    {
+      "label": "Gerçek Sayılarda Mutlak Değerli Aralıklar",
+      "test_count": 5,
+      "topic": "Gerçek Sayı Aralıkları"
+    },
+    {
+      "label": "Sayı Kümelerinde Sıralama",
+      "test_count": 4,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Önerme ve Mantık Bağlaçları (Sayılar)",
+      "test_count": 2,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Gerçek Sayılarda İşlem Özellikleri",
+      "test_count": 2,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Özdeşlikler",
+      "test_count": 2,
+      "topic": "İki Kare Farkı ve Tam Kare Özdeşlikleri"
+    },
+    {
+      "label": "Üslü Denklemler, İç İçe Kökler ve Sayılar Tema Testleri",
+      "test_count": 8,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Temel Kabul Soruları — Nicelikler ve Değişimler",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Doğrusal Fonksiyonlar",
+      "test_count": 4,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Parçalı Fonksiyon ve Sabit Fonksiyon",
+      "test_count": 6,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Fonksiyonlarda Dönüşümler",
+      "test_count": 3,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Mutlak Değerli Fonksiyonlar",
+      "test_count": 5,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Fonksiyonlarda Eşitsizlikler",
+      "test_count": 7,
+      "topic": "Doğrusal Denklem ve Eşitsizlikler"
+    },
+    {
+      "label": "Temel Kabul Soruları — Geometrik Şekiller",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Üçgende Açılar",
+      "test_count": 10,
+      "topic": "Üçgende Açı Özellikleri"
+    },
+    {
+      "label": "Üçgende Açı-Kenar Bağıntıları",
+      "test_count": 5,
+      "topic": "Üçgende Kenar Özellikleri"
+    },
+    {
+      "label": "Dönüşüm Geometrisi",
+      "test_count": 1,
+      "topic": "Geometrik Dönüşümler (Yansıma, Öteleme, Dönme)"
+    },
+    {
+      "label": "Eş Üçgenler",
+      "test_count": 2,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Benzer Üçgenler",
+      "test_count": 13,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Öklid Bağıntısı",
+      "test_count": 3,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Pisagor Bağıntısı",
+      "test_count": 8,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Açı-Kenar Bağıntıları (Pisagor ile)",
+      "test_count": 2,
+      "topic": "Üçgende Kenar Özellikleri"
+    },
+    {
+      "label": "İkizkenar-Eşkenar Üçgende Öklid ve Pisagor",
+      "test_count": 6,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Temel Kabul Soruları — Algoritma ve Bilişim",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Algoritma Temelli Yaklaşımlarla Problem Çözme",
+      "test_count": 6,
+      "topic": "Algoritma Temelli Problemler"
+    },
+    {
+      "label": "Çizge Kuramı",
+      "test_count": 3,
+      "topic": "Algoritma Temelli Problemler"
+    },
+    {
+      "label": "Algoritmik Yapılar İçerisindeki Mantık Bağlaçları ve Niceleyiciler",
+      "test_count": 8,
+      "topic": "Mantık Bağlaçları ve Niceleyiciler"
+    },
+    {
+      "label": "Temel Kabul Soruları — İstatistiksel Araştırma Süreci",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreci",
+      "test_count": 24,
+      "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+    },
+    {
+      "label": "Temel Kabul Soruları — Veriden Olasılığa",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Olayların Olasılığını Gözleme Dayalı Tahmin Etme",
+      "test_count": 9,
+      "topic": "Deneysel ve Teorik Olasılık"
+    }
+  ],
+  "warnings": [
+    "Bu kitapta test kısadır: çoğu test 1-2 sayfa. Test numarası TEMA içinde 1'den başlar (Sayılar 1-47 · Nicelikler 1-25 · Geometrik Şekiller 1-15 · Eşlik-Benzerlik 1-35 · Algoritma 1-17 · İstatistik 1-24 · Olasılık 1-9 = 172 test).",
+    "İçindekiler iki yerde bir test eksik yazıyor (Üçgende Açılar 1-9, Açı-Kenar 10-14); sayfa başlıklarında Test 10 Üçgende Açı, Test 15 Açı-Kenar Bağıntıları — başlıklar esas alındı.",
+    "Her temanın başındaki 'Temel Kabul Soruları' (2 sayfa, ön bilgi) 1 test sayıldı, konuya bağlanmadı. 'Etkinlik' sayfaları sayılmadı.",
+    "Konu satırlarındaki son testler 'Beceri Temelli Tema Testi'dir; ayrı satır yapılmadı (kitap aynı sayaçla numaralıyor)."
+  ],
+  "evidence": "Taranmış PDF (337 s.). İçindekiler (s.3) test aralıkları + tüm sayfaların üst başlığı (SÜREÇ KONTROL TESTİ / BECERİ TEMELLİ TEMA TESTİ + konu + TEST n) gözle tarandı; tema başına son test numaraları 47/25/15/35/17/24/9."
+}

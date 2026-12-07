@@ -1,0 +1,161 @@
+{
+  "name": "Bilgi Sarmal 10. Sınıf Biyoloji Soru Bankası",
+  "publisher": "Bilgi Sarmal Yayınları",
+  "type": "soru_bankasi",
+  "target_graduate": false,
+  "target_grade_min": 10,
+  "target_grade_max": 10,
+  "curriculum_model": "maarif_lise",
+  "subject": "Biyoloji",
+  "sections": [
+    {
+      "label": "Canlıların Yaşamını Devam Ettirmesi İçin Enerjinin Gerekliliği",
+      "test_count": 2,
+      "topic": "Canlılıkta Enerji ve ATP"
+    },
+    {
+      "label": "Fotosentez Reaksiyonları, Kullanılan ve Üretilen Maddeler",
+      "test_count": 7,
+      "topic": "Fotosentez"
+    },
+    {
+      "label": "Enerji — Tema Testleri 1-5",
+      "test_count": 5,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 1",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Canlılarda Sindirim Çeşitleri ve Yapılarının Sınıflandırılması",
+      "test_count": 4,
+      "topic": "Sindirim Sistemleri"
+    },
+    {
+      "label": "İnsanda Sindirim, Emilim ve Taşıma",
+      "test_count": 3,
+      "topic": "Sindirim Sistemleri"
+    },
+    {
+      "label": "Enerji — Tema Testleri 6-9",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 2",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hücresel Solunum Reaksiyonları",
+      "test_count": 4,
+      "topic": "Hücresel Solunum (Oksijenli Solunum)"
+    },
+    {
+      "label": "Fermantasyon",
+      "test_count": 3,
+      "topic": "Fermantasyon"
+    },
+    {
+      "label": "Enerji — Tema Testleri 10-14",
+      "test_count": 5,
+      "topic": ""
+    },
+    {
+      "label": "Enerji — Beceri Temelli Testler",
+      "test_count": 5,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 3",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Ekosistemin Cansız ve Canlı Bileşenleri Arasındaki İlişkiler",
+      "test_count": 3,
+      "topic": "Ekosistemin Bileşenleri"
+    },
+    {
+      "label": "Tür İçi ve Türler Arası Etkileşimler",
+      "test_count": 3,
+      "topic": "Komünite ve Popülasyon Ekolojisi"
+    },
+    {
+      "label": "Komünite Ekolojisi (Süksesyon)",
+      "test_count": 1,
+      "topic": "Komünite ve Popülasyon Ekolojisi"
+    },
+    {
+      "label": "Popülasyon Ekolojisi",
+      "test_count": 2,
+      "topic": "Komünite ve Popülasyon Ekolojisi"
+    },
+    {
+      "label": "Ekoloji — Tema Testleri 1-5",
+      "test_count": 5,
+      "topic": ""
+    },
+    {
+      "label": "Ekosistemde Enerji Akışı ve Ekolojik Piramitler",
+      "test_count": 2,
+      "topic": "Madde Döngüleri ve Enerji Akışı"
+    },
+    {
+      "label": "Madde Döngüleri",
+      "test_count": 2,
+      "topic": "Madde Döngüleri ve Enerji Akışı"
+    },
+    {
+      "label": "Ekoloji — Tema Testleri 6-8",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 4",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Ekolojik Sürdürülebilirliğin Önemi ve Kısıtlayan Durumlar",
+      "test_count": 5,
+      "topic": "Ekolojik Sürdürülebilirlik ve Çevre Sorunları"
+    },
+    {
+      "label": "Ekolojik Ayak İzini Küçültebilme Yolları",
+      "test_count": 1,
+      "topic": "Ekolojik Sürdürülebilirlik ve Çevre Sorunları"
+    },
+    {
+      "label": "Doğal Kaynakların ve Biyoçeşitliliğin Korunması",
+      "test_count": 1,
+      "topic": "Biyoçeşitliliğin Korunması"
+    },
+    {
+      "label": "Atık Yönetimi",
+      "test_count": 1,
+      "topic": "Ekolojik Sürdürülebilirlik ve Çevre Sorunları"
+    },
+    {
+      "label": "Ekoloji — Tema Testleri 9-10",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Ekoloji — Beceri Temelli Testler",
+      "test_count": 5,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 5",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Etkinlik ve Yazılıya Hazırlık sayfaları teste sayılmadı."
+  ],
+  "evidence": "PDF içindekiler sayfaları (s.4-6): 1. Tema 45 + 2. Tema 38 = 83 test, her satır tek tek okundu."
+}

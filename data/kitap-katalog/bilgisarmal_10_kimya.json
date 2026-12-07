@@ -1,0 +1,147 @@
+{
+  "name": "Bilgi Sarmal 10. Sınıf Kimya Soru Bankası",
+  "publisher": "Bilgi Sarmal Yayınları",
+  "type": "soru_bankasi",
+  "target_graduate": false,
+  "target_grade_min": 10,
+  "target_grade_max": 10,
+  "curriculum_model": "maarif_lise",
+  "subject": "Kimya",
+  "sections": [
+    {
+      "label": "Kimyasal Değişimler",
+      "test_count": 2,
+      "topic": "Kimyasal Tepkimelerin Oluşumu"
+    },
+    {
+      "label": "Tepkime Türleri (Çökelme, İndirgenme-Yükseltgenme, Asit-Baz, Karma)",
+      "test_count": 4,
+      "topic": "Kimyasal Tepkime Türleri"
+    },
+    {
+      "label": "Mol Kavramı",
+      "test_count": 12,
+      "topic": "Mol Kavramı"
+    },
+    {
+      "label": "Kimyasal Tepkimelerin Denkleştirilmesi",
+      "test_count": 2,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Kimyasal Hesaplamalar",
+      "test_count": 13,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Kimyasal Tepkimeler — Tema Testleri",
+      "test_count": 9,
+      "topic": ""
+    },
+    {
+      "label": "Kimyasal Tepkimeler — Beceri Temelli Testler",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Gazların Genel Özellikleri",
+      "test_count": 2,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "Gaz Yasaları (Boyle, Charles, Gay Lussac, Avogadro, Karma)",
+      "test_count": 5,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "İdeal Gaz Denklemi",
+      "test_count": 5,
+      "topic": "İdeal Gaz Yasası"
+    },
+    {
+      "label": "Graham Difüzyon ve Efüzyon Yasası",
+      "test_count": 2,
+      "topic": "Difüzyon ve Efüzyon"
+    },
+    {
+      "label": "Gazlar — Tema Testleri",
+      "test_count": 6,
+      "topic": ""
+    },
+    {
+      "label": "Gazlar — Beceri Temelli Testler",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Testler I-II (1. Tema)",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Çözünme Süreci (Maddelerin Birbiri İçerisindeki Çözünebilirliği)",
+      "test_count": 2,
+      "topic": "Çözünme Süreci ve Çözünürlük"
+    },
+    {
+      "label": "Çözünme Olayının Sınıflandırılması",
+      "test_count": 2,
+      "topic": "Çözünme Süreci ve Çözünürlük"
+    },
+    {
+      "label": "Molarite",
+      "test_count": 4,
+      "topic": "Derişim Birimleri (Molarite, ppm)"
+    },
+    {
+      "label": "Çözünürlük",
+      "test_count": 5,
+      "topic": "Çözünme Süreci ve Çözünürlük"
+    },
+    {
+      "label": "Çözeltilerin Sınıflandırılması",
+      "test_count": 3,
+      "topic": "Çözeltilerin Sınıflandırılması"
+    },
+    {
+      "label": "Koligatif Özellikler",
+      "test_count": 3,
+      "topic": "Koligatif Özellikler"
+    },
+    {
+      "label": "Çözeltiler — Tema Testleri",
+      "test_count": 8,
+      "topic": ""
+    },
+    {
+      "label": "Çözeltiler — Beceri Temelli Testler",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test III (2. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Makro ve Mikro Ölçekli Deneyler",
+      "test_count": 1,
+      "topic": "Yeşil Kimya ve Atmosferdeki Tepkimeler"
+    },
+    {
+      "label": "Atmosferdeki Tepkimeler ve Küresel Sorunlar",
+      "test_count": 1,
+      "topic": "Yeşil Kimya ve Atmosferdeki Tepkimeler"
+    },
+    {
+      "label": "Yeşil Kimya — Tema Testleri",
+      "test_count": 2,
+      "topic": "Yeşil Kimya ve Atmosferdeki Tepkimeler"
+    }
+  ],
+  "warnings": [
+    "1. bölümün 33. öğrenme testinin adı videoda görünmedi (liste TEST-32 'Kimyasal Hesaplamalar XII'de kesiliyor); video çözüm sitesinde 33 öğrenme testi olduğu için Kimyasal Hesaplamalar 13 sayıldı.",
+    "Etkinlik ve Yazılıya Hazırlık sayfaları teste sayılmadı."
+  ],
+  "evidence": "Yayınevinin tanıtım videosunda (YouTube H8JFix4RI50, 10:48-14:44) gösterilen içindekiler sayfaları + Bilgi Sarmal video çözüm sitesindeki test listesi (46 + 25 + 32 + 4 = 107) — iki kaynak birbirini tutuyor."
+}

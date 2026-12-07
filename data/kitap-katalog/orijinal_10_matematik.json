@@ -1,0 +1,373 @@
+{
+  "name": "Orijinal 10. Sınıf Matematik Soru Bankası",
+  "publisher": "Orijinal Yayınları",
+  "type": "soru_bankasi",
+  "target_graduate": false,
+  "target_grade_min": 10,
+  "target_grade_max": 10,
+  "curriculum_model": "maarif_lise",
+  "subject": "Matematik",
+  "sections": [
+    {
+      "label": "Temel Kabul Testi — Geometrik Şekiller",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Dik Üçgende Trigonometri",
+      "test_count": 7,
+      "topic": "Dik Üçgende Trigonometrik Oranlar"
+    },
+    {
+      "label": "Trigonometrik Özdeşlikler",
+      "test_count": 1,
+      "topic": "Trigonometrik Özdeşlikler"
+    },
+    {
+      "label": "Birim Çemberi Tanıyalım",
+      "test_count": 2,
+      "topic": "Dik Üçgende Trigonometrik Oranlar"
+    },
+    {
+      "label": "Yönlü Açıyı Tanıyalım",
+      "test_count": 1,
+      "topic": "Dik Üçgende Trigonometrik Oranlar"
+    },
+    {
+      "label": "Trigonometrik Özdeşlikler ve Oranlar",
+      "test_count": 6,
+      "topic": "Trigonometrik Özdeşlikler"
+    },
+    {
+      "label": "Üçgende İç Açıortay Teoremi",
+      "test_count": 1,
+      "topic": "Üçgende Yardımcı Elemanlar"
+    },
+    {
+      "label": "Üçgende Dış Açıortay Teoremi",
+      "test_count": 1,
+      "topic": "Üçgende Yardımcı Elemanlar"
+    },
+    {
+      "label": "Açıortaydan Kollara Çizilen Dikler",
+      "test_count": 1,
+      "topic": "Üçgende Yardımcı Elemanlar"
+    },
+    {
+      "label": "Üçgende İç Teğet ve Dış Teğet Çemberin Merkezleri",
+      "test_count": 1,
+      "topic": "Üçgende Yardımcı Elemanlar"
+    },
+    {
+      "label": "Üçgende Açıortay",
+      "test_count": 10,
+      "topic": "Üçgende Yardımcı Elemanlar"
+    },
+    {
+      "label": "Üçgende Kenarortay",
+      "test_count": 7,
+      "topic": "Üçgende Yardımcı Elemanlar"
+    },
+    {
+      "label": "Üçgende Kenarorta Dikme Doğrusu",
+      "test_count": 1,
+      "topic": "Üçgende Yardımcı Elemanlar"
+    },
+    {
+      "label": "Üçgenin Yüksekliklerinin Kesim Noktası",
+      "test_count": 1,
+      "topic": "Üçgende Yardımcı Elemanlar"
+    },
+    {
+      "label": "Üçgenin Alanı",
+      "test_count": 14,
+      "topic": "Üçgende Alan"
+    },
+    {
+      "label": "Sinüs ve Kosinüs Teoremi",
+      "test_count": 9,
+      "topic": "Sinüs ve Kosinüs Teoremleri"
+    },
+    {
+      "label": "Temel Kabul Testi — İstatistiksel Araştırma Süreci",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreci",
+      "test_count": 2,
+      "topic": "İki Kategorik Değişken (İki Yönlü Tablo, Koşullu Sıklık)"
+    },
+    {
+      "label": "İki Kategorik Değişken: İstatistiksel Problemi Oluşturma",
+      "test_count": 2,
+      "topic": "İki Kategorik Değişken (İki Yönlü Tablo, Koşullu Sıklık)"
+    },
+    {
+      "label": "İki Kategorik Değişken: Verileri Toplama",
+      "test_count": 2,
+      "topic": "İki Kategorik Değişken (İki Yönlü Tablo, Koşullu Sıklık)"
+    },
+    {
+      "label": "İki Kategorik Değişken: Verileri Analize Hazır Hale Getirme",
+      "test_count": 2,
+      "topic": "İki Kategorik Değişken (İki Yönlü Tablo, Koşullu Sıklık)"
+    },
+    {
+      "label": "İki Kategorik Değişkenli İstatistiksel Araştırma Süreci",
+      "test_count": 4,
+      "topic": "İki Kategorik Değişken (İki Yönlü Tablo, Koşullu Sıklık)"
+    },
+    {
+      "label": "Temel Kabul Testi — Sayılar",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Asal Sayılar ve Bir Sayının Asal Çarpanları",
+      "test_count": 2,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "Bir Sayının Bölenlerinin Sayısı",
+      "test_count": 4,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "EBOB-EKOK",
+      "test_count": 6,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "Bölme ve Bölünebilme",
+      "test_count": 6,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "Temel Kabul Testi — Nicelikler ve Değişimler",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Fonksiyonların Tanım ve Görüntü Kümeleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Fonksiyonların Nitel Özellikleri (Test 4-6)",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Tek-Çift Fonksiyonlar ve Grafikler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Fonksiyonların Nitel Özellikleri (Test 9-10)",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Karesel Referans Fonksiyonlar ve Nitel Özellikleri",
+      "test_count": 8,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "Parabolün Tepe Noktası",
+      "test_count": 1,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "Parabolün En Büyük ve En Küçük Değeri",
+      "test_count": 1,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "Parabolün Simetri Ekseni",
+      "test_count": 1,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "Karesel Fonksiyonların Grafikleri",
+      "test_count": 1,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "Karesel Fonksiyonların Nitel Özellikleri",
+      "test_count": 8,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "Karekök Referans Fonksiyonu ve Nitel Özellikleri",
+      "test_count": 9,
+      "topic": "Karekök ve Rasyonel Fonksiyonlar"
+    },
+    {
+      "label": "Rasyonel Referans Fonksiyonu ve Nitel Özellikleri",
+      "test_count": 9,
+      "topic": "Karekök ve Rasyonel Fonksiyonlar"
+    },
+    {
+      "label": "Doğrusal Referans Fonksiyondan Türetilen Fonksiyonların Tersi",
+      "test_count": 1,
+      "topic": "Fonksiyonların Tersi"
+    },
+    {
+      "label": "Rasyonel Referans Fonksiyondan Türetilen Fonksiyonların Tersi",
+      "test_count": 1,
+      "topic": "Fonksiyonların Tersi"
+    },
+    {
+      "label": "Karesel Referans Fonksiyondan Türetilen Fonksiyonların Tersi",
+      "test_count": 1,
+      "topic": "Fonksiyonların Tersi"
+    },
+    {
+      "label": "Karekök Referans Fonksiyondan Türetilen Fonksiyonların Tersi",
+      "test_count": 1,
+      "topic": "Fonksiyonların Tersi"
+    },
+    {
+      "label": "Fonksiyonların Tersi",
+      "test_count": 3,
+      "topic": "Fonksiyonların Tersi"
+    },
+    {
+      "label": "Fonksiyonlarla İfade Edilen Denklem ve Eşitsizlik Problemleri",
+      "test_count": 5,
+      "topic": "İlgili Denklem ve Eşitsizlikler"
+    },
+    {
+      "label": "Temel Kabul Testi — Sayma, Algoritma ve Bilişim",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sayma",
+      "test_count": 1,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Toplama ve Çarpma Yoluyla Sayma",
+      "test_count": 2,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Rakam ve Harf Problemleri",
+      "test_count": 1,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Faktöriyel (Çarpansal)",
+      "test_count": 2,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Nesnelerin Sıralanışı",
+      "test_count": 1,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "n Farklı Nesneden r Tanesinin Sıralama Sayısı",
+      "test_count": 1,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "İçinde Özdeş Nesneler Bulunan Topluluğun Sıralanması",
+      "test_count": 5,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "n Farklı Nesneden r Tanesinin Seçim Sayısı",
+      "test_count": 4,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Güvercin Yuvası İlkesi ve Eşit Elemanlı İsimsiz Gruplama",
+      "test_count": 5,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Mantık Bağlaçları ve Döngü İçeren Algoritmalar",
+      "test_count": 7,
+      "topic": "Cebirsel İşlemlerin Algoritmik Yapısı"
+    },
+    {
+      "label": "Nesnelerin Sıralanma Sayısını Hesaplayan Algoritmalar",
+      "test_count": 1,
+      "topic": "Cebirsel İşlemlerin Algoritmik Yapısı"
+    },
+    {
+      "label": "Temel Kabul Testi — Analitik İnceleme",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Dik Koordinat Sisteminde İki Nokta Arası Uzaklık",
+      "test_count": 3,
+      "topic": "İki Nokta Arası Uzaklık"
+    },
+    {
+      "label": "Bir Doğru Parçasını Oranlı Bölen Noktanın Koordinatları",
+      "test_count": 4,
+      "topic": "Noktanın Analitiği"
+    },
+    {
+      "label": "Doğrunun Grafiğinin Çizilmesi",
+      "test_count": 1,
+      "topic": "Doğrunun Analitiği"
+    },
+    {
+      "label": "Paralel ve Dik Doğruların Eğimleri Arasındaki İlişki",
+      "test_count": 1,
+      "topic": "Doğrunun Analitiği"
+    },
+    {
+      "label": "Doğruların Birbirlerine Göre Durumları",
+      "test_count": 1,
+      "topic": "Doğrunun Analitiği"
+    },
+    {
+      "label": "Doğru Denklemi Yazma",
+      "test_count": 1,
+      "topic": "Doğrunun Analitiği"
+    },
+    {
+      "label": "Doğrunun Analitik İncelenmesi ve Gerçek Yaşam Problemleri",
+      "test_count": 9,
+      "topic": "Doğrunun Analitiği"
+    },
+    {
+      "label": "Temel Kabul Testi — Veriden Olasılığa",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Koşullu Olasılık",
+      "test_count": 3,
+      "topic": "Koşullu Olasılık"
+    },
+    {
+      "label": "Bağımlı ve Bağımsız Olayların Olasılıkları",
+      "test_count": 2,
+      "topic": "Bağımlı ve Bağımsız Olaylar"
+    },
+    {
+      "label": "Bileşik Olayların Olasılıkları",
+      "test_count": 4,
+      "topic": "Bağımlı ve Bağımsız Olaylar"
+    },
+    {
+      "label": "Bayes Teoremi",
+      "test_count": 2,
+      "topic": "Bayes Teoremi"
+    }
+  ],
+  "warnings": [
+    "Test kısadır (çoğu 1-2 sayfa). Test numarası her ALT ÜNİTEDE 1'den başlar (ör. Trigonometri 1-17, Açıortay 1-14, Kenarortay 1-8, Alan 1-15, Sinüs-Kosinüs 1-9).",
+    "Her temanın başındaki 'Temel Kabul Testi' (2 sayfa) 1 test sayıldı, konuya bağlanmadı.",
+    "Genel fonksiyon başlıkları (tanım-görüntü kümesi, nitel özellikler, tek-çift) 10. sınıf konu listesinde ayrı başlık olmadığı için konuya bağlanmadı."
+  ],
+  "evidence": "Taranmış PDF (401 s.). İçindekiler (s.3-4) test aralıklarından; Tema 1 ve Tema 2 (s.7-133) sayfa başlıklarıyla karşılaştırıldı, birebir tuttu (17/14/8/15/9 ve 12)."
+}

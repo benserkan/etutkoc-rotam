@@ -1,0 +1,254 @@
+{
+  "name": "Orijinal 11. Sınıf Matematik Soru Bankası",
+  "publisher": "Orijinal Yayınları",
+  "type": "soru_bankasi",
+  "target_graduate": false,
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "curriculum_model": "maarif_lise",
+  "subject": "Matematik",
+  "sections": [
+    {
+      "label": "Temel Kabul Testi — İstatistiksel Araştırma Süreçleri",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreci",
+      "test_count": 6,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "Beceri Temelli Tema Testleri — İstatistik",
+      "test_count": 5,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "Bağlam Temelli Tema Testleri — İstatistik",
+      "test_count": 2,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "Temel Kabul Testi — Dörtgenler",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Dörtgende Açı Özellikleri",
+      "test_count": 16,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Dörtgende Köşegen Özellikleri",
+      "test_count": 11,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Dörtgende Alan Özellikleri",
+      "test_count": 12,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Çokgenlerin Açı, Kenar, Köşegen, Simetri ve Alan Özellikleri",
+      "test_count": 8,
+      "topic": "Çokgenler"
+    },
+    {
+      "label": "Temel Kabul Testi — Trigonometri",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Birim Çember",
+      "test_count": 1,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Yönlü Açılar",
+      "test_count": 1,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Açı Ölçü Birimleri",
+      "test_count": 1,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Esas Ölçü",
+      "test_count": 2,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Referans Fonksiyonlar",
+      "test_count": 2,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Özdeşlikler - 1",
+      "test_count": 5,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Periyodik Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Fonksiyonların Grafikleri",
+      "test_count": 1,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Fonksiyonların Nitel Özellikleri",
+      "test_count": 5,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Özdeşlikler - 2 ve 3",
+      "test_count": 2,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Denklemler",
+      "test_count": 3,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Beceri Temelli Tema Testleri — Trigonometri",
+      "test_count": 11,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Bağlam Temelli Tema Testi — Trigonometri",
+      "test_count": 1,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Temel Kabul Testi — Üstel ve Logaritmik Fonksiyonlar",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Üstel Referans Fonksiyonu",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel Fonksiyonların Nitel Özellikleri",
+      "test_count": 7,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Beceri Temelli Tema Testleri — Üstel Fonksiyonlar",
+      "test_count": 4,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Logaritmik Referans Fonksiyonu ve Nitel Özellikleri",
+      "test_count": 7,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Logaritma Fonksiyonunun İşlem Özellikleri",
+      "test_count": 3,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel ve Logaritmik Denklemler",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Logaritmik Eşitsizlikler",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Bilgi Temelli Tema Testleri — Üstel ve Logaritma",
+      "test_count": 2,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Beceri Temelli Tema Testleri — Üstel ve Logaritma",
+      "test_count": 3,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Bağlam Temelli Tema Testleri — Üstel ve Logaritma",
+      "test_count": 2,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Temel Kabul Testi — Fonksiyonlarla İşlemler",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Bileşke Fonksiyonun Tanım Kümesi",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Bileşke Fonksiyonun Cebirsel Temsili",
+      "test_count": 2,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Bileşke Fonksiyonda Değer Bulma",
+      "test_count": 3,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Bileşke Fonksiyonun Görüntü Kümesi",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Bileşke Fonksiyon ile Modellenen Günlük Yaşam Problemleri",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Bileşke Fonksiyonun Nitel Özellikleri",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Beceri Temelli Tema Testleri — Bileşke Fonksiyon",
+      "test_count": 6,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Bağlam Temelli Tema Testi — Bileşke Fonksiyon",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Fonksiyonlarda Dört İşlem",
+      "test_count": 4,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Fonksiyonlarda Dört İşlem Günlük Yaşam Problemleri",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Beceri Temelli Tema Testleri — Fonksiyonlarda Dört İşlem",
+      "test_count": 3,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Bağlam Temelli Tema Testi — Fonksiyonlarda Dört İşlem",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    }
+  ],
+  "warnings": [
+    "Test kısadır (çoğu 1-2 sayfa). Test numarası TEMA içinde 1'den başlar; tema toplamları 14 / 48 / 37 / 32 / 26 = 157 test.",
+    "Dörtgenler temasında içindekiler 'Test 40, 41, 42, 43, 44, 45, 45, 46, 47' yazıyor (45 iki kez) — aralık 40-47 kabul edildi, 8 test.",
+    "Tema başındaki 'Temel Kabul Testi' kitabın kendi sayacında Test 1'dir; ayrı satır, konuya bağlanmadı (Dörtgenler temasında numarasız, yine 1 test sayıldı).",
+    "Tema adları içindekilerde boş basılmış; satır adlarındaki tema adı içerikten yazıldı."
+  ],
+  "evidence": "Taranmış PDF (289 s.). Yapı içindekilerden (s.3-4) test aralıklarıyla alındı."
+}

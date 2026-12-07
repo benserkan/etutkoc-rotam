@@ -1,0 +1,230 @@
+{
+  "name": "Orijinal 9. Sınıf Matematik ODF (Orijinal Ders Föyleri)",
+  "publisher": "Orijinal Yayınları",
+  "type": "konu_anlatimli",
+  "target_graduate": false,
+  "target_grade_min": 9,
+  "target_grade_max": 9,
+  "curriculum_model": "maarif_lise",
+  "subject": "Matematik",
+  "sections": [
+    {
+      "label": "Üslü Sayılar — Konu Föyü (13 sayfa)",
+      "test_count": 7,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Üslü Sayılar — Ödev Testleri",
+      "test_count": 3,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Köklü Sayılar — Konu Föyü (13 sayfa)",
+      "test_count": 7,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Köklü Sayılar — Ödev Testleri",
+      "test_count": 3,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Gerçek Sayı Aralıkları ve Küme İşlemleri — Konu Föyü (6 sayfa)",
+      "test_count": 3,
+      "topic": "Gerçek Sayı Aralıkları"
+    },
+    {
+      "label": "Gerçek Sayı Aralıkları ve Küme İşlemleri — Ödev Testleri",
+      "test_count": 1,
+      "topic": "Gerçek Sayı Aralıkları"
+    },
+    {
+      "label": "Mutlak Değer — Konu Föyü (5 sayfa)",
+      "test_count": 3,
+      "topic": "Gerçek Sayı Aralıkları"
+    },
+    {
+      "label": "Mutlak Değer — Ödev Testleri",
+      "test_count": 2,
+      "topic": "Gerçek Sayı Aralıkları"
+    },
+    {
+      "label": "Sayı Kümelerinin Özellikleri — Konu Föyü (7 sayfa)",
+      "test_count": 4,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Sayı Kümelerinin Özellikleri — Ödev Testleri",
+      "test_count": 2,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Gerçek Sayıların İşlem Özellikleri, Önermeler ve Özdeşlikler — Konu Föyü (11 sayfa)",
+      "test_count": 6,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Gerçek Sayıların İşlem Özellikleri, Önermeler ve Özdeşlikler — Ödev Testleri",
+      "test_count": 3,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Doğrusal Fonksiyonlar — Konu Föyü (14 sayfa)",
+      "test_count": 7,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Doğrusal Fonksiyonlar — Ödev Testleri",
+      "test_count": 3,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Doğrusal Fonksiyonlarda Dönüşümler — Konu Föyü (14 sayfa)",
+      "test_count": 7,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Doğrusal Fonksiyonlarda Dönüşümler — Ödev Testleri",
+      "test_count": 3,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Doğrusal Fonksiyonlarda Denklem ve Eşitsizlikler — Konu Föyü (10 sayfa)",
+      "test_count": 5,
+      "topic": "Doğrusal Denklem ve Eşitsizlikler"
+    },
+    {
+      "label": "Doğrusal Fonksiyonlarda Denklem ve Eşitsizlikler — Ödev Testleri",
+      "test_count": 2,
+      "topic": "Doğrusal Denklem ve Eşitsizlikler"
+    },
+    {
+      "label": "Üçgende Açılar — Konu Föyü (13 sayfa)",
+      "test_count": 7,
+      "topic": "Üçgende Açı Özellikleri"
+    },
+    {
+      "label": "Üçgende Açılar — Ödev Testleri",
+      "test_count": 3,
+      "topic": "Üçgende Açı Özellikleri"
+    },
+    {
+      "label": "Üçgende Açı-Kenar Bağıntıları — Konu Föyü (3 sayfa)",
+      "test_count": 2,
+      "topic": "Üçgende Kenar Özellikleri"
+    },
+    {
+      "label": "Üçgende Açı-Kenar Bağıntıları — Ödev Testleri",
+      "test_count": 2,
+      "topic": "Üçgende Kenar Özellikleri"
+    },
+    {
+      "label": "Dönüşümler (Yansıma, Öteleme) — Konu Föyü (3 sayfa)",
+      "test_count": 2,
+      "topic": "Geometrik Dönüşümler (Yansıma, Öteleme, Dönme)"
+    },
+    {
+      "label": "Dönüşümler (Yansıma, Öteleme) — Ödev Testleri",
+      "test_count": 1,
+      "topic": "Geometrik Dönüşümler (Yansıma, Öteleme, Dönme)"
+    },
+    {
+      "label": "Eş Üçgenler — Konu Föyü (5 sayfa)",
+      "test_count": 3,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Eş Üçgenler — Ödev Testleri",
+      "test_count": 3,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Benzerlik — Konu Föyü (8 sayfa)",
+      "test_count": 4,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Benzerlik — Ödev Testleri",
+      "test_count": 2,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Temel Benzerlik — Konu Föyü (3 sayfa)",
+      "test_count": 2,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Temel Benzerlik — Ödev Testleri",
+      "test_count": 2,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Öklid ve Pisagor Bağıntıları — Konu Föyü (12 sayfa)",
+      "test_count": 6,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Öklid ve Pisagor Bağıntıları — Ödev Testleri",
+      "test_count": 4,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Algoritma Temelli Problemler ve Çizge Kuramı — Konu Föyü (16 sayfa)",
+      "test_count": 8,
+      "topic": "Algoritma Temelli Problemler"
+    },
+    {
+      "label": "Algoritma Temelli Problemler ve Çizge Kuramı — Ödev Testleri",
+      "test_count": 2,
+      "topic": "Algoritma Temelli Problemler"
+    },
+    {
+      "label": "Önerme, Mantık Bağlaçları ve Niceleyiciler — Konu Föyü (6 sayfa)",
+      "test_count": 3,
+      "topic": "Mantık Bağlaçları ve Niceleyiciler"
+    },
+    {
+      "label": "Önerme, Mantık Bağlaçları ve Niceleyiciler — Ödev Testleri",
+      "test_count": 2,
+      "topic": "Mantık Bağlaçları ve Niceleyiciler"
+    },
+    {
+      "label": "İstatistiksel Temel Bilgiler — Konu Föyü (6 sayfa)",
+      "test_count": 3,
+      "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+    },
+    {
+      "label": "İstatistiksel Temel Bilgiler — Ödev Testleri",
+      "test_count": 2,
+      "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+    },
+    {
+      "label": "Tek Nicel Değişkenli Veri Dağılımları — Konu Föyü (19 sayfa)",
+      "test_count": 10,
+      "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+    },
+    {
+      "label": "Tek Nicel Değişkenli Veri Dağılımları — Ödev Testleri",
+      "test_count": 4,
+      "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+    },
+    {
+      "label": "Deneysel Olasılık — Konu Föyü (15 sayfa)",
+      "test_count": 8,
+      "topic": "Deneysel ve Teorik Olasılık"
+    },
+    {
+      "label": "Deneysel Olasılık — Ödev Testleri",
+      "test_count": 3,
+      "topic": "Deneysel ve Teorik Olasılık"
+    }
+  ],
+  "warnings": [
+    "Ders föyü: konu anlatımı + örnekler, ardından 'Süreç Ödev Testi' ve 'Beceri Temelli Tema Ödev Testi'. İçindekiler sayfası yok; yapı tüm sayfa başlıkları taranarak çıkarıldı.",
+    "Konu föyü satırlarında birim VARSAYIMDIR: 2 föy sayfası = 1 birim (sayfa sayısı satır adında yazılı). Ödev testi satırlarında birim kitabın kendi testidir (çoğu 2 sayfa): 52 ödev testi.",
+    "Tarama dağınık: Eşlik ve Benzerlik temasında s.202 'Süreç Ödev Testi-4' etiketli ama ilk test konumunda; Algoritma temasında cevap anahtarından sonra 2 föy sayfası (s.300-301) var. Sayım test bloklarına göre yapıldı.",
+    "'Mutlak Değer' ve 'Öklid ve Pisagor' satır adları sayfa başlığında yazmıyor; içerikten ve aynı yayınevinin 9. sınıf soru bankasındaki konu sırasından adlandırıldı.",
+    "Temel Kabul Soruları, Etkinlik ve cevap anahtarı sayfaları sayılmadı."
+  ],
+  "evidence": "Taranmış PDF (373 s., 7 tema). Tüm sayfa üst başlıkları gözle tarandı; konu adları her konu grubunun ilk föy sayfasının başlığından okundu. Tema başına ödev testi: 14 / 8 / 5 / 12 / 4 / 6 / 3."
+}

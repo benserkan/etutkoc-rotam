@@ -1,0 +1,172 @@
+{
+  "name": "Bilgi Sarmal 10. Sınıf Fizik Soru Bankası",
+  "publisher": "Bilgi Sarmal Yayınları",
+  "type": "soru_bankasi",
+  "target_graduate": false,
+  "target_grade_min": 10,
+  "target_grade_max": 10,
+  "curriculum_model": "maarif_lise",
+  "subject": "Fizik",
+  "sections": [
+    {
+      "label": "Sabit Hızlı Hareket (grafikler dahil)",
+      "test_count": 6,
+      "topic": "Sabit Hızlı Hareket"
+    },
+    {
+      "label": "Bir Boyutta Sabit İvmeli Hareket (grafikler dahil)",
+      "test_count": 10,
+      "topic": "Sabit İvmeli Hareket"
+    },
+    {
+      "label": "Serbest Düşme",
+      "test_count": 4,
+      "topic": "Serbest Düşme"
+    },
+    {
+      "label": "İki Boyutta Sabit İvmeli Hareket",
+      "test_count": 8,
+      "topic": "İki Boyutta Hareket (Atışlar)"
+    },
+    {
+      "label": "Kuvvet ve Hareket — Ünite Testleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Kuvvet ve Hareket — Beceri Temelli Test",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "İş, Enerji ve Güç",
+      "test_count": 4,
+      "topic": "İş, Enerji ve Güç"
+    },
+    {
+      "label": "Mekanik Enerji",
+      "test_count": 6,
+      "topic": "Mekanik Enerji"
+    },
+    {
+      "label": "Enerji Kaynakları",
+      "test_count": 1,
+      "topic": "Enerji Kaynakları"
+    },
+    {
+      "label": "Enerji — Ünite Testleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Enerji — Beceri Temelli Test",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 1",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Akım, Potansiyel Fark ve Direnç",
+      "test_count": 3,
+      "topic": "Elektrik Akımı"
+    },
+    {
+      "label": "Ohm Yasası",
+      "test_count": 2,
+      "topic": "Ohm Yasası"
+    },
+    {
+      "label": "Dirençlerin Bağlanması",
+      "test_count": 6,
+      "topic": "Dirençlerin Bağlanması"
+    },
+    {
+      "label": "Devre Elemanları",
+      "test_count": 5,
+      "topic": "Basit Elektrik Devreleri"
+    },
+    {
+      "label": "Üreteçler",
+      "test_count": 4,
+      "topic": "Üreteçlerin Bağlanması"
+    },
+    {
+      "label": "Elektrik Kazalarından Korunma ve Topraklama",
+      "test_count": 2,
+      "topic": "Basit Elektrik Devreleri"
+    },
+    {
+      "label": "Elektrik — Ünite Testleri",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Elektrik — Beceri Temelli Test",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 2",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Dalgaların Temel Kavramları",
+      "test_count": 2,
+      "topic": "Dalgaların Temel Kavramları"
+    },
+    {
+      "label": "Dalgaların Sınıflandırılması",
+      "test_count": 2,
+      "topic": "Dalga Çeşitleri"
+    },
+    {
+      "label": "Dalgaların Yayılma Hızı",
+      "test_count": 2,
+      "topic": "Dalgaların Temel Kavramları"
+    },
+    {
+      "label": "Periyodik Hareketler",
+      "test_count": 2,
+      "topic": "Periyodik Hareketler"
+    },
+    {
+      "label": "Su Dalgalarında Yansıma",
+      "test_count": 2,
+      "topic": "Su Dalgalarında Yansıma ve Kırılma"
+    },
+    {
+      "label": "Su Dalgalarında Kırılma",
+      "test_count": 2,
+      "topic": "Su Dalgalarında Yansıma ve Kırılma"
+    },
+    {
+      "label": "Ses ve Deprem Dalgaları",
+      "test_count": 2,
+      "topic": "Rezonans ve Deprem"
+    },
+    {
+      "label": "Dalgalar — Ünite Testleri",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Dalgalar — Beceri Temelli Test",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 3",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "İçindekilerde 4. ünitenin başlığı yanlışlıkla 'Enerji' basılmış; konular Dalgalar ünitesine ait.",
+    "Bilgi Alanı, Köprü Kurma, Etkinlik ve Yazılıya Hazırlık sayfaları teste sayılmadı."
+  ],
+  "evidence": "PDF içindekiler sayfaları (s.4-6): 32 + 15 + 28 + 20 = 95 test, her satır tek tek okundu."
+}

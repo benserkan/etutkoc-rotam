@@ -1,0 +1,177 @@
+{
+  "name": "Aydın 10. Sınıf Kimya Soru Bankası (Maarif)",
+  "publisher": "Aydın Yayınları",
+  "type": "soru_bankasi",
+  "target_graduate": false,
+  "target_grade_min": 10,
+  "target_grade_max": 10,
+  "curriculum_model": "maarif_lise",
+  "subject": "Kimya",
+  "sections": [
+    {
+      "label": "Kimyasal Değişimler",
+      "test_count": 1,
+      "topic": "Kimyasal Tepkimelerin Oluşumu"
+    },
+    {
+      "label": "Tepkime Türleri (Çökelme, İndirgenme-Yükseltgenme, Asit-Baz)",
+      "test_count": 3,
+      "topic": "Kimyasal Tepkime Türleri"
+    },
+    {
+      "label": "Fark Attıran Sorular — Kimyasal Değişimler ve Tepkime Türleri",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mol - Tanecik İlişkisi",
+      "test_count": 3,
+      "topic": "Mol Kavramı"
+    },
+    {
+      "label": "Mol - Kütle İlişkisi",
+      "test_count": 2,
+      "topic": "Mol Kavramı"
+    },
+    {
+      "label": "Mol Hesaplamaları Farklı Problem Tipleri",
+      "test_count": 1,
+      "topic": "Mol Kavramı"
+    },
+    {
+      "label": "Fark Attıran Sorular — Mol Kavramı (Konu Tarama)",
+      "test_count": 8,
+      "topic": "Mol Kavramı"
+    },
+    {
+      "label": "Kimyasal Tepkime Denklemlerinin Denkleştirilmesi",
+      "test_count": 1,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Kimyasal (Stokiyometrik) Hesaplamalar",
+      "test_count": 2,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Artan Madde Problemleri",
+      "test_count": 2,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Yüzde Verim Problemleri",
+      "test_count": 2,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Fark Attıran Sorular — Kimyasal Hesaplamalar (Konu Tarama)",
+      "test_count": 4,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Gazların Özellikleri",
+      "test_count": 2,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "Boyle Yasası",
+      "test_count": 3,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "Charles Yasası",
+      "test_count": 2,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "Gay Lussac Yasası",
+      "test_count": 2,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "Avogadro Yasası (Avogadro Hipotezi)",
+      "test_count": 2,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "Gazların Özellikleri ve İdeal Gaz Denklemi",
+      "test_count": 3,
+      "topic": "İdeal Gaz Yasası"
+    },
+    {
+      "label": "Gazların Yayılma Hızı",
+      "test_count": 1,
+      "topic": "Difüzyon ve Efüzyon"
+    },
+    {
+      "label": "Meraklısına — Gazların Yayılma Hızı",
+      "test_count": 1,
+      "topic": "Difüzyon ve Efüzyon"
+    },
+    {
+      "label": "Fark Attıran Sorular — Gazlar (Konu Tarama)",
+      "test_count": 6,
+      "topic": ""
+    },
+    {
+      "label": "Çözünme Süreci, Çözünme Olayının Sınıflandırılması",
+      "test_count": 2,
+      "topic": "Çözünme Süreci ve Çözünürlük"
+    },
+    {
+      "label": "Derişim Birimleri",
+      "test_count": 1,
+      "topic": "Derişim Birimleri (Molarite, ppm)"
+    },
+    {
+      "label": "Çözeltilerin Deriştirilmesi ve Seyreltilmesi",
+      "test_count": 2,
+      "topic": "Derişim Birimleri (Molarite, ppm)"
+    },
+    {
+      "label": "Çözünürlük",
+      "test_count": 1,
+      "topic": "Çözünme Süreci ve Çözünürlük"
+    },
+    {
+      "label": "Çözünürlüğe Etki Eden Faktörler",
+      "test_count": 2,
+      "topic": "Çözünürlüğe Etki Eden Faktörler"
+    },
+    {
+      "label": "Çözeltilerin Sınıflandırılması / Çözünürlük Hesaplamaları",
+      "test_count": 2,
+      "topic": "Çözeltilerin Sınıflandırılması"
+    },
+    {
+      "label": "Meraklısına — İyon Derişimi",
+      "test_count": 1,
+      "topic": "Derişim Birimleri (Molarite, ppm)"
+    },
+    {
+      "label": "Koligatif Özellikler",
+      "test_count": 2,
+      "topic": "Koligatif Özellikler"
+    },
+    {
+      "label": "Fark Attıran Sorular — Çözeltiler (Konu Tarama)",
+      "test_count": 6,
+      "topic": ""
+    },
+    {
+      "label": "Yeşil Kimya, Çevresel ve Ekolojik Sürdürülebilirlik",
+      "test_count": 4,
+      "topic": "Yeşil Kimya ve Atmosferdeki Tepkimeler"
+    },
+    {
+      "label": "Fark Attıran Sorular — Sürdürülebilirlik (Konu Tarama)",
+      "test_count": 2,
+      "topic": "Yeşil Kimya ve Atmosferdeki Tepkimeler"
+    }
+  ],
+  "warnings": [
+    "Konu Özeti ve Çözümlü Örnekler, 'Öğrenme Çıktısı – Öğrendiğini Uygula' etkinlikleri ve 'Yazılıya Hazırlanalım' sayfaları teste sayılmadı (yalnız TEST rozetli sayfalar).",
+    "'Meraklısına' testleri kitapta 'isteğe bağlı çözülecektir' notuyla basılı."
+  ],
+  "evidence": "Taranmış PDF (280 s.). İçindekiler + tüm sayfaların üst şeridi okundu: her test 2 sayfa, TEST numarası ana konu içinde kesintisiz (5 · 14 · 11 · 22 · 19 · 6 = 77 test), zincirlerde boşluk yok."
+}

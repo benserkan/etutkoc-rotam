@@ -1,0 +1,138 @@
+{
+  "name": "Palme 10. Sınıf Enerji Biyoloji Konu Özetli Soru Fasikülleri (2 Fasikül)",
+  "publisher": "Palme Yayınevi",
+  "type": "soru_bankasi",
+  "target_graduate": false,
+  "target_grade_min": 10,
+  "target_grade_max": 10,
+  "curriculum_model": "maarif_lise",
+  "subject": "Biyoloji",
+  "sections": [
+    {
+      "label": "Fotosentez — Öğrenme Hedefleri",
+      "test_count": 17,
+      "topic": "Fotosentez"
+    },
+    {
+      "label": "Fotosentez — Stajyer Testler",
+      "test_count": 4,
+      "topic": "Fotosentez"
+    },
+    {
+      "label": "Fotosentez — Tecrübe Testleri",
+      "test_count": 3,
+      "topic": "Fotosentez"
+    },
+    {
+      "label": "Fotosentez — Enerjik Testler",
+      "test_count": 3,
+      "topic": "Fotosentez"
+    },
+    {
+      "label": "Sindirim — Öğrenme Hedefleri",
+      "test_count": 9,
+      "topic": "Sindirim Sistemleri"
+    },
+    {
+      "label": "Sindirim — Stajyer Testler",
+      "test_count": 3,
+      "topic": "Sindirim Sistemleri"
+    },
+    {
+      "label": "Sindirim — Tecrübe Testleri",
+      "test_count": 3,
+      "topic": "Sindirim Sistemleri"
+    },
+    {
+      "label": "Sindirim — Enerjik Testler",
+      "test_count": 3,
+      "topic": "Sindirim Sistemleri"
+    },
+    {
+      "label": "Hücresel Solunum — Öğrenme Hedefleri",
+      "test_count": 9,
+      "topic": "Hücresel Solunum (Oksijenli Solunum)"
+    },
+    {
+      "label": "Hücresel Solunum — Stajyer Testler",
+      "test_count": 3,
+      "topic": "Hücresel Solunum (Oksijenli Solunum)"
+    },
+    {
+      "label": "Hücresel Solunum — Tecrübe Testleri",
+      "test_count": 3,
+      "topic": "Hücresel Solunum (Oksijenli Solunum)"
+    },
+    {
+      "label": "Hücresel Solunum — Enerjik Testler",
+      "test_count": 3,
+      "topic": "Hücresel Solunum (Oksijenli Solunum)"
+    },
+    {
+      "label": "Komünitelerde ve Popülasyonlarda Görülen Etkileşimler ve Değişimler — Öğrenme Hedefleri",
+      "test_count": 10,
+      "topic": "Komünite ve Popülasyon Ekolojisi"
+    },
+    {
+      "label": "Komünitelerde ve Popülasyonlarda Görülen Etkileşimler ve Değişimler — Stajyer Testler",
+      "test_count": 3,
+      "topic": "Komünite ve Popülasyon Ekolojisi"
+    },
+    {
+      "label": "Komünitelerde ve Popülasyonlarda Görülen Etkileşimler ve Değişimler — Tecrübe Testleri",
+      "test_count": 3,
+      "topic": "Komünite ve Popülasyon Ekolojisi"
+    },
+    {
+      "label": "Komünitelerde ve Popülasyonlarda Görülen Etkileşimler ve Değişimler — Enerjik Testler",
+      "test_count": 3,
+      "topic": "Komünite ve Popülasyon Ekolojisi"
+    },
+    {
+      "label": "Ekosistem Ekolojisi — Öğrenme Hedefleri",
+      "test_count": 9,
+      "topic": "Madde Döngüleri ve Enerji Akışı"
+    },
+    {
+      "label": "Ekosistem Ekolojisi — Stajyer Testler",
+      "test_count": 3,
+      "topic": "Madde Döngüleri ve Enerji Akışı"
+    },
+    {
+      "label": "Ekosistem Ekolojisi — Tecrübe Testleri",
+      "test_count": 3,
+      "topic": "Madde Döngüleri ve Enerji Akışı"
+    },
+    {
+      "label": "Ekosistem Ekolojisi — Enerjik Testler",
+      "test_count": 3,
+      "topic": "Madde Döngüleri ve Enerji Akışı"
+    },
+    {
+      "label": "Ekolojik Sürdürülebilirliğin Önemi — Öğrenme Hedefleri",
+      "test_count": 4,
+      "topic": "Ekolojik Sürdürülebilirlik ve Çevre Sorunları"
+    },
+    {
+      "label": "Ekolojik Sürdürülebilirliğin Önemi — Stajyer Testler",
+      "test_count": 2,
+      "topic": "Ekolojik Sürdürülebilirlik ve Çevre Sorunları"
+    },
+    {
+      "label": "Ekolojik Sürdürülebilirliğin Önemi — Tecrübe Testleri",
+      "test_count": 2,
+      "topic": "Ekolojik Sürdürülebilirlik ve Çevre Sorunları"
+    },
+    {
+      "label": "Ekolojik Sürdürülebilirliğin Önemi — Enerjik Testler",
+      "test_count": 2,
+      "topic": "Ekolojik Sürdürülebilirlik ve Çevre Sorunları"
+    }
+  ],
+  "warnings": [
+    "Kullanıcı kararı (2026-12-07): 'Öğrenme Hedefi' sayfaları (konu özeti + kısa uygulama) da 1'er test sayıldı.",
+    "'Yazılıya Hazırlık' bölümleri teste sayılmadı.",
+    "Platform listesinde son bölümde bir satır 'Tecrübe Test 13' diye yanlış numaralı; sıraya göre 2 Tecrübe testi sayıldı."
+  ],
+  "evidence": "Palme Dijital video çözüm ağacı (dijital.palmeyayinevi.com, kitap 2853 = 1. fasikül, 2852 = 2. fasikül): bölüm başına Öğrenme Hedefi / Stajyer / Tecrübe / Enerjik test listesi. Kitap sayfaları görülmedi."
+}
