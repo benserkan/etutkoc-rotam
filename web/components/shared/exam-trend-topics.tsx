@@ -26,6 +26,7 @@ import type {
   AnalysisTrendTopic,
 } from "@/lib/types/exam-import";
 import { cn } from "@/lib/utils";
+import { EvidencePop } from "@/components/shared/evidence-bars";
 
 /**
  * Unutulan / gelişen konular (2026-10-03 yeniden tasarım).
@@ -158,7 +159,23 @@ function TrendCard({
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <div className="break-words text-sm font-semibold text-foreground">{t.topic_name}</div>
+          <EvidencePop
+            as="span"
+            title={`${t.topic_name} · ${t.subject_name}`}
+            summary={`ilk ${t.first_exam_count} denemede ${t.first_correct}/${t.first_total}, son ${t.last_exam_count} denemede ${t.last_correct}/${t.last_total} doğru`}
+            bars={t.evidence.map((e) => ({
+              label: `${e.exam_date.slice(8, 10)}.${e.exam_date.slice(5, 7)}`,
+              correct: e.correct,
+              wrong: e.wrong,
+              blank: e.blank,
+              missing: !e.asked,
+              active: e.half === "last",
+            }))}
+            footer="Vurgulu çubuklar son denemeler. Soru soru ayrıntı için “Kanıtı gör”."
+            className="block break-words text-sm font-semibold text-foreground underline decoration-dotted decoration-muted-foreground/60 underline-offset-[3px]"
+          >
+            {t.topic_name}
+          </EvidencePop>
           <div className="text-xs text-muted-foreground">{t.subject_name}</div>
         </div>
         <span

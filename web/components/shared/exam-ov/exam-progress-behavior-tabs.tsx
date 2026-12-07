@@ -90,7 +90,7 @@ export function ExamProgressTab({ source, series, period }: { source: ProgressSo
           <Mini label="Ortalama" value={fmtNum(t.avg_net)} />
           <Mini label="Deneme başına" value={t.slope != null ? fmtNum(t.slope, { plus: true }) : "—"} tone="cyan" />
         </div>
-        <TrendChart trend={t} height={280} />
+        <TrendChart trend={t} height={280} subjects={d.subjects} />
       </OvSection>
 
       <OvSection eyebrow="DENEME DENEME" title="Her denemenin sonucu ve bir öncekine göre farkı">

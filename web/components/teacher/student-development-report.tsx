@@ -51,6 +51,7 @@ import {
 import { fmtNet, fmtSigned, fmtTRDate } from "@/lib/exam-format";
 import { useAddAgendaItems } from "@/lib/hooks/use-exam-progress-mutations";
 import { cn } from "@/lib/utils";
+import { SubjectTrendTable } from "@/components/shared/subject-trend-table";
 
 const PRIORITY: Record<number, { label: string; cls: string }> = {
   1: { label: "Öncelikli", cls: "bg-rose-600 text-white" },
@@ -610,31 +611,8 @@ function ExamSeriesCard({ x }: { x: DRExamSeries }) {
           Denemeler sekmesinde.
         </p>
       ) : x.subjects.length ? (
-        <div className="relative mt-3 overflow-x-auto">
-          <table className="w-full min-w-[360px] text-sm">
-            <thead>
-              <tr className="border-b border-border text-left text-xs text-muted-foreground">
-                <th className="py-1.5 pr-3 font-medium">Ders</th>
-                <th className="py-1.5 pr-3 text-right font-medium">İlk</th>
-                <th className="py-1.5 pr-3 text-right font-medium">Son</th>
-                <th className="py-1.5 text-right font-medium">Değişim</th>
-              </tr>
-            </thead>
-            <tbody>
-              {x.subjects.map((s) => (
-                <tr key={s.name} className="border-b border-border last:border-0">
-                  <td className="py-1 pr-3">{s.name}</td>
-                  <td className="py-1 pr-3 text-right tabular-nums">{fmtNet(s.first)}</td>
-                  <td className="py-1 pr-3 text-right font-medium tabular-nums">{fmtNet(s.last)}</td>
-                  <td className={cn("py-1 text-right tabular-nums",
-                    (s.change ?? 0) >= 1 && "text-emerald-700",
-                    (s.change ?? 0) <= -1 && "text-rose-700")}>
-                    {s.change == null ? "—" : fmtSigned(s.change)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="mt-3">
+          <SubjectTrendTable subjects={x.subjects} compact />
         </div>
       ) : null}
       <ul className="mt-2 flex flex-wrap gap-1.5 text-[11px]">

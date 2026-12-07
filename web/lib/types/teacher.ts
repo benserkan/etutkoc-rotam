@@ -2082,6 +2082,15 @@ export interface AnalyticsExamPoint {
   exam_date: string | null;
   section_label: string;
   net: number;
+  series_key?: string | null;
+  is_general?: boolean;
+  questions?: number | null;
+  /** Aynı serideki bir önceki denemeye göre fark. */
+  delta?: number | null;
+  prev_net?: number | null;
+  prev_date?: string | null;
+  series_count?: number;
+  series_avg?: number | null;
 }
 
 export interface AnalyticsWarningItem {

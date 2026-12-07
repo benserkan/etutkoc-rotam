@@ -11193,25 +11193,44 @@ def build_student_analytics(db: Session, student: User, coach_id: int | None):
         _exam_q = _exam_q.filter(ExamResult.exam_date <= _exam_win.end)
     exam_rows = (
         _exam_q.order_by(ExamResult.exam_date.desc(), ExamResult.created_at.desc())
-        .limit(8).all()
+        .limit(40).all()
     )
     from app.services import exam_scope as _es
-    exam_trend = [
-        AnalyticsExamPoint(title=r.title,
-                           exam_date=r.exam_date.isoformat() if r.exam_date else None,
-                           section_label=_es.exam_scope(r).series_label,
-                           net=float(r.net) if r.net is not None else 0.0)
-        for r in exam_rows
-    ]
-    exam_trend_delta = None
-    exam_trend_section = None
-    if exam_rows:
-        latest = exam_rows[0]
-        lkey = _es.series_key(latest)   # aynı seri (tür + genel/branş)
-        prev = next((r for r in exam_rows[1:] if _es.series_key(r) == lkey), None)
-        if prev is not None and latest.net is not None and prev.net is not None:
-            exam_trend_delta = round(float(latest.net) - float(prev.net), 2)
-            exam_trend_section = _es.exam_scope(latest).series_label
+
+    # Her denemenin KENDİ serisindeki bir öncekiyle farkı (seri = tür + genel/branş + ders).
+    # Önceki deneme 60 günden eski olabilir → seri geçmişi dönem içinden okunur.
+    _hist_q = db.query(ExamResult).filter(ExamResult.student_id == student.id)
+    if _exam_win.start is not None:
+        _hist_q = _hist_q.filter(ExamResult.exam_date >= _exam_win.start)
+    if _exam_win.end is not None:
+        _hist_q = _hist_q.filter(ExamResult.exam_date <= _exam_win.end)
+    _by_series: dict[str, list] = {}
+    for r in _hist_q.order_by(ExamResult.exam_date, ExamResult.id).all():
+        _by_series.setdefault(_es.series_key(r), []).append(r)
+
+    def _exam_point(r):
+        sc = _es.exam_scope(r)
+        key = _es.series_key(r)
+        seq = _by_series.get(key, [])
+        idx = next((i for i, x in enumerate(seq) if x.id == r.id), -1)
+        prev = seq[idx - 1] if idx > 0 else None
+        nets_ = [float(x.net) for x in seq if x.net is not None]
+        qn = int((r.total_correct or 0) + (r.total_wrong or 0) + (r.total_blank or 0)) or None
+        net = float(r.net) if r.net is not None else 0.0
+        return AnalyticsExamPoint(
+            title=r.title, exam_date=r.exam_date.isoformat() if r.exam_date else None,
+            section_label=sc.series_label, net=net, series_key=key,
+            is_general=(getattr(sc, "kind", None) == "genel"), questions=qn,
+            delta=round(net - float(prev.net), 2) if (prev is not None and prev.net is not None) else None,
+            prev_net=float(prev.net) if (prev is not None and prev.net is not None) else None,
+            prev_date=prev.exam_date.isoformat() if (prev is not None and prev.exam_date) else None,
+            series_count=len(seq),
+            series_avg=round(sum(nets_) / len(nets_), 2) if nets_ else None,
+        )
+
+    exam_trend = [_exam_point(r) for r in exam_rows]
+    exam_trend_delta = exam_trend[0].delta if exam_trend else None
+    exam_trend_section = exam_trend[0].section_label if exam_trend and exam_trend[0].delta is not None else None
 
     warnings = [
         AnalyticsWarningItem(level=w.level, code=w.code, title=w.title, detail=w.detail)

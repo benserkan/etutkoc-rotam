@@ -12,6 +12,7 @@ import { CalendarPlus, Eye, Loader2, TrendingDown, TrendingUp } from "lucide-rea
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { EvidencePop } from "@/components/shared/evidence-bars";
 import type { ProgressSource } from "@/lib/api/exam-progress";
 import { examOverviewKeys, getExamOverview, type ExamOverviewResponse } from "@/lib/api/exam-overview";
 import { useAddAgendaItems } from "@/lib/hooks/use-exam-progress-mutations";
@@ -136,7 +137,7 @@ export function ExamOverviewTab({
         }
       >
         {d.trend.points.length > 1 ? (
-          <TrendChart trend={d.trend} />
+          <TrendChart trend={d.trend} subjects={d.subjects} />
         ) : (
           <p className="text-sm text-muted-foreground">Gidişat ikinci denemeden sonra çizilir.</p>
         )}
@@ -381,7 +382,7 @@ function TopicsBlock({ d }: { d: ExamOverviewResponse }) {
               ? `Bu ${t.opportunities.length} konu kapanırsa deneme başına ${fmtNum(t.opportunities_sum, { plus: true })} net`
               : "Belirgin net fırsatı yok"
           }
-          desc={`Son ${t.pdf_exams} karnedeki yanlış ve boşlardan; deneme başına kazanç. Tamamı (${t.opportunities_total} konu) Konu Analizi sekmesinde.`}
+          desc={`Son ${t.pdf_exams} karnedeki yanlış ve boşlardan. Sıra hata oranına göre değil, deneme başına kazanılacak nete göredir: (yanlış × ceza payıyla + boş) ÷ deneme sayısı; son denemelerdeki kayıp iki kat sayılır. Az soru gelen konu, hata oranı yüksek olsa da altta kalır. Tamamı (${t.opportunities_total} konu) ve hata oranına göre sıralama Konu Analizi sekmesinde.`}
           dataSection="exam-overview:opportunities"
         >
           <ul className="flex flex-col gap-3">
@@ -390,7 +391,27 @@ function TopicsBlock({ d }: { d: ExamOverviewResponse }) {
               return (
                 <li key={o.topic_id} className="grid grid-cols-[1fr_6rem_3.5rem] items-center gap-3">
                   <div className="min-w-0">
-                    <div className="text-sm font-semibold leading-snug">{o.topic_name}</div>
+                    <div className="text-sm font-semibold leading-snug">
+                      {(() => {
+                        const hr = t.heatmap.find((h) => h.topic_id === o.topic_id);
+                        if (!hr) return o.topic_name;
+                        return (
+                          <EvidencePop
+                            as="span"
+                            title={`${o.topic_name} · ${o.subject_name}`}
+                            summary={`${o.total} soru · ${o.wrong} yanlış · ${o.blank} boş → deneme başına ${fmtNum(o.net_gain_per_exam, { plus: true })} net`}
+                            bars={hr.cells.map((c, i) =>
+                              c
+                                ? { label: labels[i] ?? "", correct: c.correct, wrong: c.wrong ?? Math.max(0, c.total - c.correct - (c.blank ?? 0)), blank: c.blank ?? 0 }
+                                : { label: labels[i] ?? "", correct: 0, wrong: 0, blank: 0, missing: true },
+                            )}
+                            className="underline decoration-dotted decoration-muted-foreground/60 underline-offset-[3px]"
+                          >
+                            {o.topic_name}
+                          </EvidencePop>
+                        );
+                      })()}
+                    </div>
                     <div className="text-xs text-muted-foreground">
                       {o.subject_name} · {o.wrong ? `${o.wrong} yanlış` : ""}
                       {o.wrong && o.blank ? " · " : ""}

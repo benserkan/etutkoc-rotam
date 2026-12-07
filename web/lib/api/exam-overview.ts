@@ -141,7 +141,7 @@ export interface OvHeatRow {
   subject_name: string;
   total: number;
   accuracy: number;
-  cells: ({ correct: number; total: number; accuracy: number } | null)[];
+  cells: ({ correct: number; total: number; accuracy: number; wrong?: number; blank?: number } | null)[];
 }
 
 export interface OvTopics {

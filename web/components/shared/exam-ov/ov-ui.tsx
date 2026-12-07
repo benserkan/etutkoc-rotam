@@ -7,6 +7,7 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import { EvidencePop, type EvidenceBar } from "@/components/shared/evidence-bars";
 import type { OvHeatRow, OvSubjectRow, OvTrend } from "@/lib/api/exam-overview";
 
 export function fmtNum(v: number | null | undefined, opts: { plus?: boolean; digits?: number } = {}): string {
@@ -96,8 +97,21 @@ export function RatioLegend({ className }: { className?: string }) {
 }
 
 /** Net gidişatı: noktalar + normal bant + hedef çizgisi + kesikli tahmin. */
-export function TrendChart({ trend, height = 240, className }: { trend: OvTrend; height?: number; className?: string }) {
+export function TrendChart({
+  trend,
+  height = 240,
+  className,
+  subjects,
+}: {
+  trend: OvTrend;
+  height?: number;
+  className?: string;
+  /** Verilirse noktaya gelince/dokununca o denemenin ders ders dökümü grafiğin altında açılır. */
+  subjects?: OvSubjectRow[];
+}) {
   const pts = trend.points;
+  const [sel, setSel] = React.useState<number>(pts.length - 1);
+  const selI = Math.min(Math.max(sel, 0), pts.length - 1);
   const W = 900;
   const H = height;
   const padL = 44;
@@ -189,8 +203,19 @@ export function TrendChart({ trend, height = 240, className }: { trend: OvTrend;
         const isLast = i === lastI;
         const below = trend.band_low != null && p.net < trend.band_low;
         return (
-          <g key={p.id}>
+          <g
+            key={p.id}
+            onMouseEnter={() => setSel(i)}
+            onClick={() => setSel(i)}
+            onFocus={() => setSel(i)}
+            tabIndex={subjects ? 0 : undefined}
+            role={subjects ? "button" : undefined}
+            aria-label={`${p.title} · ${p.label}: ${fmtNum(p.net)} net`}
+            className={subjects ? "cursor-pointer focus:outline-none" : undefined}
+          >
             <title>{`${p.title} · ${p.label}: ${fmtNum(p.net)} net (${p.correct}D ${p.wrong}Y ${p.blank}B)`}</title>
+            {subjects && i === selI ? <circle cx={x(i)} cy={y(p.net)} r={14} className="fill-cyan-500/20" /> : null}
+            <rect x={x(i) - 18} y={padT - 10} width={36} height={H - padT} className="fill-transparent" />
             <circle
               cx={x(i)}
               cy={y(p.net)}
@@ -219,6 +244,7 @@ export function TrendChart({ trend, height = 240, className }: { trend: OvTrend;
         );
       })}
     </svg>
+    {subjects && pts.length ? <ExamPointDetail trend={trend} subjects={subjects} index={selI} /> : null}
     </div>
   );
 }
@@ -276,10 +302,27 @@ export function SubjectMatrix({
               {r.cells.map((c, i) => (
                 <td
                   key={i}
-                  title={c ? `${c.correct}D ${c.wrong}Y ${c.blank}B · ${c.questions} soru` : "Bu denemede yok"}
-                  className={cn("h-9 min-w-[56px] rounded-md text-center text-[13px] font-bold tabular-nums", ratioClass(c?.ratio))}
+                  className={cn("h-9 min-w-[56px] rounded-md p-0 text-center text-[13px] font-bold tabular-nums", ratioClass(c?.ratio))}
                 >
-                  {c ? fmtNum(c.net) : "—"}
+                  {c ? (
+                    <EvidencePop
+                      title={`${r.name} · ${labels[i] ?? ""}`}
+                      summary={`bu denemede ${fmtNum(c.net)} net (${c.correct}D ${c.wrong}Y ${c.blank}B / ${c.questions} soru)${r.avg_net != null ? ` · dersin ortalaması ${fmtNum(r.avg_net)}` : ""}`}
+                      bars={subjectBars(r, labels, i)}
+                      footer={
+                        r.avg_net != null ? (
+                          <span className={c.net < r.avg_net ? "font-semibold text-rose-700" : "font-semibold text-emerald-700"}>
+                            Ortalamaya göre {fmtNum(c.net - r.avg_net, { plus: true })} net
+                          </span>
+                        ) : undefined
+                      }
+                      className="block h-9 w-full rounded-md"
+                    >
+                      {fmtNum(c.net)}
+                    </EvidencePop>
+                  ) : (
+                    <span title="Bu denemede yok">—</span>
+                  )}
                 </td>
               ))}
               <td
@@ -319,6 +362,94 @@ export function SubjectMatrix({
   );
 }
 
+/** Grafikte seçili denemenin kanıtı: ders ders net, dersin ortalamasına ve bir önceki denemeye göre. */
+function ExamPointDetail({ trend, subjects, index }: { trend: OvTrend; subjects: OvSubjectRow[]; index: number }) {
+  const p = trend.points[index];
+  const prev = index > 0 ? trend.points[index - 1] : null;
+  const rows = subjects
+    .map((s) => {
+      const c = s.cells[index];
+      if (!c) return null;
+      let pc: OvSubjectRow["cells"][number] = null;
+      for (let j = index - 1; j >= 0 && !pc; j--) pc = s.cells[j];
+      return { name: s.name, c, avg: s.avg_net ?? null, diffPrev: pc ? c.net - pc.net : null };
+    })
+    .filter((r): r is NonNullable<typeof r> => r != null);
+  const movers = rows.filter((r) => r.diffPrev != null && Math.abs(r.diffPrev) >= 1).sort((a, z) => Math.abs(z.diffPrev!) - Math.abs(a.diffPrev!));
+  const ups = movers.filter((r) => r.diffPrev! > 0).slice(0, 2);
+  const downs = movers.filter((r) => r.diffPrev! < 0).slice(0, 2);
+  const totalDiff = prev ? p.net - prev.net : null;
+  return (
+    <div className="mt-2 min-w-[600px] rounded-xl border border-border bg-muted/40 p-3" data-testid="exam-point-detail">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <p className="text-sm font-bold">
+          {p.label} · {p.title}
+        </p>
+        <p className="text-sm tabular-nums">
+          <b>{fmtNum(p.net)} net</b> <span className="text-muted-foreground">({p.correct}D {p.wrong}Y {p.blank}B)</span>
+          {totalDiff != null ? (
+            <span className={cn("ml-2 font-bold", totalDiff > 0 ? "text-emerald-700" : totalDiff < 0 ? "text-rose-700" : "text-muted-foreground")}>
+              bir öncekine göre {fmtNum(totalDiff, { plus: true })}
+            </span>
+          ) : null}
+        </p>
+      </div>
+      {totalDiff != null && (ups.length || downs.length) ? (
+        <p className="mt-1 text-xs text-foreground">
+          {downs.length ? (
+            <>
+              En çok düşen: {downs.map((r) => `${r.name} ${fmtNum(r.diffPrev!, { plus: true })}`).join(", ")}.{" "}
+            </>
+          ) : null}
+          {ups.length ? <>En çok artan: {ups.map((r) => `${r.name} ${fmtNum(r.diffPrev!, { plus: true })}`).join(", ")}.</> : null}
+        </p>
+      ) : null}
+      {rows.length ? (
+        <ul className="mt-2 grid gap-x-5 gap-y-1 text-[12.5px] sm:grid-cols-2 lg:grid-cols-3">
+          {rows.map((r) => {
+            const below = r.avg != null && r.c.net < r.avg - 0.01;
+            const above = r.avg != null && r.c.net > r.avg + 0.01;
+            return (
+              <li key={r.name} className="flex items-baseline justify-between gap-2 border-b border-border/60 py-0.5">
+                <span className={cn("min-w-0", below && "font-semibold text-rose-700")}>{r.name}</span>
+                <span className="shrink-0 tabular-nums">
+                  <b className={cn(below ? "text-rose-700" : above ? "text-emerald-700" : "")}>{fmtNum(r.c.net)}</b>
+                  <span className="text-muted-foreground">
+                    {" "}
+                    / {r.c.questions}
+                    {r.avg != null ? ` · ort. ${fmtNum(r.avg)}` : ""}
+                  </span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p className="mt-2 text-xs text-muted-foreground">Bu denemenin ders kırılımı yok.</p>
+      )}
+      <p className="mt-1.5 text-[11px] text-muted-foreground">
+        Kırmızı: dersin kendi ortalamasının altında · yeşil: üstünde. Başka bir denemeyi görmek için grafikteki noktaya gel ya da dokun.
+      </p>
+    </div>
+  );
+}
+
+function heatBars(r: OvHeatRow, labels: string[], active = -1): EvidenceBar[] {
+  return r.cells.map((c, i) =>
+    c
+      ? { label: labels[i] ?? "", correct: c.correct, wrong: c.wrong ?? Math.max(0, c.total - c.correct - (c.blank ?? 0)), blank: c.blank ?? 0, active: i === active }
+      : { label: labels[i] ?? "", correct: 0, wrong: 0, blank: 0, missing: true, active: i === active },
+  );
+}
+
+function subjectBars(r: OvSubjectRow, labels: string[], active = -1): EvidenceBar[] {
+  return r.cells.map((c, i) =>
+    c
+      ? { label: labels[i] ?? "", correct: c.correct, wrong: c.wrong, blank: c.blank, note: fmtNum(c.net), active: i === active }
+      : { label: labels[i] ?? "", correct: 0, wrong: 0, blank: 0, missing: true, active: i === active },
+  );
+}
+
 /** Konu × deneme ısı haritası. */
 export function TopicHeatTable({ rows, labels }: { rows: OvHeatRow[]; labels: string[] }) {
   return (
@@ -343,15 +474,34 @@ export function TopicHeatTable({ rows, labels }: { rows: OvHeatRow[]; labels: st
           {rows.map((r) => (
             <tr key={r.topic_id}>
               <th scope="row" className="min-w-[200px] px-2 text-left text-[13px] font-semibold leading-snug">
-                {r.topic_name} <span className="font-normal text-muted-foreground">· {r.subject_name}</span>
+                <EvidencePop
+                  as="span"
+                  title={`${r.topic_name} · ${r.subject_name}`}
+                  summary={`${r.total} soru · doğruluk ${pct(r.accuracy)}`}
+                  bars={heatBars(r, labels)}
+                  className="underline decoration-dotted decoration-muted-foreground/60 underline-offset-[3px]"
+                >
+                  {r.topic_name}
+                </EvidencePop>{" "}
+                <span className="font-normal text-muted-foreground">· {r.subject_name}</span>
               </th>
               {r.cells.map((c, i) => (
                 <td
                   key={i}
-                  title={c ? `${c.correct} doğru / ${c.total} soru` : "Bu denemede sorulmadı"}
-                  className={cn("h-9 min-w-[52px] rounded-md text-center text-[13px] font-bold tabular-nums", ratioClass(c ? c.accuracy : null))}
+                  className={cn("h-9 min-w-[52px] rounded-md p-0 text-center text-[13px] font-bold tabular-nums", ratioClass(c ? c.accuracy : null))}
                 >
-                  {c ? `${c.correct}/${c.total}` : "—"}
+                  {c ? (
+                    <EvidencePop
+                      title={`${r.topic_name} · ${labels[i] ?? ""}`}
+                      summary={`bu denemede ${c.correct} doğru / ${c.total} soru`}
+                      bars={heatBars(r, labels, i)}
+                      className="block h-9 w-full rounded-md"
+                    >
+                      {c.correct}/{c.total}
+                    </EvidencePop>
+                  ) : (
+                    <span title="Bu denemede sorulmadı">—</span>
+                  )}
                 </td>
               ))}
               <td className="px-2 text-center text-[13px] font-semibold tabular-nums">{pct(r.accuracy)}</td>

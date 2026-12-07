@@ -61,6 +61,7 @@ import type {
   ProgressTone,
 } from "@/lib/types/exam-progress";
 import { cn } from "@/lib/utils";
+import { SubjectTrendTable } from "@/components/shared/subject-trend-table";
 
 const TONE: Record<ProgressTone, { box: string; icon: React.ComponentType<{ className?: string }> }> = {
   good: {
@@ -630,60 +631,9 @@ function SubjectTrend({ subjects, hasTarget }: { subjects: ProgressSubject[]; ha
   return (
     <ExamSection
       title="Ders gidişatı"
-      description="Her dersin ilk ve son denemedeki neti, değişimi ve deneme başına eğimi."
+      description="Her ders için deneme deneme seyir, tüm denemelerin ortalaması ve ilk denemelerin ortalaması ile son denemelerin ortalaması arasındaki fark. Tek bir denemeye göre kıyas yapılmaz. Hedef karşılaştırması son denemeye göredir."
     >
-      <div className="relative overflow-x-auto">
-        <table className="w-full min-w-[520px] text-sm">
-          <thead>
-            <tr className="border-b border-border text-left text-xs text-muted-foreground">
-              <th className="py-2 pr-3 font-medium">Ders</th>
-              <th className="py-2 pr-3 text-right font-medium">İlk</th>
-              <th className="py-2 pr-3 text-right font-medium">Son</th>
-              <th className="py-2 pr-3 text-right font-medium">Değişim</th>
-              <th className="py-2 pr-3 text-right font-medium">Eğim</th>
-              {withTarget ? (
-                <>
-                  <th className="py-2 pr-3 text-right font-medium">Hedef</th>
-                  <th className="py-2 text-right font-medium">Kalan</th>
-                </>
-              ) : null}
-            </tr>
-          </thead>
-          <tbody>
-            {subjects.map((s) => (
-              <tr key={s.name} className="border-b border-border last:border-0">
-                <td className="py-2 pr-3">{s.name}</td>
-                <td className="py-2 pr-3 text-right tabular-nums">{fmtNet(s.first)}</td>
-                <td className="py-2 pr-3 text-right font-medium tabular-nums">{fmtNet(s.last)}</td>
-                <td
-                  className={cn(
-                    "py-2 pr-3 text-right tabular-nums",
-                    (s.change ?? 0) >= 1 && "text-emerald-700",
-                    (s.change ?? 0) <= -1 && "text-rose-700",
-                  )}
-                >
-                  {s.change == null ? "—" : fmtSigned(s.change)}
-                </td>
-                <td className="py-2 pr-3 text-right tabular-nums">{s.slope == null ? "—" : fmtSigned(s.slope)}</td>
-                {withTarget ? (
-                  <>
-                    <td className="py-2 pr-3 text-right tabular-nums">{s.target == null ? "—" : fmtNet(s.target)}</td>
-                    <td
-                      className={cn(
-                        "py-2 text-right tabular-nums",
-                        s.gap != null && s.gap <= 0 && "text-emerald-700",
-                        s.gap != null && s.gap > 0 && "text-amber-700",
-                      )}
-                    >
-                      {s.gap == null ? "—" : s.gap <= 0 ? "tuttu" : fmtNet(s.gap)}
-                    </td>
-                  </>
-                ) : null}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <SubjectTrendTable subjects={subjects} withTarget={withTarget} />
     </ExamSection>
   );
 }

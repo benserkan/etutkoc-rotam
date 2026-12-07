@@ -10,6 +10,7 @@ import { getExamTopicAnalysis } from "@/lib/api/exam-import";
 import type { OvHeatRow } from "@/lib/api/exam-overview";
 import type { ExamTopicAnalysisResponse } from "@/lib/types/exam-import";
 import { cn } from "@/lib/utils";
+import { EvidencePop, type EvidenceBar } from "@/components/shared/evidence-bars";
 
 /**
  * Deneme analizi · KONU ANALİZİ (2026-10-20 yeni tasarım).
@@ -57,6 +58,7 @@ export function ExamTopicAnalysis({
   const [oppLimit, setOppLimit] = React.useState(OPP_STEP);
   const [heatLimit, setHeatLimit] = React.useState(HEAT_STEP);
   const [heatSort, setHeatSort] = React.useState<"total" | "weak">("total");
+  const [oppSort, setOppSort] = React.useState<"gain" | "rate">("gain");
 
   const d = q.data;
   if (q.isLoading) return <div className="h-64 animate-pulse rounded-2xl bg-muted" aria-label="Yükleniyor" />;
@@ -82,14 +84,31 @@ export function ExamTopicAnalysis({
     activeSubj ? arr.filter((x) => x.subject_name === activeSubj) : arr;
 
   const topics = bySubj(d.topics);
-  const oppsAll = bySubj(d.opportunities);
+  const oppsBase = bySubj(d.opportunities);
+  // Sıra: varsayılan deneme başına kazanılacak net; istenirse hata oranı (yanlış+boş / soru).
+  const oppsAll =
+    oppSort === "rate"
+      ? [...oppsBase].sort((a, z) => (z.wrong + z.blank) / Math.max(1, z.total) - (a.wrong + a.blank) / Math.max(1, a.total) || z.net_gain_per_exam - a.net_gain_per_exam)
+      : oppsBase;
   const closedAll = bySubj(d.closed ?? []);
   const recentN = d.recent_exam_count ?? 0;
   const opps = oppsAll.slice(0, oppLimit);
   const forgotten = bySubj(d.forgotten);
   const improved = bySubj(d.improved);
   const oppSum = oppsAll.reduce((a, o) => a + o.net_gain_per_exam, 0);
-  const maxGain = oppsAll[0]?.net_gain_per_exam ?? 0;
+  const maxGain = Math.max(0, ...oppsAll.map((o) => o.net_gain_per_exam));
+  const labelsAll = d.exams.map((e) => `${e.exam_date.slice(8, 10)}.${e.exam_date.slice(5, 7)}`);
+  const topicBars = (topicId: number): EvidenceBar[] | null => {
+    const t = d.topics.find((x) => x.topic_id === topicId);
+    if (!t) return null;
+    const by = new Map(t.cells.map((c) => [c.exam_id, c]));
+    return d.exams.map((e, i) => {
+      const c = by.get(e.id);
+      return c
+        ? { label: labelsAll[i], correct: c.correct, wrong: c.wrong, blank: c.blank }
+        : { label: labelsAll[i], correct: 0, wrong: 0, blank: 0, missing: true };
+    });
+  };
   const weakCount = topics.filter((t) => t.total >= 2 && t.accuracy < 0.5).length;
   const qCount = topics.reduce((a, t) => a + t.total, 0);
 
@@ -116,7 +135,7 @@ export function ExamTopicAnalysis({
     const cells: OvHeatRow["cells"] = d.exams.map(() => null);
     for (const c of t.cells) {
       const i = examIdx.get(c.exam_id);
-      if (i !== undefined) cells[i] = { correct: c.correct, total: c.total, accuracy: c.accuracy };
+      if (i !== undefined) cells[i] = { correct: c.correct, total: c.total, accuracy: c.accuracy, wrong: c.wrong, blank: c.blank };
     }
     return { topic_id: t.topic_id, topic_name: t.topic_name, subject_name: t.subject_name, total: t.total, accuracy: t.accuracy, cells };
   });
@@ -237,12 +256,29 @@ export function ExamTopicAnalysis({
           oppsAll.length
             ? `Yanlış ve boşlar doğru olsaydı deneme başına kazanılacak net (yanlış, cezasıyla birlikte).${
                 recentN ? ` Son ${recentN} denemedeki kayıplar iki kat ağırlıkla sayılır; son ${recentN} denemede kayıp vermeyen konu listeden çıkar.` : ""
-              } En büyük fırsat en üstte.`
+              } Kazanç = (yanlış × ceza payıyla + boş) ÷ deneme sayısı; bu yüzden az soru gelen konu, hata oranı yüksek olsa da altta kalabilir.`
             : `${activeSubj || "Bu seri"} için en az 2 soru gelen konularda yanlış ya da boş yok.`
         }
       >
         {oppsAll.length ? (
           <>
+            <div className="mb-2 flex flex-wrap items-center gap-2 text-xs" role="group" aria-label="Net fırsatı sıralaması">
+              <span className="text-muted-foreground">Sırala:</span>
+              {([["gain", "Kazanılacak net (deneme başına)"], ["rate", "Hata oranı (yanlış + boş / soru)"]] as const).map(([k, l]) => (
+                <button
+                  key={k}
+                  type="button"
+                  aria-pressed={oppSort === k}
+                  onClick={() => setOppSort(k)}
+                  className={cn(
+                    "rounded-full border px-2.5 py-1 font-semibold transition",
+                    oppSort === k ? "border-cyan-700 bg-cyan-700 text-white" : "border-border bg-background text-foreground hover:border-cyan-600",
+                  )}
+                >
+                  {l}
+                </button>
+              ))}
+            </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
@@ -251,7 +287,7 @@ export function ExamTopicAnalysis({
                     <th scope="col" className="py-2 pr-2 text-left font-semibold">Konu</th>
                     <th scope="col" className="py-2 pr-2 text-right font-semibold">Soru</th>
                     <th scope="col" className="w-36 py-2 pr-2 text-left font-semibold">Yanlış · boş</th>
-                    <th scope="col" className="py-2 pr-2 text-center font-semibold">Doğruluk</th>
+                    <th scope="col" className="py-2 pr-2 text-center font-semibold">Hata oranı</th>
                     <th scope="col" className="py-2 text-right font-semibold">Deneme başına</th>
                   </tr>
                 </thead>
@@ -260,7 +296,19 @@ export function ExamTopicAnalysis({
                     <tr key={o.topic_id} className="border-b border-border last:border-0">
                       <td className="py-2 pr-2 tabular-nums text-muted-foreground">{i + 1}</td>
                       <th scope="row" className="py-2 pr-2 text-left font-semibold leading-snug">
-                        {o.topic_name}
+                        {topicBars(o.topic_id) ? (
+                          <EvidencePop
+                            as="span"
+                            title={`${o.topic_name} · ${o.subject_name}`}
+                            summary={`${o.total} soru · ${o.wrong} yanlış · ${o.blank} boş → deneme başına +${fmtNum(o.net_gain_per_exam)} net`}
+                            bars={topicBars(o.topic_id)!}
+                            className="underline decoration-dotted decoration-muted-foreground/60 underline-offset-[3px]"
+                          >
+                            {o.topic_name}
+                          </EvidencePop>
+                        ) : (
+                          o.topic_name
+                        )}
                         <span className="block text-[11px] font-normal text-muted-foreground">{o.subject_name}</span>
                       </th>
                       <td className="py-2 pr-2 text-right tabular-nums">{o.total}</td>
@@ -283,8 +331,11 @@ export function ExamTopicAnalysis({
                         ) : null}
                       </td>
                       <td className="py-2 pr-2 text-center">
-                        <span className={cn("inline-block min-w-12 rounded-md px-1.5 py-0.5 text-xs font-bold tabular-nums", ratioClass(o.accuracy))}>
-                          {pct(o.accuracy)}
+                        <span
+                          className={cn("inline-block min-w-12 rounded-md px-1.5 py-0.5 text-xs font-bold tabular-nums", ratioClass(o.accuracy))}
+                          title={`${o.total} sorunun ${o.wrong + o.blank} tanesi yanlış ya da boş (doğruluk ${pct(o.accuracy)})`}
+                        >
+                          {pct((o.wrong + o.blank) / Math.max(1, o.total))}
                         </span>
                       </td>
                       <td className="py-2">

@@ -21,6 +21,7 @@ import {
   CalendarDays,
   ChevronDown,
   Flame,
+  Gauge,
   GraduationCap,
   Layers,
   Lightbulb,
@@ -124,7 +125,7 @@ export function StudentAnalyticsPanel({ studentId }: { studentId: number }) {
         <h3 className="px-1 text-sm font-semibold text-foreground">
           {showExamReadiness ? "Yetişme — iki ayrı soru" : "Bu yılın müfredatına yetişme"}
         </h3>
-        <div className={cn("grid gap-4", showExamReadiness && "lg:grid-cols-2")}>
+        <div className="grid gap-4">
           {d.curriculum ? <CurriculumCard c={d.curriculum} /> : null}
           {showExamReadiness ? (
             <div className="min-w-0">
@@ -134,11 +135,9 @@ export function StudentAnalyticsPanel({ studentId }: { studentId: number }) {
         </div>
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <ExamTrendCard exams={d.exam_trend} delta={d.exam_trend_delta} section={d.exam_trend_section} />
-        {activeWarnings.length > 0 ? <WarningsCard warnings={activeWarnings} /> : <BookInventory subjects={d.subjects} />}
-      </div>
-      {activeWarnings.length > 0 ? <BookInventory subjects={d.subjects} /> : null}
+      <ExamTrendCard exams={d.exam_trend} delta={d.exam_trend_delta} section={d.exam_trend_section} />
+      {activeWarnings.length > 0 ? <WarningsCard warnings={activeWarnings} /> : null}
+      <BookInventory subjects={d.subjects} />
     </div>
   );
 }
@@ -449,9 +448,20 @@ function PaceStrip({ s, work7, work30 }: { s: AnalyticsSummary; work7: Analytics
     { label: "Aktif gün · 30 gün", value: `${s.active_days_30}`, unit: "gün", note: `en uzun kesintisiz seri ${s.longest_streak_30} gün` },
   );
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6" data-section="analytics:pace">
+    <Panel
+      icon={Gauge}
+      title="Tempo ve düzen"
+      desc="Son 7 ve 30 günün özeti: görevlerin ne kadarı yapıldı, günde kaç test çözülüyor, verilen işin türlere göre karşılığı ve çalışma düzeni."
+      section="analytics:pace"
+    >
+    {/* Kutular satırı doldurur: 6'dan fazlaysa iki dengeli satıra bölünür, son satırda boşluk kalmaz. */}
+    <div className="flex flex-wrap gap-2">
       {tiles.map((t) => (
-        <div key={t.label} className="rounded-xl border border-border bg-card px-3 py-2.5">
+        <div
+          key={t.label}
+          className="min-w-[9.5rem] flex-1 rounded-xl border border-border bg-background px-3 py-2.5"
+          style={{ flexBasis: `calc(${100 / (tiles.length > 6 ? Math.ceil(tiles.length / 2) : tiles.length)}% - 0.5rem)` }}
+        >
           <p className="text-[12px] font-medium text-muted-foreground">{t.label}</p>
           <p className={cn("mt-0.5 text-xl font-bold tabular-nums text-foreground", t.tone)}>
             {t.value}
@@ -461,6 +471,7 @@ function PaceStrip({ s, work7, work30 }: { s: AnalyticsSummary; work7: Analytics
         </div>
       ))}
     </div>
+    </Panel>
   );
 }
 
@@ -621,7 +632,9 @@ function SubjectWorkCard({ rows }: { rows: AnalyticsSubjectWork[] }) {
                     {others.map((k) => (
                       <span key={k.key} className="inline-flex items-center gap-1">
                         <span className={cn("size-2 rounded-sm", KIND_BAR[k.key] ?? "bg-slate-600")} aria-hidden />
-                        {k.label}: <strong>{k.done}</strong>/{k.planned} {k.unit}
+                        <span>
+                          {k.label}: <strong>{k.done}</strong>/{k.planned} {k.unit}
+                        </span>
                       </span>
                     ))}
                   </p>
@@ -717,41 +730,79 @@ function ActivityCalendarCard({ days }: { days: AnalyticsDayFlag[] }) {
   if (cur.length > 0) weeks.push(cur);
   const todayIso = days.length ? days[days.length - 1].date : "";
   const isOpenToday = (d: AnalyticsDayFlag) => d.date === todayIso && !d.active;
-  const tone = (d: AnalyticsDayFlag) =>
-    d.active ? "bg-emerald-600" : isOpenToday(d) && d.has_plan ? "bg-muted ring-2 ring-inset ring-cyan-600" : d.has_plan ? "bg-rose-500" : "bg-muted";
+  const kind = (d: AnalyticsDayFlag) => (d.active ? "active" : isOpenToday(d) && d.has_plan ? "today" : d.has_plan ? "missed" : "none");
+  const TONE = {
+    active: "bg-emerald-600 text-white",
+    missed: "bg-rose-600 text-white",
+    today: "bg-background text-foreground ring-2 ring-inset ring-cyan-600",
+    none: "bg-muted text-muted-foreground",
+  } as const;
+  const LABEL = { active: "en az bir görev işaretledi", missed: "programı vardı, işaret yok", today: "bugün — gün sürüyor", none: "programsız" } as const;
+  const MON = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
   const active = days.filter((d) => d.active).length;
-  const missed = days.filter((d) => !d.active && d.has_plan && !isOpenToday(d)).length;
+  const missed = days.filter((d) => kind(d) === "missed").length;
+  const planned = days.filter((d) => d.has_plan && kind(d) !== "today").length;
   return (
     <Panel
       icon={Activity}
-      title="Aktivite takvimi · 35 gün"
-      desc="Her kare bir gün: yeşil = en az bir görev işaretledi, kırmızı = programı vardı ama hiç işaretlemedi, gri = programsız, mavi çerçeve = bugün (gün sürüyor)."
+      title="Aktivite takvimi · son 35 gün"
+      desc="Her kutu bir gün; içindeki sayı ayın günü. Satırlar haftalar (Pazartesi başlar)."
       section="analytics:calendar"
-      right={<span className="text-[12px] text-muted-foreground"><strong className="text-foreground">{active}</strong> aktif · <strong className="text-foreground">{missed}</strong> boş geçen</span>}
     >
-      <div className="flex gap-2">
-        <div className="flex flex-col justify-between gap-1 py-0.5">
+      <div className="mb-3 grid grid-cols-3 gap-2 text-center">
+        <div className="rounded-lg bg-emerald-600/10 px-2 py-1.5">
+          <p className="text-lg font-bold tabular-nums text-emerald-800">{active}</p>
+          <p className="text-[11px] text-foreground">aktif gün</p>
+        </div>
+        <div className="rounded-lg bg-rose-600/10 px-2 py-1.5">
+          <p className="text-lg font-bold tabular-nums text-rose-800">{missed}</p>
+          <p className="text-[11px] text-foreground">programlı ama boş geçen</p>
+        </div>
+        <div className="rounded-lg bg-muted px-2 py-1.5">
+          <p className="text-lg font-bold tabular-nums text-foreground">{planned}</p>
+          <p className="text-[11px] text-foreground">programlı gün</p>
+        </div>
+      </div>
+      <div className="mx-auto w-full max-w-[26rem]">
+        <div className="grid grid-cols-[3.25rem_repeat(7,minmax(0,1fr))] gap-1.5 text-center text-[11px] font-medium text-muted-foreground">
+          <span />
           {DOW_LABELS.map((l) => (
-            <span key={l} className="flex h-4 items-center text-[10.5px] leading-none text-muted-foreground">{l}</span>
+            <span key={l}>{l}</span>
           ))}
         </div>
-        <div className="flex flex-1 gap-1">
-          {weeks.map((wk, wi) => (
-            <div key={wi} className="flex flex-1 flex-col gap-1">
-              {Array.from({ length: 7 }).map((_, dow) => {
-                const cell = wk.find((c) => c.weekday === dow);
-                if (!cell) return <div key={dow} className="h-4 rounded-sm" />;
-                return (
-                  <div
-                    key={dow}
-                    className={cn("h-4 rounded-sm", tone(cell))}
-                    title={`${cell.date}: ${cell.active ? "aktif" : isOpenToday(cell) ? "bugün — gün sürüyor" : cell.has_plan ? "programı vardı, işaret yok" : "programsız"}`}
-                  />
-                );
-              })}
-            </div>
-          ))}
+        <div className="mt-1 space-y-1.5">
+          {weeks.map((wk, wi) => {
+            const f = wk[0];
+            return (
+              <div key={wi} className="grid grid-cols-[3.25rem_repeat(7,minmax(0,1fr))] items-center gap-1.5">
+                <span className="text-left text-[10.5px] tabular-nums text-muted-foreground">
+                  {Number(f.date.slice(8, 10))} {MON[Number(f.date.slice(5, 7)) - 1]}
+                </span>
+                {Array.from({ length: 7 }).map((_, dow) => {
+                  const cell = wk.find((c) => c.weekday === dow);
+                  if (!cell) return <span key={dow} className="aspect-square" />;
+                  const k = kind(cell);
+                  return (
+                    <span
+                      key={dow}
+                      title={`${cell.date.slice(8, 10)}.${cell.date.slice(5, 7)}: ${LABEL[k]}`}
+                      className={cn("flex aspect-square items-center justify-center rounded-md text-[12px] font-semibold tabular-nums", TONE[k])}
+                    >
+                      {Number(cell.date.slice(8, 10))}
+                    </span>
+                  );
+                })}
+              </div>
+            );
+          })}
         </div>
+      </div>
+      <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11.5px] text-foreground">
+        {(["active", "missed", "none", "today"] as const).map((k) => (
+          <span key={k} className="inline-flex items-center gap-1.5">
+            <span className={cn("size-3 rounded-sm", TONE[k])} aria-hidden /> {LABEL[k]}
+          </span>
+        ))}
       </div>
     </Panel>
   );
@@ -825,34 +876,79 @@ function CurriculumCard({ c }: { c: AnalyticsCurriculum }) {
 
 /* ============================================================== deneme */
 
-function ExamTrendCard({ exams, delta, section }: { exams: AnalyticsExamPoint[]; delta: number | null; section: string | null }) {
+function ExamTrendCard({ exams }: { exams: AnalyticsExamPoint[]; delta: number | null; section: string | null }) {
+  // Seri seri grupla: genel denemeler önce, sonra branş serileri (en yeni denemesi olan önce).
+  const groups: { key: string; label: string; general: boolean; rows: AnalyticsExamPoint[] }[] = [];
+  for (const e of exams) {
+    const key = e.series_key ?? e.section_label;
+    let g = groups.find((x) => x.key === key);
+    if (!g) {
+      g = { key, label: e.section_label, general: !!e.is_general, rows: [] };
+      groups.push(g);
+    }
+    g.rows.push(e);
+  }
+  groups.sort((a, b) => Number(b.general) - Number(a.general));
+  const day = (iso: string | null | undefined) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}` : "—");
   return (
-    <Panel icon={GraduationCap} title="Deneme netleri · son 60 gün" desc="Değişim aynı türde (genel/branş) bir önceki denemeye göre." section="analytics:exams">
+    <Panel
+      icon={GraduationCap}
+      title="Deneme netleri · son 60 gün"
+      desc="Denemeler türüne göre gruplanır; genel denemeler ile branş denemeleri ayrı okunur. Her satırda net / soru sayısı ve AYNI türdeki bir önceki denemeye göre fark yazar."
+      section="analytics:exams"
+    >
       {exams.length === 0 ? (
         <p className="py-6 text-center text-sm text-muted-foreground">Son 60 günde girilmiş deneme yok.</p>
       ) : (
-        <>
-          {delta != null && section ? (
-            <p className={cn("mb-2 inline-flex items-center gap-1.5 text-sm font-semibold", delta > 0 ? "text-emerald-700" : delta < 0 ? "text-rose-700" : "text-muted-foreground")}>
-              {delta > 0 ? <TrendingUp className="size-4" /> : delta < 0 ? <TrendingDown className="size-4" /> : <Minus className="size-4" />}
-              {delta > 0 ? "+" : ""}{fmt(delta, 2)} net <span className="text-xs font-normal text-muted-foreground">son {section} denemesi</span>
-            </p>
-          ) : null}
-          <ul className="divide-y divide-border">
-            {exams.map((e, i) => (
-              <li key={i} className="flex items-center justify-between gap-2 py-1.5 text-sm">
-                <span className="min-w-0">
-                  <span className="font-medium text-foreground">{e.title}</span>
-                  <span className="ml-2 text-[11.5px] text-muted-foreground">
-                    {e.section_label}
-                    {e.exam_date ? ` · ${e.exam_date.slice(5).replace("-", ".")}` : ""}
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3" data-testid="analytics-exam-groups">
+          {groups.map((g) => (
+            <div key={g.key} className="min-w-0 rounded-lg border border-border">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 border-b border-border bg-muted/50 px-3 py-2">
+                <p className="text-[13px] font-semibold text-foreground">
+                  <span className={cn("mr-1.5 rounded px-1.5 py-0.5 text-[10.5px] font-bold text-white", g.general ? "bg-cyan-700" : "bg-indigo-700")}>
+                    {g.general ? "GENEL" : "BRANŞ"}
                   </span>
-                </span>
-                <span className="shrink-0 font-bold tabular-nums text-cyan-700">{fmt(e.net, 2)} net</span>
-              </li>
-            ))}
-          </ul>
-        </>
+                  {g.label}
+                </p>
+                <p className="text-[11.5px] tabular-nums text-muted-foreground">
+                  {g.rows[0].series_count ?? g.rows.length} deneme
+                  {g.rows[0].series_avg != null ? ` · ortalama ${fmt(g.rows[0].series_avg, 2)} net` : ""}
+                </p>
+              </div>
+              <table className="w-full text-[12.5px]">
+                <thead>
+                  <tr className="text-left text-[11px] text-muted-foreground">
+                    <th className="px-3 py-1 font-medium">Tarih</th>
+                    <th className="py-1 font-medium">Deneme</th>
+                    <th className="py-1 text-right font-medium">Net / soru</th>
+                    <th className="px-3 py-1 text-right font-medium">Öncekine göre</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {g.rows.map((e, i) => (
+                    <tr key={i} className="border-t border-border align-top">
+                      <td className="whitespace-nowrap px-3 py-1.5 tabular-nums text-muted-foreground">{day(e.exam_date)}</td>
+                      <td className="py-1.5 pr-2 text-foreground">{e.title}</td>
+                      <td className="whitespace-nowrap py-1.5 text-right font-bold tabular-nums text-foreground">
+                        {fmt(e.net, 2)}
+                        {e.questions ? <span className="font-normal text-muted-foreground"> / {e.questions}</span> : null}
+                      </td>
+                      <td
+                        className={cn(
+                          "whitespace-nowrap px-3 py-1.5 text-right font-semibold tabular-nums",
+                          e.delta == null ? "text-muted-foreground" : e.delta > 0 ? "text-emerald-700" : e.delta < 0 ? "text-rose-700" : "text-muted-foreground",
+                        )}
+                        title={e.delta == null ? "Bu türde daha önce deneme yok" : `Önceki: ${day(e.prev_date)} · ${fmt(e.prev_net ?? 0, 2)} net`}
+                      >
+                        {e.delta == null ? "ilk" : `${e.delta > 0 ? "+" : ""}${fmt(e.delta, 2)}`}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+        </div>
       )}
     </Panel>
   );

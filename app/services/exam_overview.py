@@ -263,6 +263,7 @@ def build_exam_overview(db: Session, student: User, *, series: str | None = None
                          "subject_name": _clean_name(t["subject_name"]), "total": t["total"],
                          "accuracy": t["accuracy"],
                          "cells": [({"correct": cells[i]["correct"], "total": cells[i]["total"],
+                                     "wrong": cells[i].get("wrong", 0), "blank": cells[i].get("blank", 0),
                                      "accuracy": cells[i]["accuracy"]} if i in cells else None) for i in ids]})
         out["topics"] = {
             "exams": [{"id": x["id"], "label": _short_date(x["exam_date"]), "date": x["exam_date"]}
@@ -313,39 +314,75 @@ def _blank_topics(exam: ExamResult, subject: str) -> list[str]:
     return names
 
 
+RECENT_DROP_WINDOW = 3   # "en büyük düşüş" kartı yalnız son N deneme içindeyse gösterilir
+
+
 def _trend_readings(exams: list[ExamResult], nets: list[float], slope: float | None, pen: int) -> list[dict]:
+    """Gidişat grafiğinin altındaki kartlar. Her kart GÜNCEL olmalı ve kanıtını taşımalı
+    (2026-12-07): eski bir düşüş aylarca aynı kartı üretiyordu; eğimin hangi denemelerden
+    hesaplandığı yazmıyordu; "en çok gelişen" ilk↔son denemeye bakıyordu."""
     out: list[dict] = []
-    if len(nets) >= 2:
-        if slope is not None and slope >= 1:
-            out.append({"tone": "good", "title": "Yükseliş düzenli.",
-                        "text": f"Son denemelerin eğilimi deneme başına {_fmt(slope, True)} net; böyle sürerse "
-                                f"sonraki deneme ~{_fmt(round(nets[-1] + slope))} net."})
-        elif slope is not None and slope <= -1:
-            out.append({"tone": "warn", "title": "Düşüş eğilimi.",
-                        "text": f"Son denemelerde deneme başına {_fmt(slope, True)} net."})
-        elif slope is not None:
-            out.append({"tone": "info", "title": "Yatay seyir.",
-                        "text": f"Netler {_fmt(min(nets))}–{_fmt(max(nets))} aralığında; belirgin eğim yok."})
-        # en büyük düşüş + nedeni
-        drops = [(nets[i - 1] - nets[i], i) for i in range(1, len(nets)) if nets[i - 1] - nets[i] >= DROP_EXPLAIN_MIN]
-        if drops:
-            d, i = max(drops)
-            a, b = exams[i - 1], exams[i]
-            why = _drop_reason(a, b)
-            out.append({"tone": "warn", "title": f"{_short_date(b.exam_date.isoformat())} düşüşü {why['kind']}.",
-                        "text": f"Net {_fmt(nets[i - 1])} → {_fmt(nets[i])}. {why['text']}"})
-        # en çok gelişen dersler
-        gains = []
-        first_rows = {_clean_name(r['name']): r for r in _effective_rows(exams[0])}
-        for r in _effective_rows(exams[-1]):
-            n = _clean_name(r["name"])
-            if n in first_rows:
-                gains.append((float(r.get("net") or 0) - float(first_rows[n].get("net") or 0), n,
-                              float(first_rows[n].get("net") or 0), float(r.get("net") or 0)))
-        gains = [g for g in sorted(gains, reverse=True) if g[0] >= 3][:2]
-        if gains:
-            out.append({"tone": "info", "title": "En çok gelişen:",
-                        "text": ", ".join(f"{n} {_fmt(f)} → {_fmt(t)} net" for _, n, f, t in gains) + "."})
+    if len(nets) < 2:
+        return out
+    win = nets[-5:]
+    win_txt = " · ".join(_fmt(v) for v in win)
+    basis = f"Son {len(win)} denemenin netleri: {win_txt}."
+    if slope is not None and slope >= 1:
+        out.append({"tone": "good", "title": "Yükseliş düzenli.",
+                    "text": f"{basis} Bu denemelere en uygun doğrunun eğimi deneme başına {_fmt(slope, True)} net; "
+                            f"böyle sürerse sonraki deneme ~{_fmt(round(nets[-1] + slope))} net."})
+    elif slope is not None and slope <= -1:
+        out.append({"tone": "warn", "title": "Düşüş eğilimi.",
+                    "text": f"{basis} Bu denemelere en uygun doğrunun eğimi deneme başına {_fmt(slope, True)} net "
+                            "(tek bir denemeye göre değil, beşinin birlikte gidişine göre)."})
+    elif slope is not None:
+        out.append({"tone": "info", "title": "Yatay seyir.",
+                    "text": f"{basis} Belirgin bir yükseliş ya da düşüş yok (eğim {_fmt(slope, True)} net/deneme)."})
+
+    # Son denemede net neden değişti? (her zaman güncel)
+    a, b = exams[-2], exams[-1]
+    ra = {_clean_name(r["name"]): float(r.get("net") or 0) for r in _effective_rows(a)}
+    moves = sorted(((float(r.get("net") or 0) - ra[_clean_name(r["name"])], _clean_name(r["name"]))
+                    for r in _effective_rows(b) if _clean_name(r["name"]) in ra), key=lambda x: x[0])
+    d_last = nets[-1] - nets[-2]
+    downs = [f"{n} {_fmt(d, True)}" for d, n in moves if d <= -1][:2]
+    ups = [f"{n} {_fmt(d, True)}" for d, n in reversed(moves) if d >= 1][:2]
+    if downs or ups:
+        parts = []
+        if downs:
+            parts.append("düşen: " + ", ".join(downs))
+        if ups:
+            parts.append("artan: " + ", ".join(ups))
+        out.append({"tone": "warn" if d_last <= -DROP_EXPLAIN_MIN else "good" if d_last >= DROP_EXPLAIN_MIN else "info",
+                    "title": f"Son deneme ({_short_date(b.exam_date.isoformat())}): bir öncekine göre {_fmt(d_last, True)} net.",
+                    "text": f"Net {_fmt(nets[-2])} → {_fmt(nets[-1])}. Ders ders fark — " + "; ".join(parts) + "."})
+
+    # En büyük düşüş + nedeni — yalnız YAKIN zamandaysa (eski düşüş kalıcı kart olmasın);
+    # son deneme zaten yukarıdaki kartta anlatıldığı için o hariç.
+    lo_i = max(1, len(nets) - RECENT_DROP_WINDOW)
+    drops = [(nets[i - 1] - nets[i], i) for i in range(lo_i, len(nets) - 1)
+             if nets[i - 1] - nets[i] >= DROP_EXPLAIN_MIN]
+    if drops:
+        d, i = max(drops)
+        why = _drop_reason(exams[i - 1], exams[i])
+        out.append({"tone": "warn", "title": f"{_short_date(exams[i].exam_date.isoformat())} düşüşü {why['kind']}.",
+                    "text": f"Net {_fmt(nets[i - 1])} → {_fmt(nets[i])}. {why['text']}"})
+
+    # En çok gelişen dersler — ilk denemeler ↔ son denemeler ORTALAMASI (tek deneme değil)
+    series: dict[str, list[float]] = {}
+    for e in exams:
+        for r in _effective_rows(e):
+            series.setdefault(_clean_name(r["name"]), []).append(float(r.get("net") or 0))
+    gains = []
+    for n, vals in series.items():
+        ph = _tc.phase_compare(vals)
+        if ph and ph["change"] >= 1.5:
+            gains.append((ph["change"], n, ph))
+    gains.sort(reverse=True)
+    if gains:
+        out.append({"tone": "info", "title": "En çok gelişen:",
+                    "text": ", ".join(f"{n} (ilk {ph['k']} deneme ort. {_fmt(ph['start_avg'])} → son {ph['k']} ort. {_fmt(ph['recent_avg'])} net)"
+                                      for _, n, ph in gains[:2]) + "."})
     return out
 
 

@@ -2224,6 +2224,15 @@ class AnalyticsExamPoint(BaseModel):
     exam_date: str | None
     section_label: str
     net: float
+    # 2026-12-07: seri gruplu, açıklamalı liste
+    series_key: str | None = None
+    is_general: bool = False          # genel deneme (tam) mi, branş mı
+    questions: int | None = None      # soru sayısı
+    delta: float | None = None        # AYNI serideki bir önceki denemeye göre fark
+    prev_net: float | None = None
+    prev_date: str | None = None
+    series_count: int = 0             # bu seride (dönem içi) toplam deneme
+    series_avg: float | None = None   # bu serinin ortalama neti
 
 
 class AnalyticsWarningItem(BaseModel):

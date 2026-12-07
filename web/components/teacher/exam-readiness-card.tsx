@@ -91,66 +91,116 @@ export function ExamReadinessCard({ studentId }: { studentId: number }) {
           Son 21 günde görev verilen test kaynağı yok — tahmin için önce program gerekiyor.
         </p>
       ) : (
-        <ul className="mt-3 divide-y divide-border">
-          {q.data.subjects.map((s) => {
-            const st = STATUS[s.status];
-            return (
-              <li key={s.subject_id} className="py-3" data-testid="readiness-row">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold">{s.subject_name}</span>
-                  <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", st.cls)}>
-                    {st.label}
-                    {s.status === "late" && s.days_late ? ` · ${s.days_late} gün` : ""}
-                  </span>
-                </div>
-                <dl className="mt-1.5 grid grid-cols-1 gap-x-4 gap-y-0.5 text-xs sm:grid-cols-[auto_1fr]">
-                  {s.goal ? (
-                    <>
-                      <dt className="text-muted-foreground">Hedef</dt>
-                      <dd className="break-words">{s.goal}</dd>
-                    </>
-                  ) : null}
-                  <dt className="text-muted-foreground">Aktif kaynak</dt>
-                  <dd className="break-words">
-                    {s.active_books.length > 0
-                      ? s.active_books.map((b) => `${b.name} (kalan ${b.remaining})`).join(" · ")
-                      : "—"}
-                  </dd>
-                  {s.finished_books.length > 0 ? (
-                    <>
-                      <dt className="text-muted-foreground">Biten</dt>
-                      <dd className="break-words">{s.finished_books.join(" · ")}</dd>
-                    </>
-                  ) : null}
-                  {s.dropped_books.length > 0 ? (
-                    <>
-                      <dt className="text-muted-foreground">Bırakılan</dt>
-                      <dd className="break-words">{s.dropped_books.join(" · ")} (21+ gündür görev yok)</dd>
-                    </>
-                  ) : null}
-                  <dt className="text-muted-foreground">Kalan</dt>
-                  <dd>
-                    {s.remaining_tests} test{s.remaining_topics ? ` · ${s.remaining_topics} konu` : ""}
-                  </dd>
-                  <dt className="text-muted-foreground">Hız</dt>
-                  <dd>
-                    {s.pace.toFixed(1)} test/gün (son {s.pace_days} günde {s.solved_window} test)
-                    {s.required_pace != null ? ` · gereken ${s.required_pace.toFixed(1)} test/gün` : ""}
-                  </dd>
-                  {s.finish_date ? (
-                    <>
-                      <dt className="text-muted-foreground">Tahmini bitiş</dt>
-                      <dd>
-                        {fmt(s.finish_date)} (hedef {fmt(s.target_date)})
-                      </dd>
-                    </>
-                  ) : null}
-                </dl>
-              </li>
-            );
-          })}
-        </ul>
+        <ReadinessCards subjects={q.data.subjects} />
       )}
     </section>
+  );
+}
+
+/** Ders kartları yan yana, sağa-sola kaydırılır; her kartta tüm ayrıntı görünür (açılır menü yok). */
+function ReadinessCards({ subjects }: { subjects: ReadinessSubject[] }) {
+  const counts = subjects.reduce<Record<string, number>>((m, s) => ({ ...m, [s.status]: (m[s.status] ?? 0) + 1 }), {});
+  const order: ReadinessSubject["status"][] = ["late", "stalled", "ok", "early", "done"];
+  const RAIL: Record<ReadinessSubject["status"], string> = {
+    late: "border-t-rose-600",
+    stalled: "border-t-amber-500",
+    ok: "border-t-emerald-600",
+    early: "border-t-slate-500",
+    done: "border-t-cyan-700",
+  };
+  return (
+    <div className="mt-3">
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        {order.filter((k) => counts[k]).map((k) => (
+          <span key={k} className={cn("rounded-full px-2 py-0.5 font-semibold", STATUS[k].cls)}>
+            {counts[k]} ders · {STATUS[k].label}
+          </span>
+        ))}
+        {subjects.length > 2 ? <span className="ml-auto text-muted-foreground">{subjects.length} ders — sağa kaydır →</span> : null}
+      </div>
+      <ul
+        className="mt-2 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2"
+        aria-label="Derslere göre sınava hazırlık"
+        tabIndex={0}
+      >
+        {subjects.map((s) => {
+          const st = STATUS[s.status];
+          const paceOk = s.required_pace == null || s.pace >= s.required_pace;
+          return (
+            <li
+              key={s.subject_id}
+              data-testid="readiness-row"
+              className={cn("w-[19rem] shrink-0 snap-start rounded-lg border border-border border-t-4 bg-background p-3", RAIL[s.status])}
+            >
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-sm font-semibold leading-tight">{s.subject_name}</p>
+                <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold", st.cls)}>
+                  {st.label}
+                  {s.status === "late" && s.days_late ? ` · ${s.days_late} gün` : ""}
+                </span>
+              </div>
+              <div className="mt-2 grid grid-cols-3 gap-1.5 text-center">
+                <div className="rounded-md bg-muted/70 px-1 py-1.5">
+                  <p className="text-base font-bold tabular-nums">{s.remaining_tests}</p>
+                  <p className="text-[10.5px] text-muted-foreground">kalan test{s.remaining_topics ? ` · ${s.remaining_topics} konu` : ""}</p>
+                </div>
+                <div className="rounded-md bg-muted/70 px-1 py-1.5">
+                  <p className={cn("text-base font-bold tabular-nums", paceOk ? "text-emerald-700" : "text-rose-700")}>{s.pace.toFixed(1)}</p>
+                  <p className="text-[10.5px] text-muted-foreground">test/gün şu an (son {s.pace_days} günde {s.solved_window})</p>
+                </div>
+                <div className="rounded-md bg-muted/70 px-1 py-1.5">
+                  <p className="text-base font-bold tabular-nums">{s.required_pace != null ? s.required_pace.toFixed(1) : "—"}</p>
+                  <p className="text-[10.5px] text-muted-foreground">test/gün gereken</p>
+                </div>
+              </div>
+              {s.finish_date ? (
+                <p className="mt-2 text-xs">
+                  <span className="text-muted-foreground">Tahmini bitiş</span>{" "}
+                  <strong className={s.status === "late" ? "text-rose-700" : ""}>{fmt(s.finish_date)}</strong>
+                  <span className="text-muted-foreground"> · hedef {fmt(s.target_date)}</span>
+                </p>
+              ) : null}
+              <dl className="mt-2 space-y-1.5 text-xs">
+                <div>
+                  <dt className="font-medium text-muted-foreground">Aktif kaynak</dt>
+                  <dd className="break-words">
+                    {s.active_books.length > 0 ? (
+                      <ul className="mt-0.5 space-y-0.5">
+                        {s.active_books.map((b) => (
+                          <li key={b.name} className="flex justify-between gap-2">
+                            <span>{b.name}</span>
+                            <span className="shrink-0 tabular-nums text-muted-foreground">kalan {b.remaining}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      "—"
+                    )}
+                  </dd>
+                </div>
+                {s.finished_books.length > 0 ? (
+                  <div>
+                    <dt className="font-medium text-muted-foreground">Biten</dt>
+                    <dd className="break-words">{s.finished_books.join(" · ")}</dd>
+                  </div>
+                ) : null}
+                {s.dropped_books.length > 0 ? (
+                  <div>
+                    <dt className="font-medium text-muted-foreground">Bırakılan (21+ gündür görev yok)</dt>
+                    <dd className="break-words">{s.dropped_books.join(" · ")}</dd>
+                  </div>
+                ) : null}
+                {s.goal ? (
+                  <div>
+                    <dt className="font-medium text-muted-foreground">Hedef</dt>
+                    <dd className="break-words">{s.goal}</dd>
+                  </div>
+                ) : null}
+              </dl>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
