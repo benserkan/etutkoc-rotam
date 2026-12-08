@@ -268,12 +268,7 @@ book(
         ("Hareket (Temel Kavramlar)", 1, F_SH),
         ("Yatay Doğrultuda Sabit Hızlı Hareket", 7, F_SH),
         ("Yatay Doğrultuda Sabit İvmeli Hareket", 13, F_SI),
-        ("Kuvvet ve Hareket — Ara Ölçme (Ölçme 22)", 1, ""),
-        ("Sabit Düşme (İlk Hızsız)", 3, F_SD),
-        ("Serbest Düşme (Aşağı Yönde Atış)", 3, F_SD),
-        ("Serbest Düşme (Yukarı Yönde Atış)", 3, F_SD),
-        ("İki Boyutta Sabit İvmeli Hareket", 7, F_IB),
-        ("Kuvvet ve Hareket — Ünite Ölçmeleri (Ölçme 39-40)", 2, ""),
+        ("Kuvvet ve Hareket — Ünite Ölçmeleri (Ölçme 22-26)", 5, ""),
         ("İş", 3, F_IS),
         ("İş, Enerji ve Güç", 3, F_IS),
         ("Enerji Biçimleri", 3, F_EB),
@@ -281,27 +276,28 @@ book(
         ("Enerji Dönüşümleri", 1, F_ME),
         ("Mekanik Enerji Korunumu", 3, F_ME),
         ("Enerji Kaynakları", 3, F_EK),
-        ("Enerji — Ünite Ölçmeleri (Ölçme 22-23)", 2, ""),
+        ("Enerji — Ünite Ölçmeleri (Ölçme 22-27)", 6, ""),
         ("Elektrik Akımı", 3, F_EA),
         ("Ohm Yasası", 3, F_OH),
         ("Dirençlerin Bağlanması", 4, F_DB),
         ("Üreteçlerin Bağlanması", 4, F_UB),
         ("Elektrik Akımının Oluşturabileceği Tehlikeler ve Topraklama", 3, F_BD),
-        ("Elektrik — Ünite Ölçmeleri (Ölçme 18-20)", 3, ""),
+        ("Elektrik — Ünite Ölçmeleri (Ölçme 18-26)", 9, ""),
+        ("Periyodik Hareketler", 3, F_PH),
         ("Dalgaların Temel Kavramları", 3, F_DT),
         ("Dalgaların Sınıflandırılması", 3, F_DC),
         ("Dalgaların Yayılma Süratini Etkileyen Etmenler", 3, F_DT),
-        ("Periyodik Hareketler", 3, F_PH),
         ("Su Dalgalarında Yansıma ve Kırılma", 4, F_SU),
         ("Rezonans ve Deprem", 3, F_RZ),
-        ("Dalgalar — Ünite Ölçmeleri (Ölçme 20-23)", 4, ""),
+        ("Dalgalar — Ünite Ölçmeleri (Ölçme 20-27)", 8, ""),
     ],
     [
-        "Test (\"Ölçme\") sayıları içindekilerde basılı ölçme numara aralıklarından alındı; "
-        "gövde sayfaları taranmadı. 106 ölçme ↔ 218 sayfa (s.6-223) ≈ 2 sayfa/ölçme ile tutarlı.",
+        "Yeni baskı (2026-12-08): serbest düşme ve iki boyutta hareket bölümleri kitaptan çıkmış, "
+        "ünite sonu ölçmeleri artmış. Test (\"Ölçme\") sayıları içindekilerde basılı ölçme numara "
+        "aralıklarından alındı; gövde sayfaları taranmadı. 106 ölçme ↔ 222 sayfa (s.6-227) ≈ 2 sayfa/ölçme.",
     ],
-    "fliphtml5 (online.fliphtml5.com/gpdgg/bgxx, 257 s.) — yalnız içindekiler sayfası okundu; "
-    "her satırda ölçme aralığı yazılı (ör. 'Ölçme 9-Ölçme 21').",
+    "fliphtml5 (online.fliphtml5.com/gpdgg/mmbg, 257 s.; kitaplık fliphtml5.com/bookcase/hfplf) — "
+    "yalnız içindekiler sayfası okundu; her satırda ölçme aralığı yazılı.",
 )
 
 # ───────────────────────── Aydın 10 Kimya ─────────────────────────

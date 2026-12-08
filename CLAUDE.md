@@ -9,7 +9,10 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 ## KATALOG: 10. SINIF MAARİF KİTAPLARI + ROZET DÜZELTMESİ + KONU EŞLEME DENETİMİ (2026-12-07/08)
 
 - **Kataloğa eklenen 10 kitap (canlı id 408–417, commit `dfec742a`):** Biyotik Biyoloji 21/99 · KafaDengi Extra TDE 55/75 ·
-  KafaDengi Extra Kimya 36/90 · Kondisyon Fizik 30/106 · Aydın Kimya 32/77 · Palme Enerji Biyoloji Fasikülleri 24/110
+  KafaDengi Extra Kimya 36/90 · Kondisyon Fizik 25/106 (8 Ara'da yeni baskıyla değişti: fliphtml5 `gpdgg/mmbg`, canlı
+  id 411 → **418**; serbest düşme + iki boyutta hareket çıktı, ünite ölçmeleri arttı; Book #774
+  [Ahmet Alp #258] da yerinde yeni yapıya çevrildi: ilk 3 bölüm + 21 çözülmüş test korundu, yedek
+  `pre_book774_20261208.dump`) · Aydın Kimya 32/77 · Palme Enerji Biyoloji Fasikülleri 24/110
   (Öğrenme Hedefleri de 1'er test — kullanıcı kararı) · Bilgi Sarmal Kimya 26/107 (içindekiler yayınevinin YouTube tanıtım
   videosundan kare kare okundu; 1. bölüm 33. testin adı görünmedi → Kimyasal Hesaplamalar'a sayıldı) · KafaDengi Matematik
   KOD Haftalık Süreç 30/30 (içindekiler yok; "Hafta 1…30", konu bağsız — kullanıcı kararı) · Bilgi Sarmal Fizik 31/95 ·

@@ -24,33 +24,8 @@
       "topic": "Sabit İvmeli Hareket"
     },
     {
-      "label": "Kuvvet ve Hareket — Ara Ölçme (Ölçme 22)",
-      "test_count": 1,
-      "topic": ""
-    },
-    {
-      "label": "Sabit Düşme (İlk Hızsız)",
-      "test_count": 3,
-      "topic": "Serbest Düşme"
-    },
-    {
-      "label": "Serbest Düşme (Aşağı Yönde Atış)",
-      "test_count": 3,
-      "topic": "Serbest Düşme"
-    },
-    {
-      "label": "Serbest Düşme (Yukarı Yönde Atış)",
-      "test_count": 3,
-      "topic": "Serbest Düşme"
-    },
-    {
-      "label": "İki Boyutta Sabit İvmeli Hareket",
-      "test_count": 7,
-      "topic": "İki Boyutta Hareket (Atışlar)"
-    },
-    {
-      "label": "Kuvvet ve Hareket — Ünite Ölçmeleri (Ölçme 39-40)",
-      "test_count": 2,
+      "label": "Kuvvet ve Hareket — Ünite Ölçmeleri (Ölçme 22-26)",
+      "test_count": 5,
       "topic": ""
     },
     {
@@ -89,8 +64,8 @@
       "topic": "Enerji Kaynakları"
     },
     {
-      "label": "Enerji — Ünite Ölçmeleri (Ölçme 22-23)",
-      "test_count": 2,
+      "label": "Enerji — Ünite Ölçmeleri (Ölçme 22-27)",
+      "test_count": 6,
       "topic": ""
     },
     {
@@ -119,9 +94,14 @@
       "topic": "Basit Elektrik Devreleri"
     },
     {
-      "label": "Elektrik — Ünite Ölçmeleri (Ölçme 18-20)",
-      "test_count": 3,
+      "label": "Elektrik — Ünite Ölçmeleri (Ölçme 18-26)",
+      "test_count": 9,
       "topic": ""
+    },
+    {
+      "label": "Periyodik Hareketler",
+      "test_count": 3,
+      "topic": "Periyodik Hareketler"
     },
     {
       "label": "Dalgaların Temel Kavramları",
@@ -139,11 +119,6 @@
       "topic": "Dalgaların Temel Kavramları"
     },
     {
-      "label": "Periyodik Hareketler",
-      "test_count": 3,
-      "topic": "Periyodik Hareketler"
-    },
-    {
       "label": "Su Dalgalarında Yansıma ve Kırılma",
       "test_count": 4,
       "topic": "Su Dalgalarında Yansıma ve Kırılma"
@@ -154,13 +129,13 @@
       "topic": "Rezonans ve Deprem"
     },
     {
-      "label": "Dalgalar — Ünite Ölçmeleri (Ölçme 20-23)",
-      "test_count": 4,
+      "label": "Dalgalar — Ünite Ölçmeleri (Ölçme 20-27)",
+      "test_count": 8,
       "topic": ""
     }
   ],
   "warnings": [
-    "Test (\"Ölçme\") sayıları içindekilerde basılı ölçme numara aralıklarından alındı; gövde sayfaları taranmadı. 106 ölçme ↔ 218 sayfa (s.6-223) ≈ 2 sayfa/ölçme ile tutarlı."
+    "Yeni baskı (2026-12-08): serbest düşme ve iki boyutta hareket bölümleri kitaptan çıkmış, ünite sonu ölçmeleri artmış. Test (\"Ölçme\") sayıları içindekilerde basılı ölçme numara aralıklarından alındı; gövde sayfaları taranmadı. 106 ölçme ↔ 222 sayfa (s.6-227) ≈ 2 sayfa/ölçme."
   ],
-  "evidence": "fliphtml5 (online.fliphtml5.com/gpdgg/bgxx, 257 s.) — yalnız içindekiler sayfası okundu; her satırda ölçme aralığı yazılı (ör. 'Ölçme 9-Ölçme 21')."
+  "evidence": "fliphtml5 (online.fliphtml5.com/gpdgg/mmbg, 257 s.; kitaplık fliphtml5.com/bookcase/hfplf) — yalnız içindekiler sayfası okundu; her satırda ölçme aralığı yazılı."
 }
