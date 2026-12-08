@@ -6,6 +6,30 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 
 ---
 
+## KATALOG: 10. SINIF MAARİF KİTAPLARI + ROZET DÜZELTMESİ + KONU EŞLEME DENETİMİ (2026-12-07/08)
+
+- **Kataloğa eklenen 10 kitap (canlı id 408–417, commit `dfec742a`):** Biyotik Biyoloji 21/99 · KafaDengi Extra TDE 55/75 ·
+  KafaDengi Extra Kimya 36/90 · Kondisyon Fizik 30/106 · Aydın Kimya 32/77 · Palme Enerji Biyoloji Fasikülleri 24/110
+  (Öğrenme Hedefleri de 1'er test — kullanıcı kararı) · Bilgi Sarmal Kimya 26/107 (içindekiler yayınevinin YouTube tanıtım
+  videosundan kare kare okundu; 1. bölüm 33. testin adı görünmedi → Kimyasal Hesaplamalar'a sayıldı) · KafaDengi Matematik
+  KOD Haftalık Süreç 30/30 (içindekiler yok; "Hafta 1…30", konu bağsız — kullanıcı kararı) · Bilgi Sarmal Fizik 31/95 ·
+  Bilgi Sarmal Biyoloji 29/83 (bölüm/test). Üretici `scripts/build_maarif_10_ek_catalog.py` (+ Orijinal/BS matematik için
+  `build_maarif_orijinal_bs_catalog.py`); JSON'lar `data/kitap-katalog/`; prod `--no-map`, konu JSON'da sabit.
+- **EKLENMEDİ (kullanıcı kararı):** eski müfredat baskıları — Palme 10 Biyoloji Soru Kitabı (2018) · Palme 10 Kimya PSF ·
+  Bilgi Sarmal 10 Edebiyat · Bilgi Sarmal 10 Coğrafya · Bilgi Sarmal 10 Kimya 2025 baskısı. **KURAL: kataloğa 10. sınıf
+  kitabı eklemeden önce içindekilerden Maarif baskısı olduğu doğrulanır (ünite adları eski programla karşılaştırılır).**
+- **Rozet hatası:** katalog tarayıcısı Maarif/Klasik okul dersi kitaplarını "AYT" gösteriyordu (okul dersleri seed'de sınav
+  türü taşır). `library._catalog_exam_group`: TYT/AYT yalnız sınav müfredatı (modelsiz) derslerde; okul dersi → "Okul". CANLI.
+- **Deneme konu eşleme denetimi (2026-12-08):** koç bulgusu — karnedeki "Günlük Hayatta Periyodik…" EBOB-EKOK'a
+  bağlanıyordu; periyodik problemler bir PROBLEM tipidir. Canlıdaki 2.538 otomatik sözlük kaydı tarandı (kısa etiket +
+  ortak kelimesiz · etikette başka konunun adı geçiyor). Kod: `curriculum_mapping._ALIAS` periyodik kalıpları → Sayısal
+  Yetenek Problemleri. YENİ `scripts/fix_exam_topic_aliases.py` (kuru varsayılan, `--apply`; sözlük kaydını doğru konuya
+  çevirip kaynağını 'coach' yapar + aynı etiketli elle düzeltilmemiş soruları taşır): 7 kayıt · 14 soru (periyodik ×3 ·
+  "denklemler eşitsizlikler kök"→Köklü Sayılar · TYT Biyoloji "hücresel solunum" · AYT "mutlak değerli denklemler" ·
+  "üslü denklemler"). **Canlıya uygulama kullanıcı onayı bekliyor.** Açık bırakılanlar: doldur-boşalt / saat-zaman →
+  Sayı-Kesir · asal çarpanlara ayırma → EBOB-EKOK · LGS 8'de ~40 kazanım cümlesi hâlâ "(Karma)" konusuna bağlı (alt konu
+  varken). Mapping 18 · exam_import 97.
+
 ## APPLE KURUMSAL DÖNÜŞÜM — başvuru yeniden gönderildi (2026-12-04)
 
 - Hesap "Individual" olarak bekliyordu; "Continue migration" formu doldurulmamıştı (Apple'ın doğrulayacağı başvuru yoktu,

@@ -91,6 +91,18 @@ _ALIAS: dict[str, str] = {
     "faktoriyel kavrami": "faktoriyel",
     "basamak kavrami": "sayi basamaklari",
     "hiz problemleri": "hareket problemleri",
+    # Periyodik (tekrar eden durum) problemleri bir PROBLEM tipidir; EBOB-EKOK
+    # ya da bölünebilme konusu değildir (2026-12-08, koç düzeltmesi).
+    "periyodik tekrar problemleri": "periyodik problemler",
+    "periyodik durumlar": "periyodik problemler",
+    "periyodik durum problemleri": "periyodik problemler",
+    "gunluk hayatta periyodik": "periyodik problemler",
+    "gunluk hayatta periyodik problemler": "periyodik problemler",
+    "gunluk hayatta periyodik durumlar": "periyodik problemler",
+    "tekrar eden durumlar": "periyodik problemler",
+    "doldur bosalt problemleri": "isci problemleri",
+    "saat zaman problemleri": "isci problemleri",
+    "havuz problemleri": "isci problemleri",
     "surat problemleri": "hareket problemleri",
     "emek problemleri": "isci problemleri",
     "isci emek problemleri": "isci problemleri",
