@@ -15,7 +15,7 @@ import sys
 from app.database import SessionLocal
 from app.models import Topic
 from app.models.exam_result import ExamResultQuestion, ExamTopicAlias
-from app.services.curriculum_mapping import _label_key
+from app.services.curriculum_mapping import _label_key, normalize
 
 PER = "Periyodik Problemler"
 ISCI = "İşçi Problemleri"
@@ -82,7 +82,8 @@ FIXES: dict[int, str] = {
 def main() -> None:
     apply = "--apply" in sys.argv
     db = SessionLocal()
-    n_a = n_q = n_skip = 0
+    n_a = n_skip = 0
+    moved: set[int] = set()
     exams: set[int] = set()
     for aid, right in FIXES.items():
         a = db.get(ExamTopicAlias, aid)
@@ -100,18 +101,21 @@ def main() -> None:
         qs = []
         for q in db.query(ExamResultQuestion).filter(
                 ExamResultQuestion.topic_id == old.id, ExamResultQuestion.manually_edited.is_(False)):
+            # _label_key eş anlam uygular (etiket artık başka anahtara çözülebilir) →
+            # ham normalize ile de karşılaştır.
             k = _label_key(q.topic_label_raw or "")
-            if k == key or (len(key) >= 14 and k.startswith(key)):
+            n = normalize(q.topic_label_raw or "")
+            if key in (k, n) or (len(key) >= 14 and (k.startswith(key) or n.startswith(key))):
                 qs.append(q)
         print(f"#{aid} '{key[:60]}': {old.name} -> {new.name} | soru {len(qs)}")
-        n_a += 1; n_q += len(qs); exams |= {q.exam_result_id for q in qs}
+        n_a += 1; moved |= {q.id for q in qs}; exams |= {q.exam_result_id for q in qs}
         if apply:
             a.topic_id = new.id; a.source = "coach"
             for q in qs:
                 q.topic_id = new.id
     if apply:
         db.commit()
-    print(f"TOPLAM sözlük {n_a} · soru {n_q} · deneme {len(exams)} · atlanan {n_skip} · "
+    print(f"TOPLAM sözlük {n_a} · soru {len(moved)} · deneme {len(exams)} · atlanan {n_skip} · "
           f"{'UYGULANDI' if apply else 'kuru çalışma (yazılmadı)'}")
 
 
