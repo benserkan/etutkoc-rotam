@@ -24,11 +24,15 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
   bağlanıyordu; periyodik problemler bir PROBLEM tipidir. Canlıdaki 2.538 otomatik sözlük kaydı tarandı (kısa etiket +
   ortak kelimesiz · etikette başka konunun adı geçiyor). Kod: `curriculum_mapping._ALIAS` periyodik kalıpları → Sayısal
   Yetenek Problemleri. YENİ `scripts/fix_exam_topic_aliases.py` (kuru varsayılan, `--apply`; sözlük kaydını doğru konuya
-  çevirip kaynağını 'coach' yapar + aynı etiketli elle düzeltilmemiş soruları taşır): 7 kayıt · 14 soru (periyodik ×3 ·
-  "denklemler eşitsizlikler kök"→Köklü Sayılar · TYT Biyoloji "hücresel solunum" · AYT "mutlak değerli denklemler" ·
-  "üslü denklemler"). **Canlıya uygulama kullanıcı onayı bekliyor.** Açık bırakılanlar: doldur-boşalt / saat-zaman →
-  Sayı-Kesir · asal çarpanlara ayırma → EBOB-EKOK · LGS 8'de ~40 kazanım cümlesi hâlâ "(Karma)" konusuna bağlı (alt konu
-  varken). Mapping 18 · exam_import 97.
+  çevirip kaynağını 'coach' yapar + aynı etiketli elle düzeltilmemiş soruları taşır; kayıtlar canlı sözlük kimliğiyle).
+  **CANLI UYGULANDI (commit `80a44aa4` + `6de6b799`, yedek `pre_topicfix_20261208.dump`): 101 sözlük kaydı · 311 soru ·
+  42 deneme; ikinci koşu 0.** Kullanıcı kararları: TYT Matematik'e YENİ konu **"Periyodik Problemler"** (5 etiket, 13 soru) ·
+  doldur-boşalt + saat-zaman → İşçi Problemleri · asal çarpanlara ayırma → Asal Sayılar · eşitsizlik problemleri Basit
+  Eşitsizlikler'de kalır · LGS 8 (Mat/Fen/İnkılap/Din) kazanım cümleleri "(Karma)" yerine alt konuya (ünite adından ibaret
+  etiketler Karma'da kalır). **İlke (kullanıcı): her şeyi "Sayı-Kesir"e atmak analiz derinliğini öldürür — problem tipi
+  ayrı konuya bağlanır.** AÇIK: iki konuyu birden anan etiketler ("bölünebilme EBOB EKOK") tek konuya bağlanıyor; kullanıcı
+  belirsiz eşlemede sorunun görüntüsünün ücretli Gemini'ye okutulmasını istiyor — karne PDF'inde soru metni YOK, soru
+  kitapçığı yüklenmesini gerektirir (tasarım konuşulacak). Mapping 18 · exam_import 97 · taxonomy 21.
 
 ## APPLE KURUMSAL DÖNÜŞÜM — başvuru yeniden gönderildi (2026-12-04)
 
