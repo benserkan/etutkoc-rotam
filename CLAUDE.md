@@ -36,6 +36,12 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
   ayrı konuya bağlanır.** AÇIK: iki konuyu birden anan etiketler ("bölünebilme EBOB EKOK") tek konuya bağlanıyor; kullanıcı
   belirsiz eşlemede sorunun görüntüsünün ücretli Gemini'ye okutulmasını istiyor — karne PDF'inde soru metni YOK, soru
   kitapçığı yüklenmesini gerektirir (tasarım konuşulacak). Mapping 18 · exam_import 97 · taxonomy 21.
+- **Yalın ünite etiketi (2026-12-09, commit `676df552`, CANLI, yedek `pre_denklemkarma_20261209.dump`):** Taha #84
+  Özdebir TYT karnesinde 11 soru yalnız "Denklem ve Eşitsizlikler" (9. sınıf resmi ünite adı; denklem, eşitsizlik,
+  mutlak değer, üslü/köklü, oran-orantı sorularını kapsar) etiketi taşıyordu → eşleşmiyordu. TYT Matematik'e
+  **"Denklemler ve Eşitsizlikler (Karma)"** konusu + `_ALIAS` yalın biçimler. AYT Matematik'in kendi "Denklem ve
+  Eşitsizlikler" konusu etkilenmez (iki anahtar aynı kanona iner). Kazanım cümlesi hâlâ "Problemler (Karma)"ya gider.
+  AÇIK: karnede alt kazanım sütunu varsa okuma onu kaçırıyor olabilir — kullanıcı karneye bakacak.
 
 ## APPLE KURUMSAL DÖNÜŞÜM — başvuru yeniden gönderildi (2026-12-04)
 
