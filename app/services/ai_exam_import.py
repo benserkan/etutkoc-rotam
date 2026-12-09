@@ -163,7 +163,15 @@ def read_exam_pdf(pdf_base64: str, *, prefer_fast: bool = False) -> dict[str, An
         prefer_fast=prefer_fast,
     )
     data = gemini.extract_json(raw)
-    return _normalize_read(data)
+    read = _normalize_read(data)
+    if layer:
+        # Konu yazımının metin katmanıyla tutma sayısı — iki okuma aynı etiketi
+        # farklı harf sırasıyla yazarsa merge doğru yazımı buradan seçer.
+        low = layer.casefold()
+        for q in read.get("questions") or []:
+            words = [w.strip(".,;:…()'\"").casefold() for w in (q.get("topic") or "").split()]
+            q["_layer_hits"] = sum(1 for w in words if len(w) > 2 and w in low)
+    return read
 
 
 def read_exam_pdf_double(pdf_base64: str) -> tuple[dict[str, Any], dict[str, Any]]:

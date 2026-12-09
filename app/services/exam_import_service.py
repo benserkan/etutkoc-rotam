@@ -1117,6 +1117,16 @@ def _sanitize_parts(read: dict) -> None:
         s["part"] = None
 
 
+def _same_letters(t1: str, t2: str) -> bool:
+    """İki (normalize) etiket sözcük sözcük AYNI harflerden mi oluşuyor?
+    (Bir okumanın bitişik harf çiftini ters yazması: 'poliitka' ↔ 'politika'.)"""
+    w1, w2 = t1.split(), t2.split()
+    return (
+        len(w1) == len(w2)
+        and all(len(a) == len(b) and sorted(a) == sorted(b) for a, b in zip(w1, w2))
+    )
+
+
 def merge_reads(r1: dict, r2: dict) -> tuple[dict, int]:
     """İki bağımsız okumayı birleştir; uyuşmayan hücre → satır 'şüpheli'.
 
@@ -1184,13 +1194,33 @@ def merge_reads(r1: dict, r2: dict) -> tuple[dict, int]:
                         # değil; UZUN olanı tut (normalizasyon şansı artar).
                         if len(q2["topic"]) > len(q1["topic"]):
                             base["topic"] = q2["topic"]
+                    elif _same_letters(t1, t2):
+                        # bir okuma bitişik harf çiftini ters yazmış ("Poliitka",
+                        # "Analiitk", "Harekeit" — Özdebir AYT, 2026-12-09) —
+                        # çelişki değil; metin katmanıyla tutan yazım esas.
+                        if (q2.get("_layer_hits") or 0) > (q1.get("_layer_hits") or 0):
+                            base["topic"] = q2["topic"]
                     else:
                         suspect = True
                 guard_fired = False
+                # DC ve ÖC iki okumada da aynıysa sonuç zaten onlardan türetilir;
+                # yalnız SEMBOL okumasının ayrışması (boş sorularda bir okuma
+                # "boş", diğeri "yanlış" yazıyor) satırı şüpheli yapmaz — 80 boş
+                # sözel sorunun hepsi sarıya kesiyordu (Özdebir AYT, 2026-12-09).
+                answers_agree = (
+                    q1.get("correct_answer") is not None
+                    and q1.get("correct_answer") == q2.get("correct_answer")
+                    and q1.get("student_answer") == q2.get("student_answer")
+                )
                 for f in ("correct_answer", "student_answer", "result"):
                     v1, v2 = q1.get(f), q2.get(f)
                     if v1 == v2:
                         continue
+                    if f == "result" and answers_agree:
+                        derived, _ = _derive_result(dict(base, result=None))
+                        if derived in (v1, v2):
+                            base[f] = derived
+                            continue
                     filled = v1 if v1 is not None else v2
                     # HALÜSİNASYON KORUMASI: bir okuma ÖC'yi boş görmüş, diğeri
                     # DC'nin AYNISINI yazmışsa → vision DC sütununu ÖC sanmış

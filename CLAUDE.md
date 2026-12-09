@@ -42,6 +42,14 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
   **"Denklemler ve Eşitsizlikler (Karma)"** konusu + `_ALIAS` yalın biçimler. AYT Matematik'in kendi "Denklem ve
   Eşitsizlikler" konusu etkilenmez (iki anahtar aynı kanona iner). Kazanım cümlesi hâlâ "Problemler (Karma)"ya gider.
   AÇIK: karnede alt kazanım sütunu varsa okuma onu kaçırıyor olabilir — kullanıcı karneye bakacak.
+- **Önizleme vurgusu + sahte şüpheli (2026-12-09, CANLI):** önizlemede satır rengi sarı = şüpheli · kırmızı =
+  eşleşmedi · mor = yapay zekâ eşledi; satır etiketlerinin (SÖZLÜK/AI/ŞÜPHELİ/EŞLEŞMEDİ) üzerine gelince açıklama
+  kutusu (`Hint`); üst rozet tıklanınca o türün sıradaki satırına gider (ayrı liste kullanıcı tarafından REDDEDİLDİ).
+  **Sahte şüpheli (Taha AYT Özdebir, sayısal → 80 boş sözel soru):** iki okuma DC/ÖC'de aynı, yalnız SONUÇ sembolünde
+  ayrışıyordu (bir tur 86/160 şüpheli, başka tur 10) → `merge_reads`: DC+ÖC iki okumada aynıysa ve türetilen sonuç
+  okumalardan biriyle tutuyorsa şüpheli değil. Ayrıca bir okuma bitişik harfleri ters yazıyor ("Poliitka",
+  "Analiitk") → `_same_letters` çelişki saymaz, doğru yazım metin katmanıyla tutana göre (`_layer_hits`) seçilir.
+  Gerçek karne: 86 → 0. Tanı betiği deseni: PDF'i yerelde iki kez okut + kova bazında hücre kıyası.
 
 ## APPLE KURUMSAL DÖNÜŞÜM — başvuru yeniden gönderildi (2026-12-04)
 
