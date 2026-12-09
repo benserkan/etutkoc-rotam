@@ -43,6 +43,7 @@ import type {
   ImportDuplicate,
   ImportResultValue,
 } from "@/lib/types/exam-import";
+import { Hint } from "@/components/ui/hint";
 import { cn } from "@/lib/utils";
 
 /**
@@ -69,6 +70,13 @@ const RESULT_TONE: Record<ImportResultValue, string> = {
   bos: "text-slate-500",
 };
 
+const SOURCE_HINTS: Record<string, string> = {
+  alias: "Bu etiket daha önce bir denemede bu konuya bağlanmıştı; sözlükten geldi.",
+  auto: "Belgedeki konu adı müfredattaki konu adıyla doğrudan eşleşti.",
+  ai: "Konu adı birebir tutmadığı için konuyu yapay zekâ seçti. Doğru mu, göz at; yanlışsa listeden değiştir.",
+  kayitli: "Bu eşleşme denemeyle birlikte kayıtlıydı; değiştirilmedi.",
+};
+
 const SOURCE_LABELS: Record<string, string> = {
   alias: "sözlük",
   auto: "otomatik",
@@ -90,32 +98,26 @@ interface FlagEntry {
  * mor = konuyu yapay zekâ seçti. Rozet, liste ve satır aynı tabloyu kullanır. */
 const FLAG_META: Record<
   FlagKind,
-  { chipLabel: string; title: string; chip: string; chipOn: string; panel: string; row: string; stripe: string }
+  { chipLabel: string; hint: string; chip: string; row: string; stripe: string }
 > = {
   suspect: {
     chipLabel: "şüpheli satır",
-    title: "Şüpheli okunan satırlar — belgeyle karşılaştır",
+    hint: "Belge iki kez okundu; bu satırlarda iki okuma birbirini tutmadı ya da sonuç okunamadı. Tabloda sarı görünürler.",
     chip: "bg-amber-50 text-amber-800",
-    chipOn: "bg-amber-600 text-white",
-    panel: "border-amber-300 bg-amber-50 text-amber-950",
     row: "bg-amber-50",
     stripe: "border-l-amber-500",
   },
   none: {
     chipLabel: "eşleşmedi — elle seç",
-    title: "Konusu eşleşmeyen satırlar — konuyu elle seç",
+    hint: "Belgedeki konu adı müfredattaki bir konuya bağlanamadı. Tabloda kırmızı görünürler; konuyu listeden seç.",
     chip: "bg-rose-50 text-rose-800",
-    chipOn: "bg-rose-600 text-white",
-    panel: "border-rose-300 bg-rose-50 text-rose-950",
     row: "bg-rose-50",
     stripe: "border-l-rose-500",
   },
   ai: {
     chipLabel: "yapay zekâ eşledi",
-    title: "Konusunu yapay zekânın seçtiği satırlar — doğru mu, göz at",
+    hint: "Konu adı birebir tutmadığı için konuyu yapay zekâ seçti. Tabloda mor görünürler; doğru mu, göz at.",
     chip: "bg-violet-50 text-violet-800",
-    chipOn: "bg-violet-600 text-white",
-    panel: "border-violet-300 bg-violet-50 text-violet-950",
     row: "bg-violet-50",
     stripe: "border-l-violet-500",
   },
@@ -904,14 +906,15 @@ function PreviewStep({
     return out;
   }, [groups, draft.topic_choices]);
 
-  const [pickedKind, setPickedKind] = React.useState<FlagKind | "closed" | null>(null);
-  const defaultKind: FlagKind | null =
-    flagged.suspect.length > 0 ? "suspect" : flagged.none.length > 0 ? "none" : null;
-  const shownKind: FlagKind | null =
-    pickedKind === "closed" ? null : (pickedKind ?? defaultKind);
-  const toggleKind = (k: FlagKind) => setPickedKind(shownKind === k ? "closed" : k);
-
+  // Rozete her basışta o türün SIRADAKİ satırına gider (liste yok — satırın
+  // kendi etiketi ve üzerine gelince açılan açıklaması yeterli).
   const [jumpIdx, setJumpIdx] = React.useState<number | null>(null);
+  const jumpNext = (k: FlagKind) => {
+    const list = flagged[k];
+    if (list.length === 0) return;
+    const pos = list.findIndex((e) => e.idx === jumpIdx);
+    jumpToRow(list[(pos + 1) % list.length].idx);
+  };
   const jumpToRow = (idx: number) => {
     document
       .getElementById(`imp-row-${idx}`)
@@ -1058,65 +1061,21 @@ function PreviewStep({
         <Chip tone="emerald">{stats.alias + stats.auto} otomatik eşleşti</Chip>
         {(["suspect", "none", "ai"] as FlagKind[]).map((k) =>
           flagged[k].length > 0 ? (
-            <button
-              key={k}
-              type="button"
-              onClick={() => toggleKind(k)}
-              aria-pressed={shownKind === k}
-              className={cn(
-                "rounded-full px-2 py-0.5 font-medium underline-offset-2 hover:underline",
-                shownKind === k ? FLAG_META[k].chipOn : FLAG_META[k].chip,
-              )}
-            >
-              {flagged[k].length} {FLAG_META[k].chipLabel}
-            </button>
+            <Hint key={k} text={`${FLAG_META[k].hint} Tıkla: sıradaki satıra götürür.`}>
+              <button
+                type="button"
+                onClick={() => jumpNext(k)}
+                className={cn(
+                  "rounded-full px-2 py-0.5 font-medium underline-offset-2 hover:underline",
+                  FLAG_META[k].chip,
+                )}
+              >
+                {flagged[k].length} {FLAG_META[k].chipLabel}
+              </button>
+            </Hint>
           ) : null,
         )}
       </div>
-
-      {/* Seçili rozetin satırları — hangi soru, hangi konu; tıkla → satıra git */}
-      {shownKind && flagged[shownKind].length > 0 ? (
-        <div
-          data-section="import:flagged"
-          className={cn("rounded-md border px-3 py-2 text-xs", FLAG_META[shownKind].panel)}
-        >
-          <p className="mb-1.5 font-semibold">{FLAG_META[shownKind].title}</p>
-          <ul className="space-y-1">
-            {flagged[shownKind].map((e) => (
-              <li key={e.idx}>
-                <button
-                  type="button"
-                  onClick={() => jumpToRow(e.idx)}
-                  className="flex w-full flex-wrap items-baseline gap-x-1.5 gap-y-0.5 rounded px-1 py-0.5 text-left hover:bg-white/70"
-                >
-                  <span className="font-semibold tabular-nums">
-                    {e.gname} · Soru {e.row.question_no ?? "—"}
-                  </span>
-                  <span>
-                    {shownKind === "suspect" ? (
-                      <>
-                        {e.row.result == null
-                          ? "sonuç okunamadı — doğru/yanlış/boş seç"
-                          : "iki okuma birbirini tutmadı — cevapları ve konuyu belgeyle karşılaştır"}
-                        {" · "}
-                        belgedeki konu: {e.row.topic_raw || "—"}
-                        {e.topicName ? ` → ${e.topicName}` : " → eşleşmedi"}
-                      </>
-                    ) : shownKind === "ai" ? (
-                      <>
-                        belgede: {e.row.topic_raw || "—"} → <b>{e.topicName}</b>
-                      </>
-                    ) : (
-                      <>belgede: {e.row.topic_raw || "—"} → konu seçilmedi</>
-                    )}
-                  </span>
-                  <span className="underline">satıra git</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
 
       {/* Ders grupları — soru tabloları */}
       {groups.map(([gname, items]) => (
@@ -1162,21 +1121,45 @@ function PreviewStep({
                         <span className="text-muted-foreground">
                           {row.topic_raw || "—"}
                           {row.topic_source && row.topic_source !== "none" ? (
-                            <span
-                              className={cn(
-                                "ml-1 rounded px-1 text-[9px] uppercase",
-                                kind === "ai"
-                                  ? "bg-violet-600 font-semibold text-white"
-                                  : "bg-muted",
-                              )}
-                            >
-                              {SOURCE_LABELS[row.topic_source]}
-                            </span>
+                            <Hint text={SOURCE_HINTS[row.topic_source] ?? ""}>
+                              <span
+                                tabIndex={0}
+                                className={cn(
+                                  "ml-1 cursor-help rounded px-1 text-[9px] uppercase",
+                                  row.topic_source === "ai" && !row.manually_edited
+                                    ? "bg-violet-600 font-semibold text-white"
+                                    : "bg-muted",
+                                )}
+                              >
+                                {SOURCE_LABELS[row.topic_source]}
+                              </span>
+                            </Hint>
                           ) : null}
                           {row.is_suspect ? (
-                            <span className="ml-1 rounded bg-amber-600 px-1 text-[9px] font-semibold uppercase text-white">
-                              şüpheli
-                            </span>
+                            <Hint
+                              text={
+                                row.result == null
+                                  ? "Bu sorunun sonucu belgeden okunamadı. Sağdaki Sonuç kutusundan doğru / yanlış / boş seç."
+                                  : "Belge iki kez okundu ve bu satırda iki okuma birbirini tutmadı (doğru cevap, öğrenci cevabı ya da konu). Belgeyle karşılaştır; bir alanı düzeltince işaret kalkar."
+                              }
+                            >
+                              <span
+                                tabIndex={0}
+                                className="ml-1 cursor-help rounded bg-amber-600 px-1 text-[9px] font-semibold uppercase text-white"
+                              >
+                                şüpheli
+                              </span>
+                            </Hint>
+                          ) : null}
+                          {row.topic_id == null ? (
+                            <Hint text="Belgedeki konu adı müfredattaki bir konuya bağlanamadı. Aşağıdaki listeden konuyu seç; seçmezsen soru nete sayılır ama konu analizine girmez.">
+                              <span
+                                tabIndex={0}
+                                className="ml-1 cursor-help rounded bg-rose-600 px-1 text-[9px] font-semibold uppercase text-white"
+                              >
+                                eşleşmedi
+                              </span>
+                            </Hint>
                           ) : null}
                         </span>
                         <select
