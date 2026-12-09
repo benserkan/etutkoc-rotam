@@ -134,6 +134,11 @@ _ALIAS: dict[str, str] = {
     "denklemler esitsizlikler ilgili problemler cozer": "problemler",
     "denklemler esitsizliklerle ilgili problemler cozer": "problemler",
     "denklem esitsizlik problemleri": "problemler",
+    # Yalın ünite etiketi → TYT Matematik "Denklemler ve Eşitsizlikler (Karma)"
+    # (2026-12-09). Hedef anahtar yalnız o derste var; başka derste zararsız.
+    "denklem esitsizlikler": "denklemler esitsizlikler",
+    "denklem esitsizlik": "denklemler esitsizlikler",
+    "denklemler esitsizlik": "denklemler esitsizlikler",
     # Paragraf alt başlıkları + söz varlığı (2026-10-30, LGS 8 Türkçe'ye eklendi;
     # TYT Türkçe'de de aynı adlar var). 22 LGS Türkçe katalog kitabının gerçek
     # bölüm adlarından. NOT: yalın "konu"/"yapi" BİLİNÇLİ YOK (TYT'de "Sözcükte

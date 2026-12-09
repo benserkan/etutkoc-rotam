@@ -1221,6 +1221,11 @@ EXAM_CURRICULUM: dict[str, dict] = {
             # Karnelerin ünite düzeyi geniş etiketi ("Denklemler ve eşitsizlikler
             # ile ilgili problemler çözer.") tek problem türüne bağlanamaz (2026-10-02).
             ("Problemler (Karma)", 9),
+            # Karnelerin yalın ÜNİTE etiketi ("Denklem ve Eşitsizlikler" — 9. sınıf
+            # resmi ünite adı; denklem, eşitsizlik, mutlak değer, üslü/köklü, oran-
+            # orantı sorularını birlikte kapsar) tek alt konuya bağlanamaz
+            # (2026-12-09, Taha #84 Özdebir TYT: 11 soru eşleşmeden kaldı).
+            ("Denklemler ve Eşitsizlikler (Karma)", 9),
             ("Kümeler", 9),
             ("Mantık", 9),
             ("Fonksiyonlar", 10),
