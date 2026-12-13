@@ -5072,45 +5072,6 @@ def _rec_hit_for_coach(db: Session, coach_id: int | None) -> tuple[float, int] |
     return (round(float(rate or 0.0), 3), int(row.n_items or 0))
 
 
-def _program_ranges(db: Session, student_id: int) -> list[tuple]:
-    """Öğrencinin programları (program, başlangıç, GEÇERLİ bitiş) — başlangıca göre sıralı.
-
-    Geçerli bitiş: içine sonradan başlayan bir program düşüyorsa onun başlangıcından
-    bir gün önce (`weekly_program_service.effective_end` ile aynı kural, tek sorguda).
-    """
-    from app.models import WeeklyProgram
-
-    progs = (
-        db.query(WeeklyProgram)
-        .filter(WeeklyProgram.student_id == student_id)
-        .order_by(WeeklyProgram.start_date.asc(), WeeklyProgram.id.asc())
-        .all()
-    )
-    out: list[tuple] = []
-    for p in progs:
-        later = [q.start_date for q in progs
-                 if q.id != p.id and p.start_date < q.start_date <= p.end_date]
-        eff = (min(later) - timedelta(days=1)) if later else p.end_date
-        out.append((p, p.start_date, eff))
-    return out
-
-
-def _prev_window_start(db: Session, student_id: int, start: date) -> date:
-    """"Önceki" gezinmesinin başlangıcı: bir önceki gün bir programın içindeyse o
-    programın başı; değilse 7 gün geri (o tarih bir programa düşerse görünüm zaten
-    programa oturur)."""
-    prev_day = start - timedelta(days=1)
-    ranges = _program_ranges(db, student_id)
-    for _p, s, e in ranges:
-        if s <= prev_day <= e:
-            return s
-    # Önceki gün programsız: son 7 günde biten bir program varsa aradaki boşluk gösterilir
-    # (bir sonraki "önceki" o programa gider); yoksa 7 gün geri.
-    week_back = start - timedelta(days=7)
-    ends = [e for _p, _s, e in ranges if week_back <= e < prev_day]
-    return (max(ends) + timedelta(days=1)) if ends else week_back
-
-
 @router.get(
     "/students/{student_id}/week",
     response_model=TeacherStudentWeekResponse,
@@ -5149,6 +5110,7 @@ def teacher_student_week_v2(
         suggest_for_date,
     )
     from app.services.weekly_program_service import get_active_program
+    from app.services.weekly_program_service import prev_window_start as _wp_prev_start
 
     from app.services import gorev_stats
 
@@ -5190,50 +5152,18 @@ def teacher_student_week_v2(
             # 7 günlük pencere sonraki programın başlangıcında kesilir. Sabit 7 gün,
             # kısa programda komşu programın günlerini sızdırıyor, 14 günlük programı
             # ikiye bölüyordu.
-            _ranges = _program_ranges(db, student.id)
-            _hit = next((r for r in _ranges if r[1] <= start <= r[2]), None)
-            if _hit is not None:
-                active_program, start, end = _hit
-            else:
-                _nxt = [r[1] for r in _ranges if start < r[1] <= end]
-                if _nxt:
-                    end = min(_nxt) - timedelta(days=1)
-    else:
-        # Default: bugünü içeren aktif program
-        active_program = get_active_program(
-            db, student_id=student.id, today=today,
-        )
-        if active_program is not None:
-            from app.services.weekly_program_service import effective_end
+            from app.services.weekly_program_service import window_for_date
 
-            start = active_program.start_date
-            end = effective_end(db, active_program)
-        else:
-            # Fallback: eski anchor-blok mantığı (bugünü içeren bloğa snap)
-            start = _student_week_start(db, student, today)
-            end = start + timedelta(days=6)
-            # Bugün iki programın ARASINDA (ör. program Cumartesi bitti, yenisi Pazartesi
-            # başlıyor): 7 günlük blok iki programın günlerini karıştırmasın. Pencere
-            # programsız aralığa kırpılır; o aralıkta görev yoksa en yakın program
-            # (önce 7 gün içinde başlayacak olan, yoksa son 7 günde biten) gösterilir.
-            _ranges = _program_ranges(db, student.id)
-            if _ranges:
-                _before = [r[2] for r in _ranges if r[2] < today]
-                _after = [r[1] for r in _ranges if r[1] > today]
-                if _before:
-                    start = max(start, max(_before) + timedelta(days=1))
-                if _after:
-                    end = min(end, min(_after) - timedelta(days=1))
-                _gap_has_task = db.query(Task.id).filter(
-                    Task.student_id == student.id, Task.date >= start, Task.date <= end,
-                ).first() is not None
-                if not _gap_has_task:
-                    _soon = [r for r in _ranges if today < r[1] <= today + timedelta(days=7)]
-                    _recent = [r for r in _ranges if today - timedelta(days=7) <= r[2] < today]
-                    _pick = (min(_soon, key=lambda r: r[1]) if _soon
-                             else max(_recent, key=lambda r: r[2]) if _recent else None)
-                    if _pick is not None:
-                        active_program, start, end = _pick
+            active_program, start, end = window_for_date(db, student.id, start)
+    else:
+        # Tarihsiz açılış: bugünü içeren program; yoksa bugünü içeren anchor-blok,
+        # komşu programlara taşmayacak biçimde (tek merkez: default_window).
+        from app.services.weekly_program_service import default_window
+
+        active_program, start, end = default_window(
+            db, student.id, today,
+            fallback_start=_student_week_start(db, student, today),
+        )
 
     days = [start + timedelta(days=i) for i in range((end - start).days + 1)]
 
@@ -5474,7 +5404,7 @@ def teacher_student_week_v2(
         student_id=student.id,
         start_date=start.isoformat(),
         end_date=end.isoformat(),
-        prev_start=_prev_window_start(db, student.id, start).isoformat(),
+        prev_start=_wp_prev_start(db, student.id, start).isoformat(),
         next_start=(end + timedelta(days=1)).isoformat(),
         week_start_anchor=week_start_anchor.isoformat(),
         days=days_out,

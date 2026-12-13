@@ -690,17 +690,17 @@ def student_week_v2(
             },
         )
 
-    # WP4 — Öğrenci sayfası açılınca aktif program varsa onun başlangıcına snap.
-    # Yoksa bugün — eski davranış (geri uyum).
+    # Pencere = programın GERÇEK aralığı (tek merkez: weekly_program_service).
+    # Sabit 7 gün, kısa programda sonraki programın günlerini karıştırıyor,
+    # 14 günlük programı ikiye bölüyordu.
+    from app.services.weekly_program_service import (
+        default_window, prev_window_start, window_for_date,
+    )
     if start is None:
-        from app.services.weekly_program_service import get_active_program
-        active_prog = get_active_program(
-            db, student_id=user.id, today=today,
-        )
-        start = active_prog.start_date if active_prog else today
-
-    days = [start + timedelta(days=i) for i in range(7)]
-    end = days[-1]
+        _prog, start, end = default_window(db, user.id, today, published_only=True)
+    else:
+        _prog, start, end = window_for_date(db, user.id, start)
+    days = [start + timedelta(days=i) for i in range((end - start).days + 1)]
 
     tasks_all = (
         db.query(Task)
@@ -768,8 +768,8 @@ def student_week_v2(
     return StudentWeekResponse(
         start_date=start.isoformat(),
         end_date=end.isoformat(),
-        prev_start=(start - timedelta(days=7)).isoformat(),
-        next_start=(start + timedelta(days=7)).isoformat(),
+        prev_start=prev_window_start(db, user.id, start).isoformat(),
+        next_start=(end + timedelta(days=1)).isoformat(),
         days=week_days,
         total_planned=total_planned,
         total_completed=total_completed,

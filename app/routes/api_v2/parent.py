@@ -548,21 +548,15 @@ def parent_student_week_v2(
     Eşdeğer Jinja: parent.py:285-309 (parent_student_week).
     """
     today = date.today()
+    start_date = None
     if start:
         try:
             start_date = date.fromisoformat(start)
         except ValueError:
             start_date = today
-    else:
-        # WP4 — Veli sayfası açılınca aktif program varsa onun başlangıcına snap.
-        # Yoksa bugün — eski davranış (geri uyum).
-        from app.services.weekly_program_service import get_active_program
-        active_prog = get_active_program(
-            db, student_id=student_id, today=today,
-        )
-        start_date = active_prog.start_date if active_prog else today
     try:
-        data = student_week(db, user, student_id, start_date)
+        # Pencere = programın gerçek aralığı (tarihsiz açılış: bugünün programı)
+        data = student_week(db, user, student_id, start_date, program_aware=True)
     except ParentAccessDenied:
         raise HTTPException(
             status_code=404,

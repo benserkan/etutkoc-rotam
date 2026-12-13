@@ -307,12 +307,35 @@ def student_overview(db: Session, parent: User, student_id: int) -> dict[str, An
     }
 
 
-def student_week(db: Session, parent: User, student_id: int, start: date) -> dict[str, Any]:
-    """Belirtilen tarih başlangıçlı 7 günlük read-only program görünümü."""
+def student_week(
+    db: Session, parent: User, student_id: int, start: date | None,
+    *, program_aware: bool = False,
+) -> dict[str, Any]:
+    """Read-only program görünümü.
+
+    `program_aware=False` (eski Jinja çağrısı): başlangıçtan 7 gün.
+    `program_aware=True` (API v2): pencere programın gerçek aralığı — tek merkez
+    `weekly_program_service` (start None = tarihsiz açılış).
+    """
     student = assert_parent_can_view(db, parent, student_id)
 
-    days = [start + timedelta(days=i) for i in range(7)]
-    end_inclusive = start + timedelta(days=6)
+    prev_start = next_start = None
+    if program_aware:
+        from app.services.weekly_program_service import (
+            default_window, prev_window_start, window_for_date,
+        )
+        if start is None:
+            _p, start, end_inclusive = default_window(
+                db, student.id, date.today(), published_only=True)
+        else:
+            _p, start, end_inclusive = window_for_date(db, student.id, start)
+        prev_start = prev_window_start(db, student.id, start)
+        next_start = end_inclusive + timedelta(days=1)
+    else:
+        if start is None:
+            start = date.today()
+        end_inclusive = start + timedelta(days=6)
+    days = [start + timedelta(days=i) for i in range((end_inclusive - start).days + 1)]
 
     # Tek query'de bu pencerenin tüm görevleri — book.subject ve section.topic dahil
     tasks = (
@@ -401,8 +424,8 @@ def student_week(db: Session, parent: User, student_id: int, start: date) -> dic
         },
         "start": start.isoformat(),
         "end": end_inclusive.isoformat(),
-        "prev_start": (start - timedelta(days=7)).isoformat(),
-        "next_start": (start + timedelta(days=7)).isoformat(),
+        "prev_start": (prev_start or start - timedelta(days=7)).isoformat(),
+        "next_start": (next_start or start + timedelta(days=7)).isoformat(),
         "days": days_payload,
     }
 

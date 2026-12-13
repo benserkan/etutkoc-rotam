@@ -20,6 +20,7 @@ import {
   useSpreadTask,
 } from "@/lib/hooks/use-teacher-mutations";
 import { cn } from "@/lib/utils";
+import { WeekDivider } from "@/components/shared/week-divider";
 import { SubjectTag, subjectColors, subjectTintVars } from "@/components/shared/subject-tag";
 import type { TeacherStudentWeekDay, TeacherTask, TopicInsight } from "@/lib/types/teacher";
 import { useQuery } from "@tanstack/react-query";
@@ -662,13 +663,15 @@ export function WeekGrid({
       {collapsed ? null : (
         <>
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 px-3 pb-3">
-            {days.map((day) => {
+            {days.map((day, dayIdx) => {
               const sections = daySections(day.tasks, subjects);
               const isOpen = openDate === day.date;
               const doneCount = day.tasks.filter(
                 (t) => gorevState(t) === "done",
               ).length;
               return (
+                <React.Fragment key={day.date}>
+                <WeekDivider index={dayIdx} days={days} />
                 <button
                   key={day.date}
                   type="button"
@@ -839,6 +842,7 @@ export function WeekGrid({
                     </div>
                   ) : null}
                 </button>
+                </React.Fragment>
               );
             })}
           </div>

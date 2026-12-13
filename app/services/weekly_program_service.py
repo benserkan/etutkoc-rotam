@@ -545,6 +545,106 @@ def effective_end(db: Session, prog: WeeklyProgram) -> date:
     return (nxt[0] - timedelta(days=1)) if nxt else prog.end_date
 
 
+# ---------------------------------------------------------------------------
+# Hafta görünümü penceresi — TEK MERKEZ (koç, öğrenci ve veli hafta ekranları).
+# Pencere programın GERÇEK aralığıdır; "başlangıç + 6 gün" varsayılmaz: 7 günden
+# kısa programda komşu programın günleri sızar, 14 günlük program ikiye bölünür.
+# ---------------------------------------------------------------------------
+
+def program_ranges(db: Session, student_id: int) -> list[tuple]:
+    """(program, başlangıç, GEÇERLİ bitiş) — başlangıca göre sıralı, tek sorgu.
+    Geçerli bitiş `effective_end` ile aynı kural."""
+    progs = (
+        db.query(WeeklyProgram)
+        .filter(WeeklyProgram.student_id == student_id)
+        .order_by(WeeklyProgram.start_date.asc(), WeeklyProgram.id.asc())
+        .all()
+    )
+    out: list[tuple] = []
+    for p in progs:
+        later = [q.start_date for q in progs
+                 if q.id != p.id and p.start_date < q.start_date <= p.end_date]
+        eff = (min(later) - timedelta(days=1)) if later else p.end_date
+        out.append((p, p.start_date, eff))
+    return out
+
+
+def window_for_date(db: Session, student_id: int, start: date) -> tuple:
+    """Tarihle gezinme: tarih bir programın içindeyse o programın aralığı; değilse
+    7 günlük pencere, sonraki programın başında kesilir. → (program|None, start, end)"""
+    ranges = program_ranges(db, student_id)
+    hit = next((r for r in ranges if r[1] <= start <= r[2]), None)
+    if hit is not None:
+        return hit
+    end = start + timedelta(days=6)
+    nxt = [r[1] for r in ranges if start < r[1] <= end]
+    if nxt:
+        end = min(nxt) - timedelta(days=1)
+    return (None, start, end)
+
+
+def default_window(
+    db: Session, student_id: int, today: date, *,
+    fallback_start: date | None = None, published_only: bool = False,
+) -> tuple:
+    """Tarihsiz açılış: bugünü içeren program; yoksa `fallback_start`tan (varsayılan
+    bugün) 7 günlük pencere, komşu programlara taşmayacak biçimde kırpılır. Kırpılan
+    aralıkta görev yoksa en yakın program gösterilir (önce 7 gün içinde başlayacak
+    olan, yoksa son 7 günde biten). → (program|None, start, end)"""
+    from app.models import Task
+
+    active = get_active_program(db, student_id=student_id, today=today)
+    if active is not None:
+        return (active, active.start_date, effective_end(db, active))
+    start = fallback_start or today
+    end = start + timedelta(days=6)
+    ranges = program_ranges(db, student_id)
+    if not ranges:
+        return (None, start, end)
+    before = [r[2] for r in ranges if r[2] < today]
+    after = [r[1] for r in ranges if r[1] > today]
+    if before:
+        start = max(start, max(before) + timedelta(days=1))
+    if after:
+        end = min(end, min(after) - timedelta(days=1))
+    q = db.query(Task.id).filter(
+        Task.student_id == student_id, Task.date >= start, Task.date <= end,
+    )
+    if published_only:
+        q = q.filter(Task.is_draft.is_(False))
+    if q.first() is None:
+        soon = [r for r in ranges if today < r[1] <= today + timedelta(days=7)]
+        if published_only:
+            # Öğrenci/veli: yaklaşan program henüz yayınlanmadıysa (tümü taslak) boş
+            # ekran göstermek yerine son biten programda kal.
+            soon = [
+                r for r in soon
+                if db.query(Task.id).filter(
+                    Task.student_id == student_id, Task.date >= r[1], Task.date <= r[2],
+                    Task.is_draft.is_(False),
+                ).first() is not None
+            ]
+        recent = [r for r in ranges if today - timedelta(days=7) <= r[2] < today]
+        pick = (min(soon, key=lambda r: r[1]) if soon
+                else max(recent, key=lambda r: r[2]) if recent else None)
+        if pick is not None:
+            return pick
+    return (None, start, end)
+
+
+def prev_window_start(db: Session, student_id: int, start: date) -> date:
+    """"Önceki" gezinmesi: bir önceki gün bir programın içindeyse o programın başı;
+    değilse son 7 günde biten programla aradaki boşluk; o da yoksa 7 gün geri."""
+    prev_day = start - timedelta(days=1)
+    ranges = program_ranges(db, student_id)
+    for _p, s, e in ranges:
+        if s <= prev_day <= e:
+            return s
+    week_back = start - timedelta(days=7)
+    ends = [e for _p, _s, e in ranges if week_back <= e < prev_day]
+    return (max(ends) + timedelta(days=1)) if ends else week_back
+
+
 def get_previous_program(
     db: Session, *, student_id: int, before_date: date,
 ) -> WeeklyProgram | None:

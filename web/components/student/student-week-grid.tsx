@@ -1,7 +1,9 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { LayoutGrid } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { WeekDivider } from "@/components/shared/week-divider";
 import type { StudentWeekDay, StudentTask } from "@/lib/types/student";
 import {
   findSubjectByExactName,
@@ -244,11 +246,13 @@ export function StudentWeekGrid({ days }: { days: StudentWeekDay[] }) {
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 px-3 pt-3 pb-2">
-        {days.map((day) => {
+        {days.map((day, dayIdx) => {
           const sections = daySections(day.tasks, subjects);
           const doneCount = day.tasks.filter((t) => gorevState(t) === "done").length;
           const pct = Math.round(day.pct * 100);
           return (
+            <Fragment key={day.date}>
+            <WeekDivider index={dayIdx} days={days} />
             <Link
               key={day.date}
               href={`/student/day?date=${day.date}`}
@@ -316,6 +320,7 @@ export function StudentWeekGrid({ days }: { days: StudentWeekDay[] }) {
                 </div>
               ) : null}
             </Link>
+            </Fragment>
           );
         })}
       </div>
