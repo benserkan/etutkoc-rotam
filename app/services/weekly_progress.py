@@ -687,6 +687,8 @@ def build_weekly_progress(db: Session, student: User, *, today: date | None = No
         "program_id": cur.program_id, "kind": cur.kind, "start": cur.start.isoformat(), "end": cur.end.isoformat(),
         "label": cur.label, "day_index": min(k + 1, cur.days) if not ended else cur.days,
         "days": cur.days, "ended": ended, "today_label": DAY_SHORT[today.weekday()],
+        # Hafta bitti ama sıradaki program hazır (ör. Pazar molası, Pazartesi başlıyor)
+        "next_start": _next_program_start(db, student.id, today) if ended else None,
         "compare_days": k, "usual_start": f"{usual_min // 60:02d}:{usual_min % 60:02d}",
         "marks_next_day": nextday,
         "awaiting_mark": awaiting.isoformat() if awaiting else None,
@@ -725,6 +727,16 @@ def _week_row(w: Week, m: dict, *, current: bool, in_baseline: bool, compare_day
         "ontime_pct": m["ontime_pct"], "night_pct": m["night_pct"], "empty_days": m["empty_days"],
         "accuracy_pct": m["accuracy_pct"], "tests_with_result": wr, "tests_done_items": td,
     }
+
+
+def _next_program_start(db: Session, student_id: int, today: date) -> str | None:
+    """Bugünden sonra başlayan en yakın programın başlangıcı (ISO) — yoksa None."""
+    from app.models import WeeklyProgram
+
+    row = (db.query(WeeklyProgram.start_date)
+           .filter(WeeklyProgram.student_id == student_id, WeeklyProgram.start_date > today)
+           .order_by(WeeklyProgram.start_date.asc()).first())
+    return row[0].isoformat() if row else None
 
 
 def _reword(cards: list[dict], actions: list[dict], *, ended: bool, period: bool) -> None:
@@ -867,14 +879,18 @@ def _actions(student: User, cards: list[dict], days: list[dict], balance: dict |
         names = ", ".join(short) + (f" ve {len(titles) - 3} görev daha" if len(titles) > 3 else "")
         last = left[-1]
         out.append({
-            "key": "carry", "title": f"Kalan {n} görevi hafta içine dağıt",
+            "key": "carry",
+            # Hafta bittiyse "hafta içine dağıt" anlamsız: yapılmayanlar yeni programa gider.
+            "title": (f"Yapılmayan {n} görevi yeni programa taşı" if week.get("ended")
+                      else f"Kalan {n} görevi hafta içine dağıt"),
             "why": (f"{last['label']} günü {n} görev yapılmadı ({names})." if len(left) == 1 else
                     f"Bu hafta {len(left)} günde {n} görev yapılmadı ({names})."
                     )
                    + (" Yük zaten normalin üst sınırında." if by.get("load", {}).get("status") == "high" else ""),
             "cta_label": "Havuzu aç" if week.get("kind") == "donem" else "Haftalık programı aç",
             "cta_href": week_href,
-            "agenda": f"Yapılmayan {n} görevi konuş, hafta içine dağıt.",
+            "agenda": (f"Yapılmayan {n} görevi konuş, yeni programa taşı." if week.get("ended")
+                       else f"Yapılmayan {n} görevi konuş, hafta içine dağıt."),
         })
     # 2. Kaçınılan ders
     if balance and balance["avoided"]:

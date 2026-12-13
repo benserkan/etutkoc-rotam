@@ -24,6 +24,7 @@ class WPWeek(BaseModel):
     day_index: int
     days: int
     ended: bool
+    next_start: str | None = None
     today_label: str
     compare_days: int
     usual_start: str

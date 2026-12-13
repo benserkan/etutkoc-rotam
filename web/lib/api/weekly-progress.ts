@@ -55,6 +55,8 @@ export interface WeeklyProgressResponse {
     day_index: number;
     days: number;
     ended: boolean;
+    /** Hafta bittiyse sıradaki programın başlangıcı (yoksa null) */
+    next_start?: string | null;
     today_label: string;
     compare_days: number;
     usual_start: string;

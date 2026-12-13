@@ -516,6 +516,12 @@ function ThisWeek({ data, studentId }: { data: WeeklyProgressResponse; studentId
   const g = lwBy?.gorev_pct ?? data.headline.gorev_pct;
   const t = lwBy?.test_done ?? data.headline.test_done;
   const isPeriod = w.kind === "donem";
+  const nextStartLabel =
+    w.ended && w.next_start
+      ? new Date(w.next_start + "T00:00:00").toLocaleDateString("tr-TR", {
+          day: "numeric", month: "long", weekday: "long",
+        })
+      : null;
   const span = lw
     ? `geçen ${isPeriod ? "dönem" : "hafta"} · ${lw.label}`
     : w.compare_days > 0
@@ -524,9 +530,13 @@ function ThisWeek({ data, studentId }: { data: WeeklyProgressResponse; studentId
   return (
     <Zone
       no={1}
-      eyebrow={isPeriod ? "BU DÖNEM" : "BU HAFTA"}
+      eyebrow={w.ended ? (isPeriod ? "SON DÖNEM" : "SON HAFTA") : isPeriod ? "BU DÖNEM" : "BU HAFTA"}
       tone="cyan"
-      title={isPeriod ? "Bu dönem nasıl gidiyor?" : "Bu hafta nasıl gidiyor?"}
+      title={
+        w.ended
+          ? isPeriod ? "Son dönem nasıl geçti?" : "Son hafta nasıl geçti?"
+          : isPeriod ? "Bu dönem nasıl gidiyor?" : "Bu hafta nasıl gidiyor?"
+      }
       desc={
         <>
           {lw ? (
@@ -537,8 +547,11 @@ function ThisWeek({ data, studentId }: { data: WeeklyProgressResponse; studentId
             </>
           ) : w.ended ? (
             <>
-              Son {isPeriod ? "havuz dönemi" : "program haftası"} ({w.label}) bitti; aktif{" "}
-              {isPeriod ? "dönem" : "program"} yok. Aşağıdakiler {isPeriod ? "o dönemin" : "o haftanın"} tamamı.
+              Son {isPeriod ? "havuz dönemi" : "program haftası"} ({w.label}) bitti;{" "}
+              {nextStartLabel
+                ? <>yeni program <b>{nextStartLabel}</b> başlıyor.</>
+                : <>aktif {isPeriod ? "dönem" : "program"} yok.</>}{" "}
+              Aşağıdakiler {isPeriod ? "o dönemin" : "o haftanın"} tamamı.
             </>
           ) : (
             <>
@@ -553,11 +566,20 @@ function ThisWeek({ data, studentId }: { data: WeeklyProgressResponse; studentId
         </>
       }
       right={
-        <Button asChild className="bg-cyan-700 text-white hover:bg-cyan-800">
-          <Link href={isPeriod ? `/teacher/students/${studentId}/pool` : `/teacher/students/${studentId}/week?start=${w.start}`}>
-            <CalendarDays className="size-4" aria-hidden /> {isPeriod ? "Havuzu aç" : `${w.label} programını aç`}
-          </Link>
-        </Button>
+        <div className="flex flex-wrap justify-end gap-2">
+          {!isPeriod && w.ended && w.next_start ? (
+            <Button asChild variant="outline">
+              <Link href={`/teacher/students/${studentId}/week?start=${w.next_start}`}>
+                <CalendarDays className="size-4" aria-hidden /> Yeni programı aç
+              </Link>
+            </Button>
+          ) : null}
+          <Button asChild className="bg-cyan-700 text-white hover:bg-cyan-800">
+            <Link href={isPeriod ? `/teacher/students/${studentId}/pool` : `/teacher/students/${studentId}/week?start=${w.start}`}>
+              <CalendarDays className="size-4" aria-hidden /> {isPeriod ? "Havuzu aç" : `${w.label} programını aç`}
+            </Link>
+          </Button>
+        </div>
       }
     >
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -599,7 +621,7 @@ function ThisWeek({ data, studentId }: { data: WeeklyProgressResponse; studentId
               {pr.slope_per_week} puan).
             </p>
           ) : null}
-          <p className="text-xs text-muted-foreground">Bu hafta verilen görev: {pr?.load ?? 0}.</p>
+          <p className="text-xs text-muted-foreground">{w.ended ? "O hafta" : "Bu hafta"} verilen görev: {pr?.load ?? 0}.</p>
         </div>
       </div>
 
