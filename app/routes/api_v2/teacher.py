@@ -5100,10 +5100,15 @@ def _prev_window_start(db: Session, student_id: int, start: date) -> date:
     programın başı; değilse 7 gün geri (o tarih bir programa düşerse görünüm zaten
     programa oturur)."""
     prev_day = start - timedelta(days=1)
-    for _p, s, e in _program_ranges(db, student_id):
+    ranges = _program_ranges(db, student_id)
+    for _p, s, e in ranges:
         if s <= prev_day <= e:
             return s
-    return start - timedelta(days=7)
+    # Önceki gün programsız: son 7 günde biten bir program varsa aradaki boşluk gösterilir
+    # (bir sonraki "önceki" o programa gider); yoksa 7 gün geri.
+    week_back = start - timedelta(days=7)
+    ends = [e for _p, _s, e in ranges if week_back <= e < prev_day]
+    return (max(ends) + timedelta(days=1)) if ends else week_back
 
 
 @router.get(
