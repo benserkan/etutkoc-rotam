@@ -5207,6 +5207,28 @@ def teacher_student_week_v2(
             # Fallback: eski anchor-blok mantığı (bugünü içeren bloğa snap)
             start = _student_week_start(db, student, today)
             end = start + timedelta(days=6)
+            # Bugün iki programın ARASINDA (ör. program Cumartesi bitti, yenisi Pazartesi
+            # başlıyor): 7 günlük blok iki programın günlerini karıştırmasın. Pencere
+            # programsız aralığa kırpılır; o aralıkta görev yoksa en yakın program
+            # (önce 7 gün içinde başlayacak olan, yoksa son 7 günde biten) gösterilir.
+            _ranges = _program_ranges(db, student.id)
+            if _ranges:
+                _before = [r[2] for r in _ranges if r[2] < today]
+                _after = [r[1] for r in _ranges if r[1] > today]
+                if _before:
+                    start = max(start, max(_before) + timedelta(days=1))
+                if _after:
+                    end = min(end, min(_after) - timedelta(days=1))
+                _gap_has_task = db.query(Task.id).filter(
+                    Task.student_id == student.id, Task.date >= start, Task.date <= end,
+                ).first() is not None
+                if not _gap_has_task:
+                    _soon = [r for r in _ranges if today < r[1] <= today + timedelta(days=7)]
+                    _recent = [r for r in _ranges if today - timedelta(days=7) <= r[2] < today]
+                    _pick = (min(_soon, key=lambda r: r[1]) if _soon
+                             else max(_recent, key=lambda r: r[2]) if _recent else None)
+                    if _pick is not None:
+                        active_program, start, end = _pick
 
     days = [start + timedelta(days=i) for i in range((end - start).days + 1)]
 
