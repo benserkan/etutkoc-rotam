@@ -422,6 +422,58 @@ def main() -> int:
         check("15b. görevli programı sil → görevler korunur",
               ok, f"status={r.status_code} önce={before} sonra={after}")
 
+        # 16. Hafta görünümü programın GERÇEK aralığını döndürür (7 gün varsayımı yok):
+        #     4 günlük program → 4 gün (sonraki programın günleri sızmaz),
+        #     14 günlük program → 14 gün (ikinci hafta kesilmez).
+        from datetime import date as _date, timedelta as _td
+        base = _date.today() + _td(days=120)
+        rng: list = []
+        for n_days, lbl in ((4, "16a"), (14, "16b")):
+            s = base
+            e = base + _td(days=n_days - 1)
+            base = e + _td(days=1)  # bir sonraki program hemen ertesi gün başlar
+            r = client.post(
+                f"/api/v2/teacher/students/{sid}/programs",
+                json={"start_date": s.isoformat(), "end_date": e.isoformat(),
+                      "name": f"Aralık testi {n_days}"},
+            )
+            pid = (r.json() if r.text else {}).get("data", {}).get("id")
+            if pid:
+                created_program_ids.append(pid)
+            w = client.get(f"/api/v2/teacher/students/{sid}/week?program_id={pid}")
+            wb = w.json() if w.text else {}
+            ok = (
+                w.status_code == 200
+                and wb.get("start_date") == s.isoformat()
+                and wb.get("end_date") == e.isoformat()
+                and len(wb.get("days", [])) == n_days
+                and wb.get("current_program_id") == pid
+            )
+            check(f"{lbl}. {n_days} günlük program → hafta görünümü {n_days} gün",
+                  ok, f"status={w.status_code} {wb.get('start_date')}→{wb.get('end_date')} "
+                      f"gün={len(wb.get('days', []))}")
+            rng.append((s, e))
+
+        # 16c-e. Tarihle gezinme (mobil önceki/sonraki + web tazeleme) program sınırına oturur.
+        (s4, e4), (s14, e14) = rng
+        w = client.get(f"/api/v2/teacher/students/{sid}/week?start={(s4 + _td(days=1)).isoformat()}")
+        wb = w.json()
+        check("16c. programın içindeki tarih → o programın aralığı (4 gün) + sonraki = yeni program",
+              wb.get("start_date") == s4.isoformat() and wb.get("end_date") == e4.isoformat()
+              and wb.get("next_start") == s14.isoformat(),
+              f"{wb.get('start_date')}→{wb.get('end_date')} next={wb.get('next_start')}")
+        w = client.get(f"/api/v2/teacher/students/{sid}/week?start={wb.get('next_start')}")
+        wb = w.json()
+        check("16d. sonraki → 14 günlük programın tamamı + önceki = 4 günlük programın başı",
+              len(wb.get("days", [])) == 14 and wb.get("prev_start") == s4.isoformat(),
+              f"gün={len(wb.get('days', []))} prev={wb.get('prev_start')}")
+        gap = s4 - _td(days=3)
+        w = client.get(f"/api/v2/teacher/students/{sid}/week?start={gap.isoformat()}")
+        wb = w.json()
+        check("16e. programsız tarih → pencere sonraki programın başında kesilir",
+              wb.get("end_date") == (s4 - _td(days=1)).isoformat(),
+              f"{wb.get('start_date')}→{wb.get('end_date')}")
+
         # 11. Başka koçun öğrencisi
         r = client.get(
             f"/api/v2/teacher/students/{seed['student2_id']}/programs"

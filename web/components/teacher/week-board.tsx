@@ -130,9 +130,16 @@ export function WeekBoard({
   focusTaskId = null,
 }: Props) {
   const startDate = initial.start_date;
+  const initialProgramId = initial.current_program_id ?? null;
   const weekQ = useQuery<TeacherStudentWeekResponse>({
     queryKey: teacherKeys.studentWeek(studentId, startDate),
-    queryFn: () => getTeacherStudentWeek(studentId, startDate),
+    // Tazeleme de PROGRAMIN aralığını istemeli: yalnız başlangıç tarihi gidince sunucu
+    // sabit 7 gün döndürür → 7 günden kısa programda sonraki programın günleri sızar,
+    // uzun (14 günlük) programda ikinci hafta ekrandan kaybolur.
+    queryFn: () =>
+      initialProgramId != null
+        ? getTeacherStudentWeek(studentId, undefined, initialProgramId)
+        : getTeacherStudentWeek(studentId, startDate),
     initialData: initialStart === startDate ? initial : undefined,
     staleTime: 30_000,
     refetchOnWindowFocus: true,
