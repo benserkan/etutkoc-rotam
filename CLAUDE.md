@@ -18,8 +18,11 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
   EŞLEŞMEDİ + önizleme uyarısı (`din_truncated_label`), koç seçer.
 - **Ortak sözlük koruması (`_learn_aliases`, TÜM dersler):** yalın ünite adı alt konuya, aynı karnede birden çok konuya dağıtılan etiket
   ve kesik etiket ÖĞRENİLMEZ (bir koçun "KADER İNANCI" düzeltmesi bütün koçlara yayılıyordu).
-  AÇIK: aynı türden eski kayıtlar — "Çarpanlar ve Katlar" → Üslü İfadelerle İşlemler (#860, 136 kullanım), "Kareköklü İfadeler" #3703,
-  İnkılap #3699/#3700, TYT "Denklemler ve Eşitsizlikler" #3801 — DOKUNULMADI, kullanıcı kararı bekliyor.
+  Aynı türden eski kayıtlar (LGS Mat/İnkılap ×4 + TYT "Denklemler ve Eşitsizlikler") `scripts/fix_unit_label_topics.py` ile temizlendi
+  (kuru varsayılan; koçun aynı etiketi elle farklı konulara dağıttığı denemeye dokunmaz — Beren #354/#407).
+- **Konu seçici (Neslihan Hoca önerisi):** karne önizleme + "Soru satırlarını düzelt" → `web/components/shared/topic-select.tsx`: aramalı,
+  ders içinde A-Z, satırın dersi üstte, sınıf yazılı (`TopicChoice.grade_level`). Test YENİ `live_topic_select` 19/19 (`LIVE_WEB`).
+  BİLİNEN: "düzelt" ekranı yeniden kaydedilince önceki `manually_edited` işaretleri düşüyor (`build_edit_draft` taşımıyor).
 - Geriye dönük `scripts/split_lgs8_din_topics.py` (kuru varsayılan, net değişirse kendini durdurur). Test YENİ `test_exam_din_topics` 50/50.
 
 ## KATALOG: 10. SINIF MAARİF KİTAPLARI + ROZET DÜZELTMESİ + KONU EŞLEME DENETİMİ (2026-12-07/08)

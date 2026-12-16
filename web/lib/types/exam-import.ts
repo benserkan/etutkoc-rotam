@@ -64,6 +64,7 @@ export interface TopicChoice {
   id: number;
   name: string;
   subject_name: string;
+  grade_level?: number | null;
 }
 
 export interface ExamImportDraft {

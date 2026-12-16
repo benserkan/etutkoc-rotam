@@ -2068,7 +2068,8 @@ def analyze(
                 seen_topics.add(t.id)
                 sname = next((s.name for s in subjects if s.id == t.subject_id), "?")
                 topic_choices.append({"id": t.id, "name": t.name,
-                                      "subject_name": sname})
+                                      "subject_name": sname,
+                                      "grade_level": t.grade_level})
 
         parts_out.append({
             "part": part,
@@ -2676,7 +2677,8 @@ def build_edit_draft(db: Session, student: User, exam: ExamResult) -> dict:
             continue
         seen.add(t.id)
         sname = next((s.name for s in subjects if s.id == t.subject_id), "?")
-        topic_choices.append({"id": t.id, "name": t.name, "subject_name": sname})
+        topic_choices.append({"id": t.id, "name": t.name, "subject_name": sname,
+                              "grade_level": t.grade_level})
 
     matched = saved_matched + stats["alias"] + stats["auto"] + stats["ai"]
     checks = [{

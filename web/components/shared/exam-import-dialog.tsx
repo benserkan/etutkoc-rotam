@@ -14,6 +14,7 @@ import {
 import { toast } from "sonner";
 
 import { ArchiveExamWrongsButton } from "@/components/shared/archive-exam-wrongs-button";
+import { TopicSelect, buildTopicGroups } from "@/components/shared/topic-select";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -923,15 +924,9 @@ function PreviewStep({
     window.setTimeout(() => setJumpIdx((cur) => (cur === idx ? null : cur)), 2500);
   };
 
-  // konu seçici — ders adına göre gruplu optgroup
-  const topicGroups = React.useMemo(() => {
-    const m = new Map<string, { id: number; name: string }[]>();
-    for (const t of draft.topic_choices) {
-      if (!m.has(t.subject_name)) m.set(t.subject_name, []);
-      m.get(t.subject_name)!.push({ id: t.id, name: t.name });
-    }
-    return Array.from(m.entries());
-  }, [draft.topic_choices]);
+  // konu seçici — ders gruplu, ders içinde alfabetik (aramalı: TopicSelect)
+  const topicGroups = React.useMemo(
+    () => buildTopicGroups(draft.topic_choices), [draft.topic_choices]);
 
   return (
     <div className="space-y-4">
@@ -1162,30 +1157,12 @@ function PreviewStep({
                             </Hint>
                           ) : null}
                         </span>
-                        <select
-                          value={row.topic_id ?? ""}
-                          onChange={(e) =>
-                            onEditRow(idx, {
-                              topic_id: e.target.value ? Number(e.target.value) : null,
-                            })
-                          }
-                          className={cn(
-                            "h-7 w-full max-w-72 rounded border bg-card px-1 text-xs text-foreground",
-                            row.topic_id == null
-                              ? "border-rose-400"
-                              : "border-border",
-                          )}
-                          aria-label="Müfredat konusu"
-                        >
-                          <option value="">— eşleşmedi (birikime girmez) —</option>
-                          {topicGroups.map(([sname, topics]) => (
-                            <optgroup key={sname} label={sname}>
-                              {topics.map((t) => (
-                                <option key={t.id} value={t.id}>{t.name}</option>
-                              ))}
-                            </optgroup>
-                          ))}
-                        </select>
+                        <TopicSelect
+                          groups={topicGroups}
+                          value={row.topic_id}
+                          subjectName={row.subject_name ?? null}
+                          onChange={(id) => onEditRow(idx, { topic_id: id })}
+                        />
                       </div>
                     </td>
                     <td className="px-2 py-1">

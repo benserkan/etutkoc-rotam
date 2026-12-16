@@ -72,6 +72,7 @@ class TopicChoice(BaseModel):
     id: int
     name: str
     subject_name: str
+    grade_level: int | None = None
 
 
 class ImportDuplicate(BaseModel):
