@@ -231,34 +231,7 @@ RULES: dict[str, list[tuple[str, tuple[str, ...], tuple[str, ...]]]] = {
         ("II. Dünya Savaşı ve Türkiye", ("dunya savas", "sarsilan dunya"), ()),
         ("Çok Partili Hayata Geçiş", ("cok partili",), ()),
     ],
-    # ---------------- Din Kültürü ----------------
-    "Kader İnancı (Karma)": [
-        ("Kader ve Kaza İnancı", ("kaza",), ("irade", "kavram")),
-        ("İnsan İradesi ve Kader", ("irade",), ()),
-        ("Kaderle İlgili Kavramlar", ("kavram",), ()),
-    ],
-    "Zekât, Hac ve Kurban İbadeti (Karma)": [
-        ("İslam'ın Paylaşma ve Yardımlaşmaya Verdiği Önem", ("paylasma", "yardimlasma"), ()),
-        ("Zekât ve Sadaka", ("zekat", "sadaka"), ("paylasma", "hac", "kurban")),
-        ("Hac ve Kurban", ("hac", "kurban", "umre"), ("zekat",)),
-    ],
-    "Din ve Hayat (Karma)": [
-        ("Din, Birey ve Toplum", ("birey", "toplum"), ()),
-        ("Dinin Temel Gayesi", ("gaye", "amac"), ()),
-    ],
-    "Hz. Muhammed'in Örnekliği (Karma)": [
-        ("Hz. Muhammed'in Doğruluğu, Merhameti ve Affediciliği",
-         ("dogrulu", "guvenilir", "merhamet", "affedici"), ()),
-        ("Hz. Muhammed'in İstişareye ve İnsana Değer Vermesi",
-         ("istisare", "deger verme"), ()),
-        ("Hz. Muhammed'in Hakkı Gözetmesi, Cesareti ve Kararlılığı",
-         ("hakki", "cesaret", "kararlilig"), ()),
-    ],
-    "Kur'an-ı Kerim ve Özellikleri (Karma)": [
-        ("İslam Dininin Temel Kaynakları", ("kaynak",), ()),
-        ("Kur'an-ı Kerim'in Ana Konuları", ("ana konu",), ()),
-        ("Kur'an-ı Kerim'in Temel Özellikleri", ("temel ozellik",), ()),
-    ],
+    # Din Kültürü: scripts/split_lgs8_din_topics.py (kurallar app/services/lgs_din_topics.py)
 }
 
 

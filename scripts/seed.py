@@ -165,6 +165,29 @@ def seed_curriculum(db: Session, *, only_model: str | None = None) -> dict[str, 
                         karma.parent_id = parent.id
                         karma.order = parent_order + 99
                         db.flush()
+                    # Bölünen birleşik alt konu: satır (id) korunur, adı ilk parçaya
+                    # çevrilir; bağlı kayıtları ayrı betik doğru parçaya taşır.
+                    for old_name, new_name in (opts.get("renames") or {}).items():
+                        if (new_name, grade, parent.id) in existing_keys:
+                            continue
+                        old = db.query(Topic).filter(
+                            Topic.subject_id == subject.id, Topic.parent_id == parent.id,
+                            Topic.is_builtin.is_(True), Topic.name == old_name,
+                        ).first()
+                        if old is not None:
+                            print(f"    ~ {subject_name}: {old_name} → {new_name}")
+                            old.name = new_name
+                            existing_keys.add((new_name, grade, parent.id))
+                    if opts.get("adopt"):
+                        # Araya alt konu eklenince mevcutların sırası da kayar.
+                        db.flush()
+                        for cur in db.query(Topic).filter(
+                            Topic.subject_id == subject.id, Topic.parent_id == parent.id,
+                            Topic.is_builtin.is_(True), Topic.name.in_(subtopics),
+                        ):
+                            want = parent_order + subtopics.index(cur.name) + 1
+                            if cur.order != want:
+                                cur.order = want
                     for sub_idx, sub_name in enumerate(subtopics):
                         if (sub_name, grade, parent.id) in existing_keys:
                             continue

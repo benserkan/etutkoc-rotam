@@ -60,7 +60,7 @@ from app.models import (
     compute_net,
     section_penalty,
 )
-from app.services import ai_exam_import, exam_duplicate, gemini
+from app.services import ai_exam_import, exam_duplicate, gemini, lgs_din_topics
 from app.services.curriculum_mapping import _label_key, _topic_key, fuzzy_match, normalize
 
 logger = logging.getLogger(__name__)
@@ -757,8 +757,12 @@ def normalize_topics(
     subjects: list[Subject],
     topics: list[Topic],
     use_ai: bool = True,
+    context_rows: list[dict] | None = None,
 ) -> dict[str, int]:
     """Satırların konularını normalize et (yerinde). Dönen: katman istatistikleri.
+
+    context_rows: karnenin TÜM satırları (yalnız bir kısmı normalize edilirken) —
+    kesik "Bir Peygamber Tanıyoru…" etiketi diğer Din sorularının ünitesinden çözülür.
 
     Her satıra yazılır: subject_id/subject_name (konudan türetilmiş nihai ders),
     topic_id/topic_name, topic_source (alias|auto|ai|none).
@@ -802,6 +806,24 @@ def normalize_topics(
             row["topic_source"] = "none"
             stats["none"] += 1
             continue
+
+        # LGS 8 Din: peygamber/sure/ayet adı açıkça yazıyorsa kesin kural sözlükten
+        # önce gelir; ad karnede kesikse satır sona bırakılır (_resolve_din_truncated).
+        if lgs_din_topics.has_topics(topics, home_sid):
+            dhit = lgs_din_topics.classify(row.get("topic_raw"))
+            if dhit is not None and dhit.kind:
+                row["_din_kind"] = dhit.kind
+                row["topic_id"] = None
+                row["topic_name"] = None
+                row["topic_source"] = "none"
+                stats["none"] += 1
+                continue
+            dtp = (lgs_din_topics.topic_by_name(topics, dhit.name, home_sid)
+                   if dhit is not None else None)
+            if dtp is not None:
+                _assign_topic(row, dtp, subj_by_id, source="auto")
+                stats["auto"] += 1
+                continue
 
         head_key, tail_key = _label_parts(row.get("topic_raw"))
         if tail_key == lkey:
@@ -964,7 +986,51 @@ def normalize_topics(
                 rows[ridx]["topic_source"] = "none"
                 stats["none"] += 1
     _prefer_school_topics(rows, topics, subj_by_id)
+    _resolve_din_truncated(rows, context_rows or rows, topics, subj_by_id, stats)
     return stats
+
+
+def _resolve_din_truncated(rows: list[dict], context: list[dict], topics: list[Topic],
+                           subj_by_id: dict[int, Subject], stats: dict[str, int]) -> None:
+    """Adı kesik basılmış peygamber/sure satırlarını karnenin ünitesinden çöz.
+
+    Diğer Din sorularının üniteleri içinde bu türden tek konu varsa o bağlanır;
+    yoksa satır eşleşmemiş kalır (tahmin yok) ve koç seçer.
+    """
+    pending = [r for r in rows if r.get("_din_kind")]
+    if not pending:
+        return
+    by_id = {t.id: t for t in topics}
+    home = pending[0].get("_home_subject_id")
+    units = set()
+    for r in context:
+        tp = by_id.get(r.get("topic_id"))
+        if tp is not None and tp.subject_id == home:
+            units.add(lgs_din_topics.unit_of(tp))
+    units.discard(None)
+    for r in pending:
+        name = lgs_din_topics.resolve_kind(r["_din_kind"], units)
+        tp = lgs_din_topics.topic_by_name(topics, name, home) if name else None
+        if tp is not None:
+            _assign_topic(r, tp, subj_by_id, source="auto")
+            r["_din_kind"] = None
+            stats["none"] -= 1
+            stats["auto"] += 1
+
+
+def _din_truncated_check(rows: list[dict]) -> dict | None:
+    """Çözülemeyen kesik etiketler için önizleme uyarısı."""
+    left = [r for r in rows if r.get("_din_kind")]
+    if not left:
+        return None
+    return {
+        "code": "din_truncated_label",
+        "label": "Peygamber/sure adı karnede kesik",
+        "ok": False,
+        "detail": f"{_fmt_refs(left)}: karnede yalnız \"Bir Peygamber Tanıyorum\" ya da "
+                  "\"Bir Sure Tanıyorum\" yazıyor, adı görünmüyor. Karne birden çok üniteyi "
+                  "kapsadığı için konu seçilmedi; soru kitapçığına bakıp konuyu seç.",
+    }
 
 
 def _prefer_school_topics(rows: list[dict], topics: list[Topic],
@@ -1944,6 +2010,9 @@ def analyze(
                                  subjects=subjects, topics=topics)
         for k in stats_total:
             stats_total[k] += stats[k]
+        din_check = _din_truncated_check(rows)
+        if din_check:
+            checks.append(din_check)
 
         # tür-evren çapraz kontrolü (oturum bazında)
         matched = stats["alias"] + stats["auto"] + stats["ai"]
@@ -2569,7 +2638,8 @@ def build_edit_draft(db: Session, student: User, exam: ExamResult) -> dict:
     if unmatched:
         try:
             stats = normalize_topics(db, unmatched, universe=universe,
-                                     subjects=subjects, topics=topics)
+                                     subjects=subjects, topics=topics,
+                                     context_rows=rows)
         except Exception as e:  # AI best-effort — düzenleme ekranı bloklanmasın
             logger.warning("exam_import edit-draft yeniden eşleme hatası: %s", e)
             for r in unmatched:
@@ -2615,6 +2685,9 @@ def build_edit_draft(db: Session, student: User, exam: ExamResult) -> dict:
         "ok": matched >= max(1, len(rows) // 3),
         "detail": f"{matched}/{len(rows)} soru müfredat konusuna eşlendi",
     }]
+    din_check = _din_truncated_check(rows)
+    if din_check:
+        checks.append(din_check)
 
     return {
         "title": exam.title,
@@ -2647,12 +2720,36 @@ def build_edit_draft(db: Session, student: User, exam: ExamResult) -> dict:
 def _learn_aliases(db: Session, universe: str, rows_in: list[dict], *, actor: User) -> None:
     """Onaylanan eşlemeleri sözlüğe yaz — koç düzeltmesi AI'ı ezer, tersi ezemez."""
     seen: set[tuple[int | None, str]] = set()
+    # Sözlük bütün koçlara ortaktır; etiketin TEK karşılığı yoksa öğrenilmez
+    # (2026-12-16): (a) koç aynı etiketli soruları farklı konulara dağıttıysa,
+    # (b) etiket yalın ünite adıysa ("KADER İNANCI") — bir sorunun alt konusu
+    # sonraki bütün karnelere yayılıyordu, (c) ad karnede kesikse.
+    targets: dict[tuple[int | None, str], set[int]] = {}
+    for r in rows_in:
+        if r.get("_final_topic") is not None:
+            targets.setdefault(
+                (r.get("_home_subject_id"), _label_key(r.get("topic_raw"))), set(),
+            ).add(r["_final_topic"].id)
+    home_ids = {sid for sid, _ in targets if sid is not None}
+    unit_keys = {
+        (t.subject_id, _topic_key(t.name)): t.id
+        for t in db.query(Topic).filter(
+            Topic.subject_id.in_(home_ids), Topic.is_builtin.is_(True),
+            Topic.name.like("%(Karma)")).all()
+    } if home_ids else {}
     for r in rows_in:
         tp: Topic | None = r.get("_final_topic")
         if tp is None:
             continue
         lkey = _label_key(r.get("topic_raw"))
         if not lkey:
+            continue
+        tkey = (r.get("_home_subject_id"), lkey)
+        if len(targets.get(tkey) or ()) > 1:
+            continue
+        if unit_keys.get(tkey, tp.id) != tp.id:
+            continue
+        if lgs_din_topics.is_truncated(r.get("topic_raw")):
             continue
         home_sid = r.get("_home_subject_id")
         k = (home_sid, lkey)

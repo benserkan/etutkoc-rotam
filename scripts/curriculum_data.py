@@ -150,23 +150,38 @@ LGS8_INK_UNITS: list[tuple] = [
      {"term": _G8, "adopt": "Atatürk'ün Ölümü ve Sonrası"}),
 ]
 LGS8_DIN_UNITS: list[tuple] = [
+    # 2026-12-16: peygamber / sure / ayet alt konuları eklendi, 4. ünitenin üç birleşik
+    # konusu altıya ayrıldı. Adlar `app/services/lgs_din_topics` kurallarıyla BİREBİR aynı.
     (1, "Kader İnancı", 8, [
-        "Kader ve Kaza İnancı", "İnsan İradesi ve Kader", "Kaderle İlgili Kavramlar"],
+        "Kader ve Kaza İnancı", "İnsan İradesi ve Kader", "Kaderle İlgili Kavramlar",
+        "Hz. Musa", "Ayet el-Kürsi"],
      {"term": _G8, "adopt": "Kader İnancı"}),
     (2, "Zekât, Hac ve Kurban İbadeti", 8, [
         "İslam'ın Paylaşma ve Yardımlaşmaya Verdiği Önem", "Zekât ve Sadaka",
-        "Hac ve Kurban"],
+        "Zekât ve Sadakanın Bireysel ve Toplumsal Faydaları", "Hac ve Kurban",
+        "Hz. Şuayb", "Maun Suresi"],
      {"term": _G8, "adopt": "Zekât, Hac ve Kurban İbadeti"}),
-    (3, "Din ve Hayat", 8, ["Din, Birey ve Toplum", "Dinin Temel Gayesi"],
+    (3, "Din ve Hayat", 8, [
+        "Din, Birey ve Toplum", "Dinin Temel Gayesi", "Hz. Yusuf", "Asr Suresi"],
      {"term": _G8, "adopt": "Din ve Hayat"}),
     (4, "Hz. Muhammed'in Örnekliği", 8, [
-        "Hz. Muhammed'in Doğruluğu, Merhameti ve Affediciliği",
-        "Hz. Muhammed'in İstişareye ve İnsana Değer Vermesi",
-        "Hz. Muhammed'in Hakkı Gözetmesi, Cesareti ve Kararlılığı"],
-     {"term": _G8, "adopt": "Hz. Muhammed'in Örnekliği"}),
+        "Hz. Muhammed'in Doğruluğu ve Güvenilir Kişiliği",
+        "Hz. Muhammed'in Merhametli ve Affedici Oluşu",
+        "Hz. Muhammed'in İstişareye Önem Vermesi",
+        "Hz. Muhammed'in Cesaret ve Kararlılığı",
+        "Hz. Muhammed'in Hakkı Gözetmedeki Hassasiyeti",
+        "Hz. Muhammed'in İnsanlara Değer Vermesi",
+        "Kureyş Suresi"],
+     {"term": _G8, "adopt": "Hz. Muhammed'in Örnekliği", "renames": {
+         "Hz. Muhammed'in Doğruluğu, Merhameti ve Affediciliği":
+             "Hz. Muhammed'in Doğruluğu ve Güvenilir Kişiliği",
+         "Hz. Muhammed'in İstişareye ve İnsana Değer Vermesi":
+             "Hz. Muhammed'in İstişareye Önem Vermesi",
+         "Hz. Muhammed'in Hakkı Gözetmesi, Cesareti ve Kararlılığı":
+             "Hz. Muhammed'in Hakkı Gözetmedeki Hassasiyeti"}}),
     (5, "Kur'an-ı Kerim ve Özellikleri", 8, [
         "İslam Dininin Temel Kaynakları", "Kur'an-ı Kerim'in Ana Konuları",
-        "Kur'an-ı Kerim'in Temel Özellikleri"],
+        "Kur'an-ı Kerim'in Temel Özellikleri", "Hz. Nuh"],
      {"term": _G8, "adopt": "Kur'an-ı Kerim ve Özellikleri"}),
 ]
 

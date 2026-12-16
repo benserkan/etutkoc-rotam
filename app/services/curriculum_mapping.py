@@ -470,6 +470,14 @@ def resolve_label(
     by_id = {t.id: t for t in index.values()}
     learned = learned or {}
 
+    # LGS 8 Din: adı açıkça geçen peygamber/sure/ayet (öğrenilmiş eski kayıttan önce)
+    from app.services import lgs_din_topics as din
+    dhit = din.classify(label)
+    if dhit is not None and dhit.name:
+        dt = din.topic_by_name(by_id.values(), dhit.name)
+        if dt is not None:
+            return LabelMatch(dt, "exact")
+
     def hit(k: str, src: str) -> LabelMatch | None:
         t = index.get(k)
         if t is not None:

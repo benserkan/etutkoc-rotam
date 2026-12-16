@@ -6,6 +6,22 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 
 ---
 
+## LGS 8 DİN: PEYGAMBER / SURE / AYET ALT KONULARI (2026-12-16, migration YOK)
+
+- **Vaka (Neslihan Hoca, Beren #227):** 18 karnedeki 26 Hz. Musa / Ayet el-Kürsi sorusunun 11'i "Kader İnancı (Karma)",
+  15'i YANLIŞ üniteye ("Bir Peygamber Tanıyoru…" → Hz. Muhammed'in Örnekliği; "Bir Ayet Tanıyorum…" → Kur'an-ı Kerim) yazılmıştı.
+  Etiket karne PDF'inin kendisinde kesik basılıyor (peygamber adı YOK), okuma hatası değil.
+- **Müfredat (`LGS8_DIN_UNITS`, ünite adları aynı):** 14 → 26 alt konu (Hz. Musa, Ayet el-Kürsi, Hz. Şuayb, Maun, Zekât ve Sadakanın
+  Faydaları, Hz. Yusuf, Asr, Kureyş, Hz. Nuh; 4. ünitenin 3 birleşik konusu 6'ya ayrıldı). Seed `renames` seçeneği (id korunur) + sıra güncelleme.
+- **TEK MERKEZ `app/services/lgs_din_topics.py`** (karne + kitap bölümü + betik): adı açık etiket kesin kural, sözlükten önce ·
+  "Bir Ayet Tanıyorum" = Ayet el-Kürsi · kesik peygamber/sure → karnenin diğer Din sorularının ünitesinden; tek aday yoksa
+  EŞLEŞMEDİ + önizleme uyarısı (`din_truncated_label`), koç seçer.
+- **Ortak sözlük koruması (`_learn_aliases`, TÜM dersler):** yalın ünite adı alt konuya, aynı karnede birden çok konuya dağıtılan etiket
+  ve kesik etiket ÖĞRENİLMEZ (bir koçun "KADER İNANCI" düzeltmesi bütün koçlara yayılıyordu).
+  AÇIK: aynı türden eski kayıtlar — "Çarpanlar ve Katlar" → Üslü İfadelerle İşlemler (#860, 136 kullanım), "Kareköklü İfadeler" #3703,
+  İnkılap #3699/#3700, TYT "Denklemler ve Eşitsizlikler" #3801 — DOKUNULMADI, kullanıcı kararı bekliyor.
+- Geriye dönük `scripts/split_lgs8_din_topics.py` (kuru varsayılan, net değişirse kendini durdurur). Test YENİ `test_exam_din_topics` 50/50.
+
 ## KATALOG: 10. SINIF MAARİF KİTAPLARI + ROZET DÜZELTMESİ + KONU EŞLEME DENETİMİ (2026-12-07/08)
 
 - **Kataloğa eklenen 10 kitap (canlı id 408–417, commit `dfec742a`):** Biyotik Biyoloji 21/99 · KafaDengi Extra TDE 55/75 ·
