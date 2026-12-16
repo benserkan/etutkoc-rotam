@@ -18,7 +18,8 @@ göre döner: aynı durum sürse de üst üste iki hafta aynı cümle gitmez.
 """
 from __future__ import annotations
 
-from datetime import date, timedelta
+import math
+from datetime import date
 from typing import Any
 
 MAX_ITEMS = 3
@@ -42,6 +43,9 @@ def _lagging(rep: dict | None) -> dict[str, dict]:
 
 
 def _candidates(rep: dict, prev: dict | None) -> list[dict]:
+    from app.services.report_weeks import terms as _terms
+
+    tr = rep.get("terms") or _terms("takvim")  # "bu programda" / "geçen hafta" …
     out: list[dict] = []
     start, end = rep.get("start"), rep.get("end")
     subs = {s["subject_name"]: s for s in rep.get("subjects") or []}
@@ -74,7 +78,7 @@ def _candidates(rep: dict, prev: dict | None) -> list[dict]:
         s = subs.get(name)
         if s and s.get("planned", 0) >= 2 and s["pct"] >= RECOVER_PCT:
             out.append({"kind": "recovered", "tone": "good", "score": 85, "subject": name,
-                        "text": f"geçen hafta geride kalan {name} toparlandı (%{p['pct']} → %{s['pct']})"})
+                        "text": f"{tr['prev']} geride kalan {name} toparlandı (%{p['pct']} → %{s['pct']})"})
 
     # 3) Geride kalan ders (iki haftadır sürüyorsa devam cümlesi)
     for name, s in sorted(now_lag.items(), key=lambda kv: kv[1]["pct"]):
@@ -82,7 +86,7 @@ def _candidates(rep: dict, prev: dict | None) -> list[dict]:
         if name in prev_lag:
             p = prev_lag[name]
             out.append({"kind": "lag_again", "tone": "warn", "score": 88, "subject": name,
-                        "text": f"{name} iki haftadır geride: geçen hafta %{p['pct']}, bu hafta %{s['pct']} "
+                        "text": f"{name} {tr['streak']} geride: {tr['prev']} %{p['pct']}, {tr['this']} %{s['pct']} "
                                 f"({s['planned']} testin {s['completed']} tanesi)"})
         else:
             out.append({"kind": "lag", "tone": "warn", "score": 70 + min(15, left), "subject": name,
@@ -109,13 +113,16 @@ def _candidates(rep: dict, prev: dict | None) -> list[dict]:
             out.append({"kind": "below", "tone": "warn", "score": 82,
                         "text": f"görev uyumu %{pct} ile olağanının (%{nr['pct_low']}–{nr['pct_high']}) altında"})
 
-    # 6) Çalışılan gün
+    # 6) Çalışılan gün — programlı günlere göre (mola günü sayılmaz; 1–2 günlük programda söylenmez)
     ad = rep.get("active_days")
-    if rep.get("gorev_total") and ad is not None:
-        if ad >= 6:
-            out.append({"kind": "days_high", "tone": "good", "score": 50, "text": f"7 günün {ad} tanesinde çalıştı"})
-        elif ad <= 2:
-            out.append({"kind": "days_low", "tone": "warn", "score": 78, "text": f"haftanın yalnız {ad} gününde çalıştı"})
+    pd = rep.get("planned_days") or 7
+    if rep.get("gorev_total") and ad is not None and pd >= 3:
+        if ad >= math.ceil(pd * 0.85):
+            out.append({"kind": "days_high", "tone": "good", "score": 50,
+                        "text": f"programlı {pd} günün {ad} tanesinde çalıştı"})
+        elif ad <= max(1, round(pd * 0.3)):
+            out.append({"kind": "days_low", "tone": "warn", "score": 78,
+                        "text": f"programlı {pd} günün yalnız {ad} tanesinde çalıştı"})
     return out
 
 
@@ -127,7 +134,7 @@ _ASKS: dict[str, list[tuple[str, str]]] = {
     "warn": [
         ("ask_program", "Evde günlük programını sormanız çok destek olur."),
         ("ask_time", "Çalışma saatinin sabit kalmasına yardımcı olabilirseniz kalanlar daha kolay toparlanır."),
-        ("ask_subject", "{subject} için ne zorlaştırıyor diye sormanız, bana da ipucu verir."),
+        ("ask_subject", "{subject} için ne zorlaştırıyor diye sormanız, {to_coach}."),
     ],
     "good": [
         ("praise", "Onu tebrik ederseniz çok sevinir."),
@@ -140,7 +147,11 @@ _ASKS: dict[str, list[tuple[str, str]]] = {
 }
 
 
-def _ask_for(items: list[dict], week_no: int) -> tuple[str | None, str]:
+#: Mesajı koç kendi ağzından gönderiyorsa "bana"; e-posta/rapor sistemden gider → "koçuna"
+_TO_COACH = {True: "bana da ipucu verir", False: "koçuna da yol gösterir"}
+
+
+def _ask_for(items: list[dict], week_no: int, from_coach: bool = False) -> tuple[str | None, str]:
     """Kapanış cümlesi hafta numarasına göre döner → aynı durumda üst üste iki hafta aynı cümle gitmez."""
     if not items:
         return None, ""
@@ -148,10 +159,10 @@ def _ask_for(items: list[dict], week_no: int) -> tuple[str | None, str]:
     group = "exam" if top["kind"] == "exam" else top["tone"]
     opts = [o for o in _ASKS.get(group, _ASKS["info"]) if "{subject}" not in o[1] or top.get("subject")]
     pick = opts[week_no % len(opts)]
-    return pick[0], pick[1].format(subject=top.get("subject") or "")
+    return pick[0], pick[1].format(subject=top.get("subject") or "", to_coach=_TO_COACH[from_coach])
 
 
-def build_agenda(rep: dict, prev: dict | None = None) -> dict[str, Any]:
+def build_agenda(rep: dict, prev: dict | None = None, *, from_coach: bool = False) -> dict[str, Any]:
     """rep/prev: `parent_weekly_report` çıktıları. Döner: items (≤3), sentence, ask_key, ask."""
     if not rep.get("gorev_total"):
         return {"items": [], "sentence": "", "ask_key": None, "ask": ""}
@@ -173,18 +184,28 @@ def build_agenda(rep: dict, prev: dict | None = None) -> dict[str, Any]:
         week_no = date.fromisoformat(rep["start"]).isocalendar()[1]
     except Exception:  # noqa: BLE001
         week_no = 0
-    ask_key, ask = _ask_for(items, week_no)
+    ask_key, ask = _ask_for(items, week_no, from_coach)
     texts = [i["text"] for i in items]
-    sentence = ("Bu hafta öne çıkanlar: " + "; ".join(texts) + ".") if texts else ""
+    sentence = ("Öne çıkanlar: " + "; ".join(texts) + ".") if texts else ""
     return {"items": [{"kind": i["kind"], "tone": i["tone"], "text": i["text"][0].upper() + i["text"][1:]} for i in items],
             "sentence": sentence, "ask_key": ask_key, "ask": ask}
 
 
-def for_student(db, student, week_start: date, *, today: date | None = None) -> dict[str, Any]:
-    """Öğrencinin `week_start` haftasının gündemi (bir önceki haftayla bağ kurarak)."""
+def prev_report(db, student, week, weeks: list, *, today: date | None = None) -> dict | None:
+    """Önceki programın raporu — yalnız bitişikse (≤7 gün ara); yoksa bağ kurulmaz."""
+    from app.services import report_weeks
     from app.services.parent_weekly_report import build_weekly_report_for_student as _rep
 
-    today = today or date.today()
-    rep = _rep(db, student, week_start, today=today)
-    p1 = _rep(db, student, week_start - timedelta(days=7), today=today)
-    return build_agenda(rep, p1 if p1.get("gorev_total") else None)
+    pw = report_weeks.before(weeks, week)
+    if pw is None or (week.start - pw.end).days > 7:
+        return None
+    rep = _rep(db, student, today=today, week=pw, weeks=weeks)
+    return rep if rep.get("gorev_total") else None
+
+
+def for_week(db, student, week, weeks: list, *, today: date | None = None) -> dict[str, Any]:
+    """Koçun WhatsApp mesajı için gündem (önceki programla bağ kurarak; koçun ağzından)."""
+    from app.services.parent_weekly_report import build_weekly_report_for_student as _rep
+
+    rep = _rep(db, student, today=today, week=week, weeks=weeks)
+    return build_agenda(rep, prev_report(db, student, week, weeks, today=today), from_coach=True)

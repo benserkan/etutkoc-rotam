@@ -136,13 +136,19 @@ def produce_empty_day(
     student: User,
     planned: int,
     consecutive_empty_days: int,
+    ref_day: date,
 ) -> list[NotificationLog]:
+    from app.services.parent_weekly_mail import TR_MONTHS, range_label
+
+    first_day = ref_day - timedelta(days=consecutive_empty_days - 1)
     payload = {
         "__template": "parent_empty_day_alert",
         "student_id": student.id,
         "student_name": student.full_name,
         "planned": planned,
         "consecutive_empty_days": consecutive_empty_days,
+        "ref_label": f"{ref_day.day} {TR_MONTHS[ref_day.month - 1]}",
+        "range_label": range_label(first_day, ref_day),
         "unsubscribe_token": _unsub_token(db, parent.id),
     }
     log = enqueue_notification(
@@ -151,7 +157,7 @@ def produce_empty_day(
         student_id=student.id,
         kind=NotificationKind.EMPTY_DAY,
         channel=NotificationChannel.EMAIL,
-        subject=f"{student.full_name} bugün hiç görev tamamlamadı",
+        subject=f"{student.full_name}: {consecutive_empty_days} gündür işaretlenen görev yok",
         payload=payload,
     )
     return [log]
@@ -406,13 +412,16 @@ def produce_weekly_report(
     planned: int | None = None,
     rate_pct: int | None = None,
     today: date | None = None,
+    week: Any = None,
+    weeks: list | None = None,
 ) -> list[NotificationLog]:
-    """Veli haftalık raporu (sürüm 2, 2026-11-12): son tamamlanmış Pazartesi–Pazar haftası.
+    """Veli haftalık raporu: öğrencinin son biten PROGRAM haftası (`report_weeks`, 2026-12-16).
     Sayılar uygulamadaki Haftalık Rapor ekranıyla aynı servisten (`parent_weekly_mail`).
     week_start/week_end/completed/planned/rate_pct eski çağıranlar için duruyor; kullanılmaz."""
     from app.services.parent_weekly_mail import build_mail_payload
 
-    base_payload: dict[str, Any] = build_mail_payload(db, parent, student, today=today)
+    base_payload: dict[str, Any] = build_mail_payload(
+        db, parent, student, today=today, week=week, weeks=weeks)
     base_payload["unsubscribe_token"] = _unsub_token(db, parent.id)
     # Girişsiz açılan rapor bağlantısı (sesli dinleme + PDF) — koçun WhatsApp'la
     # gönderdiğiyle aynı rapor (2026-11-14). Kardeşler/iki veli aynı bağlantıyı paylaşır.
@@ -423,7 +432,8 @@ def produce_weekly_report(
 
         rep, _ = get_or_create_link(
             db, kind="weekly", student_id=student.id, actor_id=None,
-            week_start=_date.fromisoformat(base_payload["week_start"]))
+            week_start=_date.fromisoformat(base_payload["week_start"]),
+            week_end=_date.fromisoformat(base_payload["week_end"]))
         base_payload["report_url"] = report_url(rep.token)
     except Exception:  # bağlantı kurulamazsa mail yine gider
         base_payload["report_url"] = None
@@ -560,6 +570,8 @@ def produce_new_program(
     sayısı listesini gösterir. Altında son 90g denemeler tablosu (veya
     "deneme yok" notu) bulunur.
     """
+    from app.services.parent_weekly_mail import range_label
+
     # _build_daily_breakdown weekly_report ile aynı kalıbı kullanır; bu mail
     # için "completed" alanı her zaman 0 (yeni program), şablonda gizlenir.
     detailed_breakdown = _build_daily_breakdown(
@@ -578,6 +590,8 @@ def produce_new_program(
         "student_name": student.full_name,
         "week_start": week_start.isoformat(),
         "week_end": week_end.isoformat(),
+        "range_label": range_label(week_start, week_end),
+        "day_count": (week_end - week_start).days + 1,
         "total_tasks": total_tasks,
         # Detaylı gün-gün liste — şablon yeniden tasarımı bu formatla çalışır
         "daily_breakdown": detailed_breakdown,

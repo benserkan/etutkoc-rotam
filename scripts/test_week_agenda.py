@@ -17,7 +17,7 @@ def rep(subjects, *, pct=80, total=20, days=5, exams=(), delta=None, normal=None
 a = build_agenda(rep([("Matematik", 10, 10), ("Fizik", 6, 2)]))
 check("1 geride kalan ders gündemde", any("Fizik" in i["text"] and "4 tanesi yapılmadı" in i["text"] for i in a["items"]))
 check("1b tamamı yapılan ders gündemde", any("Matematik" in i["text"] for i in a["items"]))
-check("1c en çok 3 madde + cümle", len(a["items"]) <= 3 and a["sentence"].startswith("Bu hafta öne çıkanlar:"))
+check("1c en çok 3 madde + cümle", len(a["items"]) <= 3 and a["sentence"].startswith("Öne çıkanlar:"))
 
 prev = rep([("Matematik", 10, 10), ("Fizik", 6, 1)])
 b = build_agenda(rep([("Matematik", 10, 10), ("Fizik", 6, 2)]), prev)

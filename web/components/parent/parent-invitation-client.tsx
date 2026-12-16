@@ -434,19 +434,13 @@ const PREF_ROWS: Array<{
     emailKey: "weekly_report_email",
     waKey: "weekly_report_wa",
     title: "Haftalık rapor",
-    desc: "Her 7 günlük döngünün sonunda",
+    desc: "Koçun hazırladığı program bittikten sonraki akşam",
   },
   {
     emailKey: "empty_day_email",
     waKey: "empty_day_wa",
     title: "Boş gün uyarısı",
     desc: "3+ gün üst üste hiç görev tamamlanmazsa",
-  },
-  {
-    emailKey: "drop_alert_email",
-    waKey: "drop_alert_wa",
-    title: "Düşüş alarmı",
-    desc: "Önceki haftaya göre belirgin düşüş",
   },
   {
     emailKey: "new_program_email",

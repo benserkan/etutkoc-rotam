@@ -9,7 +9,7 @@ Subject: ETÜTKOÇ Rotam · Yeni haftalık programın hazır
 
     <h2 style="font-size: 16px; color: #0f172a; margin: 0 0 6px;">Merhaba {{ student_name }} — Yeni Haftalık Programın</h2>
     <div style="font-size: 12px; color: #64748b; margin-bottom: 16px;">
-      {{ week_start }} — {{ week_end }}
+      {{ range_label or (week_start ~ ' — ' ~ week_end) }}
     </div>
 
     <p style="margin: 0 0 12px; line-height: 1.55;">

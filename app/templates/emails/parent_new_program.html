@@ -9,11 +9,11 @@ Subject: ETÜTKOÇ Rotam · {{ student_name }} için yeni haftalık program
 
     <h2 style="font-size: 16px; color: #0f172a; margin: 0 0 6px;">{{ student_name }} — Yeni Haftalık Program</h2>
     <div style="font-size: 12px; color: #64748b; margin-bottom: 16px;">
-      {{ week_start }} — {{ week_end }}
+      {{ range_label or (week_start ~ ' — ' ~ week_end) }}
     </div>
 
     <p style="margin: 0 0 12px; line-height: 1.55;">
-      Önümüzdeki 7 gün için <b>{{ student_name }}</b> adına toplam <b>{{ total_tasks }} görev</b> planlandı.
+      <b>{{ student_name }}</b> için {{ day_count or 7 }} günlük program hazır: toplam <b>{{ total_tasks }} görev</b> planlandı.
     </p>
 
     {# Günlük Program — tarih + gün + görev detayı (ders·konu·planlanan soru sayısı) #}

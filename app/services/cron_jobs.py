@@ -29,12 +29,10 @@ from app.models import (
 )
 from app.services.analytics import (
     daily_stats_for,
-    week_stats_for,
     subject_breakdown,
 )
 from app.services.notification_producers import (
     produce_daily_summary,
-    produce_drop_alert,
     produce_empty_day,
     produce_exam_approaching,
     produce_weekly_report,
@@ -180,17 +178,21 @@ def daily_summary(db: Session, *, now: datetime) -> dict:
 
     İçerik (GÖREV-bazlı):
       - görev planlı YOK → atla (gürültü)
-      - bugün ≥1 görev tamamlandı → atla (aktif gün; günlük özet maili YOK)
-      - 3+ gün ÜST ÜSTE planlı ama hiç görev tamamlanmadı → EMPTY_DAY
+      - dün ya da bugün ≥1 görev tamamlandı → atla (aktif gün; günlük özet maili YOK)
+      - düne kadar 3+ gün ÜST ÜSTE planlı ama hiç görev tamamlanmadı → EMPTY_DAY
         (3 günlük cooldown — eşik aşıldıktan sonra her gün tekrar atmaz)
     """
+    # 2026-12-16: gece yarısı "bugün hiç görev yok" demek, akşam çalışıp sonradan işaretleyen
+    # öğrenciyi haksız yere şikâyet ediyordu (54 uyarının 18'i). Artık öğlen DÜNE bakılır;
+    # gece ve sabah girilen işaretler sayıma girmiş olur.
     today = _today_utc(now)
+    ref = today - timedelta(days=1)
     pairs = _all_parent_student_pairs(db)
     counts = {"empty": 0, "skipped_recent": 0, "skipped_streak": 0,
               "skipped_zero": 0, "skipped_active": 0}
 
     for parent, student, link in pairs:
-        g = _gorev_day(db, student.id, today)
+        g = _gorev_day(db, student.id, ref)
 
         if g.gorev_total == 0:
             counts["skipped_zero"] += 1
@@ -200,9 +202,13 @@ def daily_summary(db: Session, *, now: datetime) -> dict:
             # göndermiyoruz (haftalık rapor yeter)
             counts["skipped_active"] += 1
             continue
+        g_today = _gorev_day(db, student.id, today)
+        if g_today.gorev_total > 0 and not _is_empty_day(g_today):
+            counts["skipped_active"] += 1  # bugün yeniden başlamış — uyarı bayat olurdu
+            continue
 
         # Boş gün (tamamen hareketsiz) — yalnız 3+ üst üste boş ise uyar (erken nag yok)
-        streak = _consecutive_empty_days(db, student.id, today)
+        streak = _consecutive_empty_days(db, student.id, ref)
         if streak < 3:
             counts["skipped_streak"] += 1
             continue
@@ -215,7 +221,7 @@ def daily_summary(db: Session, *, now: datetime) -> dict:
             continue
         produce_empty_day(
             db, parent=parent, student=student,
-            planned=g.gorev_total, consecutive_empty_days=streak,
+            planned=g.gorev_total, consecutive_empty_days=streak, ref_day=ref,
         )
         counts["empty"] += 1
 
@@ -236,88 +242,56 @@ def weekly_backstop(db: Session, *, now: datetime) -> dict:
 
     Tek kural: bir öğrenciye 7 gün içinde 1 weekly_report yeterli.
     """
-    # 2026-11-12: haftalık rapor artık `parent_weekly_report` (Pazartesi 19:00 TR) ile
+    # 2026-11-12: haftalık rapor artık `parent_weekly_report` (program bitince, 19:00 TR) ile
     # gider; bu yedek tarama rastgele günlerde "son 7 gün" raporu üretiyordu → kapalı.
     return {"disabled": "replaced_by_parent_weekly_report"}
-    today = _today_utc(now)
-    pairs = _all_parent_student_pairs(db)
-    counts = {"sent": 0, "skipped_recent": 0, "skipped_no_tasks": 0}
-
-    for parent, student, link in pairs:
-        if _has_recent_notification(
-            db, parent_id=parent.id, student_id=student.id,
-            kind=NotificationKind.WEEKLY_REPORT, within=timedelta(days=6),
-        ):
-            counts["skipped_recent"] += 1
-            continue
-
-        # Son 7 günde hiç görev yoksa hafta raporu da boş; atla
-        week_start = today - timedelta(days=6)
-        any_task = (
-            db.query(Task.id)
-            .filter(
-                Task.student_id == student.id,
-                Task.date >= week_start,
-                Task.date <= today,
-            )
-            .first()
-        )
-        if not any_task:
-            counts["skipped_no_tasks"] += 1
-            continue
-
-        wstats = week_stats_for(db, student.id, today)
-        rate = (
-            int(round(100 * wstats.completed / wstats.planned)) if wstats.planned > 0 else None
-        )
-        produce_weekly_report(
-            db, parent=parent, student=student,
-            week_start=week_start, week_end=today,
-            completed=wstats.completed, planned=wstats.planned, rate_pct=rate,
-        )
-        counts["sent"] += 1
-
-    db.flush()
-    logger.info("weekly_backstop cron: %s", counts)
-    return counts
 
 
 # ---------------------------- Job: veli haftalık raporu (sürüm 2) ----------------------------
 
 
 def parent_weekly_report(db: Session, *, now: datetime) -> dict:
-    """Her Pazartesi 16:00 UTC (TR 19:00) — her veliye çocuğunun geçen Pazartesi–Pazar
-    haftasının raporu (2026-11-12). Eski düzen (döngü bitince + gece yedek tarama,
-    "son 7 gün") her öğrenciye farklı gün ve farklı 7 günlük dilim gönderiyordu;
-    uygulamadaki Haftalık Rapor ekranıyla rakamlar ayrışıyordu.
+    """Her gün 16:00 UTC (TR 19:00) — DÜN biten programın veli raporu (2026-12-16 kullanıcı
+    kararı: rapor haftası = öğrencinin program haftası). Pazar biten 7 günlük programda
+    e-posta yine Pazartesi akşamı gider; Cumartesi biten 4 günlük programda Pazar akşamı.
+    Bitişten sonraki günü beklemek geç işaretlenen son gün görevlerini de yakalar.
 
-    Tekrar koruması: bu Pazartesi'den beri aynı veli+öğrenciye haftalık rapor
-    kuyruklandıysa atlanır (aynı gün iki kez çalışsa da tek mail)."""
+    Tekrar koruması: aynı programı (ya da bitişini kapsayan bir dönemi) anlatan rapor
+    daha önce kuyruklandıysa atlanır — iş aynı gün iki kez çalışsa da tek mail."""
+    import json
+
+    from app.services import report_weeks
+
     today = _today_utc(now)
-    monday = today - timedelta(days=today.weekday())
-    since = datetime(monday.year, monday.month, monday.day, tzinfo=timezone.utc)
-    ws = monday - timedelta(days=7)
-    we = monday - timedelta(days=1)
+    since = now - timedelta(days=45)
     counts = {"sent": 0, "skipped_recent": 0, "skipped_no_tasks": 0, "failed": 0}
+    cache: dict[int, tuple] = {}
     for parent, student, link in _all_parent_student_pairs(db):
-        exists = (db.query(NotificationLog.id)
-                  .filter(NotificationLog.parent_id == parent.id,
-                          NotificationLog.student_id == student.id,
-                          NotificationLog.kind == NotificationKind.WEEKLY_REPORT,
-                          NotificationLog.queued_at >= since)
-                  .first())
-        if exists:
-            counts["skipped_recent"] += 1
-            continue
-        any_task = (db.query(Task.id)
-                    .filter(Task.student_id == student.id, Task.is_draft.is_(False),
-                            Task.date >= ws, Task.date <= we).first())
-        if not any_task:
+        if student.id not in cache:
+            weeks = report_weeks.list_weeks(db, student, today)
+            cache[student.id] = (report_weeks.mail_due(weeks, today), weeks)
+        week, weeks = cache[student.id]
+        if week is None:
             counts["skipped_no_tasks"] += 1
+            continue
+        sent: list[tuple[str, str]] = []
+        for (pj,) in (db.query(NotificationLog.payload_json)
+                      .filter(NotificationLog.parent_id == parent.id,
+                              NotificationLog.student_id == student.id,
+                              NotificationLog.kind == NotificationKind.WEEKLY_REPORT,
+                              NotificationLog.queued_at >= since).all()):
+            try:
+                d = json.loads(pj or "{}")
+            except ValueError:
+                continue
+            if d.get("week_start"):
+                sent.append((str(d["week_start"]), str(d.get("week_end") or "")))
+        if report_weeks.already_mailed(week, sent):
+            counts["skipped_recent"] += 1
             continue
         try:
             with db.begin_nested():
-                produce_weekly_report(db, parent=parent, student=student, today=today)
+                produce_weekly_report(db, parent=parent, student=student, today=today, week=week, weeks=weeks)
             counts["sent"] += 1
         except Exception as e:  # bir öğrencinin hatası diğer velileri durdurmaz
             logger.exception("parent_weekly_report parent=%s student=%s: %s", parent.id, student.id, e)
@@ -331,56 +305,10 @@ def parent_weekly_report(db: Session, *, now: datetime) -> dict:
 
 
 def drop_alert(db: Session, *, now: datetime) -> dict:
-    """Pazartesi 06:00 — geçen hafta vs önceki hafta tamamlama oranı kıyas.
-
-    %30+ düşüş varsa DROP_ALERT enqueue. Veli pref'i kapalıysa producer suppresses.
-    """
-    today = _today_utc(now)
-    last_week_end = today - timedelta(days=1)
-    last_week_start = last_week_end - timedelta(days=6)
-    prev_week_end = last_week_start - timedelta(days=1)
-    prev_week_start = prev_week_end - timedelta(days=6)
-
-    pairs = _all_parent_student_pairs(db)
-    counts = {"sent": 0, "skipped_no_drop": 0, "skipped_no_data": 0, "skipped_recent": 0}
-
-    for parent, student, link in pairs:
-        if _has_recent_notification(
-            db, parent_id=parent.id, student_id=student.id,
-            kind=NotificationKind.DROP_ALERT, within=timedelta(days=6),
-        ):
-            counts["skipped_recent"] += 1
-            continue
-
-        last_w = week_stats_for(db, student.id, last_week_end)
-        prev_w = week_stats_for(db, student.id, prev_week_end)
-
-        # Veri yetersiz
-        if last_w.planned == 0 or prev_w.planned == 0:
-            counts["skipped_no_data"] += 1
-            continue
-
-        last_rate = last_w.completed / last_w.planned
-        prev_rate = prev_w.completed / prev_w.planned
-        drop = prev_rate - last_rate
-
-        if prev_rate < 0.10 or drop < 0.30:
-            counts["skipped_no_drop"] += 1
-            continue
-
-        produce_drop_alert(
-            db, parent=parent, student=student,
-            last_rate_pct=int(round(last_rate * 100)),
-            prev_rate_pct=int(round(prev_rate * 100)),
-            drop_pct=int(round(drop * 100)),
-            last_week_label=f"{last_week_start.isoformat()} – {last_week_end.isoformat()}",
-            prev_week_label=f"{prev_week_start.isoformat()} – {prev_week_end.isoformat()}",
-        )
-        counts["sent"] += 1
-
-    db.flush()
-    logger.info("drop_alert cron: %s", counts)
-    return counts
+    """KAPALI (2026-12-16 kullanıcı kararı). Takvim haftasıyla kıyas yanıltıyordu: program
+    arası ya da programsız hafta "düşüş" görünüyordu (26 uyarının 8'inde program bazında
+    hiç düşüş yoktu). Kıyas artık program raporunun içinde: "Önceki programda %X idi"."""
+    return {"disabled": "replaced_by_parent_weekly_report"}
 
 
 # ---------------------------- Job: sınav yaklaşıyor (Faz 8) ----------------------------

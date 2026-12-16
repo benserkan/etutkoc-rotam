@@ -11,7 +11,7 @@ Ana sayfada her çocuğunun kartı var: bugünkü görevleri, son 7 günde tamam
 chip: Haftalık raporu nasıl okurum?
 pages: /parent/students
 
-Çocuğunun sayfasında "Haftalık program" bu haftanın görevlerini, "Haftalık rapor" geçen tamamlanmış haftanın özetini gösterir: geçen haftaya göre tamamlama değişimi, en çok çalıştığı ve aksattığı ders, deneme netleri ve gün gün çalışması. Yüzde, verilen görevlerin kaçının yapıldığını söyler; her görev bir birim sayılır.
+Çocuğunun sayfasında "Haftalık program" bu haftanın görevlerini, "Haftalık rapor" son biten programın özetini gösterir: önceki programa göre tamamlama değişimi, en çok çalıştığı ve aksattığı ders, deneme netleri ve gün gün çalışması. Yüzde, verilen görevlerin kaçının yapıldığını söyler; her görev bir birim sayılır. Rapor koçun hazırladığı programın günlerini kapsar (bazı programlar 7 günden kısa ya da uzundur) ve program bittikten sonraki akşam 19.00'da e-postayla da gelir.
 
 ## Rota'ya sor (çocuğum hakkında)
 chip: Rota asistanı nedir?

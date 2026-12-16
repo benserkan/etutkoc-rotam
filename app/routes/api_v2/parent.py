@@ -576,7 +576,7 @@ def parent_student_week_v2(
 def parent_student_weekly_report_v2(
     student_id: int,
     week_start: str | None = Query(
-        None, description="YYYY-MM-DD (Pazartesi'ye snap'lenir); yoksa son tamamlanmış hafta"
+        None, description="YYYY-MM-DD (o günün program haftası); yoksa son biten program"
     ),
     user: User = Depends(_require_parent),
     db: Session = Depends(get_db),
@@ -587,8 +587,8 @@ def parent_student_weekly_report_v2(
     en çok aksatılan) + deneme net trendi + gün gün tamamlama + koç notları +
     sade-dil genel değerlendirme. Web + mobil paylaşır.
 
-    `week_start` verilmezse en son TAMAMLANMIŞ hafta (geçen Pazartesi) gösterilir.
-    Verilen tarih daima haftanın Pazartesi'sine snap'lenir.
+    Hafta = öğrencinin PROGRAM haftası (`report_weeks`). `week_start` verilmezse son
+    biten program; verilen tarih, içinde bulunduğu programa çözülür.
     """
     from app.services.parent_weekly_report import build_weekly_report
 

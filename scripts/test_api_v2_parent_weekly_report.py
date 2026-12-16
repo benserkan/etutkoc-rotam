@@ -7,7 +7,7 @@ koç notu + verdict.
 
 Senaryolar:
   1. weekly-report P1 happy → 200 + tam yapı
-  2. start = haftanın Pazartesi'sine snap'lenir (orta-hafta tarihi verilince)
+  2. programsız öğrencide start = haftanın Pazartesi'si (orta-hafta tarihi verilince)
   3. daily 7 gün + weekday 0..6
   4. completion + comparison (bu hafta > geçen hafta → direction="up")
   5. ders kırılımı: most_completed=Mat, most_neglected=Türkçe (%20)

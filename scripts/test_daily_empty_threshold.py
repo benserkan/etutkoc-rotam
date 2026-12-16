@@ -74,8 +74,9 @@ try:
         db.flush()
         return t
 
-    now = datetime.now(timezone.utc)
-    today = now.date()
+    # İş her gün 09:00 UTC'de çalışır ve DÜNE bakar: "today" = ölçülen gün (dün)
+    today = datetime.now(timezone.utc).date() - timedelta(days=1)
+    now = datetime(today.year, today.month, today.day, 9, 0, tzinfo=timezone.utc) + timedelta(days=1)
 
     # --- Senaryo A: bugün AKTİF (görev tamamlandı) -> günlük özet YOK, EMPTY YOK ---
     add_task(today, 10, 10)
@@ -111,12 +112,28 @@ try:
     empty_logs = db.query(NotificationLog).filter(
         NotificationLog.student_id == stu.id, NotificationLog.kind == NotificationKind.EMPTY_DAY).all()
     check("C1: 3 gün üst üste boş -> EMPTY_DAY üretildi", len(empty_logs) == 1)
+    import json as _j
+    from app.services import email_service as _es
+    _pl = _j.loads(empty_logs[0].payload_json)
+    _sub, _html = _es.render_template_safe("parent_empty_day_alert", _pl)[:2]
+    check("C2: metin 'bugün' demez, dün itibarıyla ve tarih aralığı yazar; emoji yok",
+          "ugün" not in _sub + _html and "itibarıyla" in _html and _pl["range_label"] in _html and "⚠" not in _html)
 
     # --- Senaryo D: eşik aşıldı + son 3g içinde uyarı var -> cooldown, tekrar atmaz ---
     cron_jobs.daily_summary(db, now=now)
     empty_logs2 = db.query(NotificationLog).filter(
         NotificationLog.student_id == stu.id, NotificationKind.EMPTY_DAY == NotificationLog.kind).count()
     check("D1: cooldown (3g) — ikinci koşuda tekrar EMPTY_DAY atmaz", empty_logs2 == 1)
+
+    # --- Senaryo D2: öğrenci bugün yeniden başladı -> bayat uyarı gitmez ---
+    db.query(NotificationLog).filter(NotificationLog.student_id == stu.id).delete(synchronize_session=False)
+    t_now = add_task(now.date(), 3, 3)
+    cron_jobs.daily_summary(db, now=now)
+    check("D2: bugün görev yaptıysa uyarı gitmez", db.query(NotificationLog).filter(
+        NotificationLog.student_id == stu.id, NotificationLog.kind == NotificationKind.EMPTY_DAY).count() == 0)
+    db.query(TaskBookItem).filter(TaskBookItem.task_id == t_now.id).delete(synchronize_session=False)
+    db.delete(t_now); db.flush()
+    check("D3: düşüş uyarısı kapalı", "disabled" in cron_jobs.drop_alert(db, now=now))
 
     # --- Senaryo E: yeni öğrenci (hesap<5g) için boş gün — gorev_total>0 ise sayılır ---
     # (onboarding grace risk göstergelerinde; bu cron program planlıysa uyarır — beklenen)

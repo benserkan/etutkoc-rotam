@@ -6,6 +6,27 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 
 ---
 
+## VELİ RAPORU = PROGRAM HAFTASI + VELİ BİLDİRİM KURALLARI (2026-12-16, CANLI, migration `h8j1o4p5o00k` + `i9k2p5q6p11l`)
+
+- **Vaka (Ahmet #258):** "Veliye haftalık rapor" listesi tarayıcıda takvimden üretiliyordu: kayıt öncesi 4 boş hafta vardı, dolu
+  hafta (9–12 Aralık programı) yoktu. **Kullanıcı kararı:** veli raporu takvim haftası değil PROGRAM haftası (12 Kas kararını değiştirir).
+- **TEK MERKEZ `app/services/report_weeks.py`:** hafta listesi `weekly_progress._weeks` (koçun öğrenci sayfasıyla aynı) + yalnız
+  yayınlanmış görevi olanlar. Programsız öğrencide Pzt–Paz sürer. Dönem sözcükleri `terms()` ("önceki programda" / "geçen hafta").
+- **E-posta:** cron `parent_weekly_report` artık HER GÜN 19:00 TR; DÜN biten programı raporlar (kaçarsa 3 güne kadar telafi, aynı
+  program ikinci kez gitmez). 14 günlük programda veli iki haftada bir rapor alır.
+- Uzunluğu farklı programlarda test SAYISI farkı verilmez (yüzde kıyaslanır); olağan test aralığı gün sayısına ölçeklenir;
+  çalışılan gün = görev verilen güne göre (3/4; mola günü sayılmaz).
+- `exam_parent_reports.week_end`: NULL = eski bağlantı, Pzt–Paz içeriğiyle açılmaya devam eder. YENİ uç GET
+  `/teacher/students/{id}/report-weeks`. Veli ekranı (web+mobil), WhatsApp mesajı, PDF, Rota yorumu ve Bugünün mesajları aynı haftayı kullanır.
+- **Boş gün uyarısı** (`daily_summary`): 12:00 TR (09:00 UTC), DÜNE bakar; bugün görev yaptıysa gitmez (gece 00:00'da giden 54 uyarının
+  18'inde öğrenci sonradan işaretlemişti). **Düşüş uyarısı KAPALI** (kıyas program raporunda; ayar seçeneği kalktı, API alanı durur).
+- **Sessiz saat TÜRKİYE saatiyle** (`notification_producer.TR_OFFSET`; eskiden UTC ile kıyaslanıyordu). Yeni program e-postası programın
+  gerçek tarihlerini yazar (`weekly_plan._resolve_window` → `window_for_date`). Rapor dili "koçuna", koçun WhatsApp mesajı "bana".
+- Takvim haftasında KALANLAR: öğrenci haftalık özeti, kurum özeti.
+- **KURAL: veli gönderimini değiştiren yayından önce canlı yedek geçici DB'ye yüklenir, cron orada koşulup kime ne gideceği görülür;
+  canlı DB'de işlem açarak prova yapılmaz.**
+- Test YENİ `test_parent_report_program_week.py` 36/36 · YENİ `live_parent_program_report.py` 15/15. YENİ `test_parent_notice_rules.py` 15/15.
+
 ## LGS 8 DİN: PEYGAMBER / SURE / AYET ALT KONULARI (2026-12-16, migration YOK)
 
 - **Vaka (Neslihan Hoca, Beren #227):** 18 karnedeki 26 Hz. Musa / Ayet el-Kürsi sorusunun 11'i "Kader İnancı (Karma)",

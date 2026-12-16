@@ -15,17 +15,11 @@ function shortDate(iso: string): string {
   if (!m || !d) return iso;
   return `${d} ${TR_MONTHS_SHORT[m - 1]}`;
 }
-function mondayOfToday(): string {
-  const d = new Date();
-  const dow = (d.getDay() + 6) % 7;
-  d.setDate(d.getDate() - dow);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
 
 export default function ParentChildReportRoute() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const childId = id ? Number(id) : 0;
-  // null = backend varsayılanı (son tamamlanmış hafta)
+  // null = backend varsayılanı (son biten program)
   const [weekStart, setWeekStart] = useState<string | null>(null);
 
   const q = useQuery({
@@ -35,7 +29,8 @@ export default function ParentChildReportRoute() {
   });
 
   const data = q.data;
-  const canNext = data ? data.start < mondayOfToday() : false;
+  const canPrev = data ? data.has_prev !== false : false;
+  const canNext = data ? data.has_next !== false : false;
 
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-slate-50">
@@ -55,9 +50,10 @@ export default function ParentChildReportRoute() {
       {data ? (
         <View className="mx-4 mb-2 flex-row items-center justify-between rounded-xl border border-slate-200 bg-white px-2 py-1.5">
           <Pressable
-            onPress={() => setWeekStart(data.prev_start)}
+            onPress={() => canPrev && setWeekStart(data.prev_start)}
+            disabled={!canPrev}
             hitSlop={6}
-            className="flex-row items-center gap-0.5 rounded-lg px-2 py-1.5 active:bg-slate-100"
+            className={cn("flex-row items-center gap-0.5 rounded-lg px-2 py-1.5", canPrev ? "active:bg-slate-100" : "opacity-30")}
           >
             <Ionicons name="chevron-back" size={18} color="#0e7490" />
             <Text className="text-xs font-medium text-brand-700">Önceki</Text>

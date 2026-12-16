@@ -141,7 +141,8 @@ def _resolve_window(
     """WP2 — publish/notify için tarih aralığı çöz.
 
     program_id verildiyse o programın aralığı (1-14 gün esnek);
-    yoksa eski 7 gün davranışı (week_start + 6).
+    yoksa tarihin içinde bulunduğu program; o da yoksa sonraki programa taşmayan 7 gün
+    (hafta ekranıyla aynı kural — veli e-postası programda olmayan günü yazmasın).
     """
     if program_id is not None:
         from app.models import WeeklyProgram
@@ -151,8 +152,10 @@ def _resolve_window(
         from app.services.weekly_program_service import effective_end
 
         return prog.start_date, effective_end(db, prog)
-    start = _parse_iso(week_start_iso, "invalid_week_start")
-    return start, start + timedelta(days=6)
+    from app.services.weekly_program_service import window_for_date
+
+    _prog, start, end = window_for_date(db, student_id, _parse_iso(week_start_iso, "invalid_week_start"))
+    return start, end
 
 
 def _invalidate_week(teacher_id: int, student_id: int) -> list[str]:

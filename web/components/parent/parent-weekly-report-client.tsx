@@ -43,9 +43,19 @@ const TR_MONTHS = [
   "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık",
 ];
 
+/** Dönem sözcüğü sunucudan gelir: programı olana "Önceki program", olmayana "Geçen hafta". */
+function term(data: WeeklyReportResponse, key: string, fallback: string): string {
+  return data.terms?.[key] ?? fallback;
+}
+
+function upperFirst(s: string): string {
+  return s.charAt(0).toLocaleUpperCase("tr-TR") + s.slice(1);
+}
+
 function fmtRange(startIso: string, endIso: string): string {
   const [, sm, sd] = startIso.split("-").map(Number);
   const [, em, ed] = endIso.split("-").map(Number);
+  if (startIso === endIso) return `${sd} ${TR_MONTHS[sm - 1]}`;
   if (sm === em) return `${sd}–${ed} ${TR_MONTHS[em - 1]}`;
   return `${sd} ${TR_MONTHS[sm - 1]} – ${ed} ${TR_MONTHS[em - 1]}`;
 }
@@ -73,10 +83,6 @@ export function ParentWeeklyReportClient({
   });
   const data = q.data ?? initial;
 
-  // Bugünün haftasından ileri gitmeyi engelle (gelecek hafta anlamsız)
-  const todayMonday = mondayOfToday();
-  const isCurrentOrFuture = data.start >= todayMonday;
-
   return (
     <div className="space-y-6">
       <header>
@@ -102,23 +108,25 @@ export function ParentWeeklyReportClient({
           variant="ghost"
           size="sm"
           className="gap-1"
+          disabled={data.has_prev === false}
           onClick={() => setWeekStart(data.prev_start)}
         >
           <ChevronLeft className="size-4" aria-hidden />
-          Önceki hafta
+          Önceki
         </Button>
         <span className="text-sm font-medium inline-flex items-center gap-1.5">
           <CalendarRange className="size-4 text-[#117A86]" aria-hidden />
           {fmtRange(data.start, data.end)}
+          <span className="font-normal text-muted-foreground">({data.days ?? 7} gün)</span>
         </span>
         <Button
           variant="ghost"
           size="sm"
           className="gap-1"
-          disabled={isCurrentOrFuture}
+          disabled={data.has_next === false}
           onClick={() => setWeekStart(data.next_start)}
         >
-          Sonraki hafta
+          Sonraki
           <ChevronRight className="size-4" aria-hidden />
         </Button>
       </div>
@@ -145,19 +153,12 @@ export function ParentWeeklyReportClient({
       <NotesSection notes={data.teacher_notes} />
 
       <p className="text-[11px] text-muted-foreground leading-relaxed px-1">
-        Bu rapor çocuğunuzun bir haftalık çalışma programı ve deneme sonuçlarını
-        özetler. Konu bazında ayrıntılar ve koçluk notlarının tamamı, öğrenci ile
+        Bu rapor, koçun hazırladığı programın günlerini kapsar; program bitince
+        e-postayla da gelir. Konu bazında ayrıntılar ve koçluk notlarının tamamı, öğrenci ile
         koç arasındaki çalışma alanına aittir.
       </p>
     </div>
   );
-}
-
-function mondayOfToday(): string {
-  const d = new Date();
-  const dow = (d.getDay() + 6) % 7;
-  d.setDate(d.getDate() - dow);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
 // ============================================================================
@@ -203,7 +204,7 @@ function VerdictBanner({
           t.sub,
         )}
       >
-        Bu haftanın değerlendirmesi · {t.label}
+        Değerlendirme · {t.label}
       </div>
       <p className={cn("text-base font-semibold mt-1 leading-snug", t.text)}>
         {text}
@@ -218,15 +219,18 @@ function VerdictBanner({
 
 function ComparisonHero({ data }: { data: WeeklyReportResponse }) {
   const c = data.comparison;
+  const prevLabel = term(data, "prev_label", "Geçen hafta");
+  const sameLength = c.last_days == null || c.last_days === c.this_days;
   return (
     <Card>
       <CardContent className="p-5">
         <h2 className="font-semibold inline-flex items-center gap-1.5 mb-1">
           <TrendingUp className="size-4 text-[#117A86]" aria-hidden />
-          Geçen Haftaya Göre
+          {upperFirst(term(data, "vs_prev", "geçen haftaya göre"))}
         </h2>
         <p className="text-xs text-muted-foreground mb-4">
-          Çocuğunuzun bu haftaki temposu, bir önceki haftayla karşılaştırılır.
+          Çocuğunuzun bu programdaki temposu, bir öncekiyle karşılaştırılır.
+          {sameLength ? "" : " İki programın gün sayısı farklı olduğu için test sayıları birbirinden çıkarılmaz."}
         </p>
         <div className="grid grid-cols-3 gap-3">
           <CompareStat
@@ -234,8 +238,8 @@ function ComparisonHero({ data }: { data: WeeklyReportResponse }) {
             value={`%${c.this_completion_pct}`}
             prev={
               c.last_completion_pct != null
-                ? `geçen %${c.last_completion_pct}`
-                : "geçen hafta veri yok"
+                ? `${prevLabel} %${c.last_completion_pct}`
+                : "önceki veri yok"
             }
             delta={c.completion_delta}
             deltaSuffix="puan"
@@ -245,7 +249,7 @@ function ComparisonHero({ data }: { data: WeeklyReportResponse }) {
             value={`${c.this_test_completed}`}
             prev={
               c.last_test_completed != null
-                ? `geçen ${c.last_test_completed}`
+                ? `${prevLabel} ${c.last_test_completed}${sameLength ? "" : ` (${c.last_days} günde)`}`
                 : "—"
             }
             delta={c.test_delta}
@@ -253,7 +257,7 @@ function ComparisonHero({ data }: { data: WeeklyReportResponse }) {
           />
           <CompareStat
             label="Çalışılan gün"
-            value={`${data.active_days}/7`}
+            value={`${data.active_days}/${data.planned_days ?? 7}`}
             prev={`${data.gorev_done}/${data.gorev_total} görev`}
             delta={null}
             deltaSuffix=""
@@ -329,11 +333,11 @@ function SubjectSection({
   return (
     <Card>
       <CardContent className="p-5">
-        <h2 className="font-semibold mb-3">Bu Hafta Dersler</h2>
+        <h2 className="font-semibold mb-3">Dersler</h2>
 
         {subjects.length === 0 ? (
           <p className="text-xs text-muted-foreground italic">
-            Bu hafta planlanmış test görevi yok.
+            Bu tarihlerde planlanmış test görevi yok.
           </p>
         ) : (
           <>
@@ -557,8 +561,8 @@ function DayRow({ day }: { day: WeeklyReportDaily }) {
   const bar = day.pct >= 100 ? "bg-emerald-500" : day.pct > 0 ? "bg-amber-400" : "bg-muted";
   return (
     <div className="flex items-center gap-3">
-      <span className="w-9 text-xs font-medium text-muted-foreground">
-        {DAYS[day.weekday] ?? ""}
+      <span className="w-20 shrink-0 text-xs font-medium text-muted-foreground tabular-nums">
+        {DAYS[day.weekday] ?? ""} {Number(day.date.slice(8))}.{day.date.slice(5, 7)}
       </span>
       <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
         {!empty && (

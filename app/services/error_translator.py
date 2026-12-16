@@ -25,9 +25,9 @@ logger = logging.getLogger(__name__)
 # Cron işlerinin dostça adı + ne işe yaradığı (job_key → ad, amaç)
 # ---------------------------------------------------------------------------
 CRON_LABELS_TR: dict[str, tuple[str, str]] = {
-    "daily_summary": ("Günlük veli özeti", "velilere her gün öğrencinin günlük durumunu e-posta/WhatsApp ile gönderir"),
+    "daily_summary": ("Veliye boş gün uyarısı", "düne kadar 3+ gün üst üste hiç görev işaretlemeyen öğrencinin velisine öğlen e-posta gönderir"),
     "weekly_backstop": ("Haftalık yedek bildirim", "haftalık özet kaçanlara güvenlik ağı olarak ek bildirim gönderir"),
-    "drop_alert": ("Kopan öğrenci uyarısı", "uzaklaşan/aktivitesi düşen öğrenciler için koça uyarı üretir"),
+    "drop_alert": ("Veliye düşüş uyarısı (kapalı)", "kapatıldı; önceki programla kıyas artık program raporunun içinde veriliyor"),
     "exam_approaching": ("Deneme yaklaşıyor hatırlatması", "yaklaşan deneme sınavları için hatırlatma gönderir"),
     "audit_cleanup": ("Denetim kaydı temizliği", "eski denetim (audit) kayıtlarını düzenli olarak temizler"),
     "admin_weekly_digest": ("Yöneticiye haftalık özet", "kurum yöneticilerine haftalık performans özetini gönderir"),

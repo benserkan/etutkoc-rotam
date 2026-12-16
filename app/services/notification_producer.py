@@ -87,15 +87,21 @@ def _safe_json(payload: Any) -> str | None:
         return None
 
 
+#: Veli sessiz saatleri Türkiye saatiyle seçer (TR sabit UTC+3); sunucu saati UTC'dir.
+TR_OFFSET = timedelta(hours=3)
+
+
 def _quiet_hours_active(pref: ParentNotificationPref, now: datetime) -> bool:
     """Veli sessiz saatte mi?
 
+    `now` UTC; karşılaştırma TÜRKİYE saatiyle yapılır (2026-12-16: UTC ile kıyaslanınca
+    22:00–07:00 fiilen 01:00–10:00 uygulanıyor, gece e-postası gidiyordu).
     Sessiz saatler aynı gün içinde (08:00-22:00) veya gün-aşırı (22:00-07:00) olabilir.
     """
     if not pref.quiet_hours_start or not pref.quiet_hours_end:
         return False
     s, e = pref.quiet_hours_start, pref.quiet_hours_end
-    cur = now.time()
+    cur = (now + TR_OFFSET).time()
     if s == e:
         return False
     if s < e:
@@ -110,10 +116,11 @@ def _next_active_time(pref: ParentNotificationPref, now: datetime) -> datetime:
     if not _quiet_hours_active(pref, now):
         return now
     end = pref.quiet_hours_end
-    target = now.replace(hour=end.hour, minute=end.minute, second=0, microsecond=0)
-    if target <= now:
+    local = now + TR_OFFSET
+    target = local.replace(hour=end.hour, minute=end.minute, second=0, microsecond=0)
+    if target <= local:
         target = target + timedelta(days=1)
-    return target
+    return target - TR_OFFSET
 
 
 def suppression_reason(

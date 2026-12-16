@@ -256,6 +256,8 @@ class WeeklyReportComparison(BaseModel):
     this_gorev_done: int
     last_gorev_done: int | None = None
     direction: str  # "up" | "down" | "flat" | "none"
+    this_days: int = 7
+    last_days: int | None = None            # önceki programın gün sayısı (farklıysa test farkı verilmez)
 
 
 class WeeklyReportNote(BaseModel):
@@ -271,10 +273,16 @@ class WeeklyReportResponse(BaseModel):
     kırılımı (en çok çözülen / en çok aksatılan) + deneme net trendi + koç notları.
     """
     student: ParentStudentRef
-    start: str          # ISO (haftanın Pzt'si)
-    end: str            # ISO (Paz)
+    start: str          # ISO (program haftasının ilk günü)
+    end: str            # ISO (program haftasının son günü)
     prev_start: str
     next_start: str
+    has_prev: bool = True
+    has_next: bool = True
+    days: int = 7
+    kind: str = "takvim"                # program | takvim | donem
+    terms: dict[str, str] = {}          # "bu programda" / "geçen hafta" … (report_weeks)
+    planned_days: int = 7               # görev verilen gün sayısı (mola günü sayılmaz)
     # bu hafta özeti
     gorev_done: int
     gorev_total: int
@@ -282,7 +290,7 @@ class WeeklyReportResponse(BaseModel):
     test_completed: int
     test_planned: int
     question_completed: int = 0   # çözülen soru (test değil)
-    active_days: int    # görev tamamlanan gün sayısı (0..7)
+    active_days: int    # görev tamamlanan gün sayısı (0..planned_days)
     daily: list[WeeklyReportDaily]
     # ders kırılımı (completed desc)
     subjects: list[WeeklyReportSubject]

@@ -12966,20 +12966,56 @@ class StudentParentReportBody(BaseModel):
     kind: str = Field(pattern="^(progress|weekly)$")
     #: gelişim raporu deneme serisi (exam_scope anahtarı; boş = varsayılan seri)
     series: str | None = Field(default=None, max_length=64)
-    #: haftalık rapor haftası (herhangi bir gün → Pazartesi'ye çekilir; boş = son biten hafta)
+    #: haftalık rapor haftası (herhangi bir gün → o günün program haftası; boş = son biten program)
     week_start: date | None = None
 
 
-def _student_report_args(body: StudentParentReportBody) -> dict:
-    from datetime import timedelta as _td
-
-    from app.services.parent_weekly_mail import report_week
+def _student_report_args(db: Session, student: User, body: StudentParentReportBody) -> dict:
+    from app.services import report_weeks
 
     if body.kind == "weekly":
-        ws = body.week_start
-        ws = (ws - _td(days=ws.weekday())) if ws else report_week(date.today())
-        return {"kind": "weekly", "week_start": ws}
+        weeks = report_weeks.list_weeks(db, student)
+        w = (report_weeks.resolve(weeks, body.week_start) if body.week_start
+             else report_weeks.default_week(weeks, date.today()))
+        return {"kind": "weekly", "week_start": w.start, "week_end": w.end}
     return {"kind": "progress", "series": (body.series or None)}
+
+
+class ReportWeekOption(BaseModel):
+    start: str
+    end: str
+    label: str            # "9–12 Aralık 2026"
+    kind: str             # program | takvim | donem
+    days: int
+    task_count: int       # yayınlanmış görev sayısı
+    ends_today: bool = False
+
+
+class ReportWeekListResponse(BaseModel):
+    weeks: list[ReportWeekOption]   # yeniden eskiye; yalnız görevi olan, bitmiş haftalar
+
+
+@router.get("/students/{student_id}/report-weeks", response_model=ReportWeekListResponse)
+def teacher_student_report_weeks_v2(
+    student_id: int,
+    user: User = Depends(_require_teacher),
+    db: Session = Depends(get_db),
+):
+    """Veliye gönderilebilecek program haftaları (öğrencinin verisinden; boş hafta listelenmez)."""
+    from app.services import report_weeks
+    from app.services.parent_weekly_mail import range_label
+
+    student = _get_owned_student(db, student_id, user.id)
+    today = date.today()
+    opts = report_weeks.share_options(report_weeks.list_weeks(db, student, today), today)
+    out = []
+    for w in opts:
+        n = (db.query(Task.id).filter(Task.student_id == student.id, Task.is_draft.is_(False),
+                                      Task.date >= w.start, Task.date <= w.end).count())
+        out.append(ReportWeekOption(start=w.start.isoformat(), end=w.end.isoformat(),
+                                    label=range_label(w.start, w.end), kind=w.kind, days=w.days,
+                                    task_count=n, ends_today=w.end == today))
+    return ReportWeekListResponse(weeks=out)
 
 
 @router.post("/students/{student_id}/parent-report-link", response_model=ExamParentReportLink)
@@ -12994,7 +13030,7 @@ def teacher_student_parent_report_link_v2(
 
     student = _get_owned_student(db, student_id, user.id)
     rep, created = get_or_create_link(db, student_id=student.id, actor_id=user.id,
-                                      **_student_report_args(body))
+                                      **_student_report_args(db, student, body))
     db.commit()
     return ExamParentReportLink(url=report_url(rep.token), token=rep.token,
                                 expires_at=rep.expires_at.isoformat(), created=created)
@@ -13015,8 +13051,8 @@ def teacher_student_parent_report_pdf_v2(
     )
 
     student = _get_owned_student(db, student_id, user.id)
-    args = _student_report_args(body)
-    data = (build_weekly_data(db, student, args["week_start"]) if args["kind"] == "weekly"
+    args = _student_report_args(db, student, body)
+    data = (build_weekly_data(db, student, args["week_start"], args["week_end"]) if args["kind"] == "weekly"
             else build_progress_data(db, student, args["series"]))
     pdf = render_report_pdf(data)
     return _Resp(content=pdf, media_type="application/pdf", headers={

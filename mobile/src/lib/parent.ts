@@ -128,6 +128,8 @@ export interface WeeklyReportComparison {
   this_gorev_done: number;
   last_gorev_done: number | null;
   direction: WeeklyComparisonDirection;
+  this_days?: number;
+  last_days?: number | null;
 }
 export interface WeeklyReportNote {
   body: string;
@@ -141,6 +143,14 @@ export interface WeeklyReportResponse {
   end: string;
   prev_start: string;
   next_start: string;
+  has_prev?: boolean;
+  has_next?: boolean;
+  days?: number;
+  kind?: "program" | "takvim" | "donem";
+  /** "Bu program" / "Geçen hafta" … — sunucudan gelir (report_weeks) */
+  terms?: Record<string, string>;
+  /** Görev verilen gün sayısı (mola günü sayılmaz) */
+  planned_days?: number;
   gorev_done: number;
   gorev_total: number;
   completion_pct: number;

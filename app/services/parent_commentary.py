@@ -39,7 +39,7 @@ from app.models import (
 )
 from app.models.exam_result import ExamResult
 from app.models.task import TaskStatus
-from app.services import gemini
+from app.services import gemini, report_weeks
 from app.services.ai_book_template import AIInvalidResponse, AIServiceUnavailable
 
 __all__ = [
@@ -51,10 +51,6 @@ __all__ = [
     "generate_commentary",
     "is_stale",
 ]
-
-
-def _monday_of(d: date) -> date:
-    return d - timedelta(days=d.weekday())
 
 
 # ---------------------------------------------------------------------------
@@ -154,13 +150,19 @@ def _program_bundle(db: Session, parent: User, student: User, today: date) -> di
 
     if getattr(student, "program_mode", "gun_gun") == "havuz":
         return _pool_bundle(db, student, today)
-    monday = _monday_of(today)
-    report = build_weekly_report(db, parent, student.id, week_start=monday, today=today)
+    # Hafta = program haftası (2026-12-16); mola/program arasında son biten program anlatılır
+    weeks = report_weeks.list_weeks(db, student, today)
+    week = report_weeks.current_or_last(weeks, today)
+    report = build_weekly_report(db, parent, student.id, today=today, week=week, weeks=weeks)
     bundle: dict[str, Any] = {
         "student_name": student.full_name,
         "today": today.isoformat(),
         "week": {
             "start": report["start"],
+            "end": report["end"],
+            "ended": week.end < today,
+            "days": report["days"],
+            "planned_days": report["planned_days"],
             "gorev_done": report["gorev_done"],
             "gorev_total": report["gorev_total"],
             "completion_pct": report["completion_pct"],
@@ -178,7 +180,7 @@ def _program_bundle(db: Session, parent: User, student: User, today: date) -> di
         # yapılmadı?" diye sorar (Pazar görevleri) — karşılama adları
         # söylerken modelin paketi boş kalmasın (2026-07-27 Pazartesi dersi).
         "missing_tasks_so_far": _missing_tasks(
-            db, student.id, min(monday, today - timedelta(days=1)), today
+            db, student.id, min(week.start, today - timedelta(days=1)), today
         ),
     }
     wa = _wrong_archive_brief(db, student.id)
@@ -368,16 +370,17 @@ def compute_signature(db: Session, student_id: int, kind: str, today: date | Non
         sm = pm.period_summary(db, p, today)
         return {"period": p.id, "total": sm.total_units, "done": sm.done_units}
     if kind == PC_KIND_PROGRAM:
-        monday = _monday_of(today)
+        week = report_weeks.current_or_last(
+            report_weeks.list_weeks(db, db.get(User, student_id), today), today)
         q = db.query(Task).filter(
             Task.student_id == student_id,
-            Task.date >= monday,
-            Task.date <= monday + timedelta(days=6),
+            Task.date >= week.start,
+            Task.date <= week.end,
             Task.is_draft.is_(False),
         )
         total = q.count()
         done = q.filter(Task.status == TaskStatus.COMPLETED).count()
-        return {"week": monday.isoformat(), "total": total, "done": done}
+        return {"week": week.start.isoformat(), "total": total, "done": done}
     ids = [e.id for e in _recent_exams(db, student_id)]
     sig: dict[str, Any] = {"exam_ids": ids}
     try:
@@ -476,7 +479,9 @@ speech_text SESLENDİRME içindir (Rota sesli okuyacak):
 def _build_prompt(kind: str, bundle: dict) -> str:
     sections_hint = _PROGRAM_SECTIONS if kind == PC_KIND_PROGRAM else _DENEME_SECTIONS
     intro = (
-        "KONU: Çocuğun HAFTALIK PROGRAM ilerlemesi (görev takibi)."
+        "KONU: Çocuğun HAFTALIK PROGRAM ilerlemesi (görev takibi). Hafta, koçun hazırladığı programın "
+        "günleridir (week.start – week.end; 7 günden kısa ya da uzun olabilir). week.ended doğruysa o "
+        "program bitmiştir: 'bu hafta' yerine 'biten program' de ve tarihlerini söyle."
         if kind == PC_KIND_PROGRAM
         else "KONU: Çocuğun DENEME SINAVI sonuçları ve konu analizi."
     )

@@ -389,35 +389,39 @@ def build_for_student(db: Session, student: User, today: date | None = None) -> 
             report={"kind": "exam", "exam_id": ex.id}, order=5,
         ))
 
-    if today.weekday() <= 1:  # Pazartesi–Salı: geçen haftanın raporu
-        from app.services.admin_digest import report_week
+    # Program bittikten sonraki 2 gün: biten programın raporu (2026-12-16)
+    from app.services import report_weeks
 
-        ws, we = report_week(today)
-        has_week = db.query(Task.id).filter(Task.student_id == student.id, Task.date >= ws,
-                                            Task.date <= we, Task.is_draft.is_(False)).first()
-        if has_week:
-            label = f"{ws.day}–{we.day} {_month(we)}" if ws.month == we.month else f"{ws.day} {_month(ws)} – {we.day} {_month(we)}"
+    rweeks = report_weeks.list_weeks(db, student, today)
+    rweek = report_weeks.latest_ended(rweeks, today)
+    if rweek is not None and (today - rweek.end).days <= 2:
+        ws, we = rweek.start, rweek.end
+        noun = "programının" if rweek.kind == "program" else "haftasının"
+        nxt_word = report_weeks.terms(rweek.kind)["next_label"].lower()
+        if rweek.kind != "takvim" or rweek.days >= report_weeks.MIN_CALENDAR_MAIL_DAYS:
+            label = (f"{ws.day} {_month(ws)}" if ws == we else f"{ws.day}–{we.day} {_month(we)}" if ws.month == we.month
+                     else f"{ws.day} {_month(ws)} – {we.day} {_month(we)}")
             # O haftaya özgü gündem (2026-12-07): her hafta aynı cümle gitmesin.
             try:
                 from app.services import week_agenda
 
-                ag = week_agenda.for_student(db, student, ws, today=today)
+                ag = week_agenda.for_week(db, student, rweek, rweeks, today=today)
             except Exception:  # noqa: BLE001
                 ag = {"sentence": "", "ask": "", "items": []}
             if ag.get("sentence"):
-                body = (f"Merhaba, {gen} {label} haftasının raporu hazır. {ag['sentence']}"
+                body = (f"Merhaba, {gen} {label} {noun} raporu hazır. {ag['sentence']}"
                         + (f" {ag['ask']}" if ag.get("ask") else "")
                         + f"\nAyrıntılar ve sesli özet:\n{LINK_TOKEN}")
                 why = " · ".join(i["text"] for i in ag["items"])
             else:
-                body = (f"Merhaba, {gen} {label} haftasının raporu hazır: görev uyumu, ders ders durum, denemeler ve "
-                        f"gelecek hafta. Sesli olarak da dinleyebilirsiniz:\n{LINK_TOKEN}")
-                why = "Geçen haftanın görev uyumu, dersleri ve önerileri"
+                body = (f"Merhaba, {gen} {label} {noun} raporu hazır: görev uyumu, ders ders durum, denemeler ve "
+                        f"{nxt_word}. Sesli olarak da dinleyebilirsiniz:\n{LINK_TOKEN}")
+                why = "Biten programın görev uyumu, dersleri ve önerileri"
             out.append(Suggestion(
                 key=f"report_weekly:{ws.isoformat()}", audience="parent", kind="report",
                 title=f"Haftalık rapor hazır ({label})", reason=why,
                 text=body,
-                report={"kind": "weekly", "week_start": ws.isoformat()}, order=6,
+                report={"kind": "weekly", "week_start": ws.isoformat(), "week_end": we.isoformat()}, order=6,
             ))
     out.sort(key=lambda s: s.order)
     return out
@@ -486,7 +490,8 @@ def report_link(db: Session, *, student: User, report: dict, actor_id: int) -> s
     if report.get("kind") == "weekly":
         ws = date.fromisoformat(report["week_start"])
         rep, _ = get_or_create_link(db, kind=REPORT_KIND_WEEKLY, student_id=student.id, actor_id=actor_id,
-                                    week_start=ws)
+                                    week_start=ws,
+                                    week_end=date.fromisoformat(report["week_end"]) if report.get("week_end") else None)
         return report_url(rep.token)
     return None
 

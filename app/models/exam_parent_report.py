@@ -37,8 +37,10 @@ class ExamParentReport(Base):
     kind: Mapped[str] = mapped_column(String(16), default=REPORT_KIND_EXAM, server_default="exam")
     exam_id: Mapped[int | None] = mapped_column(
         ForeignKey("exam_results.id", ondelete="CASCADE"), index=True, nullable=True)
-    #: haftalık raporda haftanın Pazartesi'si
+    #: haftalık raporda program haftasının ilk günü
     week_start: Mapped[date | None] = mapped_column(Date, nullable=True)
+    #: program haftasının son günü; NULL = 2026-12-16 öncesi bağlantı (Pazartesi–Pazar)
+    week_end: Mapped[date | None] = mapped_column(Date, nullable=True)
     #: gelişim raporunda deneme serisi (exam_scope anahtarı; boş = varsayılan)
     series: Mapped[str | None] = mapped_column(String(64), nullable=True)
     student_id: Mapped[int] = mapped_column(

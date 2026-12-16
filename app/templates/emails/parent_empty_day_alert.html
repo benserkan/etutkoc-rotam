@@ -1,4 +1,4 @@
-Subject: ETÜTKOÇ Rotam · {{ student_name }} bugün hiç görev tamamlamadı
+Subject: ETÜTKOÇ Rotam · {{ student_name }}: {{ consecutive_empty_days }} gündür işaretlenen görev yok
 
 <!DOCTYPE html>
 <html>
@@ -7,20 +7,20 @@ Subject: ETÜTKOÇ Rotam · {{ student_name }} bugün hiç görev tamamlamadı
   <div style="background: white; border-radius: 12px; padding: 28px; border: 1px solid #e2e8f0;">
     {% include "_brand_header.html" %}
 
-    <h2 style="font-size: 16px; color: #b45309; margin: 0 0 14px;">⚠ {{ student_name }} — Boş Gün Uyarısı</h2>
+    <h2 style="font-size: 16px; color: #b45309; margin: 0 0 14px;">{{ student_name }} — {{ consecutive_empty_days }} gündür işaretlenen görev yok</h2>
 
     <p style="margin: 0 0 12px; line-height: 1.55;">
-      Bugün <b>{{ student_name }}</b> için <b>{{ planned }}</b> görev planlanmıştı, ancak <b>hiçbiri tamamlanmadı</b>.
+      {{ ref_label or 'Dün' }} itibarıyla <b>{{ student_name }}</b>, programında görev olduğu hâlde üst üste
+      <b>{{ consecutive_empty_days }} gün</b> hiçbir görevi tamamlandı olarak işaretlemedi{% if range_label %} ({{ range_label }}){% endif %}.
     </p>
 
-    {% if consecutive_empty_days and consecutive_empty_days > 1 %}
     <div style="background: #fef3c7; border-left: 3px solid #f59e0b; border-radius: 6px; padding: 10px 14px; margin: 14px 0; font-size: 13px; color: #92400e;">
-      Üst üste <b>{{ consecutive_empty_days }} gündür</b> tamamlanan görev yok. Çocuğunuzla bir konuşma yapmak iyi gelebilir.
+      Çalışıp işaretlemeyi unutmuş da olabilir. Önce nasıl gittiğini sormanız iyi bir başlangıç olur.
     </div>
-    {% endif %}
 
     <p style="margin: 14px 0; font-size: 13px; color: #475569; line-height: 1.55;">
       Çocukların zaman zaman duraksaması olağandır. Hafif bir hatırlatma çoğu zaman yeterli olur.
+      Bir engel varsa koçuyla paylaşabilirsiniz.
     </p>
 
     <p style="margin: 20px 0 0;">

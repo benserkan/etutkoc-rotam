@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """Veli haftalık rapor e-postası v2 smoke (2026-11-12).
 
-- payload: hafta = son tamamlanmış Pzt–Paz, sayılar Haftalık Rapor ekranıyla aynı
+- payload: programsız öğrencide hafta = son biten Pzt–Paz; sayılar Haftalık Rapor ekranıyla aynı
+  (program haftası senaryoları: test_parent_report_program_week.py)
 - konu: tamlayan eki (Emir'in / Ayşe'nin), görev uyumu
 - şablon render: marka başlığı, emoji yok, deneme serisi, branş grubu, gelecek hafta
 - cron parent_weekly_report: kuyruğa yazar, aynı gün ikinci çalışmada tekrar yazmaz
@@ -31,11 +32,17 @@ from app.models.curriculum import ExamSection
 from app.models.exam_result import ExamResult
 from app.models.parent import NotificationKind, NotificationLog
 from app.services import cron_jobs, email_service, event_triggers
-from app.services.parent_weekly_mail import build_mail_payload, genitive, report_week
+from app.services.parent_weekly_mail import build_mail_payload, genitive
 from app.services.security import hash_password
 
 PFX = f"pwm2_{secrets.token_hex(3)}"
 passed = 0
+
+
+def report_week(today: date) -> date:
+    return today - timedelta(days=today.weekday() + 7)
+
+
 failed: list[str] = []
 
 
@@ -122,14 +129,12 @@ def cleanup(d):
 
 
 def main() -> int:
-    print("== genitive / report_week")
+    print("== genitive")
     check("Emir → Emir'in", genitive("Emir") == "Emir'in")
     check("Ayşe → Ayşe'nin", genitive("Ayşe") == "Ayşe'nin")
     check("Umut → Umut'un", genitive("Umut") == "Umut'un")
     check("Ali → Ali'nin", genitive("Ali") == "Ali'nin")
     check("Doğa → Doğa'nın", genitive("Doğa") == "Doğa'nın")
-    check("report_week(Pazartesi 16 Kas) = 9 Kas", report_week(date(2026, 11, 16)) == date(2026, 11, 9))
-    check("report_week(Perşembe 12 Kas) = 2 Kas", report_week(date(2026, 11, 12)) == date(2026, 11, 2))
 
     d = seed()
     try:

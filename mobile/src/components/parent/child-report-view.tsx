@@ -73,13 +73,20 @@ export function ParentChildReportView({
       {/* Değerlendirme */}
       <View className={cn("rounded-2xl border-2 px-4 py-3.5", v.wrap)}>
         <Text className={cn("text-[11px] font-bold uppercase tracking-wide", v.sub)}>
-          Bu haftanın değerlendirmesi · {v.label}
+          Değerlendirme · {v.label}
         </Text>
         <Text className={cn("mt-1 text-[15px] font-semibold leading-snug", v.text)}>{report.verdict_text}</Text>
       </View>
 
       {/* Geçen haftaya göre */}
-      <ComparisonCard comparison={report.comparison} activeDays={report.active_days} gorevDone={report.gorev_done} gorevTotal={report.gorev_total} />
+      <ComparisonCard
+        comparison={report.comparison}
+        terms={report.terms}
+        activeDays={report.active_days}
+        plannedDays={report.planned_days ?? 7}
+        gorevDone={report.gorev_done}
+        gorevTotal={report.gorev_total}
+      />
 
       {/* Ders kırılımı */}
       <SubjectCard
@@ -133,41 +140,51 @@ export function ParentChildReportView({
 
 function ComparisonCard({
   comparison,
+  terms,
   activeDays,
+  plannedDays,
   gorevDone,
   gorevTotal,
 }: {
   comparison: WeeklyReportComparison;
+  terms?: Record<string, string>;
   activeDays: number;
+  plannedDays: number;
   gorevDone: number;
   gorevTotal: number;
 }) {
   const c = comparison;
+  const prevLabel = terms?.prev_label ?? "Geçen hafta";
+  const vsPrev = terms?.vs_prev ?? "geçen haftaya göre";
+  const sameLength = c.last_days == null || c.last_days === c.this_days;
   return (
     <View className="rounded-2xl border border-slate-200 bg-white p-4">
       <View className="mb-1 flex-row items-center gap-1.5">
         <Ionicons name="trending-up" size={16} color="#0e7490" />
-        <Text className="text-sm font-semibold text-slate-700">Geçen haftaya göre</Text>
+        <Text className="text-sm font-semibold text-slate-700">{vsPrev.charAt(0).toLocaleUpperCase("tr-TR") + vsPrev.slice(1)}</Text>
       </View>
-      <Text className="mb-3 text-xs text-slate-400">Bu haftaki tempo, bir önceki haftayla kıyaslanır.</Text>
+      <Text className="mb-3 text-xs text-slate-400">
+        Bu programdaki tempo, bir öncekiyle kıyaslanır.
+        {sameLength ? "" : " Gün sayıları farklı olduğu için test sayıları çıkarılmaz."}
+      </Text>
       <View className="flex-row">
         <CompareCol
           label="Tamamlama"
           value={`%${c.this_completion_pct}`}
-          prev={c.last_completion_pct != null ? `geçen %${c.last_completion_pct}` : "geçen veri yok"}
+          prev={c.last_completion_pct != null ? `${prevLabel} %${c.last_completion_pct}` : "önceki veri yok"}
           delta={c.completion_delta}
           suffix=" puan"
         />
         <CompareCol
           label="Çözülen test"
           value={`${c.this_test_completed}`}
-          prev={c.last_test_completed != null ? `geçen ${c.last_test_completed}` : "—"}
+          prev={c.last_test_completed != null ? `${prevLabel} ${c.last_test_completed}${sameLength ? "" : ` (${c.last_days} günde)`}` : "—"}
           delta={c.test_delta}
           suffix=""
         />
         <CompareCol
           label="Çalışılan gün"
-          value={`${activeDays}/7`}
+          value={`${activeDays}/${plannedDays}`}
           prev={`${gorevDone}/${gorevTotal} görev`}
           delta={null}
           suffix=""
@@ -225,9 +242,9 @@ function SubjectCard({
 }) {
   return (
     <View className="rounded-2xl border border-slate-200 bg-white p-4">
-      <Text className="mb-3 text-sm font-semibold text-slate-700">Bu hafta dersler</Text>
+      <Text className="mb-3 text-sm font-semibold text-slate-700">Dersler</Text>
       {subjects.length === 0 ? (
-        <Text className="text-xs italic text-slate-400">Bu hafta planlanmış test görevi yok.</Text>
+        <Text className="text-xs italic text-slate-400">Bu tarihlerde planlanmış test görevi yok.</Text>
       ) : (
         <>
           <View className="mb-3 gap-2">
@@ -351,7 +368,9 @@ function DayBar({ day }: { day: WeeklyReportDaily }) {
   const empty = day.gorev_total === 0;
   return (
     <View className="flex-row items-center gap-3">
-      <Text className="w-9 text-xs font-medium text-slate-500">{DAYS[day.weekday] ?? ""}</Text>
+      <Text className="w-16 text-xs font-medium text-slate-500">
+        {DAYS[day.weekday] ?? ""} {Number(day.date.slice(8))}.{day.date.slice(5, 7)}
+      </Text>
       <View className="flex-1 overflow-hidden rounded-full bg-slate-100" style={{ height: 8 }}>
         {!empty ? (
           <View

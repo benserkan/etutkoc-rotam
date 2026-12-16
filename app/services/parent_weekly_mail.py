@@ -7,19 +7,21 @@ uygulamadaki "Haftalık Rapor" ekranı). Mail o hesabın üstüne şunları ekle
   - gelecek haftanın programı (ders dağılımı)
   - kurum ve koç kimliği, Rota (sesli yorum) bağlantısı
 
-Hafta: Pazartesi–Pazar; her Pazartesi 19:00 TR gönderilir (cron `parent_weekly_report`).
+Hafta: öğrencinin PROGRAM haftası (`report_weeks`, 2026-12-16). Program bittikten sonraki
+akşam 19:00 TR gönderilir (cron `parent_weekly_report`, her gün çalışır).
 Veliye GİTMEYENLER: koça özel uyarılar (toplu işaretleme, doğru/yanlış girilmiyor),
 konu bazında doğru/yanlış dökümü, öğrenci–koç yazışmaları.
 """
 from __future__ import annotations
 
 from collections import Counter
-from datetime import date, timedelta
+from datetime import date
 from typing import Any
 
 from sqlalchemy.orm import Session
 
 from app.models import Task, User
+from app.services import report_weeks
 
 TR_MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos",
              "Eylül", "Ekim", "Kasım", "Aralık"]
@@ -40,6 +42,8 @@ def short(d: date) -> str:
 
 
 def range_label(ws: date, we: date) -> str:
+    if ws == we:
+        return f"{ws.day} {TR_MONTHS[ws.month - 1]} {ws.year}"
     if ws.month == we.month:
         return f"{ws.day}–{we.day} {TR_MONTHS[we.month - 1]} {we.year}"
     return f"{ws.day} {TR_MONTHS[ws.month - 1]} – {we.day} {TR_MONTHS[we.month - 1]} {we.year}"
@@ -58,13 +62,7 @@ def genitive(name: str) -> str:
     return f"{w}'{'n' if w[-1] in _VOW else ''}{v}n"
 
 
-def report_week(today: date | None = None) -> date:
-    """Raporlanan haftanın Pazartesi'si: bugünden önceki son tamamlanmış Pzt–Paz."""
-    today = today or date.today()
-    return today - timedelta(days=today.weekday() + 7)
-
-
-def _series(db: Session, student: User, ref: date) -> tuple[list[dict], list[dict]]:
+def _series(db: Session, student: User, ws: date, ref: date) -> tuple[list[dict], list[dict]]:
     """Tam deneme serileri (veli diliyle) + raporlanan haftanın branş denemeleri."""
     from app.models.exam_result import ExamResult
     from app.services import exam_scope
@@ -102,7 +100,6 @@ def _series(db: Session, student: User, ref: date) -> tuple[list[dict], list[dic
                               + (f" → {num(gap)} net kaldı" if gap > 0 else " → hedef tuttu"))
         series.append(item)
     # raporlanan hafta içindeki branş / oturum denemeleri (tam denemeyle kıyaslanmaz)
-    ws = ref - timedelta(days=6)
     grouped: dict[str, list[str]] = {}
     for r in rows:
         if ws <= r.exam_date <= ref and exam_scope.classify(r) != "genel":
@@ -136,12 +133,15 @@ def _topics(db: Session, student: User) -> dict | None:
     }
 
 
-def _next_week(db: Session, student_id: int, mon: date) -> dict | None:
+def _next_week(db: Session, student_id: int, week, weeks: list) -> dict | None:
+    """Yayınlanmış sıradaki program (en çok 14 gün içinde başlıyorsa)."""
     from app.services.gorev_stats import primary_subject
 
-    nm = mon + timedelta(days=7)
+    nw = report_weeks.after(weeks, week)
+    if nw is None or (nw.start - week.end).days > 14:
+        return None
     tasks = (db.query(Task).filter(Task.student_id == student_id, Task.is_draft.is_(False),
-                                   Task.date >= nm, Task.date <= nm + timedelta(days=6)).all())
+                                   Task.date >= nw.start, Task.date <= nw.end).all())
     if not tasks:
         return None
     cnt: Counter = Counter()
@@ -156,23 +156,30 @@ def _next_week(db: Session, student_id: int, mon: date) -> dict | None:
                 if name.startswith(p):
                     name = name[len(p):]
             cnt[name] += 1
-    return {"label": f"{short(nm)}–{short(nm + timedelta(days=6))}", "tasks": len(tasks),
+    return {"label": f"{short(nw.start)}–{short(nw.end)}" if nw.days > 1 else short(nw.start),
+            "tasks": len(tasks),
             "top": [{"subject": s, "count": n} for s, n in cnt.most_common(3)]}
 
 
-def build_mail_payload(db: Session, parent: User | None, student: User, *, today: date | None = None) -> dict[str, Any]:
+def build_mail_payload(db: Session, parent: User | None, student: User, *, today: date | None = None,
+                       week=None, weeks: list | None = None) -> dict[str, Any]:
+    """`week` verilmezse son biten program. `weeks`: öğrencinin hafta listesi (tekrar sorgulanmasın)."""
     from app.routes.api_v2.parent import _parent_insight_gate
     from app.services import branding
     from app.services.parent_weekly_report import build_weekly_report
 
     today = today or date.today()
-    mon = report_week(today)
-    sun = mon + timedelta(days=6)
+    if weeks is None:
+        weeks = report_weeks.list_weeks(db, student, today)
+    if week is None:
+        week = report_weeks.default_week(weeks, today)
+    mon, sun = week.start, week.end
     if parent is not None:
-        rep = build_weekly_report(db, parent, student.id, mon, today=today)
+        rep = build_weekly_report(db, parent, student.id, today=today, week=week, weeks=weeks)
     else:  # koçun gönderdiği veli bağlantısı — erişim çağıranda denetlendi
         from app.services.parent_weekly_report import build_weekly_report_for_student
-        rep = build_weekly_report_for_student(db, student, mon, today=today)
+        rep = build_weekly_report_for_student(db, student, today=today, week=week, weeks=weeks)
+    terms = rep["terms"]
 
     coach = db.get(User, student.teacher_id) if student.teacher_id else None
     brand = branding.brand_for_user(db, student)
@@ -180,13 +187,13 @@ def build_mail_payload(db: Session, parent: User | None, student: User, *, today
     days_left = (exam_date - sun).days if exam_date and exam_date > sun else None
 
     normal = rep.get("normal") or {}
-    hist = [{"label": short(date.fromisoformat(w["start"]) + timedelta(days=6)), "pct": w["pct"]}
+    hist = [{"label": short(date.fromisoformat(w["end"])), "pct": w["pct"]}
             for w in (normal.get("weeks") or [])]
-    hist.append({"label": "Bu hafta", "pct": rep["completion_pct"]})
+    hist.append({"label": terms["this_label"], "pct": rep["completion_pct"]})
 
-    series, branch = _series(db, student, sun)
+    series, branch = _series(db, student, mon, sun)
     topics = _topics(db, student)
-    nxt = _next_week(db, student.id, mon)
+    nxt = _next_week(db, student.id, week, weeks)
     if nxt and topics:
         overlap = [t["subject"] for t in nxt["top"]
                    if any(t["subject"] in s or s.endswith(t["subject"]) for s in topics["subjects"])]
@@ -202,10 +209,8 @@ def build_mail_payload(db: Session, parent: User | None, student: User, *, today
     # Haftanın gündemi: o haftaya özgü öne çıkanlar + geçen haftayla bağ (2026-12-07)
     try:
         from app.services import week_agenda
-        from app.services.parent_weekly_report import build_weekly_report_for_student as _wr
 
-        p1 = _wr(db, student, mon - timedelta(days=7), today=today)
-        agenda = week_agenda.build_agenda(rep, p1 if p1.get("gorev_total") else None)
+        agenda = week_agenda.build_agenda(rep, week_agenda.prev_report(db, student, week, weeks, today=today))
     except Exception:  # noqa: BLE001 — gündem best-effort; rapor düşmesin
         agenda = {"items": [], "sentence": "", "ask_key": None, "ask": ""}
     return {
@@ -221,6 +226,9 @@ def build_mail_payload(db: Session, parent: User | None, student: User, *, today
         "week_start": mon.isoformat(),
         "week_end": sun.isoformat(),
         "week_label": range_label(mon, sun),
+        "week_days": week.days,
+        "week_kind": week.kind,
+        "terms": terms,
         "coach_name": coach.full_name if coach else None,
         "institution_name": brand.name if brand else None,
         "days_to_exam": days_left,
@@ -231,6 +239,7 @@ def build_mail_payload(db: Session, parent: User | None, student: User, *, today
         "test_completed": rep["test_completed"], "test_planned": rep["test_planned"],
         "question_completed": rep["question_completed"],
         "active_days": rep["active_days"],
+        "planned_days": rep["planned_days"],
         "comparison": rep["comparison"],
         "normal": {k: normal.get(k) for k in ("pct_low", "pct_high", "tests_low", "tests_high")},
         "history": hist,

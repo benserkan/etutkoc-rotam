@@ -4,7 +4,7 @@ KOÇ İSTEĞİ: veliye giden karne, mail PDF'i ve duyuru e-postası birbirinden
 farklıydı; veli sayıları anlamıyordu. Üç rapor türü aynı standarda geçer:
   · exam     — tek deneme analizi (karne)
   · progress — gelişim raporu (bir deneme serisinin gidişatı)
-  · weekly   — haftalık rapor (Pazartesi–Pazar program uyumu)
+  · weekly   — haftalık rapor (öğrencinin program haftası; `report_weeks`)
 
 TEK KAYNAK: her tür `_header` + `hero` + `sections` biçiminde GENEL bir sözlük
 üretir. Bağlantılı sayfa (/rapor/{token}), sunucu PDF'i (`render_report_pdf`) ve
@@ -53,7 +53,7 @@ def _aware(d: datetime) -> datetime:
 
 
 def _active_query(db: Session, *, kind: str, student_id: int, exam_id: int | None,
-                  week_start: date | None, series: str | None):
+                  week_start: date | None, series: str | None, week_end: date | None = None):
     q = db.query(ExamParentReport).filter(
         ExamParentReport.kind == kind,
         ExamParentReport.student_id == student_id,
@@ -62,7 +62,7 @@ def _active_query(db: Session, *, kind: str, student_id: int, exam_id: int | Non
     if kind == REPORT_KIND_EXAM:
         q = q.filter(ExamParentReport.exam_id == exam_id)
     elif kind == REPORT_KIND_WEEKLY:
-        q = q.filter(ExamParentReport.week_start == week_start)
+        q = q.filter(ExamParentReport.week_start == week_start, ExamParentReport.week_end == week_end)
     else:
         q = (q.filter(ExamParentReport.series == series) if series
              else q.filter(ExamParentReport.series.is_(None)))
@@ -71,16 +71,17 @@ def _active_query(db: Session, *, kind: str, student_id: int, exam_id: int | Non
 
 def get_or_create_link(db: Session, *, kind: str, student_id: int, actor_id: int | None,
                        exam_id: int | None = None, week_start: date | None = None,
+                       week_end: date | None = None,
                        series: str | None = None) -> tuple[ExamParentReport, bool]:
     """Geçerli bağlantı varsa onu, yoksa yenisini (60 gün) döndür. (rapor, yeni_mi)."""
     now = datetime.now(timezone.utc)
     for r in _active_query(db, kind=kind, student_id=student_id, exam_id=exam_id,
-                           week_start=week_start, series=series).all():
+                           week_start=week_start, week_end=week_end, series=series).all():
         if _aware(r.expires_at) > now:
             return r, False
     r = ExamParentReport(
         token=secrets.token_urlsafe(24), kind=kind, student_id=student_id,
-        exam_id=exam_id, week_start=week_start, series=series or None,
+        exam_id=exam_id, week_start=week_start, week_end=week_end, series=series or None,
         created_by_id=actor_id, expires_at=now + timedelta(days=REPORT_TTL_DAYS),
     )
     db.add(r)
@@ -521,11 +522,27 @@ def build_progress_data(db: Session, student: User, series: str | None = None) -
 _DOW = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
 
-def build_weekly_data(db: Session, student: User, week_start: date) -> dict:
-    """Pazartesi–Pazar haftası — veli haftalık e-postasıyla AYNI sayılar."""
-    from app.services.parent_weekly_mail import build_mail_payload
+def build_weekly_data(db: Session, student: User, week_start: date, week_end: date | None = None) -> dict:
+    """Program haftası — veli haftalık e-postasıyla AYNI sayılar.
 
-    pl = build_mail_payload(db, None, student, today=week_start + timedelta(days=7))
+    `week_end` yoksa bağlantı 2026-12-16'dan ÖNCE gönderilmiştir: veli o gün ne gördüyse
+    (Pazartesi–Pazar, takvim haftalarıyla kıyas) aynısını görmeye devam eder."""
+    from app.services import report_weeks
+    from app.services.parent_weekly_mail import build_mail_payload, short
+    from app.services.weekly_progress import Week
+
+    if week_end is None:
+        week = report_weeks.calendar_week(week_start)
+        weeks = [*report_weeks.calendar_history(week.start), week,
+                 report_weeks.calendar_week(week.end + timedelta(days=1))]
+    else:
+        weeks = report_weeks.list_weeks(db, student)
+        week = (next((w for w in weeks if w.start == week_start and w.end == week_end), None)
+                # program sonradan değişmişse gönderilen tarihler korunur
+                or Week(0, week_start, week_end))
+    pl = build_mail_payload(db, None, student, today=week.end + timedelta(days=1), week=week, weeks=weeks)
+    tr = pl["terms"]
+    planned_days = int(pl.get("planned_days") or 0)
     data = _header(db, student, REPORT_KIND_WEEKLY, pl.get("week_label") or "")
     data["pdf_name_hint"] = f"hafta-{week_start.isoformat()}"
     first = data["student_first"]
@@ -538,8 +555,9 @@ def build_weekly_data(db: Session, student: User, week_start: date) -> dict:
     else:
         d = pct - int(prev_pct)
         trend_dir = "up" if d >= 5 else "down" if d <= -5 else "flat"
-        trend_text = (f"Geçen haftaya göre {abs(d)} puan {'yukarıda' if d > 0 else 'aşağıda'}"
-                      if trend_dir != "flat" else "Geçen haftayla benzer")
+        vs = tr["vs_prev"][0].upper() + tr["vs_prev"][1:]
+        trend_text = (f"{vs} {abs(d)} puan {'yukarıda' if d > 0 else 'aşağıda'}"
+                      if trend_dir != "flat" else f"{vs} aynı seviyede")
     data["hero"] = {
         "big": f"%{pct}", "unit": "görev uyumu",
         "headline": pl.get("verdict_text") or "",
@@ -548,14 +566,14 @@ def build_weekly_data(db: Session, student: User, week_start: date) -> dict:
         "trend_text": trend_text, "trend_dir": trend_dir,
         "stats": [{"label": "Görev", "value": f"{pl.get('gorev_done', 0)}/{pl.get('gorev_total', 0)}"},
                   {"label": "Çözülen test", "value": str(pl.get("test_completed") or 0)},
-                  {"label": "Çalışılan gün", "value": f"{pl.get('active_days', 0)}/7"}],
+                  {"label": "Çalışılan gün", "value": f"{pl.get('active_days', 0)}/{planned_days}"}],
     }
 
     sections: list[dict] = []
     if hist:
         sections.append({
             "type": "bars", "title": "Haftadan haftaya",
-            "note": "Programdaki görevlerin yüzde kaçını tamamladı.",
+            "note": "Programdaki görevlerin yüzde kaçını tamamladı. Tarihler haftanın son günü.",
             "items": [{"label": h["label"], "value": f"%{h['pct']}", "pct": max(2, int(h["pct"] or 0)),
                        "tone": "accent" if i == len(hist) - 1 else "neutral"} for i, h in enumerate(hist)],
         })
@@ -572,12 +590,12 @@ def build_weekly_data(db: Session, student: User, week_start: date) -> dict:
                    "meta": ""})
     if lv:
         sections.append({"type": "levels", "title": "Ders ders", "items": lv,
-                         "note": "Bu hafta programa konan testler ve çözülenler."})
+                         "note": "Programa konan testler ve çözülenler."})
     daily = pl.get("daily") or []
     if daily:
         rows = []
         for d in daily:
-            rows.append([_DOW[int(d["weekday"])],
+            rows.append([f"{short(date.fromisoformat(d['date']))} {_DOW[int(d['weekday'])]}",
                          f"{d['gorev_done']}/{d['gorev_total']}" if d["gorev_total"] else "—",
                          str(d["test_completed"]) if d["test_planned"] or d["test_completed"] else "—"])
         sections.append({"type": "table", "title": "Gün gün", "columns": ["Gün", "Görev", "Çözülen test"],
@@ -591,7 +609,7 @@ def build_weekly_data(db: Session, student: User, week_start: date) -> dict:
             t += f". {s['target']}"
         exam_lines.append(t + ".")
     for b in pl.get("branch") or []:
-        exam_lines.append(f"Bu hafta {b['label']} branş denemesi: {b['nets']} net.")
+        exam_lines.append(f"{tr['this_label']}: {b['label']} branş denemesi {b['nets']} net.")
     if exam_lines:
         sections.append({"type": "bullets", "title": "Denemeler", "items": exam_lines})
     topics = pl.get("topics") or {}
@@ -605,13 +623,13 @@ def build_weekly_data(db: Session, student: User, week_start: date) -> dict:
         })
     nxt = pl.get("next_week")
     if nxt:
-        txt = f"{nxt['label']} haftası için programında {nxt['tasks']} görev var"
+        txt = f"{nxt['label']} tarihleri için programında {nxt['tasks']} görev var"
         if nxt.get("top"):
             txt += ": en çok " + ", ".join(f"{t['subject']} ({t['count']})" for t in nxt["top"])
         txt += "."
         if nxt.get("focus_note"):
             txt += " " + nxt["focus_note"]
-        sections.append({"type": "text", "title": "Gelecek hafta", "text": txt})
+        sections.append({"type": "text", "title": tr["next_label"], "text": txt})
     notes = [n["body"] for n in (pl.get("teacher_notes") or []) if n.get("body")]
     if notes:
         sections.append({"type": "bullets", "title": "Koçunuzdan not", "items": notes})
@@ -620,12 +638,12 @@ def build_weekly_data(db: Session, student: User, week_start: date) -> dict:
     if pct >= 80:
         tips.append(f"Haftayı iyi kapattı; bunu {first} ile paylaşın. Düzenin fark edilmesi devam etmeyi kolaylaştırır.")
     elif pct >= 50:
-        tips.append("Görevlerin bir kısmı kaldı. Hangi günlerin zor geçtiğini konuşmak, gelecek haftanın "
+        tips.append("Görevlerin bir kısmı kaldı. Hangi günlerin zor geçtiğini konuşmak, sıradaki programın "
                     "planına yardımcı olur.")
     else:
-        tips.append("Bu hafta programın önemli bir kısmı yapılamadı. Sitem yerine \"Seni ne zorladı?\" "
+        tips.append("Programın önemli bir kısmı yapılamadı. Sitem yerine \"Seni ne zorladı?\" "
                     "diye sormak, sorunun kaynağını bulmanın en kolay yoludur.")
-    if int(pl.get("active_days") or 0) <= 3:
+    if planned_days >= 4 and int(pl.get("active_days") or 0) * 2 <= planned_days:
         tips.append("Az sayıda günde yoğun çalışmak yerine her gün kısa da olsa düzenli çalışmak "
                     "daha kalıcı sonuç verir; sabit bir çalışma saati bunu kolaylaştırır.")
     tips.append(_CLOSING_TIP)
@@ -633,7 +651,8 @@ def build_weekly_data(db: Session, student: User, week_start: date) -> dict:
     sections.append({"type": "tips", "title": "Evde nasıl destek olabilirsiniz?", "items": tips})
     data["sections"] = sections
 
-    speech = [f"{data['student_gen']} {pl.get('week_label') or ''} haftasını sizin için özetliyorum.",
+    speech = [f"{data['student_gen']} {pl.get('week_label') or ''} {'programını' if week.kind == 'program' else 'haftasını'} "
+              "sizin için özetliyorum.",
               pl.get("verdict_text") or ""]
     if trend_text:
         speech.append(trend_text + ".")
@@ -661,7 +680,7 @@ def build_link_data(db: Session, rep: ExamParentReport) -> dict | None:
     if kind == REPORT_KIND_PROGRESS:
         return build_progress_data(db, student, rep.series)
     if kind == REPORT_KIND_WEEKLY and rep.week_start:
-        return build_weekly_data(db, student, rep.week_start)
+        return build_weekly_data(db, student, rep.week_start, rep.week_end)
     return None
 
 

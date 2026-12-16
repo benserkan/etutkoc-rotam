@@ -115,10 +115,13 @@ def send_student_new_program(
     if total_tasks <= 0:
         return "no_tasks"
 
+    from app.services.parent_weekly_mail import range_label
+
     ctx = {
         "student_name": student.full_name,
         "week_start": week_start.isoformat(),
         "week_end": week_end.isoformat(),
+        "range_label": range_label(week_start, week_end),
         "total_tasks": total_tasks,
         "daily_breakdown": daily,
         "recent_exams": _get_recent_exams(db, student_id=student.id),

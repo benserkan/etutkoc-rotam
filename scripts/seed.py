@@ -346,12 +346,10 @@ def seed_cron_schedules(db: Session) -> int:
     job_key UniqueConstraint koruyor — varsa atlar, yoksa ekler.
     """
     schedules = [
-        ("daily_summary", 21, 0, None,
-         "Her akşam 21:00 UTC — günlük özet + boş gün uyarısı"),
+        ("daily_summary", 9, 0, None,
+         "Her gün 09:00 UTC (TR 12:00) — düne kadar 3+ gün üst üste boş geçen öğrencinin velisine uyarı"),
         ("weekly_backstop", 23, 55, None,
          "Her gece 23:55 UTC — haftalık rapor backstop"),
-        ("drop_alert", 6, 0, 0,
-         "Pazartesi 06:00 UTC — geçen haftaya göre %30+ düşüş"),
         ("exam_approaching", 8, 15, None,
          "Her gün 08:15 UTC — D-30/D-7/D-1 sınav yaklaşıyor"),
     ]

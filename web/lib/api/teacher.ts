@@ -1049,6 +1049,21 @@ export interface StudentParentReportBody {
   week_start?: string | null;
 }
 
+/** Veliye gönderilebilecek program haftaları (yeniden eskiye; öğrencinin verisinden). */
+export interface ReportWeekOption {
+  start: string;
+  end: string;
+  label: string;
+  kind: "program" | "takvim" | "donem";
+  days: number;
+  task_count: number;
+  ends_today: boolean;
+}
+
+export function getStudentReportWeeks(studentId: number) {
+  return api<{ weeks: ReportWeekOption[] }>(`/api/v2/teacher/students/${studentId}/report-weeks`);
+}
+
 export function getStudentParentReportLink(studentId: number, body: StudentParentReportBody) {
   return api<ExamParentReportLink>(`/api/v2/teacher/students/${studentId}/parent-report-link`, {
     method: "POST",

@@ -1,4 +1,4 @@
-Subject: {{ student_gen or (student_name ~ ' için') }} haftası · {{ week_label or week_start }}{% if gorev_total %} · görev uyumu %{{ completion_pct }}{% endif %}
+Subject: {{ student_gen or (student_name ~ ' için') }} {{ (terms or {}).get('noun') or 'haftası' }} · {{ week_label or week_start }}{% if gorev_total %} · görev uyumu %{{ completion_pct }}{% endif %}
 
 <!DOCTYPE html>
 <html lang="tr">
@@ -9,6 +9,8 @@ Subject: {{ student_gen or (student_name ~ ' için') }} haftası · {{ week_labe
 </head>
 {% set cmp = comparison or {} %}
 {% set nr = normal or {} %}
+{% set tr = terms or {} %}
+{% set pdays = planned_days or 7 %}{% set adays = active_days or 0 %}
 {% macro h2(t) %}<div style="font-size:16px;font-weight:800;color:#0f172a;margin:0 0 6px;">{{ t }}</div>{% endmacro %}
 <body style="margin:0;padding:0;background:#eef2f5;">
 <div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:#eef2f5;">{{ highlights_sentence or verdict_text }}</div>
@@ -19,7 +21,7 @@ Subject: {{ student_gen or (student_name ~ ' için') }} haftası · {{ week_labe
 <!-- Kimlik -->
 <tr><td style="padding:22px 24px 0;">
   {% include "_brand_header.html" %}
-  <div style="font-size:22px;font-weight:800;line-height:1.25;">{{ student_gen or student_name }} haftası</div>
+  <div style="font-size:22px;font-weight:800;line-height:1.25;">{{ student_gen or student_name }} {{ tr.noun or 'haftası' }}</div>
   <div style="font-size:13px;color:#475569;margin-top:4px;">
     {{ week_label }}{% if days_to_exam %} · sınava {{ days_to_exam }} gün{% endif %}{% if coach_name %} · Koçu: {{ coach_name }}{% endif %}
   </div>
@@ -32,7 +34,7 @@ Subject: {{ student_gen or (student_name ~ ' için') }} haftası · {{ week_labe
     <div style="font-size:12px;font-weight:700;letter-spacing:.04em;color:{% if verdict_level == 'good' %}#047857{% elif verdict_level == 'bad' %}#b91c1c{% else %}#b45309{% endif %};">HAFTANIN ÖZETİ</div>
     <div style="font-size:15px;line-height:1.55;color:#0f172a;margin-top:4px;">{{ verdict_text }}</div>
     {% if highlights %}
-    <div style="font-size:12px;font-weight:700;letter-spacing:.04em;color:#334155;margin-top:12px;">BU HAFTA ÖNE ÇIKANLAR</div>
+    <div style="font-size:12px;font-weight:700;letter-spacing:.04em;color:#334155;margin-top:12px;">ÖNE ÇIKANLAR</div>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:4px;">
     {% for h in highlights %}
       <tr>
@@ -54,7 +56,7 @@ Subject: {{ student_gen or (student_name ~ ' için') }} haftası · {{ week_labe
         <div style="font-size:12px;color:#475569;">Görev uyumu</div>
         <div style="font-size:24px;font-weight:800;line-height:1.25;">%{{ completion_pct }}</div>
         <div style="font-size:12px;color:#334155;">{{ gorev_total }} görevin {{ gorev_done }} tanesi</div>
-        <div style="font-size:11px;color:#475569;margin-top:5px;">{% if cmp.last_completion_pct is not none %}Geçen hafta %{{ cmp.last_completion_pct }}{% endif %}{% if nr.pct_low is not none %}<br>Olağanı %{{ nr.pct_low }}–{{ nr.pct_high }}{% endif %}</div>
+        <div style="font-size:11px;color:#475569;margin-top:5px;">{% if cmp.last_completion_pct is not none %}{{ tr.prev_label or 'Geçen hafta' }} %{{ cmp.last_completion_pct }}{% endif %}{% if nr.pct_low is not none %}<br>Olağanı %{{ nr.pct_low }}–{{ nr.pct_high }}{% endif %}</div>
       </td></tr></table>
     </td>
     <td width="33%" valign="top" style="padding:0 3px;">
@@ -62,18 +64,18 @@ Subject: {{ student_gen or (student_name ~ ' için') }} haftası · {{ week_labe
         <div style="font-size:12px;color:#475569;">Çözülen test</div>
         <div style="font-size:24px;font-weight:800;line-height:1.25;">{{ test_completed }}</div>
         <div style="font-size:12px;color:#334155;">planlanan {{ test_planned }}{% if question_completed %} · +{{ question_completed }} soru{% endif %}</div>
-        <div style="font-size:11px;color:#475569;margin-top:5px;">{% if cmp.last_test_completed is not none %}Geçen hafta {{ cmp.last_test_completed }}{% endif %}{% if nr.tests_low is not none %}<br>Olağanı {{ nr.tests_low }}–{{ nr.tests_high }}{% endif %}</div>
+        <div style="font-size:11px;color:#475569;margin-top:5px;">{% if cmp.last_test_completed is not none %}{{ tr.prev_label or 'Geçen hafta' }} {{ cmp.last_test_completed }}{% if cmp.last_days and cmp.last_days != cmp.this_days %} ({{ cmp.last_days }} günde){% endif %}{% endif %}{% if nr.tests_low is not none %}<br>Olağanı {{ nr.tests_low }}–{{ nr.tests_high }}{% endif %}</div>
       </td></tr></table>
     </td>
     <td width="33%" valign="top" style="padding-left:5px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #d5dbe1;border-radius:10px;"><tr><td style="padding:11px;">
         <div style="font-size:12px;color:#475569;">Çalıştığı gün</div>
-        <div style="font-size:24px;font-weight:800;line-height:1.25;">{{ active_days }}/7</div>
-        <div style="font-size:12px;color:#334155;">{% if active_days == 7 %}boş gün yok{% else %}{{ 7 - active_days }} gün görev yapılmadı{% endif %}</div>
+        <div style="font-size:24px;font-weight:800;line-height:1.25;">{{ adays }}/{{ pdays }}</div>
+        <div style="font-size:12px;color:#334155;">{% if adays >= pdays %}programlı her gün{% else %}programlı {{ pdays - adays }} gün boş geçti{% endif %}</div>
       </td></tr></table>
     </td>
   </tr></table>
-  <div style="font-size:11px;color:#475569;margin-top:6px;">"Olağanı": öğrencinin önceki 8 haftasının orta yarısı — kendi temposu, sınıf ortalaması değil.</div>
+  {% if nr.pct_low is not none and nr.pct_low is defined %}<div style="font-size:11px;color:#475569;margin-top:6px;">"Olağanı": öğrencinin önceki 8 program haftasının orta yarısı — kendi temposu, sınıf ortalaması değil.</div>{% endif %}
 </td></tr>
 
 <!-- Haftalar -->
@@ -92,7 +94,7 @@ Subject: {{ student_gen or (student_name ~ ' için') }} haftası · {{ week_labe
   </tr>
   <tr>{% for w in history %}<td align="center" style="font-size:10px;color:{% if loop.last %}#0B6178;font-weight:700{% else %}#475569{% endif %};padding-top:4px;">{{ w.label }}</td>{% endfor %}</tr>
   </table>
-  <div style="font-size:12px;color:#475569;margin-top:6px;">Kırmızı sütunlar öğrencinin olağan aralığının altında kalan haftalar.</div>
+  <div style="font-size:12px;color:#475569;margin-top:6px;">Altındaki tarih haftanın son günü. Kırmızı sütunlar öğrencinin olağan aralığının altında kalan haftalar.</div>
 </td></tr>
 {% endif %}
 
@@ -133,7 +135,7 @@ Subject: {{ student_gen or (student_name ~ ' için') }} haftası · {{ week_labe
   </td></tr></table>
   {% endfor %}
   {% if branch %}
-  <div style="font-size:13px;color:#334155;line-height:1.55;">Bu hafta {{ branch|sum(attribute='count') }} branş denemesi çözdü: {% for b in branch %}{{ b.label }} {{ b.nets }} net{% if not loop.last %}; {% endif %}{% endfor %}. Branş netleri tam denemeyle doğrudan karşılaştırılmaz.</div>
+  <div style="font-size:13px;color:#334155;line-height:1.55;">{{ (tr.this or 'bu hafta')|capitalize }} {{ branch|sum(attribute='count') }} branş denemesi çözdü: {% for b in branch %}{{ b.label }} {{ b.nets }} net{% if not loop.last %}; {% endif %}{% endfor %}. Branş netleri tam denemeyle doğrudan karşılaştırılmaz.</div>
   {% endif %}
 </td></tr>
 {% endif %}
@@ -157,7 +159,7 @@ Subject: {{ student_gen or (student_name ~ ' için') }} haftası · {{ week_labe
 {% if next_week %}
 <tr><td style="padding:20px 24px 0;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f0f7f9;border-radius:10px;"><tr><td style="padding:13px 15px;">
-    <div style="font-size:15px;font-weight:800;color:#0B6178;">Gelecek hafta · {{ next_week.label }}</div>
+    <div style="font-size:15px;font-weight:800;color:#0B6178;">{{ tr.next_label or 'Gelecek hafta' }} · {{ next_week.label }}</div>
     <div style="font-size:14px;line-height:1.55;margin-top:4px;">
       Programında <b>{{ next_week.tasks }} görev</b> var.{% if next_week.top %} En çok {% for t in next_week.top %}{{ t.subject }} ({{ t.count }}){% if not loop.last %}{% if loop.revindex == 2 %} ve {% else %}, {% endif %}{% endif %}{% endfor %} çalışacak.{% endif %}
       {% if next_week.focus_note %}{{ next_week.focus_note }}{% endif %}
@@ -194,7 +196,7 @@ Subject: {{ student_gen or (student_name ~ ' için') }} haftası · {{ week_labe
 
 <tr><td style="padding:22px 24px 20px;">
   <div style="border-top:1px solid #e5e7eb;padding-top:12px;font-size:11px;color:#64748b;line-height:1.6;">
-    Bu rapor her Pazartesi akşamı, bir önceki Pazartesi–Pazar haftası için gönderilir. Rakamlar uygulamadaki "Haftalık Rapor" ekranıyla aynı hesaptan gelir.<br>
+    Bu rapor, koçun hazırladığı program bittikten sonraki akşam gönderilir ve yalnız o programın günlerini kapsar. Rakamlar uygulamadaki "Haftalık Rapor" ekranıyla aynı hesaptan gelir.<br>
     {% include "_brand_footer.html" %}<br>
     Bildirimleri kapatmak için: <a href="{{ app_base_url }}/parent/unsubscribe/{{ unsubscribe_token }}" style="color:#64748b;">tek tıkla kapat</a>
   </div>

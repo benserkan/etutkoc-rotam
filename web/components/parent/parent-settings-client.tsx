@@ -68,19 +68,13 @@ const PREF_ROWS: Array<{
     emailKey: "weekly_report",
     waKey: "weekly_report_wa",
     title: "Haftalık rapor",
-    desc: "Her 7 günlük döngünün sonunda gönderilir",
+    desc: "Koçun hazırladığı program bittikten sonraki akşam",
   },
   {
     emailKey: "new_program",
     waKey: "new_program_wa",
     title: "Yeni program duyurusu",
     desc: "Öğretmen yeni haftalık programı yayınladığında",
-  },
-  {
-    emailKey: "drop_alert",
-    waKey: "drop_alert_wa",
-    title: "Düşüş alarmı",
-    desc: "Geçen haftaya göre %30+ düşüş olduğunda",
   },
   {
     emailKey: "teacher_note",
