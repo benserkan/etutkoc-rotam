@@ -2430,6 +2430,12 @@ def confirm(
     return exam
 
 
+def _saved_row_key(q: ExamResultQuestion) -> tuple:
+    """Satırın kimliği + koçun düzeltebildiği alanlar: hepsi aynıysa satır değişmemiştir."""
+    return (q.subject_name_raw, q.question_no, q.topic_label_raw, q.topic_id,
+            q.correct_answer, q.student_answer, q.result)
+
+
 def update_imported(
     db: Session,
     student: User,
@@ -2454,6 +2460,16 @@ def update_imported(
             "Satır düzenleme yalnız PDF'ten aktarılan denemelerde kullanılabilir.")
     prep = _prepare_confirm(db, student, payload)
     rows_in = prep["rows_in"]
+    # "Elle düzeltildi" işareti kalıcıdır (2026-12-16): düzeltme ekranı yalnız O
+    # oturumda dokunulan satırı işaretler; önceki oturumda düzeltilmiş ve şimdi
+    # değişmemiş satırın işareti kayboluyordu. Yalnız kayda yazılır — sözlük
+    # öğrenmesi rows_in'e bakar, dokunulmamış satır yeni karar sayılmaz.
+    manual_before = {_saved_row_key(q) for q in db.query(ExamResultQuestion).filter(
+        ExamResultQuestion.exam_result_id == exam.id,
+        ExamResultQuestion.manually_edited.is_(True)).all()}
+    for q in prep["q_rows"]:
+        if not q.manually_edited and _saved_row_key(q) in manual_before:
+            q.manually_edited = True
     if pdf_bytes:
         exam.import_pdf_data = pdf_bytes
         exam.import_pdf_size = len(pdf_bytes)
@@ -2471,7 +2487,7 @@ def update_imported(
         "import_scope": payload.get("scope") or meta.get("import_scope") or "full",
         "grade_hint": payload.get("grade_hint") or meta.get("grade_hint"),
         "suspect_count": sum(1 for r in rows_in if r.get("is_suspect")),
-        "edited_count": sum(1 for r in rows_in if r.get("manually_edited")),
+        "edited_count": sum(1 for q in prep["q_rows"] if q.manually_edited),
         "rows_edited_at": datetime.now(timezone.utc).isoformat(),
     })
     if payload.get("score_info") is not None:

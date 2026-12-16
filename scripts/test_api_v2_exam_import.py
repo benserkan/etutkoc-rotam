@@ -1029,6 +1029,33 @@ def main() -> int:
               and ex27.get("import_source") == "pdf_import",
               str({k: ex27.get(k) for k in ("net", "import_source")}))
 
+        # "elle düzeltildi" işareti ikinci kayıtta da durur (2026-12-16)
+        def manual_rows() -> set:
+            with SessionLocal() as dbm:
+                return {(q.subject_name_raw, q.question_no) for q in dbm.query(
+                    ExamResultQuestion).filter_by(exam_result_id=exam25_id, manually_edited=True)}
+
+        def resave(change=None):
+            d = ct.get(f"/api/v2/teacher/exams/{exam25_id}/import-rows").json()
+            rs = [{k: x[k] for k in ("subject_raw", "question_no", "topic_raw", "topic_id",
+                                     "correct_answer", "student_answer", "result", "is_suspect")}
+                  for x in d["rows"]]
+            for x in rs:
+                if change and (x["subject_raw"], x["question_no"]) == change[0]:
+                    x.update(change[1])
+            return ct.post(f"/api/v2/teacher/exams/{exam25_id}/import-rows", json={
+                "title": d["title"], "exam_date": d["exam_date"], "section": "ayt_say", "rows": rs})
+
+        mat1 = ("Matematik", 1)
+        before = manual_rows()
+        r1 = resave()
+        check("27h. değişmeden yeniden kaydet → elle işareti KORUNUR, başkasına bulaşmaz",
+              r1.status_code == 200 and before == {mat1} and manual_rows() == {mat1},
+              f"{before} / {manual_rows()}")
+        r2 = resave((("Matematik", 2), {"result": "bos", "manually_edited": True}))
+        check("27i. başka satır düzeltilince ilk işaret de durur",
+              r2.status_code == 200 and manual_rows() == {mat1, ("Matematik", 2)}, str(manual_rows()))
+
         # sahiplik + rol + tür kapıları
         cft = TestClient(app)
         cft.post("/api/v2/auth/login",

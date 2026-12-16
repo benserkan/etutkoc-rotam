@@ -43,7 +43,8 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
   (kuru varsayılan; koçun aynı etiketi elle farklı konulara dağıttığı denemeye dokunmaz — Beren #354/#407).
 - **Konu seçici (Neslihan Hoca önerisi):** karne önizleme + "Soru satırlarını düzelt" → `web/components/shared/topic-select.tsx`: aramalı,
   ders içinde A-Z, satırın dersi üstte, sınıf yazılı (`TopicChoice.grade_level`). Test YENİ `live_topic_select` 19/19 (`LIVE_WEB`).
-  BİLİNEN: "düzelt" ekranı yeniden kaydedilince önceki `manually_edited` işaretleri düşüyor (`build_edit_draft` taşımıyor).
+  "Elle düzeltildi" işareti kalıcı: `update_imported` değişmeyen satırda önceki `manually_edited`i korur (`_saved_row_key`; exam_import 99/99).
+  2026-12-16 öncesinde ikinci kez kaydedilen denemelerde kaybolan işaretler geri getirilemez.
 - Geriye dönük `scripts/split_lgs8_din_topics.py` (kuru varsayılan, net değişirse kendini durdurur). Test YENİ `test_exam_din_topics` 50/50.
 
 ## KATALOG: 10. SINIF MAARİF KİTAPLARI + ROZET DÜZELTMESİ + KONU EŞLEME DENETİMİ (2026-12-07/08)
