@@ -546,10 +546,10 @@ MAARIF_LISE_CURRICULUM: dict[str, dict] = {
             (2, "Elektrik ve Manyetizma", 11, [
                 "Elektriksel Kuvvet ve Elektriksel Alan",
                 "Manyetik Alan ve Manyetik Kuvvet", "İndüksiyon Akımı", "Transformatörler"]),
-            (3, "Madde ve Doğası", 11, ["Yarı İletkenler", "Süper İletkenler"]),
-            (4, "Optik", 11, [
+            (3, "Optik", 11, [
                 "Aydınlanma", "Düzlem ve Küresel Aynalar", "Işığın Kırılması",
-                "Mercekler", "Prizmalar ve Fiber Optik"]),
+                "Mercekler", "Prizmalar ve Fiber Optik"],
+                {"renumbered_from": 4}),
             (1, "Kuvvet ve Hareket", 12, [
                 "Tork ve Denge", "İtme ve Momentum", "Momentumun Korunumu",
                 "Açısal Momentum"]),
@@ -559,8 +559,11 @@ MAARIF_LISE_CURRICULUM: dict[str, dict] = {
             (3, "Dalgalar", 12, [
                 "Kırınım", "Girişim", "Elektromanyetik Dalgalar", "Işık Renkleri"]),
             (4, "Madde ve Doğası", 12, [
-                "Siyah Cisim Işıması ve Fotoelektrik Etki", "Modern Atom Teorisi",
-                "Standart Model", "Nükleer Enerji"]),
+                "Siyah Cisim Işıması ve Fotoelektrik Etki",
+                "Yarı İletkenler", "Süper İletkenler",
+                "Standart Model", "Modern Atom Teorisi", "Nükleer Enerji"],
+                {"moved_from_grade": {
+                    "Yarı İletkenler": 11, "Süper İletkenler": 11}}),
         ],
     },
     "Kimya": {

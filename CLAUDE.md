@@ -13,7 +13,8 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
   Eklenmedi: Orijinal 11 Süreç Değerlendirme (çok dersli deneme). Eski koç katkıları #91/#92 gizlendi (aynı kitabın eksik hâli).
 - **Resmî program (tymm.meb.gov.tr, 2026-08-19 sürümü) 8 derste sistemle karşılaştırıldı.** Serbest Düşme + İki Boyutta Hareket
   YALNIZ 11. sınıfta → 10'dan 11'e taşındı (seed seçeneği `moved_from_grade`, konu kimliği korunur).
-- AÇIK (kullanıcı kararı): Yarı İletkenler + Süper İletkenler resmîde 12. sınıf, sistemde 11.
+- Yarı İletkenler + Süper İletkenler 11'den 12. sınıf 4. üniteye taşındı (kullanıcı onayı 2026-12-17); 11. sınıf Optik artık 3. ünite
+  (seed seçeneği `renumbered_from`; konuları tümüyle taşınan eski ünite başlığı seed'de kaldırılır).
 
 ## VELİ RAPORU = PROGRAM HAFTASI + VELİ BİLDİRİM KURALLARI (2026-12-16, CANLI, migration `h8j1o4p5o00k` + `i9k2p5q6p11l`)
 

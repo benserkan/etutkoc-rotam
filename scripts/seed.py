@@ -128,6 +128,21 @@ def seed_curriculum(db: Session, *, only_model: str | None = None) -> dict[str, 
                          and t.parent_id is None),
                         None,
                     )
+                    if parent is None and opts.get("renumbered_from"):
+                        # Resmî programda ünite numarası değişti: üst başlık + alt
+                        # konular aynı satırlarla (id) yeni numaraya geçer.
+                        old_parent_name = f"{opts['renumbered_from']}. {term}: {unit_name}"
+                        parent = next(
+                            (t for t in subject.topics
+                             if t.name == old_parent_name and t.grade_level == grade
+                             and t.parent_id is None),
+                            None,
+                        )
+                        if parent is not None:
+                            print(f"    ~ {subject_name}: {old_parent_name} → {parent_name}")
+                            parent.name = parent_name
+                            parent.order = parent_order
+                            db.flush()
                     if parent is None:
                         parent = Topic(
                             subject_id=subject.id, name=parent_name, order=parent_order,
@@ -180,6 +195,7 @@ def seed_curriculum(db: Session, *, only_model: str | None = None) -> dict[str, 
                             existing_keys.add((new_name, grade, parent.id))
                     # Resmî programda sınıf değiştiren konu: satır (id) korunarak yeni
                     # ünitesine alınır → görev/kitap/deneme/kapatma bağları bozulmaz.
+                    old_parent_ids: set[int | None] = set()
                     for mv_name, old_grade in (opts.get("moved_from_grade") or {}).items():
                         if (mv_name, grade, parent.id) in existing_keys:
                             continue
@@ -188,11 +204,21 @@ def seed_curriculum(db: Session, *, only_model: str | None = None) -> dict[str, 
                             Topic.grade_level == old_grade, Topic.is_builtin.is_(True),
                         ).first()
                         if mv is not None:
+                            old_parent_ids.add(mv.parent_id)
                             print(f"    ~ {subject_name}: {mv_name} {old_grade}. → {grade}. sınıf")
                             mv.grade_level = grade
                             mv.parent_id = parent.id
                             existing_keys.add((mv_name, grade, parent.id))
-                    if opts.get("adopt") or opts.get("moved_from_grade"):
+                    if old_parent_ids:
+                        # Bütün konuları taşınan eski ünite başlığı boş kalmasın.
+                        db.flush()
+                        for old_pid in old_parent_ids - {None, parent.id}:
+                            if not db.query(Topic.id).filter(Topic.parent_id == old_pid).first():
+                                gone = db.get(Topic, old_pid)
+                                print(f"    - {subject_name}: boş ünite kaldırıldı: {gone.name}")
+                                db.delete(gone)
+                        db.flush()
+                    if any(opts.get(k) for k in ("adopt", "moved_from_grade", "renumbered_from")):
                         # Araya alt konu eklenince mevcutların sırası da kayar.
                         db.flush()
                         for cur in db.query(Topic).filter(
