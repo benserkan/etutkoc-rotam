@@ -1,0 +1,280 @@
+{
+  "name": "Karekök Tarih Soru Bankası (TYT Maarif)",
+  "publisher": "Karekök Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Tarih",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 9,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Tarih Bilimi ve Doğası",
+      "test_count": 1,
+      "topic": "Tarihin Doğası ve Tarih Öğrenmenin Faydaları"
+    },
+    {
+      "label": "Neden Tarih?",
+      "test_count": 1,
+      "topic": "Tarihin Doğası ve Tarih Öğrenmenin Faydaları"
+    },
+    {
+      "label": "Tarihsel Bilginin Üretim Süreci (1. Bölüm)",
+      "test_count": 1,
+      "topic": "Tarihsel Bilginin Üretimi ve Dijitalleşme"
+    },
+    {
+      "label": "Tarihî Olay ve Tarihî Olgu",
+      "test_count": 1,
+      "topic": "Tarihsel Bilginin Üretimi ve Dijitalleşme"
+    },
+    {
+      "label": "Tarihsel Bakış",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Tarihçilerin Yararlandığı Bilimler",
+      "test_count": 2,
+      "topic": "Tarihsel Bilginin Üretimi ve Dijitalleşme"
+    },
+    {
+      "label": "Zaman Kavramı ve Zamanın Taksimi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Tarih Araştırma ve Yazımında Dijitalleşme",
+      "test_count": 1,
+      "topic": "Tarihsel Bilginin Üretimi ve Dijitalleşme"
+    },
+    {
+      "label": "Geçmişin İnşa Sürecinde Tarih — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "İnsanlığın İlk İzleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Tarihsel Bilginin Üretim Süreci (2. Bölüm)",
+      "test_count": 1,
+      "topic": "Tarihsel Bilginin Üretimi ve Dijitalleşme"
+    },
+    {
+      "label": "Yazının İcadı ve Tarih Çağlarının Başlaması",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Eski Çağ Medeniyet Havzaları",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Eski Çağ Medeniyetlerinde Yönetim ve Türklerde Yönetim",
+      "test_count": 4,
+      "topic": "Yönetim, Ordu ve Hukuk"
+    },
+    {
+      "label": "Eski Çağ’da Askerî Yapılar",
+      "test_count": 1,
+      "topic": "Yönetim, Ordu ve Hukuk"
+    },
+    {
+      "label": "Eski Çağ Medeniyetlerinde Hukuk",
+      "test_count": 2,
+      "topic": "Yönetim, Ordu ve Hukuk"
+    },
+    {
+      "label": "Eski Çağ’da İnanç, Bilim ve Sanat",
+      "test_count": 1,
+      "topic": "İnanç, Bilim ve Sanat"
+    },
+    {
+      "label": "Türklerde Coğrafya İle Oluşan Konargöçer Yaşam Tarzı",
+      "test_count": 1,
+      "topic": "Türklerde Konargöçer Yaşam"
+    },
+    {
+      "label": "Eski Çağ Medeniyetleri — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Orta Çağ’da Kitlesel Göçler",
+      "test_count": 1,
+      "topic": "Kitlesel Göçler"
+    },
+    {
+      "label": "Avrupa Hun Devleti",
+      "test_count": 1,
+      "topic": "Kitlesel Göçler"
+    },
+    {
+      "label": "Orta Çağ’da Siyasi Yapılar",
+      "test_count": 3,
+      "topic": "Devletlerin Yönetim ve Ordu Yapıları"
+    },
+    {
+      "label": "Orta Çağ’da Ordu",
+      "test_count": 1,
+      "topic": "Devletlerin Yönetim ve Ordu Yapıları"
+    },
+    {
+      "label": "Hz. Muhammed Dönemi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Dört Halife Dönemi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Emeviler Devleti",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Abbasi Devleti",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Ticaret Yolları ve Ticaret Faaliyetleri",
+      "test_count": 1,
+      "topic": "Ticaret Yolları"
+    },
+    {
+      "label": "Orta Çağ’daki Başlıca Medeniyet Havzalarının Bilim, Kültür ve Sanata Etkisi",
+      "test_count": 1,
+      "topic": "Bilim, Kültür ve Sanat",
+      "topic_unit": "Orta Çağ"
+    },
+    {
+      "label": "Orta Çağ Medeniyetleri — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Türkistan’dan Türkiye’ye Askerî Gelişmeler",
+      "test_count": 6,
+      "topic": "Askerî Mücadeleler"
+    },
+    {
+      "label": "Türkistan’dan Türkiye’ye Türk Devlet ve Ordu Teşkilatları",
+      "test_count": 2,
+      "topic": "Devlet ve Ordu Teşkilatı"
+    },
+    {
+      "label": "Türkistan’dan Türkiye’ye Sosyoekonomik Hayat ve Şehirleşme",
+      "test_count": 1,
+      "topic": "Sosyal ve Ekonomik Yaşam"
+    },
+    {
+      "label": "Türk-İslam Medeniyetinde Bilim, Kültür, Eğitim ve Sanat",
+      "test_count": 2,
+      "topic": "Türk-İslam Bilim ve Sanatı"
+    },
+    {
+      "label": "Türkistan’dan Türkiye’ye (1040-1299) — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Osmanlı Devleti’nin Kuruluşuna Dair Farklı Görüşler",
+      "test_count": 1,
+      "topic": "Osmanlı'nın Kuruluşu"
+    },
+    {
+      "label": "Osmanlı Devleti’nin Kuruluş Dönemi Siyasi ve Askerî Mücadeleleri",
+      "test_count": 4,
+      "topic": "Siyasi ve Askerî Mücadeleler",
+      "topic_unit": "Beylikten Devlete"
+    },
+    {
+      "label": "Osmanlı’da Devletleşme: Ordu, Toprak, Tımar ve Devşirme Sistemi",
+      "test_count": 4,
+      "topic": "Devletleşme: Ordu, Hukuk ve Toprak Sistemi"
+    },
+    {
+      "label": "Osmanlı Devleti’nin İskân ve İstimalet Politikası",
+      "test_count": 1,
+      "topic": "İskân ve İlim-İrfan Geleneği"
+    },
+    {
+      "label": "Osmanlı Devleti’nde Hukuk Sistemi",
+      "test_count": 1,
+      "topic": "Devletleşme: Ordu, Hukuk ve Toprak Sistemi"
+    },
+    {
+      "label": "Osmanlı Devleti’nde İlim ve İrfan Geleneği",
+      "test_count": 1,
+      "topic": "İskân ve İlim-İrfan Geleneği"
+    },
+    {
+      "label": "Beylikten Devlete Osmanlı (1299-1453) — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "1453-1683 Yılları Arasındaki Siyasi ve Askerî Mücadeleler",
+      "test_count": 5,
+      "topic": "Siyasi ve Askerî Mücadeleler",
+      "topic_unit": "Cihan Devleti"
+    },
+    {
+      "label": "Osmanlı Devleti’nin Yönetim Yapısında Meydana Gelen Değişim",
+      "test_count": 3,
+      "topic": "Yönetim ve Ordu Yapısındaki Değişim"
+    },
+    {
+      "label": "Osmanlı Devleti’nin Ordu Yapısında Meydana Gelen Değişim",
+      "test_count": 1,
+      "topic": "Yönetim ve Ordu Yapısındaki Değişim"
+    },
+    {
+      "label": "Avrupa’nın Sömürgeci Politikalarının Etkileri",
+      "test_count": 1,
+      "topic": "Avrupa'nın Sömürgeciliği"
+    },
+    {
+      "label": "Avrupa’da Değişim, Rönesans ve Reform Hareketleri",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Osmanlı Devleti’nde İsyanlar ve Islahat Çalışmaları",
+      "test_count": 1,
+      "topic": "İsyanlar"
+    },
+    {
+      "label": "1453-1683 Osmanlı’da Bilim, Kültür, Eğitim ve Sanat",
+      "test_count": 2,
+      "topic": "Bilim, Kültür ve Sanat",
+      "topic_unit": "Cihan Devleti"
+    },
+    {
+      "label": "Cihan Devleti Osmanlı (1453-1683) — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Kapakta 'M.G.' açılımı yok; dosya adındaki harfler kitap adına konmadı.",
+    "Aynı adlı konular birden çok ünitede var (Siyasi ve Askerî Mücadeleler: 10/2, 10/3, 11/1; Bilim, Kültür ve Sanat: 9/3, 10/3); 5. ve 6. bölüm satırları ilgili üniteye göre bağlanmak istendi, içe aktarımda kitap bölümü sırası/ünitesi doğrulanmalı.",
+    "Kapakta '11. Sınıf Öğrencilerine Özel' yazıyor ama içerik Maarif 9 ve 10. sınıf tarih üniteleri; hedef sınıf 9-10.",
+    "Zenginleştirme Testi 4 sayfalık tek sürekli numaralı (ilk sayfada ~20 soru) set; 1 test sayıldı (diğer seriler gibi 2 sayfalık değil, TAHMİNİ: koç isterse 2 yapabilir).",
+    "Dizgi hataları: 6. Bölümde 13. süreç testi başlığı 'SÜREÇ TESTİ 3' basılmış; 6. Bölüm zenginleştirme testi başlığı 'Türkistan’dan Türkiye’ye (1040-1299)' (kopya hata); 1. ve 2. bölümde 'Tarihsel Bilginin Üretim Süreci' başlığı iki kez geçiyor.",
+    "Etiketlerde 'Sosyal Bilgiler'e özgü satır birleştirmeleri yapıldı (ardışık I-II serileri tek satır, topic yalnız emin olunanlarda dolduruldu). 'Hz. Muhammed/Dört Halife/Emeviler/Abbasi' testleri topics.txt'te birebir konu olmadığı için eşleşmesiz.",
+    "TYT (1. Basamak) hazırlık: içerik 9-10. sınıf Maarif konuları; 11. sınıf öğrencisi de kullandığı için hedef sınıf 9-11 yazıldı."
+  ],
+  "evidence": "Metin katmanından punto taraması: 16pt 'SÜREÇ TESTİ N' + 12pt konu adı, tam 2 sayfa/test; her bölüm sonunda 15pt 'ZENGİNLEŞTİRME TESTİ' 4 sayfalık tek sürekli numaralı soru seti. Bölüm başları (30pt) içindekilerle birebir (basılı sayfa=idx+1: 7,41,77,107,135,165). Süreç testi sayıları: B1 9, B2 15, B3 12, B4 11, B5 12, B6 14 (=73) + 6 zenginleştirme = 79. Numara zincirleri 1..N kesintisiz; 192 sayfa = 8 ön + 177 sayfa test içeriği + Notlar/Yayınlarımız.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapak 'Türkiye Yüzyılı Maarif Modeli'ne Uygun'; bölümler Geçmişin İnşa Sürecinde Tarih, Eski Çağ Medeniyetleri, Orta Çağ Medeniyetleri, Türkistan'dan Türkiye'ye (1040-1299), Beylikten Devlete Osmanlı (1299-1453), Cihan Devleti Osmanlı (1453-1683) topics.txt'teki Tarih 9-10 Maarif ünite adlarıyla birebir."
+  }
+}

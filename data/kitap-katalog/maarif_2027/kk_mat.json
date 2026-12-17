@@ -1,0 +1,554 @@
+{
+  "name": "Karekök Matematik Soru Bankası (TYT Maarif)",
+  "publisher": "Karekök Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Matematik",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 9,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Gerçek Sayıların Üslü Gösterimi",
+      "test_count": 1,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Üslü İfadelerde Toplama ve Çıkarma İşlemi",
+      "test_count": 1,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Üslü İfadelerde Çarpma İşlemi",
+      "test_count": 1,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Üslü İfadelerde Bölme İşlemi",
+      "test_count": 1,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Üslü İfadenin Üssü",
+      "test_count": 1,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Üslü İfadeler — Zenginleştirme Testleri",
+      "test_count": 3,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Gerçek Sayıların Köklü Gösterimi",
+      "test_count": 1,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Köklü İfadelerde Toplama ve Çıkarma İşlemleri",
+      "test_count": 1,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Köklü İfadelerde Çarpma ve Bölme İşlemleri",
+      "test_count": 1,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Köklü Sayıların Eşleniği",
+      "test_count": 1,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Köklü İfadeler — Zenginleştirme Testleri",
+      "test_count": 4,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Sayı Kümelerinin Gösterimi",
+      "test_count": 1,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Gerçek Sayı Aralıkları",
+      "test_count": 1,
+      "topic": "Gerçek Sayı Aralıkları"
+    },
+    {
+      "label": "Gerçek Sayı Aralıklarında İşlemler",
+      "test_count": 1,
+      "topic": "Gerçek Sayı Aralıkları"
+    },
+    {
+      "label": "Aralıkların Mutlak Değer Gösterimi",
+      "test_count": 1,
+      "topic": "Gerçek Sayı Aralıkları"
+    },
+    {
+      "label": "Sayı Kümeleri ve Gerçek Sayı Aralıkları — Zenginleştirme Testleri",
+      "test_count": 3,
+      "topic": "Gerçek Sayı Aralıkları"
+    },
+    {
+      "label": "Sayı Kümelerinde Sıralama Özellikleri",
+      "test_count": 1,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Sayı Doğrusunun Dört Kritik Aralığı ve Basit Eşitsizlik Uygulamaları",
+      "test_count": 1,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Sayı Kümelerinin Arada Olma ve Kapalılık Özelliği",
+      "test_count": 1,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Gerçek Sayıların İşlem Özellikleri",
+      "test_count": 1,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Matematikte Sembolik Dil",
+      "test_count": 1,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Sayı Kümelerinin Özellikleri — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Cebirsel İfadeler",
+      "test_count": 1,
+      "topic": "İki Kare Farkı ve Tam Kare Özdeşlikleri"
+    },
+    {
+      "label": "Tam Kare Özdeşliği",
+      "test_count": 1,
+      "topic": "İki Kare Farkı ve Tam Kare Özdeşlikleri"
+    },
+    {
+      "label": "Tam Kare Uygulamaları",
+      "test_count": 1,
+      "topic": "İki Kare Farkı ve Tam Kare Özdeşlikleri"
+    },
+    {
+      "label": "İki Kare Farkı",
+      "test_count": 1,
+      "topic": "İki Kare Farkı ve Tam Kare Özdeşlikleri"
+    },
+    {
+      "label": "a + b ± 2√ab Biçimindeki İfadeler",
+      "test_count": 1,
+      "topic": "İki Kare Farkı ve Tam Kare Özdeşlikleri"
+    },
+    {
+      "label": "Özdeşlikler — Zenginleştirme Testleri",
+      "test_count": 2,
+      "topic": "İki Kare Farkı ve Tam Kare Özdeşlikleri"
+    },
+    {
+      "label": "Doğal Sayı ile Asal Çarpanları ve Bölenleri Arasındaki İlişkiler",
+      "test_count": 1,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "EBOB ve EKOK",
+      "test_count": 1,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "EBOB ve EKOK Problemleri",
+      "test_count": 1,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "Tam Sayılarda Bölme Algoritması",
+      "test_count": 1,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "2, 5, 10, 4 ve 8 ile Bölünebilme",
+      "test_count": 1,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "3 ve 9 ile Bölünebilme",
+      "test_count": 1,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "Aralarında Asal Sayıların Çarpımı ile Oluşan Sayıya Bölünebilme",
+      "test_count": 1,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "EBOB - EKOK ve Bölünebilme — Zenginleştirme Testleri",
+      "test_count": 4,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "Doğrusal İlişkili Değişkenler, Denklemler ve Grafikleri",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Fonksiyon Nedir? (9. Sınıf)",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "f(x) = x Biçimindeki Doğrusal Fonksiyon",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "g(x) = ax Biçimindeki Doğrusal Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "g(x) = x + b Biçimindeki Doğrusal Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "g(x) = ax + b Biçimindeki Doğrusal Fonksiyonların Grafiği",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Grafiği Verilen Doğrusal Fonksiyonların Denklemini Yazma",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "g(x) = a(x ± r) ± k Biçimindeki Doğrusal Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Parçalı Tanımlı Fonksiyon",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Mutlak Değer Fonksiyonu",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "g(x) = ±|ax + b| Biçimindeki Mutlak Değer Fonksiyonları",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "f(x) = ±|ax + b| ± c Biçimindeki Mutlak Değer Fonksiyonlarının Grafikleri",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "f(x) = ±|ax + b| ± c Biçimindeki Mutlak Değer Fonksiyonlarının Nitel Özellikleri",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Birinci Dereceden Bir Bilinmeyenli Denklemler",
+      "test_count": 1,
+      "topic": "Doğrusal Denklem ve Eşitsizlikler"
+    },
+    {
+      "label": "Birinci Dereceden Bir Bilinmeyenli Rasyonel Denklemler",
+      "test_count": 1,
+      "topic": "Doğrusal Denklem ve Eşitsizlikler"
+    },
+    {
+      "label": "Birinci Dereceden Bir Bilinmeyenli Eşitsizlikler",
+      "test_count": 1,
+      "topic": "Doğrusal Denklem ve Eşitsizlikler"
+    },
+    {
+      "label": "Doğrusal Fonksiyonlarla İfade Edilebilen Denklem ve Eşitsizlik İçeren Problemler",
+      "test_count": 1,
+      "topic": "Doğrusal Denklem ve Eşitsizlikler"
+    },
+    {
+      "label": "Mutlak Değerli Denklem ve Eşitsizlik İçeren Problemler",
+      "test_count": 1,
+      "topic": "Doğrusal Denklem ve Eşitsizlikler"
+    },
+    {
+      "label": "Nicelikler ve Değişimler - 1 — Zenginleştirme Testleri",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Fonksiyon Nedir? (10. Sınıf)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Gerçek Sayılarda Tanımlı Fonksiyonların Nitel Özellikleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Karesel Referans Fonksiyonu ve g(x) = ax² Fonksiyonunun Nitel Özellikleri",
+      "test_count": 1,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "g(x) = a(x + r)² ve h(x) = ax² + k Biçimindeki Fonksiyonların Grafiği",
+      "test_count": 1,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "g(x) = a(x + r)² + k Biçimindeki Fonksiyonların Grafiği",
+      "test_count": 1,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "g(x) = a(x + r)² + k Biçimindeki Karesel Fonksiyonların Nitel Özellikleri",
+      "test_count": 1,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "f(x) = ax² + bx + c Fonksiyonlarının Tamkare Formuna Dönüştürülmesi",
+      "test_count": 1,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "Karesel Fonksiyonların Nitel Özelliklerinin Gerçek Yaşam Durumlarına Uygulanması",
+      "test_count": 1,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "f(x) = √x Karekök Referans Fonksiyonu ve g(x) = a√x Biçimindeki Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Karekök ve Rasyonel Fonksiyonlar"
+    },
+    {
+      "label": "g(x) = a√(x + r) ve g(x) = a√x + k Biçimindeki Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Karekök ve Rasyonel Fonksiyonlar"
+    },
+    {
+      "label": "g(x) = a√(x + r) + k Biçimindeki Karekök Fonksiyonları ve Nitel Özellikleri",
+      "test_count": 1,
+      "topic": "Karekök ve Rasyonel Fonksiyonlar"
+    },
+    {
+      "label": "Rasyonel Fonksiyonlar ve Nitel Özellikleri",
+      "test_count": 2,
+      "topic": "Karekök ve Rasyonel Fonksiyonlar"
+    },
+    {
+      "label": "Bir Fonksiyonun Tersi",
+      "test_count": 1,
+      "topic": "Fonksiyonların Tersi"
+    },
+    {
+      "label": "Rasyonel Fonksiyonların Tersi",
+      "test_count": 1,
+      "topic": "Fonksiyonların Tersi"
+    },
+    {
+      "label": "Karesel Fonksiyonların Tersi",
+      "test_count": 1,
+      "topic": "Fonksiyonların Tersi"
+    },
+    {
+      "label": "Karekök Fonksiyonların Tersi",
+      "test_count": 1,
+      "topic": "Fonksiyonların Tersi"
+    },
+    {
+      "label": "Karesel Fonksiyonların Cebirsel İfadesinin Çarpanlarına Ayrılması ve Köklerinin Bulunması",
+      "test_count": 1,
+      "topic": "İlgili Denklem ve Eşitsizlikler"
+    },
+    {
+      "label": "Doğrusal ve Karesel Fonksiyonların İşaretinin İncelenmesi",
+      "test_count": 1,
+      "topic": "İlgili Denklem ve Eşitsizlikler"
+    },
+    {
+      "label": "İkinci Dereceden Bir Bilinmeyenli Eşitsizlikler",
+      "test_count": 1,
+      "topic": "İlgili Denklem ve Eşitsizlikler"
+    },
+    {
+      "label": "Karesel Fonksiyonun Maksimum ve Minimum Değerleri",
+      "test_count": 1,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "Karesel Fonksiyonlarla Modellenen Problemler",
+      "test_count": 1,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "Nicelikler ve Değişimler - 2 — Zenginleştirme Testleri",
+      "test_count": 5,
+      "topic": ""
+    },
+    {
+      "label": "Eşleştirme, Toplama ve Çarpma Yoluyla Sayma",
+      "test_count": 1,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Sayı ve Kelime Oluşturma Problemleri",
+      "test_count": 1,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Faktöriyel İşlemi",
+      "test_count": 1,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Nesnelerin Sıralanışı (Permütasyon)",
+      "test_count": 1,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Özdeş Nesnelerin Sıralanışı (Tekrarlı Permütasyon)",
+      "test_count": 1,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Nesnelerin Seçim Sayısı (Kombinasyon)",
+      "test_count": 2,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Güvercin Yuvası İlkesi ve Pascal Üçgeni",
+      "test_count": 1,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Sayma Stratejileri ve Nesnelerin Seçimi — Zenginleştirme Testleri",
+      "test_count": 4,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Basit Olayların Olasılığı",
+      "test_count": 1,
+      "topic": "Deneysel ve Teorik Olasılık"
+    },
+    {
+      "label": "Deneysel Olasılık",
+      "test_count": 1,
+      "topic": "Deneysel ve Teorik Olasılık"
+    },
+    {
+      "label": "Teorik Olasılık",
+      "test_count": 2,
+      "topic": "Deneysel ve Teorik Olasılık"
+    },
+    {
+      "label": "Koşullu (Şartlı) Olasılık",
+      "test_count": 1,
+      "topic": "Koşullu Olasılık"
+    },
+    {
+      "label": "Bağımsız ve Bağımlı Olayların Olasılıkları",
+      "test_count": 2,
+      "topic": "Bağımlı ve Bağımsız Olaylar"
+    },
+    {
+      "label": "Bileşik Olayların Olasılıkları",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Bağımlı - Bağımsız ve Bileşik Olay",
+      "test_count": 1,
+      "topic": "Bağımlı ve Bağımsız Olaylar"
+    },
+    {
+      "label": "Bayes Teoremi ve Uygulamaları",
+      "test_count": 1,
+      "topic": "Bayes Teoremi"
+    },
+    {
+      "label": "Veriden Olasılığa — Zenginleştirme Testleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Merkezi Eğilim ve Yayılım Ölçüleri",
+      "test_count": 1,
+      "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+    },
+    {
+      "label": "Verilerin Grafikle Gösterilmesi",
+      "test_count": 1,
+      "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreci",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "İki Kategorik Değişkenli İstatistiksel Araştırma ve Veri Analizi",
+      "test_count": 2,
+      "topic": "İki Kategorik Değişken (İki Yönlü Tablo, Koşullu Sıklık)"
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreci — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Algoritma Nedir?",
+      "test_count": 1,
+      "topic": "Algoritma Temelli Problemler"
+    },
+    {
+      "label": "Algoritmanın İşleyiş Biçimleri",
+      "test_count": 1,
+      "topic": "Algoritma Temelli Problemler"
+    },
+    {
+      "label": "Karar Sembolü İçeren Algoritmalar",
+      "test_count": 1,
+      "topic": "Algoritma Temelli Problemler"
+    },
+    {
+      "label": "Algoritmada Döngü",
+      "test_count": 1,
+      "topic": "Algoritma Temelli Problemler"
+    },
+    {
+      "label": "Çizge Kuramı",
+      "test_count": 1,
+      "topic": "Algoritma Temelli Problemler"
+    },
+    {
+      "label": "Algoritmada Mantık Bağlaçları",
+      "test_count": 1,
+      "topic": "Mantık Bağlaçları ve Niceleyiciler"
+    },
+    {
+      "label": "Algoritma ve Bilişim — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": "Algoritma Temelli Problemler"
+    }
+  ],
+  "warnings": [
+    "Kapakta 'M.G.' açılımı yok; dosya adındaki harfler kitap adına konmadı.",
+    "Kapakta '11. Sınıf Öğrencilerine Özel' yazıyor ama ön söz ve içerik Maarif 9. ve 10. sınıf (TYT) konuları; hedef sınıf 9-10 alındı.",
+    "Zenginleştirme Testleri şıklı soru seti olduğu için test sayıldı.",
+    "Bölüm 7'deki 'Fonksiyon Nedir?' ve Bölüm 8'deki aynı adlı test ile Bölüm 11'in ilk 2 testi (merkezi eğilim/grafik, istatistiksel araştırma süreci) için topics.txt'te birebir konu yok veya belirsiz; eşleşmesiz bırakıldı. Merkezi eğilim ve grafik testleri 'Tek Değişkenli Veri Analizi'ne bağlandı.",
+    "TYT (1. Basamak) hazırlık: içerik 9-10. sınıf Maarif konuları; 11. sınıf öğrencisi de kullandığı için hedef sınıf 9-11 yazıldı."
+  ],
+  "evidence": "Metin katmanından punto taraması: üst bantta 16pt 'SÜREÇ TESTİ N', 15pt 'ZENGİNLEŞTİRME TESTİ - N' ve 12pt konu adı; her test tam 2 sayfa. 30pt 'BÖLÜM N' ayraçları içindekilerle birebir (basılı sayfa=idx+1: 7,25,43,59,73,89,113,159,219,245,273,289). Bölüm toplamları: B1 5 süreç+3 zeng=8; B2 4+4=8; B3 4+3=7; B4 5+1=6; B5 5+2=7; B6 7+4=11; B7 18+4=22; B8 24+5=29; B9 8+4=12; B10 10+3=13; B11 6+1=7; B12 6+1=7; toplam 137. Süreç testi numaraları her bölümde 1..N kesintisiz; bantsız boşluk yok.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapak 'Türkiye Yüzyılı Maarif Modeli'ne Uygun'; bölümler (Üslü İfadeler, Köklü İfadeler, Sayı Kümeleri, Özdeşlikler, EBOB-EKOK, Nicelikler ve Değişimler 1-2, Sayma Stratejileri, Veriden Olasılığa, İstatistiksel Araştırma Süreci, Algoritma ve Bilişim) topics.txt'teki Matematik 9-10 Maarif tema/konu adlarıyla birebir örtüşüyor."
+  }
+}

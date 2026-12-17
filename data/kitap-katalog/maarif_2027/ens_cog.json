@@ -1,0 +1,111 @@
+{
+  "name": "ENS 11. Sınıf Coğrafya Konu Özetli Etkinlikli Soru Bankası (Maarif)",
+  "publisher": "ENS Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Coğrafya",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Mekânsal Sorunlar Karşısında Coğrafya Biliminin Katkıları",
+      "test_count": 5,
+      "topic": "Mekânsal Sorunlar ve Coğrafya Bilimi"
+    },
+    {
+      "label": "Web Tabanlı CBS",
+      "test_count": 2,
+      "topic": "Web Tabanlı CBS"
+    },
+    {
+      "label": "Su Kaynakları",
+      "test_count": 5,
+      "topic": "Su Kaynakları"
+    },
+    {
+      "label": "Türkiye'deki Su Kaynaklarının Etkileri",
+      "test_count": 3,
+      "topic": "Türkiye'nin Su Kaynakları"
+    },
+    {
+      "label": "Yerleşmelerin Mekânsal Organizasyonları",
+      "test_count": 3,
+      "topic": "Yerleşmelerin Mekânsal Organizasyonu"
+    },
+    {
+      "label": "Yerleşmelerin Etki Alanları",
+      "test_count": 3,
+      "topic": "Yerleşmelerin Etki Alanları"
+    },
+    {
+      "label": "Tarımsal Faaliyetler",
+      "test_count": 2,
+      "topic": "Tarımsal Faaliyetler ve Sürdürülebilirlik"
+    },
+    {
+      "label": "Tarım Uygulamalarında Sürdürülebilirlik",
+      "test_count": 2,
+      "topic": "Tarımsal Faaliyetler ve Sürdürülebilirlik"
+    },
+    {
+      "label": "Stratejik ve Kritik Madenler",
+      "test_count": 2,
+      "topic": "Madenler ve Enerji Kaynakları"
+    },
+    {
+      "label": "Enerji Kaynakları",
+      "test_count": 2,
+      "topic": "Madenler ve Enerji Kaynakları"
+    },
+    {
+      "label": "Sanayileşmenin Mekânsal Etkileri",
+      "test_count": 2,
+      "topic": "Sanayileşmenin Mekânsal Etkileri"
+    },
+    {
+      "label": "Gezegen Sınırları",
+      "test_count": 2,
+      "topic": "Gezegen Sınırı ve Küresel İklim Değişikliği"
+    },
+    {
+      "label": "Küresel İklim Değişikliği",
+      "test_count": 3,
+      "topic": "Gezegen Sınırı ve Küresel İklim Değişikliği"
+    },
+    {
+      "label": "Türkiye'de Suyun Sürdürülebilir Kullanımı",
+      "test_count": 3,
+      "topic": "Suyun Sürdürülebilir Kullanımı"
+    },
+    {
+      "label": "Tarımsal Üretim: Hollanda",
+      "test_count": 2,
+      "topic": "Örnek Ülkeler (Tarım, Sanayi, Enerji)"
+    },
+    {
+      "label": "Sanayileşme Süreci: Almanya - Mısır",
+      "test_count": 2,
+      "topic": "Örnek Ülkeler (Tarım, Sanayi, Enerji)"
+    },
+    {
+      "label": "Madencilik Faaliyetleri: Avustralya",
+      "test_count": 2,
+      "topic": "Örnek Ülkeler (Tarım, Sanayi, Enerji)"
+    },
+    {
+      "label": "Enerji Kaynakları: Rusya ve Suudi Arabistan",
+      "test_count": 2,
+      "topic": "Örnek Ülkeler (Tarım, Sanayi, Enerji)"
+    }
+  ],
+  "warnings": [
+    "7.1 Türkiye'nin Kültürel Hinterlandı (idx216-217) test içermiyor, satır yapılmadı.",
+    "Dönem yazılı çalışmaları (idx39, 119, 173, 247) açık uçlu, sayılmadı."
+  ],
+  "evidence": "İçindekilerde test satırı yok; tüm kitap (idx5-264) şerit föyleriyle tarandı. Her konunun bölümü sonunda 'Süreç Değerlendirme Testi-N' (2 sayfa, şıklı; idx16 örneklendi), numara konu başına 1'den. Konu konu: 1.1=5, 2.1=2, 3.1=5, 3.2=3, 4.1=3, 4.2=3, 5.1=2, 5.2=2, 5.3=2, 5.4=2, 5.5=2, 6.1=2, 6.2=3, 6.3=3, 7.1=0, 7.2=2, 7.3=2, 7.4=2, 7.5=2 = 47 test. Baskı sayfa no = PDF idx; cevap anahtarı idx248'den; kitap 265 sayfa.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Üniteler 1 Coğrafyanın Doğası, 2 Mekânsal Bilgi Teknolojileri (Web Tabanlı CBS), 3 Doğal Sistemler ve Süreçler (Su Kaynakları), 4 Beşerî Sistemler, 5 Ekonomik Faaliyetler, 6 Afetler ve Sürdürülebilir Çevre, 7 Bölgeler, Ülkeler ve Küresel Bağlantılar; topics.txt Maarif 11 Coğrafya ile birebir."
+  }
+}

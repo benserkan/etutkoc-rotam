@@ -1,0 +1,199 @@
+{
+  "name": "Bilgi Sarmal 11. Sınıf Fizik Soru Bankası (Maarif)",
+  "publisher": "Bilgi Sarmal Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Fizik",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Serbest Düşme",
+      "test_count": 4,
+      "topic": "Serbest Düşme"
+    },
+    {
+      "label": "İki Boyutta Sabit İvmeli Hareket",
+      "test_count": 8,
+      "topic": "İki Boyutta Hareket (Atışlar)"
+    },
+    {
+      "label": "Serbest Cisim Diyagramı",
+      "test_count": 1,
+      "topic": "Newton'un Hareket Yasaları"
+    },
+    {
+      "label": "Newton Dinamiğinin Uygulamaları",
+      "test_count": 5,
+      "topic": "Newton'un Hareket Yasaları"
+    },
+    {
+      "label": "Eylemsizlik",
+      "test_count": 2,
+      "topic": "Newton'un Hareket Yasaları"
+    },
+    {
+      "label": "Sürtünme Kuvveti",
+      "test_count": 3,
+      "topic": "Sürtünme Kuvveti"
+    },
+    {
+      "label": "Newton Dinamiği Uygulamaları",
+      "test_count": 4,
+      "topic": "Newton'un Hareket Yasaları"
+    },
+    {
+      "label": "Limit Hız",
+      "test_count": 2,
+      "topic": "Limit Hız"
+    },
+    {
+      "label": "Düzgün Çembersel Hareket",
+      "test_count": 6,
+      "topic": "Çembersel Hareket"
+    },
+    {
+      "label": "Kuvvet ve Hareket — Ünite Testleri",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Kuvvet ve Hareket — Beceri Temelli Testler",
+      "test_count": 7,
+      "topic": ""
+    },
+    {
+      "label": "Elektriksel Kuvvet",
+      "test_count": 3,
+      "topic": "Elektriksel Kuvvet ve Elektriksel Alan"
+    },
+    {
+      "label": "Elektriksel Alan",
+      "test_count": 4,
+      "topic": "Elektriksel Kuvvet ve Elektriksel Alan"
+    },
+    {
+      "label": "Mıknatıslar",
+      "test_count": 2,
+      "topic": "Manyetik Alan ve Manyetik Kuvvet"
+    },
+    {
+      "label": "Akımın Manyetik Etkisi",
+      "test_count": 3,
+      "topic": "Manyetik Alan ve Manyetik Kuvvet"
+    },
+    {
+      "label": "Manyetik Kuvvet",
+      "test_count": 5,
+      "topic": "Manyetik Alan ve Manyetik Kuvvet"
+    },
+    {
+      "label": "Manyetik İndüksiyon",
+      "test_count": 4,
+      "topic": "İndüksiyon Akımı"
+    },
+    {
+      "label": "Alternatif Akım",
+      "test_count": 2,
+      "topic": "İndüksiyon Akımı"
+    },
+    {
+      "label": "Transformatörler",
+      "test_count": 2,
+      "topic": "Transformatörler"
+    },
+    {
+      "label": "Elektrik ve Manyetizma — Ünite Testleri",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Elektrik ve Manyetizma — Beceri Temelli Testler",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 1 (Kuvvet ve Hareket, Elektrik ve Manyetizma)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Aydınlanma",
+      "test_count": 2,
+      "topic": "Aydınlanma"
+    },
+    {
+      "label": "Yansıma",
+      "test_count": 2,
+      "topic": "Düzlem ve Küresel Aynalar"
+    },
+    {
+      "label": "Düzlem Aynada Görüntü",
+      "test_count": 2,
+      "topic": "Düzlem ve Küresel Aynalar"
+    },
+    {
+      "label": "Düzlem Aynada Görüş Alanı",
+      "test_count": 2,
+      "topic": "Düzlem ve Küresel Aynalar"
+    },
+    {
+      "label": "Küresel Aynalarda Yansıma",
+      "test_count": 2,
+      "topic": "Düzlem ve Küresel Aynalar"
+    },
+    {
+      "label": "Küresel Aynalarda Görüntü",
+      "test_count": 1,
+      "topic": "Düzlem ve Küresel Aynalar"
+    },
+    {
+      "label": "Işığın Kırılması",
+      "test_count": 3,
+      "topic": "Işığın Kırılması"
+    },
+    {
+      "label": "Prizmalar",
+      "test_count": 2,
+      "topic": "Prizmalar ve Fiber Optik"
+    },
+    {
+      "label": "Mercekler",
+      "test_count": 2,
+      "topic": "Mercekler"
+    },
+    {
+      "label": "Merceklerde Görüntü",
+      "test_count": 2,
+      "topic": "Mercekler"
+    },
+    {
+      "label": "Optik — Ünite Testleri",
+      "test_count": 5,
+      "topic": ""
+    },
+    {
+      "label": "Optik — Beceri Temelli Testler",
+      "test_count": 7,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 2 (Optik ve Genel)",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "İçindekilerde test 9-12 de \"İki Boyutta Sabit İvmeli Hareket 1-4\" başlığını taşıyor (5-8 ile aynı başlık; kitabın kendi tekrarı, gövde bandları da aynı); 5-12 tek satır (8 test) yapıldı.",
+    "Etkinlik, Bilgi Alanı, Köprü Kurma, Yazılıya Hazırlık sayfaları sayılmadı.",
+    "Beceri Temelli testler 1 sayfalık şıklı sorulardır, test sayıldı.",
+    "Kitapta Madde ve Doğası ünitesi yok (yalnız Kuvvet ve Hareket, Elektrik ve Manyetizma, Optik); Serbest Düşme ve İki Boyutta Hareket 10. sınıf konusu olduğundan topic boş bırakıldı.",
+    "Sarmal Test 1 basılı s.247, Sarmal Test 2 (Test-33) s.343; cevap anahtarı s.345."
+  ],
+  "evidence": "Test satırlı içindekiler (idx 3-5, basılı sayfa = idx+1) ile gövde şerit föyleri (idx 7-66, 114-133, 224-247, 314-345) uyuştu. 1. Ünite Kuvvet ve Hareket: Test 1-46 (öğrenme 35, ünite 4, beceri 7). 2. Ünite Elektrik ve Manyetizma: Test 1-33 (öğrenme 25, ünite 4, beceri 4) + Sarmal 1. 3. Ünite Optik: Test 1-32 (öğrenme 20, ünite 5, beceri 7) + Sarmal 2 (Test-33). Toplam 46+33+1+32+1 = 113. Öğrenme/ünite testleri 2 sayfa, beceri temelli testleri 1 sayfa.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Ünite adları Kuvvet ve Hareket / Elektrik ve Manyetizma / Optik, topics.txt 11. sınıf Maarif Fizik ünite adlarıyla uyumlu; Bilgi Alanı, Köprü Kurma, Beceri Temelli, Ünite Testi yapısı ve kapakta 'Yeni Müfredat Tam Uyumlu' ibaresi. Madde ve Doğası ünitesi bu kitapta yok."
+  }
+}

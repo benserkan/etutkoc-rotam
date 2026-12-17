@@ -1,0 +1,239 @@
+{
+  "name": "Karekök TYT Türkçe Soru Bankası (2027)",
+  "publisher": "Karekök Yayınları",
+  "type": "soru_bankasi",
+  "subject": "TYT Türkçe",
+  "curriculum_model": null,
+  "target_grade_min": 9,
+  "target_grade_max": 12,
+  "target_graduate": true,
+  "sections": [
+    {
+      "label": "Sözcüğün Anlam Özellikleri",
+      "test_count": 1,
+      "topic": "Sözcükte Anlam"
+    },
+    {
+      "label": "Sözcükler Arası Anlam İlişkileri",
+      "test_count": 1,
+      "topic": "Sözcükte Anlam"
+    },
+    {
+      "label": "Söz Öbeklerinde Anlam",
+      "test_count": 1,
+      "topic": "Sözcükte Anlam"
+    },
+    {
+      "label": "Sözcükte ve Söz Öbeklerinde Anlam — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": "Sözcükte Anlam"
+    },
+    {
+      "label": "Cümlede Anlam İlişkileri",
+      "test_count": 1,
+      "topic": "Cümlede Anlam"
+    },
+    {
+      "label": "Cümlede Anlam (Kavramlar)",
+      "test_count": 3,
+      "topic": "Cümlede Anlam"
+    },
+    {
+      "label": "Cümle Yorumu",
+      "test_count": 4,
+      "topic": "Cümlede Anlam"
+    },
+    {
+      "label": "Cümlede Anlam (Kavramlar) ve Cümle Yorumu — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": "Cümlede Anlam"
+    },
+    {
+      "label": "Anlatım Biçimleri",
+      "test_count": 1,
+      "topic": "Anlatım Biçimleri ve Düşünceyi Geliştirme Yolları"
+    },
+    {
+      "label": "Düşünceyi Geliştirme Yolları",
+      "test_count": 1,
+      "topic": "Anlatım Biçimleri ve Düşünceyi Geliştirme Yolları"
+    },
+    {
+      "label": "Anlatım Teknikleri ve Düşünceyi Geliştirme Yolları — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": "Anlatım Biçimleri ve Düşünceyi Geliştirme Yolları"
+    },
+    {
+      "label": "Paragraf Yapısı",
+      "test_count": 2,
+      "topic": "Paragrafta Yapı"
+    },
+    {
+      "label": "Paragraf Yorumu - I (Konu, Başlık, Ana Düşünce)",
+      "test_count": 1,
+      "topic": "Paragrafta Ana Düşünce"
+    },
+    {
+      "label": "Paragraf Yorumu - II ve III (Yardımcı Düşünce, Özel Yaklaşımlar)",
+      "test_count": 2,
+      "topic": "Paragrafta Yardımcı Düşünce"
+    },
+    {
+      "label": "Paragraf Yorumu - IV, V ve VI (Soruya Cevap, Eleştiri-Yakınma, Paragraf Tamamlama)",
+      "test_count": 3,
+      "topic": "Paragraf (Karma)"
+    },
+    {
+      "label": "Paragrafta Anlam — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": "Paragraf (Karma)"
+    },
+    {
+      "label": "Ses Bilgisi",
+      "test_count": 2,
+      "topic": "Ses Bilgisi"
+    },
+    {
+      "label": "Yazım Kuralları",
+      "test_count": 3,
+      "topic": "Yazım Kuralları"
+    },
+    {
+      "label": "Noktalama İşaretleri",
+      "test_count": 3,
+      "topic": "Noktalama İşaretleri"
+    },
+    {
+      "label": "Ses Bilgisi - Yazım - Noktalama — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sözcük Yapısı ve Ekler",
+      "test_count": 3,
+      "topic": "Sözcükte Yapı (Ekler)"
+    },
+    {
+      "label": "Sözcük Yapısı ve Ekler — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": "Sözcükte Yapı (Ekler)"
+    },
+    {
+      "label": "İsim (Ad)",
+      "test_count": 1,
+      "topic": "Sözcük Türleri"
+    },
+    {
+      "label": "Zamir (Adıl)",
+      "test_count": 1,
+      "topic": "Sözcük Türleri"
+    },
+    {
+      "label": "Sıfat (Ön Ad)",
+      "test_count": 2,
+      "topic": "Sözcük Türleri"
+    },
+    {
+      "label": "Zarf (Belirteç)",
+      "test_count": 2,
+      "topic": "Sözcük Türleri"
+    },
+    {
+      "label": "Edat (İlgeç)",
+      "test_count": 1,
+      "topic": "Sözcük Türleri"
+    },
+    {
+      "label": "Bağlaç - Ünlem",
+      "test_count": 1,
+      "topic": "Sözcük Türleri"
+    },
+    {
+      "label": "Ad Soylu Sözcük Türleri — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": "Sözcük Türleri"
+    },
+    {
+      "label": "Fiiller",
+      "test_count": 4,
+      "topic": "Fiiller (Anlam, Çatı, Kip, Yapı)"
+    },
+    {
+      "label": "Fiilimsi (Eylemsi)",
+      "test_count": 2,
+      "topic": "Fiilimsiler"
+    },
+    {
+      "label": "Fiiller - Fiilimsiler — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Tamlamalar",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Fiilimsi Grupları ve Diğer Kelime Grupları",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Kelime Grupları — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Cümlenin Ögeleri",
+      "test_count": 3,
+      "topic": "Cümlenin Ögeleri"
+    },
+    {
+      "label": "Cümlenin Ögeleri — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": "Cümlenin Ögeleri"
+    },
+    {
+      "label": "Fiil Çatısı",
+      "test_count": 2,
+      "topic": "Fiiller (Anlam, Çatı, Kip, Yapı)"
+    },
+    {
+      "label": "Fiil Çatısı — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": "Fiiller (Anlam, Çatı, Kip, Yapı)"
+    },
+    {
+      "label": "Cümle Türleri",
+      "test_count": 2,
+      "topic": "Cümle Türleri"
+    },
+    {
+      "label": "Cümle Türleri — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": "Cümle Türleri"
+    },
+    {
+      "label": "Anlatım Bozuklukları",
+      "test_count": 3,
+      "topic": "Anlatım Bozuklukları"
+    },
+    {
+      "label": "Anlatım Bozuklukları — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": "Anlatım Bozuklukları"
+    }
+  ],
+  "warnings": [
+    "Kapakta 'M.G.' açılımı yok; dosya adındaki harfler kitap adına konmadı.",
+    "Kitap Maarif Türk Dili ve Edebiyatı temalarıyla değil TYT Türkçe konularıyla (sözcükte/cümlede anlam, paragraf, ses-yazım-noktalama, sözcük türleri, fiiller, cümle ögeleri, anlatım bozuklukları) düzenli; bu yüzden subject 'TYT Türkçe', curriculum_model null, sınıf 9-12 + mezun.",
+    "Zenginleştirme Testleri şıklı soru seti olduğu için test sayıldı; çoğu 4 sayfalık tek sürekli set (13. bölümdeki 2 sayfa) — TAHMİNİ: boyu farklı olduğu için koç sayıyı ayarlayabilir.",
+    "Dizgi: 5. Bölüm 4. Süreç testi başlığındaki parantez/başlık sırası ters basılmış; konu adları aynen alınmadı, birleştirildi.",
+    "'Tamlamalar' ve 'Kelime Grupları' için topics.txt'te birebir konu yok; eşleşmesiz bırakıldı."
+  ],
+  "evidence": "Metin katmanından punto taraması: 16pt 'SÜREÇ TESTİ N', 15pt 'ZENGİNLEŞTİRME TESTİ', 12pt konu adı; süreç testleri 2 sayfa, zenginleştirme 4 sayfa (13. bölümde 2 sayfa), 30pt 'BÖLÜM N' ayraçları içindekilerle birebir (basılı sayfa=idx+1: 7,19,41,51,73,95,107,129,147,159,171,181,191). Süreç testi/zenginleştirme: B1 3+1, B2 8+1, B3 2+1, B4 8+1, B5 8+1, B6 3+1, B7 8+1, B8 6+1, B9 3+1, B10 3+1, B11 2+1, B12 2+1, B13 3+1 = 72. Numara zincirleri 1..N kesintisiz; 200 sayfalık kitapta bölüm aralıkları sayfa aritmetiğiyle kapanıyor.",
+  "maarif_check": {
+    "sonuc": "karisik",
+    "kanit": "Kapak 'Türkiye Yüzyılı Maarif Modeli'ne Uygun TYT Hazırlık' diyor ama bölümler Maarif Türk Dili ve Edebiyatı temaları (edebi türler, şiir, hikâye vb.) değil, klasik TYT Türkçe başlıkları; topics.txt'te 'TYT Türkçe' konularıyla örtüşüyor."
+  }
+}

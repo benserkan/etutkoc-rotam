@@ -1,0 +1,117 @@
+{
+  "name": "Eyüp B TYT Matematik Mini Deneme Serisi - İlk 12 Konu",
+  "publisher": "KR Akademi Yayınları",
+  "type": "brans_denemesi",
+  "subject": "TYT Matematik",
+  "curriculum_model": null,
+  "target_grade_min": 11,
+  "target_grade_max": 12,
+  "target_graduate": true,
+  "sections": [
+    {
+      "label": "Mini Deneme 1",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 2",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 3",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 4",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 5",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 6",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 7",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 8",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 9",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 10",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 11",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 12",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 13",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 14",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 15",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 16",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 17",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 18",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Mini Deneme 19",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Yayınevi kapakta yalnızca 'kr' logosu (KR Akademi) olarak görünüyor; yazım kesin değil.",
+    "Mini deneme başına ~12 soru (deneme 1'de 12. soru görüldü); her deneme İlk 12 konudan karışık olduğu için topic boş.",
+    "Tarama el/kamera taramasıdır, sayfa üst bantları bazı sayfalarda okunaklı değil; deneme numaraları DENEME ANALİZİ kutularıyla çapraz doğrulandı."
+  ],
+  "evidence": "78 sayfa taranmış PDF: kapak, 19 deneme x 4 sayfa (sayfa 1-76; her denemenin son sayfasında DENEME ANALİZİ kutusu: deneme 7 s28, 8 s32, 9 s36, 10 s40, 11 s44, 13 s52, 16 s64, 17 s68, 18 s72, 19 s76), son sayfa (77) cevap anahtarı. 1+19x4+1=78 sayfa aritmetiği kapanıyor. Deneme 12 başlığı sayfa 45-46'da görüldü.",
+  "maarif_check": {
+    "sonuc": "klasik",
+    "kanit": "Kapakta 'TYT Mini Deneme Serisi İlk 12 Konu'; Maarif ibaresi/tema düzeni yok, klasik TYT Matematik konu sırası."
+  }
+}

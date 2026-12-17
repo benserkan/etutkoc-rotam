@@ -1,0 +1,349 @@
+{
+  "name": "Karekök Kimya Soru Bankası (TYT Maarif)",
+  "publisher": "Karekök Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Kimya",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 9,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Kimya Disiplinleri ve Kimyacıların Çalışma Alanları",
+      "test_count": 1,
+      "topic": "Günlük Hayatta Kimya ve Kariyer"
+    },
+    {
+      "label": "Yaygın Günlük Hayat Kimyasalları",
+      "test_count": 2,
+      "topic": "Günlük Hayatta Kimya ve Kariyer"
+    },
+    {
+      "label": "Kimya Uygulamalarında İş Sağlığı ve Güvenliği",
+      "test_count": 1,
+      "topic": "Günlük Hayatta Kimya ve Kariyer"
+    },
+    {
+      "label": "Laboratuvar Malzemeleri ve Kimyasalların Sağlık ve Çevre Etkileri",
+      "test_count": 1,
+      "topic": "Günlük Hayatta Kimya ve Kariyer"
+    },
+    {
+      "label": "Kimya Hayattır — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Atom Modelleri (Dalton ve Thomson)",
+      "test_count": 1,
+      "topic": "Atom Teorileri ve Atomun Yapısı"
+    },
+    {
+      "label": "Rutherford Atom Modeli",
+      "test_count": 1,
+      "topic": "Atom Teorileri ve Atomun Yapısı"
+    },
+    {
+      "label": "Atom Spektrumları ve Bohr Atom Modeli",
+      "test_count": 1,
+      "topic": "Atom Teorileri ve Atomun Yapısı"
+    },
+    {
+      "label": "Atomu Oluşturan Temel Tanecikler ve İlişkileri",
+      "test_count": 1,
+      "topic": "Atom Teorileri ve Atomun Yapısı"
+    },
+    {
+      "label": "İzotop, İzoton, İzobar ve İzoelektronik Tanecikler",
+      "test_count": 1,
+      "topic": "Atom Teorileri ve Atomun Yapısı"
+    },
+    {
+      "label": "Atomun Kuantum Modeli ve Orbital Kavramı",
+      "test_count": 1,
+      "topic": "Atom Orbitalleri ve Elektron Dizilimi"
+    },
+    {
+      "label": "Elektronların Orbitallere Dizilimi",
+      "test_count": 1,
+      "topic": "Atom Orbitalleri ve Elektron Dizilimi"
+    },
+    {
+      "label": "İyonların Elektron Dizilimi, Küresel Simetri ve Uyarılmış Atom",
+      "test_count": 1,
+      "topic": "Atom Orbitalleri ve Elektron Dizilimi"
+    },
+    {
+      "label": "Periyodik Sistemin Gelişimi",
+      "test_count": 1,
+      "topic": "Periyodik Tablo ve Periyodik Özellikler"
+    },
+    {
+      "label": "Modern Periyodik Sistem",
+      "test_count": 1,
+      "topic": "Periyodik Tablo ve Periyodik Özellikler"
+    },
+    {
+      "label": "Değerlik Kabuğu ve Periyodik Sistemde Grup ve Periyot Bulma (Atom Bölümü)",
+      "test_count": 1,
+      "topic": "Periyodik Tablo ve Periyodik Özellikler"
+    },
+    {
+      "label": "Periyodik Özellikler: Atom Yarıçapı",
+      "test_count": 1,
+      "topic": "Periyodik Tablo ve Periyodik Özellikler"
+    },
+    {
+      "label": "İyonlaşma Enerjisi",
+      "test_count": 1,
+      "topic": "Periyodik Tablo ve Periyodik Özellikler"
+    },
+    {
+      "label": "Elektron İlgisi ve Elektronegatiflik",
+      "test_count": 1,
+      "topic": "Periyodik Tablo ve Periyodik Özellikler"
+    },
+    {
+      "label": "Metalik ve Ametalik Özellikler",
+      "test_count": 1,
+      "topic": "Periyodik Tablo ve Periyodik Özellikler"
+    },
+    {
+      "label": "Elementlerin Sınıflandırılması ve Bazı Grupların Özellikleri",
+      "test_count": 1,
+      "topic": "Periyodik Tablo ve Periyodik Özellikler"
+    },
+    {
+      "label": "Atomdan Periyodik Tabloya — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Kimyanın Sembolik Dili",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Bileşikler",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Kimyasal Türler",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Kimyasal Türler Arası Etkileşimler",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Metalik Bağ",
+      "test_count": 1,
+      "topic": "Metalik, İyonik ve Kovalent Bağ"
+    },
+    {
+      "label": "İyonik Bağ Oluşumu, Örgü Yapısı ve Formülleri",
+      "test_count": 3,
+      "topic": "Metalik, İyonik ve Kovalent Bağ"
+    },
+    {
+      "label": "Kovalent Bağların Oluşumu ve Lewis Yapısı",
+      "test_count": 1,
+      "topic": "Lewis Yapısı ve Molekül Polarlığı"
+    },
+    {
+      "label": "Bağ ve Molekül Polarlığı",
+      "test_count": 1,
+      "topic": "Lewis Yapısı ve Molekül Polarlığı"
+    },
+    {
+      "label": "Etkileşimler Bölümü — Değerlik Kabuğu ve Değerlik Orbitalleri (Süreç Testi 11)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Etkileşimler — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Zayıf Etkileşimler (Van Der Waals Kuvvetleri)",
+      "test_count": 1,
+      "topic": "Moleküller Arası Etkileşimler"
+    },
+    {
+      "label": "Hidrojen Bağı",
+      "test_count": 1,
+      "topic": "Moleküller Arası Etkileşimler"
+    },
+    {
+      "label": "Maddenin Fiziksel Hâlleri",
+      "test_count": 1,
+      "topic": "Katılar ve Sıvılar"
+    },
+    {
+      "label": "Katılar ve Özellikleri",
+      "test_count": 1,
+      "topic": "Katılar ve Sıvılar"
+    },
+    {
+      "label": "Sıvılar ve Özellikleri (Viskozite, Buharlaşma, Yoğuşma)",
+      "test_count": 1,
+      "topic": "Katılar ve Sıvılar"
+    },
+    {
+      "label": "Denge Buhar Basıncı ve Kaynama",
+      "test_count": 1,
+      "topic": "Katılar ve Sıvılar"
+    },
+    {
+      "label": "Adezyon, Kohezyon, Yüzey Gerilimi ve Kılcallık",
+      "test_count": 1,
+      "topic": "Katılar ve Sıvılar"
+    },
+    {
+      "label": "Etkileşimden Maddeye — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Nanoparçacıklar ve Ekolojik Sürdürülebilirlik",
+      "test_count": 1,
+      "topic": "Nanoparçacıklar ve Ekolojik Sürdürülebilirlik"
+    },
+    {
+      "label": "Metaller, Alaşımlar ve Metal Nanoparçacıklar",
+      "test_count": 1,
+      "topic": "Nanoparçacıklar ve Ekolojik Sürdürülebilirlik"
+    },
+    {
+      "label": "Nanoparçacıklar ve Metaller — Zenginleştirme Testi (5. Bölüm)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Kimyasal Değişim ve Kimyasal Tepkimelerin Oluşumu",
+      "test_count": 1,
+      "topic": "Kimyasal Tepkimelerin Oluşumu"
+    },
+    {
+      "label": "Kimyasal Tepkime Türleri",
+      "test_count": 2,
+      "topic": "Kimyasal Tepkime Türleri"
+    },
+    {
+      "label": "Mol Kavramı",
+      "test_count": 3,
+      "topic": "Mol Kavramı"
+    },
+    {
+      "label": "Kimyasal Tepkime Denklemlerinin Denkleştirilmesi",
+      "test_count": 1,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Kimyasal (Stokiyometrik) Hesaplamalar",
+      "test_count": 3,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Kimyasal Tepkimeler ve Hesaplamalar — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Gazların Genel Özellikleri",
+      "test_count": 1,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "Gaz Yasaları",
+      "test_count": 2,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "İdeal ve Genel Gaz Denklemi",
+      "test_count": 2,
+      "topic": "İdeal Gaz Yasası"
+    },
+    {
+      "label": "Graham Difüzyon ve Efüzyon Yasası",
+      "test_count": 1,
+      "topic": "Difüzyon ve Efüzyon"
+    },
+    {
+      "label": "Gazlar — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Maddenin Sınıflandırılması",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Çözünme Süreci ve Polarlığın Etkisi",
+      "test_count": 2,
+      "topic": "Çözünme Süreci ve Çözünürlük"
+    },
+    {
+      "label": "Maddelerin Birbiri İçindeki Çözünebilirliği ve Çözünme Olayının Sınıflandırılması",
+      "test_count": 2,
+      "topic": "Çözünme Süreci ve Çözünürlük"
+    },
+    {
+      "label": "Derişim Birimleri ve Çözeltilerin Hazırlanması",
+      "test_count": 3,
+      "topic": "Derişim Birimleri (Molarite, ppm)"
+    },
+    {
+      "label": "Çözünürlük",
+      "test_count": 1,
+      "topic": "Çözünme Süreci ve Çözünürlük"
+    },
+    {
+      "label": "Çözünürlüğe Etki Eden Faktörler",
+      "test_count": 1,
+      "topic": "Çözünürlüğe Etki Eden Faktörler"
+    },
+    {
+      "label": "Çözeltilerin Sınıflandırılması",
+      "test_count": 1,
+      "topic": "Çözeltilerin Sınıflandırılması"
+    },
+    {
+      "label": "Koligatif Özellikler",
+      "test_count": 1,
+      "topic": "Koligatif Özellikler"
+    },
+    {
+      "label": "Çözeltiler — Zenginleştirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Makro ve Mikro Ölçekli Deneyler",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Atmosferdeki Tepkimeler ve Küresel Sorunlar",
+      "test_count": 1,
+      "topic": "Yeşil Kimya ve Atmosferdeki Tepkimeler"
+    }
+  ],
+  "warnings": [
+    "Kapakta 'M.G.' kısaltmasının açılımı yok; dosya adındaki harfler kitap adına konmadı.",
+    "Kapakta '11. Sınıf Öğrencilerine Özel' yazıyor ama içerik Maarif 9. ve 10. sınıf kimya konuları (TYT hazırlık); bu yüzden hedef sınıf 9-10 alındı.",
+    "Zenginleştirme Testleri şıklı soru içerdiği için test sayıldı (bölüm başına 1; 9. bölümde yok).",
+    "Sayfa başlığı hataları aynen alındı: 3. Bölüm Süreç Testi 11 başlığı 2. bölümdekinin tekrarı; 'Kimya' kitabındaki Zenginleştirme testlerinin bir kısmı 'Fizik Bilimi ve Kariyer Keşfi' başlığı taşıyor (dizgi hatası).",
+    "TYT (1. Basamak) hazırlık: içerik 9-10. sınıf Maarif konuları; 11. sınıf öğrencisi de kullandığı için hedef sınıf 9-11 yazıldı."
+  ],
+  "evidence": "Metin katmanından punto taraması: üst bantta 16pt 'SÜREÇ TESTİ N' (+12pt konu adı), 15pt 'ZENGİNLEŞTİRME TESTİ'; her test tam 2 sayfa (184 sayfa = 8 ön + testler + son yayın sayfası). Bölüm başı 30pt 'BÖLÜM N' ayraçları içindekilerle birebir (basılı sayfa = idx+1: 7,21,57,83,101,109,133,149,177). Test sayıları: B1 5 süreç+1 zenginleştirme=6; B2 16+1=17; B3 11+1=12; B4 7+1=8; B5 2+1=3; B6 10+1=11; B7 6+1=7; B8 12+1=13; B9 2 = toplam 79. Numara zincirleri 1..N kesintisiz, bantsız boşluk yok. Zenginleştirme sayfası (s.19) görsel olarak şıklı numaralı sorular.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapak 'Türkiye Yüzyılı Maarif Modeli'ne Uygun'. Bölümler (Atomdan Periyodik Tabloya, Etkileşimler, Etkileşimden Maddeye, Nanoparçacıklar ve Ekolojik Sürdürülebilirlik, Kimyasal Tepkimeler, Gazlar, Çözeltiler, Makro-Mikro Deneyler ve Atmosferdeki Tepkimeler) topics.txt'teki Kimya 9-10 Maarif konularıyla örtüşüyor (Nanoparçacıklar, Koligatif, Difüzyon-Efüzyon, Yeşil Kimya ve Atmosferdeki Tepkimeler)."
+  }
+}

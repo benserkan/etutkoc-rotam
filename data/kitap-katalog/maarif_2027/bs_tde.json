@@ -1,0 +1,198 @@
+{
+  "name": "Bilgi Sarmal 11. Sınıf Türk Dili ve Edebiyatı Soru Bankası (Maarif)",
+  "publisher": "Bilgi Sarmal Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Türk Dili ve Edebiyatı",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Geleneksel Türk Tiyatrosu ve Karagöz",
+      "test_count": 3,
+      "topic": "Karagöz Oyunu"
+    },
+    {
+      "label": "Mektup",
+      "test_count": 2,
+      "topic": "Mektup"
+    },
+    {
+      "label": "Dilekçe ve E-Posta",
+      "test_count": 1,
+      "topic": "Dilekçe ve E-Posta"
+    },
+    {
+      "label": "Fiilimsi (Eylemsi) (1. Tema)",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Yazım Kuralları ve Noktalama İşaretleri (1. Tema)",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Bir Diyeceğim Var — Tema Testleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Bir Diyeceğim Var — Beceri Temelli Testler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Türk Dünyası Edebiyatında Hikâye",
+      "test_count": 3,
+      "topic": "Hikâye (Türk Dünyası)"
+    },
+    {
+      "label": "Orhun Abideleri",
+      "test_count": 1,
+      "topic": "Orhun Abideleri ve Dîvânu Lugâti't-Türk"
+    },
+    {
+      "label": "Anı",
+      "test_count": 2,
+      "topic": "Anı"
+    },
+    {
+      "label": "Kutadgu Bilig ve Dîvânu Lugâti't-Türk",
+      "test_count": 1,
+      "topic": "Orhun Abideleri ve Dîvânu Lugâti't-Türk"
+    },
+    {
+      "label": "Fiilde Kip ve Çatı",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Anlatım Bozukluğu",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Yazım Kuralları ve Noktalama İşaretleri (2. Tema)",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Kültür Yolculuğu — Tema Testleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Kültür Yolculuğu — Beceri Temelli Testler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 1 (2. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 2 (2. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Roman",
+      "test_count": 4,
+      "topic": "Roman"
+    },
+    {
+      "label": "Biyografi",
+      "test_count": 2,
+      "topic": "Biyografi"
+    },
+    {
+      "label": "Tezkire",
+      "test_count": 2,
+      "topic": "Tezkire"
+    },
+    {
+      "label": "Cümlenin Ögeleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Yazım Kuralları ve Noktalama İşaretleri (3. Tema)",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Yaşamın İzinde — Tema Testleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Yaşamın İzinde — Beceri Temelli Testler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 3 (3. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 4 (3. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Tiyatro",
+      "test_count": 4,
+      "topic": "Tiyatro"
+    },
+    {
+      "label": "Küçürek Hikâye",
+      "test_count": 2,
+      "topic": "Küçürek Hikâye"
+    },
+    {
+      "label": "Cümle Türleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Yazım Kuralları ve Noktalama İşaretleri (4. Tema)",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Hayatın Aynası — Tema Testleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Hayatın Aynası — Beceri Temelli Testler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 5 (4. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 6 (4. Tema)",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Dil bilgisi testleri (Fiilimsi, Fiilde Kip/Çatı, Anlatım Bozukluğu, Cümlenin Ögeleri, Cümle Türleri, Yazım Kuralları, Noktalama) Maarif 11 TDE konu listesinde karşılığı olmadığı için topic boş.",
+    "Tema/Beceri Temelli/Sarmal testler birden çok konuyu kapsadığından topic boş.",
+    "Dinleme Etkinliği, Etkinlikler, Bilgi Alanı, Yazılıya Hazırlık (8 adet) test sayılmadı.",
+    "Basılı sayfa no = PDF idx + 1 (içindekiler kitabın basılı numaralarıyla)."
+  ],
+  "evidence": "Taranmış PDF (metin katmanı yok). İçindekiler idx 3-5 test satırlı. Tema bazında TEST numaraları kesintisiz: 1. Tema TEST 1-14 (14 test; sarmal yok), 2. Tema TEST 1-18 (Sarmal 1 ve 2 dahil), 3. Tema TEST 1-18 (Sarmal 3-4 dahil), 4. Tema TEST 1-16 (Sarmal 5-6 dahil) = 66 test, her test 2 sayfa. Üst şerit föyleri (idx 26-265) ile içindekiler uyumlu (Test başlıkları sayfa sırası: Anlatım Bozukluğu/Yazım/Noktalama/Tema 1-2/Beceri 1-2/Yazılıya Hazırlık/Sarmal 1-2 sırası, 3. Tema kapağı idx 131, Tiyatro 1-4, Küçürek Hikâye 1-2, Cümle Türleri 1-2, Tema/Beceri, Sarmal 5-6, cevap anahtarı 265).",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Tema adları (Bir Diyeceğim Var!, Kültür Yolculuğu, Yaşamın İzinde, Hayatın Aynası) ve konular (Karagöz, Mektup, Dilekçe-E-Posta, Anı, Orhun Abideleri, Tezkire, Küçürek Hikâye vb.) Maarif 11 TDE ünite adlarıyla birebir; sayfa kenarında '11. Sınıf Bilgi Sarmal Türk Dili ve Edebiyatı'."
+  }
+}

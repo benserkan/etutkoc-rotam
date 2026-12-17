@@ -1,0 +1,78 @@
+{
+  "name": "ENS 11. Sınıf Matematik Konu Özetli Etkinlikli Soru Bankası (Maarif)",
+  "publisher": "ENS Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Matematik",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "İstatistiksel Araştırma Süreçleri — Süreç Değerlendirme Testleri",
+      "test_count": 2,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreçleri — Tema Değerlendirme Testleri",
+      "test_count": 3,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "Dörtgenler — Süreç Değerlendirme Testleri",
+      "test_count": 9,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Çokgenler — Süreç Değerlendirme Testleri",
+      "test_count": 4,
+      "topic": "Çokgenler"
+    },
+    {
+      "label": "Geometrik Şekiller — Tema Değerlendirme Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Trigonometrik Fonksiyonlar — Süreç Değerlendirme Testleri",
+      "test_count": 7,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel ve Logaritmik Fonksiyonlar — Süreç Değerlendirme Testleri",
+      "test_count": 4,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel ve Logaritmik Fonksiyonlar — Tema Değerlendirme Testleri",
+      "test_count": 3,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Fonksiyonların Bileşkesi — Süreç Değerlendirme Testleri",
+      "test_count": 4,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Fonksiyonlarda Dört İşlem — Süreç Değerlendirme Testleri",
+      "test_count": 4,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Fonksiyonlarla İşlemler — Tema Değerlendirme Testleri",
+      "test_count": 2,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    }
+  ],
+  "warnings": [
+    "'Süreç Pekiştirme' sayfaları (s.10-11, 23-25, 44-45, 54-57, 69-70, 75-76, 97, 134-137, 154-155, 164-165, 171-173, 226-229, 251-252, 256-257, 265-267, 300-303, 316-317) kontrol edilen 9 örnekte tamamen açık uçlu/tablo doldurma; şık yok, test SAYILMADI (toplam 17 'Pekiştirme' bloğu).",
+    "Süreç Değerlendirme Testleri her alt başlıktan sonra değil, çoğunlukla tema/konu sonunda toplu: dörtgenler 9 test (s.100-117) alt başlık ayrımı yapılamadı, tek satır.",
+    "Tema Değerlendirme Testi-3 (Üstel/Logaritmik, s.284-290) tek uzun test (18 soru, 7 sayfa); Geometrik Şekiller TDT (s.146-148) tek test (13 soru, 3 sayfa). Test numarası başına 1 sayıldı.",
+    "Trigonometri temasında Tema Değerlendirme Testi yok."
+  ],
+  "evidence": "Taranmış PDF (metin katmansız), 353 sayfa. Tüm sayfaların üst şeridi okundu (s.5-352). Şıklı testler: Süreç Değerlendirme Testi ve Tema Değerlendirme Testi. İstatistik: SDT s.26-29 T1-2, TDT s.30-35 T1-3. Geometrik şekiller: SDT s.100-117 T1-9 (2 sayfa/test), SDT s.138-145 T1-4, TDT s.146-148 (tek). Trigonometri: SDT s.230-245 T1-7 (7. test s.242-245). Üstel/Logaritma: SDT s.268-273 T1-3 ve s.278-279 T4; TDT s.280-290 T1-3. Fonksiyon bileşkesi SDT s.304-311 T1-4; dört işlem SDT s.318-325 T1-4; TDT s.326-329 T1-2. Toplam 43 test. Cevap anahtarı s.330-352 sayılmadı. İçindekiler tema/alt başlık sayfa numaraları ile gövde üst başlıkları uyuşuyor. Numara zincirleri kopuksuz.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapak 'Türkiye Yüzyılı Maarif Modeli'ne uygun'; içindekiler Tema 1 İstatistiksel Araştırma Süreçleri, Tema 2 Geometrik Şekiller (dörtgenler, çokgenler), Tema 3/4 Nicelikler ve Değişimler (trigonometrik, üstel ve logaritmik fonksiyonlar, bileşke fonksiyon); topics.txt 11. sınıf Maarif Matematik konularıyla birebir örtüşüyor."
+  }
+}

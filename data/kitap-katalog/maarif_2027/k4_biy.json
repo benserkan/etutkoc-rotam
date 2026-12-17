@@ -1,0 +1,141 @@
+{
+  "name": "4K 11. Sınıf Biyoloji Soru Bankası (Maarif)",
+  "publisher": "4K Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Biyoloji",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Canlılık ve Tepki",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Bitkisel Hormonlar",
+      "test_count": 3,
+      "topic": "Bitkilerde Tepki (Hormonlar, Tropizma, Nasti)"
+    },
+    {
+      "label": "Bitkilerde Tepki",
+      "test_count": 3,
+      "topic": "Bitkilerde Tepki (Hormonlar, Tropizma, Nasti)"
+    },
+    {
+      "label": "Hayvanlarda Tepki (Nöronlar ve Nöronlarda Sinyal İletimi)",
+      "test_count": 3,
+      "topic": "Sinir Sistemi"
+    },
+    {
+      "label": "Hayvanlarda Tepki (Duyu Organları)",
+      "test_count": 3,
+      "topic": "Duyu Organları"
+    },
+    {
+      "label": "Tepki (Bitki ve Duyu Konuları) — Tarama Testleri",
+      "test_count": 6,
+      "topic": ""
+    },
+    {
+      "label": "Tepki (Bitki ve Duyu Konuları) — Bağlam Temelli Testler",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Hayvanlarda Sinir Sistemi",
+      "test_count": 2,
+      "topic": "Sinir Sistemi"
+    },
+    {
+      "label": "İnsanda Sinir Sistemi",
+      "test_count": 5,
+      "topic": "Sinir Sistemi"
+    },
+    {
+      "label": "İskelet Kas Sistemi",
+      "test_count": 5,
+      "topic": "Refleks ve Hareketin Kontrolü (Kas-İskelet)"
+    },
+    {
+      "label": "Bağışıklık",
+      "test_count": 3,
+      "topic": "Bağışıklık Sistemi"
+    },
+    {
+      "label": "Tepki (Sinir, Kas ve Bağışıklık) — Tarama Testleri",
+      "test_count": 6,
+      "topic": ""
+    },
+    {
+      "label": "Tepki (Sinir, Kas ve Bağışıklık) — Bağlam Temelli Testler",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Canlılarda Homeostazi",
+      "test_count": 2,
+      "topic": "Homeostazi ve Geri Bildirim Mekanizmaları"
+    },
+    {
+      "label": "Homeostatik Süreçler",
+      "test_count": 2,
+      "topic": "Homeostazi ve Geri Bildirim Mekanizmaları"
+    },
+    {
+      "label": "Endokrin Sistem ve Homeostazi",
+      "test_count": 5,
+      "topic": "Endokrin Sistem"
+    },
+    {
+      "label": "Dolaşım Sistemi ve Homeostazi",
+      "test_count": 6,
+      "topic": "Dolaşım Sistemi"
+    },
+    {
+      "label": "Homeostazi (Endokrin ve Dolaşım) — Tarama Testleri",
+      "test_count": 6,
+      "topic": ""
+    },
+    {
+      "label": "Homeostazi (Endokrin ve Dolaşım) — Bağlam Temelli Testler",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Solunum Sistemi ve Homeostazi",
+      "test_count": 5,
+      "topic": "Solunum Sistemi"
+    },
+    {
+      "label": "Boşaltım Sistemi ve Homeostazi",
+      "test_count": 6,
+      "topic": "Boşaltım Sistemi"
+    },
+    {
+      "label": "Sistemler ve Homeostazi",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Homeostazi (Solunum ve Boşaltım) — Tarama Testleri",
+      "test_count": 6,
+      "topic": ""
+    },
+    {
+      "label": "Homeostazi (Solunum ve Boşaltım) — Bağlam Temelli Testler",
+      "test_count": 3,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Tema 1 ve 2 ikişer bölüme ayrılmış (her bölümün sonunda ayrı Tarama ve Bağlam Temelli testleri var); etiketler ayırt edici ek aldı.",
+    "Yazılıya Hazırlık, Temaya Giriş, Notlarım sayılmadı."
+  ],
+  "evidence": "Tüm kitap idx 6-223 üst şeritle tarandı. Tepki-1: Canlılık 1, Bitkisel Hormonlar 3, Bitkilerde Tepki 3, Hayvanlarda Tepki-Nöron 3, Duyu 3, Tarama 6, Bağlam 3 = 22; Tepki-2: Hayv. Sinir 2, İnsanda Sinir 5, İskelet Kas 5, Bağışıklık 3, Tarama 6, Bağlam 3 = 24. Homeostazi-1: Canlılarda 2, Süreçler 2, Endokrin 5, Dolaşım 6, Tarama 6, Bağlam 3 = 24; Homeostazi-2: Solunum 5, Boşaltım 6, Sistemler 2, Tarama 6, Bağlam 3 = 22. Toplam 92. Her test 2 sayfa; numara zincirleri kopuksuz; içindekilerle (7-8 sayfa/aralık) uyumlu.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Temalar 1. Tema Tepki, 2. Tema Homeostazi (topics.txt 11. sınıf Maarif Biyoloji ile birebir); konular Bitkilerde Tepki, Sinir Sistemi, Bağışıklık, Endokrin, Dolaşım, Solunum, Boşaltım; Bağlam Temelli Test yapısı."
+  }
+}

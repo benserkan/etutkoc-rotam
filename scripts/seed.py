@@ -178,7 +178,21 @@ def seed_curriculum(db: Session, *, only_model: str | None = None) -> dict[str, 
                             print(f"    ~ {subject_name}: {old_name} → {new_name}")
                             old.name = new_name
                             existing_keys.add((new_name, grade, parent.id))
-                    if opts.get("adopt"):
+                    # Resmî programda sınıf değiştiren konu: satır (id) korunarak yeni
+                    # ünitesine alınır → görev/kitap/deneme/kapatma bağları bozulmaz.
+                    for mv_name, old_grade in (opts.get("moved_from_grade") or {}).items():
+                        if (mv_name, grade, parent.id) in existing_keys:
+                            continue
+                        mv = db.query(Topic).filter(
+                            Topic.subject_id == subject.id, Topic.name == mv_name,
+                            Topic.grade_level == old_grade, Topic.is_builtin.is_(True),
+                        ).first()
+                        if mv is not None:
+                            print(f"    ~ {subject_name}: {mv_name} {old_grade}. → {grade}. sınıf")
+                            mv.grade_level = grade
+                            mv.parent_id = parent.id
+                            existing_keys.add((mv_name, grade, parent.id))
+                    if opts.get("adopt") or opts.get("moved_from_grade"):
                         # Araya alt konu eklenince mevcutların sırası da kayar.
                         db.flush()
                         for cur in db.query(Topic).filter(

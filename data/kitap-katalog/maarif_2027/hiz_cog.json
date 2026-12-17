@@ -1,0 +1,132 @@
+{
+  "name": "Hız ve Renk 10. Sınıf Coğrafya HİT Soru Bankası (Maarif)",
+  "publisher": "Hız ve Renk Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Coğrafya",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 10,
+  "target_grade_max": 10,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Coğrafi Bakış",
+      "test_count": 1,
+      "topic": "Coğrafi Bakış (Konum, Mekân, Dağılış)"
+    },
+    {
+      "label": "CBS, Uzaktan Algılama ve Mekânsal Verilerin Haritalara Aktarılması",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Yerin Yapısı ve Levha Tektoniği",
+      "test_count": 1,
+      "topic": "Tektonik Süreçler"
+    },
+    {
+      "label": "Levha Hareketleri ve Orojenez",
+      "test_count": 1,
+      "topic": "Tektonik Süreçler"
+    },
+    {
+      "label": "Levha Hareketleri - Volkanizma ve Deprem",
+      "test_count": 1,
+      "topic": "Tektonik Süreçler"
+    },
+    {
+      "label": "Türkiye'nin Tektonik Yapısı",
+      "test_count": 1,
+      "topic": "Tektonik Süreçler"
+    },
+    {
+      "label": "Jeolojik Zamanlar",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Kayaçların Çözünme Süreçleri ve Aşınma, Taşınma, Birikme",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Aşınma ve Birikme Süreçlerinde Akarsular",
+      "test_count": 1,
+      "topic": "Aşınım-Birikim ve Yeryüzü Şekilleri"
+    },
+    {
+      "label": "Aşınma ve Birikme Süreçlerinde Karstik ve Kıyı Şekilleri",
+      "test_count": 1,
+      "topic": "Aşınım-Birikim ve Yeryüzü Şekilleri"
+    },
+    {
+      "label": "Aşınma ve Birikme Süreçlerinde Buzul, Rüzgâr ve Canlıların Neden Olduğu Şekiller",
+      "test_count": 1,
+      "topic": "Aşınım-Birikim ve Yeryüzü Şekilleri"
+    },
+    {
+      "label": "Yer Şekilleri ile Beşerî Faaliyetler Arasındaki İlişki",
+      "test_count": 1,
+      "topic": "Yeryüzü Şekilleri ve Beşerî Faaliyet"
+    },
+    {
+      "label": "Yerleşme Yerinin Seçimi ve Gelişimini Etkileyen Faktörler",
+      "test_count": 1,
+      "topic": "Yerleşmelerin Kuruluşu ve Gelişimi"
+    },
+    {
+      "label": "Yerleşme Tipleri ve Türkiye'de Yerleşmeler",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Yerleşmelerin Fonksiyonları",
+      "test_count": 1,
+      "topic": "Yerleşmelerin Fonksiyonları"
+    },
+    {
+      "label": "Ekonomik Faaliyet Türleri",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Ekonomik Faaliyetler ve Gelişmişlik",
+      "test_count": 1,
+      "topic": "Ekonomik Sektörler ve Gelişmişlik"
+    },
+    {
+      "label": "Türkiye Ekonomisinin Sektörel Dağılımı",
+      "test_count": 1,
+      "topic": "Türkiye Ekonomisinin Sektörel Dağılımı"
+    },
+    {
+      "label": "Afetlere Karşı İyi Uygulama Örnekleri ve Dirençli Yaşam Alanları",
+      "test_count": 1,
+      "topic": "Afetlere Dirençli Yaşam Alanları"
+    },
+    {
+      "label": "Afetlerden Korunma ve Afet Bilinci",
+      "test_count": 1,
+      "topic": "Afetlerle Mücadele ve Afet Bilinci"
+    },
+    {
+      "label": "Türk Kültürünün Genel Özellikleri",
+      "test_count": 1,
+      "topic": "Türk Kültürünün Mekânsal Özellikleri"
+    },
+    {
+      "label": "Türk Dünyasının Ortak Kültürel Değerleri",
+      "test_count": 1,
+      "topic": "Türk Kültürünün Mekânsal Özellikleri"
+    }
+  ],
+  "warnings": [
+    "İçindekiler 1. sayfada, HİT-1..HİT-26. Her HİT 8 sayfa: konu başlığı + açık uçlu sorular + şıklı test; 1 test sayıldı. HİT-7, 14, 21, 26 'Konu Anlatımı ve Dönem Yazılı' blokları (açık uçlu) test sayılmadı.",
+    "TAHMİNİ: HİT başına 1 test; şıklı sayfalar örneklemeyle doğrulandı (HİT-1 sayfa 5-7 numaralı şıklı sorular).",
+    "Yerleşme Tipleri, Ekonomik Faaliyet Türleri, Jeolojik Zamanlar, Kayaçların Çözünme Süreçleri ve CBS bölümleri topics.txt'te kesin karşılıkları belirsiz olduğundan topic boş bırakıldı."
+  ],
+  "evidence": "218 sayfa taranmış PDF. İçindekiler (sayfa 1) 26 HİT; başlık sayfaları 2+8k (k=0..25) içindekilerle birebir uyumlu, sayfa 210+ cevap anahtarı. 26 HİT - 4 yazılı = 22 test.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Tema adları Doğal Sistemler ve Süreçler, Beşerî Sistemler ve Süreçler, Ekonomik Faaliyetler ve Etkileri, Afetler ve Sürdürülebilir Çevre, Bölgeler Ülkeler ve Küresel Bağlantılar topics.txt 10. sınıf Maarif ünite adlarıyla uyumlu; konular (Tektonik, Aşınım-Birikim, Yerleşme fonksiyonları vb.) 10. sınıf Maarif konularıdır."
+  }
+}

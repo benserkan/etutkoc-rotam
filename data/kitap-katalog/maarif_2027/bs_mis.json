@@ -1,0 +1,181 @@
+{
+  "name": "Bilgi Sarmal 11. Sınıf Matematik MİS 32 Haftalık Konu Denemeleri (Maarif)",
+  "publisher": "Bilgi Sarmal Yayınları",
+  "type": "brans_denemesi",
+  "subject": "Matematik",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Deneme 1 (20 soru) — İki Nicel Değişkenli Veri",
+      "test_count": 1,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "Deneme 2 (20 soru) — Başkaları Tarafından Oluşturulan Veriler",
+      "test_count": 1,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "Deneme 3 (20 soru) — İki Nicel Değişkenli Veri",
+      "test_count": 1,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "Deneme 4 (20 soru) — Dörtgenlerin Özellikleri",
+      "test_count": 1,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Deneme 5 (20 soru) — Dörtgenlerin Özellikleri",
+      "test_count": 1,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Deneme 6 (20 soru) — Dörtgenlerin Özellikleri",
+      "test_count": 1,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Deneme 7 (20 soru) — Dörtgenlerin Özellikleri",
+      "test_count": 1,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Deneme 8 (20 soru) — Dörtgenlerin Özellikleri",
+      "test_count": 1,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Deneme 9 (20 soru) — Dörtgenlerin Özellikleri",
+      "test_count": 1,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Deneme 10 (20 soru) — Dörtgenlerin Özellikleri",
+      "test_count": 1,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Deneme 11 (20 soru) — Dışbükey Çokgenlerin Özellikleri",
+      "test_count": 1,
+      "topic": "Çokgenler"
+    },
+    {
+      "label": "Deneme 12 (20 soru) — Dışbükey Çokgenlerin Özellikleri",
+      "test_count": 1,
+      "topic": "Çokgenler"
+    },
+    {
+      "label": "Deneme 13 (20 soru) — Dörtgenlerin Özellikleri",
+      "test_count": 1,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Deneme 14 (20 soru) — Trigonometrik Referans Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Deneme 15 (20 soru) — Trigonometrik Referans Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Deneme 16 (20 soru) — Trigonometrik Referans Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Deneme 17 (20 soru) — Trigonometrik Referans Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Deneme 18 (20 soru) — Trigonometrik Fonksiyonlarla İfade Edilen Denklemler",
+      "test_count": 1,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Deneme 19 (20 soru) — Trigonometrik Referans Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Deneme 20 (20 soru) — Üstel Referans Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Deneme 21 (20 soru) — Logaritmik Referans Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Deneme 22 (20 soru) — Logaritmik Referans Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Deneme 23 (20 soru) — Logaritmik Referans Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Deneme 24 (20 soru) — Üstel ve Logaritmik Denklem ve Eşitsizlikler",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Deneme 25 (20 soru) — Logaritmik Referans Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Deneme 26 (20 soru) — Logaritmik Referans Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Deneme 27 (20 soru) — Fonksiyonların Bileşkesi",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Deneme 28 (20 soru) — Fonksiyonların Bileşkesi",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Deneme 29 (20 soru) — Fonksiyonların Bileşkesi",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Deneme 30 (20 soru) — Fonksiyonlarda Dört İşlem",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Deneme 31 (20 soru) — Fonksiyonların Bileşkesi",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Deneme 32 (20 soru) — 11. Sınıf Genel Tekrar",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Kitapta içindekiler yok; deneme konusu her denemenin 8. sayfasındaki 'Öğrenme Çıktıları' kutusundaki kazanım koduyla (11.1.1 ... 11.3.8) belirlendi, konu adı kısa biçimde yazıldı.",
+    "Soru sayısı: her denemede 20 soruluk optik form (ilk sayfa ve kontrol noktası sayfasındaki cevap kâğıdı), 20 soru basılı."
+  ],
+  "evidence": "256 sayfa = 32 deneme x 8 sayfa; her 8. sayfada (idx 0,8,...,248) '1. DENEME' ... '32. DENEME' kapağı görüldü (kontak föy), numara zinciri 1-32 kopuksuz. Her denemenin 8. sayfasında (idx 8k+7) 'Öğrenme Çıktıları' kodu ve 20 soruluk cevap kâğıdı var: D1 11.1.1, D2 11.1.2, D3 11.1.1, D4-10 11.2.1, D11-12 11.2.4, D13 11.2.1, D14-17 ve D19 11.3.1, D18 11.3.2, D20 11.3.3, D21-23 ve D25-26 11.3.5, D24 11.3.6, D27-29 ve D31 11.3.7, D30 11.3.8, D32 11. Sınıf Genel Tekrar. Toplam 32 deneme.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapakta 'Türkiye Yüzyılı Maarif Modeli', 'Maarif İzleme Sınavı (MİS)'; kazanım kodları 11.1.1, 11.2.1, 11.3.1-11.3.8 11. sınıf Maarif Matematik öğrenme çıktılarıdır; konu adları topics.txt'teki Maarif 11. sınıf Matematik konularıyla uyumlu."
+  }
+}

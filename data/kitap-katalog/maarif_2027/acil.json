@@ -1,0 +1,287 @@
+{
+  "name": "Acil Matematiğin İlacı İlk Aşama Soru Bankası (TYT Maarif)",
+  "publisher": "Acil Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Matematik",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 9,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Üslü Sayılar",
+      "test_count": 9,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Köklü Sayılar",
+      "test_count": 8,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Sayı Kümeleri",
+      "test_count": 1,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Küme Sembol ve İşlemleri",
+      "test_count": 2,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Gerçek Sayı Aralıkları",
+      "test_count": 5,
+      "topic": "Gerçek Sayı Aralıkları"
+    },
+    {
+      "label": "Aralıkların Mutlak Değer Gösterimi",
+      "test_count": 4,
+      "topic": "Gerçek Sayı Aralıkları"
+    },
+    {
+      "label": "Sayı Kümelerinin Özellikleri",
+      "test_count": 5,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "İki Kare Farkı - Tamkare",
+      "test_count": 6,
+      "topic": "İki Kare Farkı ve Tam Kare Özdeşlikleri"
+    },
+    {
+      "label": "Asal Çarpanlar ve Bölen Sayıları",
+      "test_count": 6,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "EBOB - EKOK",
+      "test_count": 7,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "Bölünebilme Kuralları",
+      "test_count": 6,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Bağımlı ve Bağımsız Değişken",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Örüntüden Geçen Doğrusal Fonksiyonlar",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Doğrusal Fonksiyonlar ve Nitel Özellikleri",
+      "test_count": 5,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Doğrusal Fonksiyonlar, Gerçek Hayat Problemleri",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Parçalı Gösterimli Fonksiyonlar",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Doğrusal Fonksiyonlarda Dönüşümler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Mutlak Değerli Fonksiyonlar",
+      "test_count": 9,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Fonksiyonların Nitel Özellikleri",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Karesel Fonksiyonlar",
+      "test_count": 9,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Kareköklü Fonksiyonlar",
+      "test_count": 7,
+      "topic": "Karekök ve Rasyonel Fonksiyonlar"
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Rasyonel Fonksiyonlar ve Nitel Özellikleri",
+      "test_count": 5,
+      "topic": "Karekök ve Rasyonel Fonksiyonlar"
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Fonksiyonların Tersi",
+      "test_count": 5,
+      "topic": "Fonksiyonların Tersi"
+    },
+    {
+      "label": "Algoritma ve Bilişim — Algoritmik Doğal Dil",
+      "test_count": 3,
+      "topic": "Algoritma Temelli Problemler"
+    },
+    {
+      "label": "Algoritma ve Bilişim — Sözde Kod",
+      "test_count": 1,
+      "topic": "Algoritma Temelli Problemler"
+    },
+    {
+      "label": "Algoritma ve Bilişim — Akış Şeması",
+      "test_count": 6,
+      "topic": "Algoritma Temelli Problemler"
+    },
+    {
+      "label": "Algoritma ve Bilişim — Çizge Grafiği",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "İstatistik — Merkezi Eğilim ve Yayılım Ölçüleri",
+      "test_count": 2,
+      "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+    },
+    {
+      "label": "İstatistik — Nicel Değişkenli Grafik Çeşitleri (Nokta Grafiği, Histogram, Kutu Grafiği)",
+      "test_count": 4,
+      "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+    },
+    {
+      "label": "İstatistik — Çoklu Temsil Testleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "İstatistik — Nicel Veriye Dayalı İstatistiksel Araştırmalarda Veri Analizi Yapma",
+      "test_count": 1,
+      "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+    },
+    {
+      "label": "İstatistik — Kategorik Değişken ve İki Kategorik Değişken",
+      "test_count": 2,
+      "topic": "İki Kategorik Değişken (İki Yönlü Tablo, Koşullu Sıklık)"
+    },
+    {
+      "label": "İstatistik — Veri Toplama Yöntemleri, Hata ve Yanlılık Türleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "İstatistik — Sıklık (Frekans) ve Göreli Sıklık Tabloları",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "İstatistik — Bağlam Temelli Beceri Testleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "İstatistik — Veri Okuryazarlığı",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sayma Stratejileri — Toplama-Çarpma Yoluyla Sayma",
+      "test_count": 3,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Sayma Stratejileri — Faktöriyel",
+      "test_count": 1,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Sayma Stratejileri — Nesnelerin Sıralanışı",
+      "test_count": 2,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Sayma Stratejileri — n Farklı Nesneden r Tanesinin Sıralama Sayısı",
+      "test_count": 1,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Sayma Stratejileri — İçinde Özdeş Nesnelerin Bulunduğu Topluluğun Sıralanması",
+      "test_count": 2,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Sayma Stratejileri — n Farklı Nesneden r Tanesinin Seçim Sayısı",
+      "test_count": 3,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Sayma Stratejileri — Permütasyon - Kombinasyon",
+      "test_count": 1,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Sayma Stratejileri — Pascal Üçgeni",
+      "test_count": 1,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Sayma Stratejileri — Güvercin Yuvası Prensibi",
+      "test_count": 1,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Veriden Olasılığa — Giriş ve Olasılık Kavramları",
+      "test_count": 2,
+      "topic": "Deneysel ve Teorik Olasılık"
+    },
+    {
+      "label": "Veriden Olasılığa — Deneysel-Teorik Olasılık",
+      "test_count": 2,
+      "topic": "Deneysel ve Teorik Olasılık"
+    },
+    {
+      "label": "Veriden Olasılığa — Teorik Olasılık",
+      "test_count": 2,
+      "topic": "Deneysel ve Teorik Olasılık"
+    },
+    {
+      "label": "Veriden Olasılığa — Veya Bağlacı",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Veriden Olasılığa — Koşullu Olasılık",
+      "test_count": 2,
+      "topic": "Koşullu Olasılık"
+    },
+    {
+      "label": "Veriden Olasılığa — Bağımlı ve Bağımsız Olaylar",
+      "test_count": 2,
+      "topic": "Bağımlı ve Bağımsız Olaylar"
+    },
+    {
+      "label": "Veriden Olasılığa — Bağlam Temelli Beceri Testi",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Test birimi bandır: her sayfa üstünde 'Temel Beceri / Çoklu Temsil / Bağlam Temelli Beceri Testi' + 'Test - N' bandı var; test uzunluğu 1-4 sayfa arasında DEĞİŞİYOR (ör. EBOB-EKOK Çoklu Temsil Test 1-4 tek sayfa, Üslü Sayılar testleri 2 sayfa). Sayfa/2 yöntemi kullanılamaz.",
+    "Test numarası grup içinde birkaç kez 1'den yeniden başlıyor ve bazı bantlar numarasız ('Test'); sayım numara kümesine değil bant başlangıç sayfasına dayanıyor. İçindekilerde test satırı yok, yalnız 16 konu başlığı var.",
+    "Mutlak Değerli Fonksiyonlar Çoklu Temsil Test-5 iki sayfada da büyük bant taşıyor (168-169): tek test sayıldı.",
+    "ToC'taki 12. konu 'Nicelikler ve Değişimler' (133-238, 51 test) kitabın içinde alt başlıklara ayrılıyor; satırlar sayfa üstü başlıklardan türetildi. Parçalı Gösterimli Fonksiyonlar ile Doğrusal Fonksiyonlarda Dönüşümler satırlarının sınırı (idx 153 Bağlam testi) belirsiz, 'Parçalı'ya yazıldı.",
+    "Olasılık ve İstatistik satırlarında etiketler sayfa başlığından okunmuştur; bazı başlıklar kırpık görünüyordu (ör. 'Veriden Olasılığa (Deneysel-Teorik Olasılık)').",
+    "Açık Uçlu Sorular (turuncu bant) sayılmadı: Algoritma bölümünde sayfa 273-274 (idx 272-273) ve kitap sonu boş/not sayfaları (idx 366-367).",
+    "Dik üçgen/Bölünebilme gibi 10. sınıf konuları da bu kitapta (9-10 İlk Aşama) bulunuyor; hedef sınıf 9-10 verildi.",
+    "TYT (1. Basamak) hazırlık: içerik 9-10. sınıf Maarif konuları; 11. sınıf öğrencisi de kullandığı için hedef sınıf 9-11 yazıldı."
+  ],
+  "evidence": "Kitap taranmış (metin katmanı yok). İçindekiler (sayfa 4) görüntüden okundu: 16 konu, başlangıç sayfaları 5, 24, 41, 43, 47, 62, 68, 82, 94, 108, 121, 133, 239, 275, 316, 346. Tüm gövde (idx 4-367) için üst bant renk analizi yapıldı: büyük renkli bant (mavi=Temel Beceri, kırmızı=Çoklu Temsil, sarı=Bağlam Temelli) = test başı; 170 büyük bant sayfası bulundu, 1'i çift (Mutlak Değerli Fonksiyonlar Ç-5, idx 168/169) → 169 test. Her büyük bant sayfası (170) ayrı ayrı şerit föyünde okundu (tür, test no, başlık); ince bantlı devam sayfalarının her zaman aynı test numarasını taşıdığı 246-273 ve 4-62 aralığında doğrulandı. Konu bazında test sayıları: Üslü 9, Köklü 8, Sayı Kümeleri 1, Küme Sembol 2, Gerçek Sayı Aralıkları 5, Aralıkların Mutlak Değer 4, Sayı Kümelerinin Özellikleri 5, İki Kare Farkı 6, Asal Çarpanlar 6, EBOB-EKOK 7, Bölünebilme 6 (toplam 59); Nicelikler ve Değişimler 51; Algoritma ve Bilişim 12; İstatistik 20; Sayma Stratejileri 15; Veriden Olasılığa 12. Toplam 169. Doğrulama: büyük bant sayısı 170 = tab-tespit çıktısı = elle okunan liste (konu bazında 9,8,1,2,5,4,5,6,6,7,6,52,12,20,15,12).",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Önsöz: 'Türkiye Yüzyılı Maarif Modeli ... Matematik İlacı 1. Aşama (9-10. Sınıf)'; konu başlıkları (Üslü/Köklü Sayılar, Sayı Kümeleri, Gerçek Sayı Aralıkları, Nicelikler ve Değişimler, Algoritma ve Bilişim, İstatistik, Sayma Stratejileri, Veriden Olasılığa) topics.txt Maarif 9-10 tema/konularıyla örtüşüyor; testler Temel Beceri/Çoklu Temsil/Bağlam Temelli Beceri Testi (Maarif terminolojisi)."
+  }
+}

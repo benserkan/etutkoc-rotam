@@ -1,0 +1,177 @@
+{
+  "name": "4K 11. Sınıf Matematik Soru Bankası (Maarif)",
+  "publisher": "4K Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Matematik",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "İstatistiksel Problem Oluşturma",
+      "test_count": 10,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "İstatistiksel Görsel, Özet, Sonuç, Yorum",
+      "test_count": 3,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreci — Bağlam Temelli Testler",
+      "test_count": 2,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "Dörtgenler",
+      "test_count": 1,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Dörtgen Özellikleri",
+      "test_count": 5,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Dörtgen",
+      "test_count": 4,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Yamuk",
+      "test_count": 3,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Paralelkenar",
+      "test_count": 4,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Dikdörtgen",
+      "test_count": 3,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Eşkenar Dörtgen",
+      "test_count": 3,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Kare",
+      "test_count": 3,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Deltoid",
+      "test_count": 2,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Düzgün Çokgenler",
+      "test_count": 2,
+      "topic": "Çokgenler"
+    },
+    {
+      "label": "Geometrik Şekiller — Bağlam Temelli Testler",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Trigonometri",
+      "test_count": 3,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Birim Çember",
+      "test_count": 1,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Sinx (Denklemler)",
+      "test_count": 3,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Cosx (Denklemler)",
+      "test_count": 3,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Tanx (Denklemler)",
+      "test_count": 3,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Cotx (Denklemler)",
+      "test_count": 3,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Fonksiyonlar - Uygulamalar",
+      "test_count": 3,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Referans Fonksiyonlar",
+      "test_count": 3,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Referans Fonksiyon ve Problem Uygulamaları",
+      "test_count": 6,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Nicelikler ve Değişimler 1 — Bağlam Temelli Testler",
+      "test_count": 3,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel Fonksiyon",
+      "test_count": 6,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Logaritma",
+      "test_count": 6,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel ve Logaritmik Fonksiyonlar — Karma Testler",
+      "test_count": 7,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Nicelikler ve Değişimler 2 — Bağlam Temelli Testler",
+      "test_count": 2,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Bileşke Fonksiyon",
+      "test_count": 12,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Dört İşlem",
+      "test_count": 10,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Nicelikler ve Değişimler 3 — Bağlam Temelli Testler",
+      "test_count": 6,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    }
+  ],
+  "warnings": [
+    "Nicelikler ve Değişimler 1 Bağlam Temelli Test-III (TEST 31, idx 182-185) ve Nicelikler 2 Bağlam Temelli Test-II (TEST 21, idx 236-239) 4 sayfalık TrigonoLab/zincir testi; her biri 1 test sayıldı.",
+    "Test numaraları temada kesintisiz akıyor (Geometrik 1-33, Nic1 1-31, Nic2 1-21, Nic3 1-28).",
+    "Temaya Giriş ve Yazılıya Hazırlık sayfaları sayılmadı. Nic1'deki Referans Fonksiyonlar → Trigonometrik Fonksiyonlar konusuna bağlandı (tahmini)."
+  ],
+  "evidence": "Tüm kitap idx 6-303 üst şeritle tarandı; her test 2 sayfa (iki istisna 4 sayfa); içindekiler sayfa aralıklarıyla örtüşüyor. İstatistiksel Araştırma: 10+3+2=15; Geometrik Şekiller: Dörtgenler 1, Özellikler 5, Dörtgen 4, Yamuk 3, Paralelkenar 4, Dikdörtgen 3, Eşkenar Dörtgen 3, Kare 3, Deltoid 2, Düzgün Çokgen 2, Bağlam 3 = 33; Nicelikler 1: 3+1+3+3+3+3+3+3+6+3=31; Nicelikler 2: 6+6+7+2=21; Nicelikler 3: 12+10+6=28. Toplam 128.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Temalar: İstatistiksel Araştırma Süreci, Geometrik Şekiller, Nicelikler ve Değişimler 1/2/3 = Maarif 11. sınıf Matematik temaları; konular topics.txt ile uyumlu; Bağlam Temelli Test yapısı."
+  }
+}

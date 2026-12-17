@@ -1,0 +1,162 @@
+{
+  "name": "ENS 11. Sınıf Kimya Konu Özetli Etkinlikli Soru Bankası (Maarif)",
+  "publisher": "ENS Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Kimya",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Kimyasal Tepkimelerde Enerji Değişimi",
+      "test_count": 2,
+      "topic": "Tepkimelerde Enerji (Entalpi)"
+    },
+    {
+      "label": "Maddelerin Enerji Kaynağı Olma Potansiyeli",
+      "test_count": 2,
+      "topic": "Tepkimelerde Enerji (Entalpi)"
+    },
+    {
+      "label": "Bağ Enerjileriyle Tepkime Entalpisinin Hesaplanması",
+      "test_count": 2,
+      "topic": "Bağ Enerjileri ve Oluşum Entalpileri"
+    },
+    {
+      "label": "Standart Oluşum Entalpisi",
+      "test_count": 2,
+      "topic": "Bağ Enerjileri ve Oluşum Entalpileri"
+    },
+    {
+      "label": "Çarpışma Teorisi",
+      "test_count": 2,
+      "topic": "Kimyasal Tepkimelerde Hız"
+    },
+    {
+      "label": "Kimyasal Tepkimelerin Hızları",
+      "test_count": 2,
+      "topic": "Kimyasal Tepkimelerde Hız"
+    },
+    {
+      "label": "Ortalama Tepkime Hızı",
+      "test_count": 2,
+      "topic": "Kimyasal Tepkimelerde Hız"
+    },
+    {
+      "label": "Tepkime Hızını Etkileyen Faktörler",
+      "test_count": 2,
+      "topic": "Hıza Etki Eden Faktörler"
+    },
+    {
+      "label": "Kimyasal Tepkimelerin Hız Denklemi",
+      "test_count": 2,
+      "topic": "Kimyasal Tepkimelerde Hız"
+    },
+    {
+      "label": "Tepkime Hız İfadesinin Deneysel Yoldan Belirlenmesi",
+      "test_count": 2,
+      "topic": "Kimyasal Tepkimelerde Hız"
+    },
+    {
+      "label": "Fiziksel ve Kimyasal Değişimlerde Denge",
+      "test_count": 2,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Denge Bağıntısı ve Denge Sabiti",
+      "test_count": 2,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Denge Kesri",
+      "test_count": 2,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Dengeyi Etkileyen Faktörler - 1",
+      "test_count": 2,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Dengeyi Etkileyen Faktörler - 2",
+      "test_count": 2,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Suyun Otoiyonizasyonu",
+      "test_count": 2,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Asit - Baz Teorileri",
+      "test_count": 2,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Asitlerin ve Bazların Kuvveti",
+      "test_count": 2,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Kuvvetli Asit - Bazlarda pH / pOH",
+      "test_count": 2,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Zayıf Asit - Bazlarda pH / pOH",
+      "test_count": 2,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Nötralleşme Tepkimeleri",
+      "test_count": 2,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Kuvvetli Asit - Kuvvetli Baz Titrasyonları",
+      "test_count": 2,
+      "topic": "Tampon Çözeltiler ve Titrasyon"
+    },
+    {
+      "label": "Asidik ve Bazik Ürünlerin Seçiminde Dikkat Edilmesi Gerekenler",
+      "test_count": 2,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Suda Az Çözünen Tuzların Çözünürlükleri",
+      "test_count": 2,
+      "topic": "Çözünürlük Dengesi (Kçç)"
+    },
+    {
+      "label": "Suda Az Çözünen Tuzların Çözünürlüğüne Etki Eden Faktörler",
+      "test_count": 2,
+      "topic": "Çözünürlük Dengesi (Kçç)"
+    },
+    {
+      "label": "Yeşil Hidrojen Elde Etme Yöntemleri",
+      "test_count": 2,
+      "topic": "Nanoteknoloji, Yeşil Hidrojen ve Mikroplastikler"
+    },
+    {
+      "label": "Nanoteknolojik Ürünler",
+      "test_count": 2,
+      "topic": "Nanoteknoloji, Yeşil Hidrojen ve Mikroplastikler"
+    },
+    {
+      "label": "Mikroplastik ve Nanoplastikler",
+      "test_count": 2,
+      "topic": "Nanoteknoloji, Yeşil Hidrojen ve Mikroplastikler"
+    }
+  ],
+  "warnings": [
+    "Süreç Pekiştirme bölümleri sayılmadı: sayfa 12'de tablo doldurma/açık uçlu etkinlik (şıklı değil), diğerleri aynı şablonda varsayıldı; 2 sayfa örneklendi.",
+    "Dönem I/II Yazılı sayfaları (88, 185, 269, 360) açık uçlu yazılı hazırlık, sayılmadı.",
+    "Asidik ve Bazik Ürünlerin Seçimi konusu topics.txt'te net karşılık bulmadığı için topic boş."
+  ],
+  "evidence": "İçindekiler idx3-4 okundu: 28 konu, her konuda 'Süreç Değerlendirme Testi-1' ve '-2' (şıklı, her biri 2 sayfa; idx14 test-1, idx16 test-2 görsel doğrulandı) = 56 test. 1. tema 10 konu 20 test (sayfa 6-129), 2. tema 15 konu 30 test (130-322), 3. tema 3 konu 6 test (326-359). Şerit föyleri idx5-24, 95-128, 322-361 tarandı: her test 2 sayfa, test-1/test-2 sıralı, boşluksuz; aritmetik 56x2=112 test sayfası. Kitap 393 sayfa, cevap anahtarı 368'den. Konu özeti sayfaları ve Süreç Pekiştirme sayılmadı.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Temalar 1. Etkileşim, 2. Çeşitlilik, 3. Sürdürülebilirlik; konular topics.txt Maarif 11 Kimya (Tepkimelerde Enerji, Hız, Kimyasal Denge, Asit-Baz, Çözünürlük Dengesi, Nanoteknoloji/Yeşil Hidrojen/Mikroplastikler) ile birebir uyuşuyor."
+  }
+}

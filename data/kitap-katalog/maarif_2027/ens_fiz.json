@@ -1,0 +1,164 @@
+{
+  "name": "ENS 11. Sınıf Fizik Konu Özetli Etkinlikli Soru Bankası (Maarif)",
+  "publisher": "ENS Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Fizik",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Serbest Düşme Hareketi — İlk Hızı Sıfır Olan Cismin Serbest Düşme Hareketi",
+      "test_count": 3,
+      "topic": "Serbest Düşme"
+    },
+    {
+      "label": "Serbest Düşme Hareketi — Aşağı Yönde İlk Hızı Olan Cismin Serbest Düşme Hareketi",
+      "test_count": 3,
+      "topic": "Serbest Düşme"
+    },
+    {
+      "label": "Serbest Düşme Hareketi — Yukarı Yönde İlk Hızı Olan Cismin Serbest Düşme Hareketi",
+      "test_count": 4,
+      "topic": "Serbest Düşme"
+    },
+    {
+      "label": "İki Boyutta Sabit İvmeli Hareket — Yatay Olarak Atılan Cismin Hareketi",
+      "test_count": 3,
+      "topic": "İki Boyutta Hareket (Atışlar)"
+    },
+    {
+      "label": "İki Boyutta Sabit İvmeli Hareket — Yatayla Belirli Bir Açı Yapılarak Atılan Cismin Hareketi",
+      "test_count": 2,
+      "topic": "İki Boyutta Hareket (Atışlar)"
+    },
+    {
+      "label": "Newton'un Hareket Yasaları",
+      "test_count": 4,
+      "topic": "Newton'un Hareket Yasaları"
+    },
+    {
+      "label": "Sürtünme Kuvveti",
+      "test_count": 5,
+      "topic": "Sürtünme Kuvveti"
+    },
+    {
+      "label": "Limit Hız",
+      "test_count": 2,
+      "topic": "Limit Hız"
+    },
+    {
+      "label": "Çembersel Hareket",
+      "test_count": 6,
+      "topic": "Çembersel Hareket"
+    },
+    {
+      "label": "Elektriksel Kuvvet",
+      "test_count": 2,
+      "topic": "Elektriksel Kuvvet ve Elektriksel Alan"
+    },
+    {
+      "label": "Elektriksel Alan",
+      "test_count": 4,
+      "topic": "Elektriksel Kuvvet ve Elektriksel Alan"
+    },
+    {
+      "label": "Faraday Kafesi",
+      "test_count": 1,
+      "topic": "Elektriksel Kuvvet ve Elektriksel Alan"
+    },
+    {
+      "label": "Manyetik Alan",
+      "test_count": 2,
+      "topic": "Manyetik Alan ve Manyetik Kuvvet"
+    },
+    {
+      "label": "Akım Geçen Düz Telin, Halkanın ve Selenoidin Manyetik Alanı",
+      "test_count": 3,
+      "topic": "Manyetik Alan ve Manyetik Kuvvet"
+    },
+    {
+      "label": "Elektromıknatıs",
+      "test_count": 2,
+      "topic": "Manyetik Alan ve Manyetik Kuvvet"
+    },
+    {
+      "label": "Manyetik Kuvvet",
+      "test_count": 1,
+      "topic": "Manyetik Alan ve Manyetik Kuvvet"
+    },
+    {
+      "label": "Yüklü Parçacıklara Etki Eden Manyetik Kuvvet",
+      "test_count": 2,
+      "topic": "Manyetik Alan ve Manyetik Kuvvet"
+    },
+    {
+      "label": "İndüksiyon Akımı",
+      "test_count": 3,
+      "topic": "İndüksiyon Akımı"
+    },
+    {
+      "label": "Alternatif Akım",
+      "test_count": 2,
+      "topic": "İndüksiyon Akımı"
+    },
+    {
+      "label": "Transformatörler",
+      "test_count": 3,
+      "topic": "Transformatörler"
+    },
+    {
+      "label": "Işık Şiddeti, Işık Akısı ve Aydınlanma",
+      "test_count": 3,
+      "topic": "Aydınlanma"
+    },
+    {
+      "label": "Düzlem Aynalar",
+      "test_count": 3,
+      "topic": "Düzlem ve Küresel Aynalar"
+    },
+    {
+      "label": "Küresel Aynalar",
+      "test_count": 5,
+      "topic": "Düzlem ve Küresel Aynalar"
+    },
+    {
+      "label": "Kırılma",
+      "test_count": 1,
+      "topic": "Işığın Kırılması"
+    },
+    {
+      "label": "Görünür Derinlik",
+      "test_count": 1,
+      "topic": "Işığın Kırılması"
+    },
+    {
+      "label": "Fiber Optik",
+      "test_count": 1,
+      "topic": "Prizmalar ve Fiber Optik"
+    },
+    {
+      "label": "Prizmalar",
+      "test_count": 2,
+      "topic": "Prizmalar ve Fiber Optik"
+    },
+    {
+      "label": "Mercekler",
+      "test_count": 5,
+      "topic": "Mercekler"
+    }
+  ],
+  "warnings": [
+    "Serbest düşme ve iki boyutta hareket konuları topics.txt'te 10. sınıf konusu; 11. sınıf aralığı dışında olduğundan topic boş bırakıldı (kitap bunları 1. Tema'da işliyor).",
+    "Bazı testler kısa: Elektriksel Alan'daki T1 (s.156) 2 soruluk, s.117 (Çembersel T5) ve s.169 (Faraday T1) 4 soruluk tek sayfa, yine de numaralı şıklı test olduğu için sayıldı.",
+    "Elektriksel Alan altında numara üç kez 1'den başlıyor (s.150-151 T1; s.156 T1; s.162-165 T1,T2): alt başlık sıfırlaması, toplam 4 test.",
+    "Kitapta 'Süreç Pekiştirme' bloğu yok; yalnız 'Süreç Değerlendirme Testi' var. İçindekilerde test satırı yok, sayım tüm sayfaların üst şeridinden yapıldı.",
+    "Alt başlık adları kısmen sayfa başlıklarından türetildi (Manyetik alan bölümü); içindekilerle birebir olmayabilir."
+  ],
+  "evidence": "Dijital ama metin katmansız taranmış PDF, 353 sayfa. Her sayfanın üst şeridi (Süreç Değerlendirme Testi - N) 5..352 sayfa için okundu. Testler çoğunlukla 2 sayfa (8 soru, cevap anahtarı şeridi 1A..8E). Serbest düşme: ilk hızı sıfır s.10-15 T1-3, aşağı yönde s.18-23 T1-3, yukarı yönde s.28-35 T1-4; iki boyutta yatay s.40-45 T1-3, açılı s.50-53 T1-2; Newton s.60-67 T1-4; Sürtünme s.72-81 T1-5; Limit hız s.84-87 T1-2; Çembersel s.109-119 T1-6; Elektriksel kuvvet s.140-143 T1-2; Elektriksel alan 4; Faraday s.169 1; Manyetik alan s.177-180 T1-2 ve s.188-193 T1-3; Elektromıknatıs s.196-199 T1-2; Manyetik kuvvet s.204-205 T1; Yüklü parçacıklar s.209-212 T1-2; İndüksiyon s.219-224 T1-3; Alternatif akım s.228-231 T1-2; Transformatör s.235-240 T1-3; Işık şiddeti s.252-257 T1-3; Düzlem ayna s.266-271 T1-3; Küresel ayna s.282-291 T1-5; Kırılma s.297-298 T1; Görünür derinlik s.301-302 T1; Fiber optik s.305-306 T1; Prizmalar s.309-312 T1-2; Mercekler s.321-330 T1-5. Toplam 78 test. Yazılı sayfaları (s.89-93, 121-124, 242-246, 332-336) ve cevap anahtarı (s.337-351) sayılmadı. Her blok içinde numara zinciri 1..N kopuksuz.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapak 'Türkiye Yüzyılı Maarif Modeli'ne uygun'; içindekiler Tema 1 Kuvvet ve Hareket (Newton'un Hareket Yasaları, Sürtünme Kuvveti, Limit Hız, Çembersel Hareket), Tema 2 Elektrik ve Manyetizma (Elektriksel Kuvvet ve Alan, Manyetik Alan ve Kuvvet, İndüksiyon Akımı, Transformatörler), Tema 3 Optik (Aydınlanma, Düzlem/Küresel Aynalar, Kırılma, Mercekler, Prizmalar ve Fiber Optik); topics.txt 11. sınıf Maarif Fizik ünite/konu adlarıyla örtüşüyor (Madde ve Doğası yok)."
+  }
+}

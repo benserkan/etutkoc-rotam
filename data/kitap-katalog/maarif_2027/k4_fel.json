@@ -1,0 +1,81 @@
+{
+  "name": "4K 11. Sınıf Felsefe Soru Bankası (Maarif)",
+  "publisher": "4K Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Felsefe",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Çevre Sorunları ve Felsefe",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Çevre Sorunları ve Felsefe — Bağlam Temelli Test",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Teknoloji ve Hayat",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Teknoloji ve Hayat — Bağlam Temelli Test",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Akıl ve İnanç",
+      "test_count": 2,
+      "topic": "Akıl-İnanç İlişkisine Yönelik Görüşler"
+    },
+    {
+      "label": "Akıl ve İnanç — Bağlam Temelli Test",
+      "test_count": 1,
+      "topic": "Akıl-İnanç İlişkisine Yönelik Görüşler"
+    },
+    {
+      "label": "Edebiyat ve Felsefe",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Edebiyat ve Felsefe — Bağlam Temelli Test",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hayatın Anlamı",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Hayatın Anlamı — Bağlam Temelli Test",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hukuk ve Felsefe",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Hukuk ve Felsefe — Bağlam Temelli Test",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Etkinlik, Temaya Giriş, Yazılıya Hazırlık sayfaları (açık uçlu) sayılmadı.",
+    "Her ünitenin konu testleri tek başlık altında (Çevre... - I, II); ünitede 2 Maarif konusu olduğundan topic boş bırakıldı (Akıl ve İnanç hariç)."
+  ],
+  "evidence": "Tüm kitap (idx 6-143) üst şeritle tarandı. Her ünite: Etkinlik (turuncu, sayılmaz), numaralı TEST bantları, Bağlam Temelli Test (kendi TEST numarasıyla), Yazılıya Hazırlık. Çevre 2+1, Teknoloji 2+1, Akıl ve İnanç 2+1, Edebiyat 1+1 (TEST 01 + Bağlam TEST 02), Hayatın Anlamı 2+1, Hukuk 2+1 = 17 test; içindekilerdeki sayfa aralıklarıyla (testler 2 sayfa) uyumlu.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Üniteler: Çevre Sorunları ve Felsefe, Teknoloji ve Hayat, Akıl ve İnanç, Edebiyat ve Felsefe, Hayatın Anlamı, Hukuk ve Felsefe = topics.txt 11. sınıf Maarif Felsefe ile birebir; Bağlam Temelli Test + Temaya Giriş yapısı."
+  }
+}

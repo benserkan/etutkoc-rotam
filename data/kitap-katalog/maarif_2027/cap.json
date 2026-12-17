@@ -1,0 +1,174 @@
+{
+  "name": "ÇAP 9. Sınıf Fizik Soru Bankası (Maarif)",
+  "publisher": "ÇAP Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Fizik",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 9,
+  "target_grade_max": 9,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Fizik Bilimi, Diğer Disiplinlerle İlişkisi ve Alt Dalları — Pekiştiriyorum",
+      "test_count": 2,
+      "topic": "Fizik Bilimi ve Alt Dalları"
+    },
+    {
+      "label": "Fizik Bilimine Katkıda Bulunmuş Bilim İnsanları — Pekiştiriyorum",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Bilimsel Araştırma Merkezleri ve Kariyer Keşfi — Pekiştiriyorum",
+      "test_count": 1,
+      "topic": "Fizikte Kariyer Keşfi"
+    },
+    {
+      "label": "1. Ünite: Fizik Bilimi ve Kariyer Keşfi — Ünite Tarama Testleri",
+      "test_count": 5,
+      "topic": ""
+    },
+    {
+      "label": "1. Ünite: Fizik Bilimi ve Kariyer Keşfi — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Temel ve Türetilmiş Büyüklükler — Pekiştiriyorum",
+      "test_count": 1,
+      "topic": "Temel ve Türetilmiş Büyüklükler (SI)"
+    },
+    {
+      "label": "Vektörel ve Skaler Büyüklükler — Pekiştiriyorum",
+      "test_count": 1,
+      "topic": "Skaler ve Vektörel Büyüklükler"
+    },
+    {
+      "label": "Vektör ve Özellikleri — Pekiştiriyorum",
+      "test_count": 1,
+      "topic": "Vektörler"
+    },
+    {
+      "label": "Vektörel Toplama (Bileşke Vektör) — Pekiştiriyorum",
+      "test_count": 2,
+      "topic": "Vektörler"
+    },
+    {
+      "label": "2. Ünite 1. Bölüm: Fiziksel Nicelikler - Vektörler — Ünite Tarama Testleri",
+      "test_count": 8,
+      "topic": ""
+    },
+    {
+      "label": "2. Ünite 1. Bölüm: Fiziksel Nicelikler - Vektörler — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hareket Kavramları — Pekiştiriyorum",
+      "test_count": 2,
+      "topic": "Hareket Çeşitleri"
+    },
+    {
+      "label": "2. Ünite 2. Bölüm: Kuvvet ve Hareket — Ünite Tarama Testleri",
+      "test_count": 5,
+      "topic": ""
+    },
+    {
+      "label": "2. Ünite 2. Bölüm: Kuvvet ve Hareket — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Katıların Basıncı — Pekiştiriyorum",
+      "test_count": 1,
+      "topic": "Basınç"
+    },
+    {
+      "label": "Sıvıların Basıncı ve Pascal İlkesi — Pekiştiriyorum",
+      "test_count": 2,
+      "topic": "Sıvılarda Basınç"
+    },
+    {
+      "label": "Açık Hava Basıncı — Pekiştiriyorum",
+      "test_count": 1,
+      "topic": "Açık Hava Basıncı"
+    },
+    {
+      "label": "3. Ünite 1. Bölüm: Basınç — Ünite Tarama Testleri",
+      "test_count": 6,
+      "topic": ""
+    },
+    {
+      "label": "3. Ünite 1. Bölüm: Basınç — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sıvıların Kaldırma Kuvveti, Uygulamaları ve Taşırma Kabı — Pekiştiriyorum",
+      "test_count": 3,
+      "topic": "Kaldırma Kuvveti"
+    },
+    {
+      "label": "Akışkanların Basıncı — Pekiştiriyorum",
+      "test_count": 1,
+      "topic": "Bernoulli İlkesi"
+    },
+    {
+      "label": "3. Ünite 2. Bölüm: Sıvıların Kaldırma Kuvveti — Ünite Tarama Testleri",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "3. Ünite 2. Bölüm: Sıvıların Kaldırma Kuvveti — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sıcaklık, İç Enerji, Isı ve Termometreler — Pekiştiriyorum",
+      "test_count": 3,
+      "topic": "İç Enerji, Isı ve Sıcaklık"
+    },
+    {
+      "label": "Öz Isı, Isı Sığası, Alınan-Verilen Isı — Pekiştiriyorum",
+      "test_count": 2,
+      "topic": "Öz Isı ve Isı Sığası"
+    },
+    {
+      "label": "Hâl Değişimi — Pekiştiriyorum",
+      "test_count": 2,
+      "topic": "Hâl Değişimleri"
+    },
+    {
+      "label": "Isıl Denge — Pekiştiriyorum",
+      "test_count": 1,
+      "topic": "Isıl Denge"
+    },
+    {
+      "label": "Isı Aktarım Yolları ve Hızı — Pekiştiriyorum",
+      "test_count": 2,
+      "topic": "Isı Aktarma Yolları"
+    },
+    {
+      "label": "4. Ünite: Enerji — Ünite Tarama Testleri",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "4. Ünite: Enerji — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "KARAR: 'Öğreniyorum' blokları (26 adet, konu başına 2 sayfa) test SAYILMADI: şıklı sorularla birlikte çoğunlukla şıksız açık uçlu/yazmalı sorular, tablo doldurma ve şekil yorumlama içeriyor; 'Uyguluyorum' çalışma kağıtları açık uçlu etkinlik olduğu için sayılmadı. Koç Öğreniyorum'u da test saymak isterse konu başına +1 eklenir.",
+    "Bağlam Temelli Sorular blokları 2-4 sayfalık tek sürekli numaralı set (~12-17 soru) olup her biri 1 test sayıldı; TAHMİNİ: sayfa boyu farklı.",
+    "Ünite Tarama Testleri tüm kitapta 'Kolay' ve 'Orta' soru dereceli ayrı testler; ünite/bölüm başına tek satırda toplandı.",
+    "'Doğadaki Temel Kuvvetler' ve 'Hareket Türleri' konularında Pekiştiriyorum testi yok (yalnız Uyguluyorum/Öğreniyorum), bu yüzden satır açılmadı.",
+    "Hareket Kavramları → 'Hareket Çeşitleri', Bilim insanları → eşleşmesiz bırakıldı; topics.txt'te birebir konu yok."
+  ],
+  "evidence": "Metin katmanı + içindekiler (basılı sayfa = PDF idx, 257 sayfa). Her konu: Öğrenme Çıktısı (anlatım) → Öğreniyorum (şıksız/açık uçlu karma kanıt soruları, Uyguluyorum çalışma kağıdı) → Pekiştiriyorum (2 sayfalık şıklı test); ünite sonunda 2 sayfalık Ünite Tarama Testleri (kolay/orta) ve 2-4 sayfalık Bağlam Temelli Sorular. Gövde sayfa taramasıyla doğrulandı: PEKİŞTİRİYORUM başlıklı çift sayfalar U1 4 (s10,16,20,25), U2 B1 5 (46,52,58,66,68), U2 B2 2 (100,102), U3 B1 4 (125,132,138,144), U3 B2 4 (169,173,177,181), U4 10 (198,200,205,211,213,220,222,228,233,239)=29; 'TEMA TARAMA/Ünite Tarama' başlangıç sayfaları U1 5 (27-35), U2 B1 8 (70-84), U2 B2 5 (105-113), U3 B1 6 (146-156), U3 B2 4 (183-189), U4 4 (241-247)=32; 'BAĞLAM TEMELLİ SORULAR' 6 (37,86,115,158,191,249). Toplam 29+32+6=67; içindekiler sayısıyla birebir. Cevap anahtarı s253-256 sayılmadı.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapak 'Maarif Modele Uygun, Bağlam Temelli Sorular, 9. Sınıf'; ünite adları (1. Fizik Bilimi ve Kariyer Keşfi, 2. Kuvvet ve Hareket, 3. Akışkanlar, 4. Enerji) ve 9.2.1, 9.3.2, 9.4.1 gibi öğrenme çıktısı kodları topics.txt'teki Fizik 9 Maarif ünite adlarıyla birebir."
+  }
+}

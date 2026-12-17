@@ -1,0 +1,389 @@
+{
+  "name": "Aydın 1. Basamak Kimya Soru Bankası (TYT Maarif)",
+  "publisher": "Aydın Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Kimya",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 9,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Günlük Hayatta Kimya",
+      "test_count": 2,
+      "topic": "Günlük Hayatta Kimya ve Kariyer"
+    },
+    {
+      "label": "Kimyanın Alt Disiplinleri",
+      "test_count": 2,
+      "topic": "Günlük Hayatta Kimya ve Kariyer"
+    },
+    {
+      "label": "Kimya Alanında Kariyer Olanakları",
+      "test_count": 1,
+      "topic": "Günlük Hayatta Kimya ve Kariyer"
+    },
+    {
+      "label": "Kimyasal Maddelerin Kullanımı ve Güvenlik",
+      "test_count": 1,
+      "topic": "Günlük Hayatta Kimya ve Kariyer"
+    },
+    {
+      "label": "Temel Güvenlik Uyarı İşaretleri",
+      "test_count": 1,
+      "topic": "Günlük Hayatta Kimya ve Kariyer"
+    },
+    {
+      "label": "Kimya Laboratuvarında Kullanılan Temel Malzemeler",
+      "test_count": 1,
+      "topic": "Günlük Hayatta Kimya ve Kariyer"
+    },
+    {
+      "label": "Kimya Hayattır — Fark Attıran Sorular",
+      "test_count": 4,
+      "topic": "Günlük Hayatta Kimya ve Kariyer"
+    },
+    {
+      "label": "Atom Modelleri",
+      "test_count": 1,
+      "topic": "Atom Teorileri ve Atomun Yapısı"
+    },
+    {
+      "label": "Atom Orbitalleri",
+      "test_count": 1,
+      "topic": "Atom Orbitalleri ve Elektron Dizilimi"
+    },
+    {
+      "label": "Atomlarda Elektron Dağılımı",
+      "test_count": 2,
+      "topic": "Atom Orbitalleri ve Elektron Dizilimi"
+    },
+    {
+      "label": "Atomdan Periyodik Tabloya (Atom) — Fark Attıran Sorular",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Periyodik Tablonun Özellikleri ve Periyodik Tabloda Yer Bulma",
+      "test_count": 1,
+      "topic": "Periyodik Tablo ve Periyodik Özellikler"
+    },
+    {
+      "label": "Bazı Gruplar ve Özellikleri",
+      "test_count": 2,
+      "topic": "Periyodik Tablo ve Periyodik Özellikler"
+    },
+    {
+      "label": "Atomdan İyona",
+      "test_count": 1,
+      "topic": "Periyodik Tablo ve Periyodik Özellikler"
+    },
+    {
+      "label": "Periyodik Özellikler (Atom Yarıçapı / İyon Yarıçapı)",
+      "test_count": 1,
+      "topic": "Periyodik Tablo ve Periyodik Özellikler"
+    },
+    {
+      "label": "Periyodik Özellikler (İyonlaşma Enerjisi)",
+      "test_count": 2,
+      "topic": "Periyodik Tablo ve Periyodik Özellikler"
+    },
+    {
+      "label": "Periyodik Özellikler (Elektronegatiflik)",
+      "test_count": 1,
+      "topic": "Periyodik Tablo ve Periyodik Özellikler"
+    },
+    {
+      "label": "Periyodik Sistem — Fark Attıran Sorular",
+      "test_count": 3,
+      "topic": "Periyodik Tablo ve Periyodik Özellikler"
+    },
+    {
+      "label": "Metalik Bağ",
+      "test_count": 1,
+      "topic": "Metalik, İyonik ve Kovalent Bağ"
+    },
+    {
+      "label": "İyonik Bağ",
+      "test_count": 2,
+      "topic": "Metalik, İyonik ve Kovalent Bağ"
+    },
+    {
+      "label": "Kovalent Bağ – Lewis Nokta Yapısı",
+      "test_count": 2,
+      "topic": "Lewis Yapısı ve Molekül Polarlığı"
+    },
+    {
+      "label": "Molekül Polarlığı - Apolarlığı",
+      "test_count": 1,
+      "topic": "Lewis Yapısı ve Molekül Polarlığı"
+    },
+    {
+      "label": "Kovalent Bağ – Molekül Polarlığı / Apolarlığı",
+      "test_count": 1,
+      "topic": "Lewis Yapısı ve Molekül Polarlığı"
+    },
+    {
+      "label": "İyonik Bağlı Bileşiklerin Adlandırılması",
+      "test_count": 1,
+      "topic": "Bileşiklerin Adlandırılması"
+    },
+    {
+      "label": "Moleküler Yapılı Bileşiklerin Adlandırılması",
+      "test_count": 1,
+      "topic": "Bileşiklerin Adlandırılması"
+    },
+    {
+      "label": "Etkileşimler — Fark Attıran Sorular",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Moleküller Arası Etkileşimler",
+      "test_count": 3,
+      "topic": "Moleküller Arası Etkileşimler"
+    },
+    {
+      "label": "Moleküller Arası Etkileşimler — Fark Attıran Sorular",
+      "test_count": 2,
+      "topic": "Moleküller Arası Etkileşimler"
+    },
+    {
+      "label": "Katılar ve Özellikleri",
+      "test_count": 2,
+      "topic": "Katılar ve Sıvılar"
+    },
+    {
+      "label": "Sıvılar (Buharlaşma Hızı ve Denge Buhar Basıncı)",
+      "test_count": 1,
+      "topic": "Katılar ve Sıvılar"
+    },
+    {
+      "label": "Sıvılar (Buharlaşma Hızı, Buhar Basıncı ve Kaynama)",
+      "test_count": 2,
+      "topic": "Katılar ve Sıvılar"
+    },
+    {
+      "label": "Sıvılar (Viskozite)",
+      "test_count": 2,
+      "topic": "Katılar ve Sıvılar"
+    },
+    {
+      "label": "Sıvılarda Adezyon, Kohezyon Kuvvetleri ve Yüzey Gerilimi",
+      "test_count": 2,
+      "topic": "Katılar ve Sıvılar"
+    },
+    {
+      "label": "Yüzey Gerilimine Etki Eden Faktörler",
+      "test_count": 1,
+      "topic": "Katılar ve Sıvılar"
+    },
+    {
+      "label": "Katılar ve Sıvılar — Fark Attıran Sorular",
+      "test_count": 4,
+      "topic": "Katılar ve Sıvılar"
+    },
+    {
+      "label": "Metal Nanoparçacıklar",
+      "test_count": 2,
+      "topic": "Nanoparçacıklar ve Ekolojik Sürdürülebilirlik"
+    },
+    {
+      "label": "Yeşil Kimyanın Atık Önleme İlkesi",
+      "test_count": 1,
+      "topic": "Yeşil Kimya"
+    },
+    {
+      "label": "Metal, Alaşım ve Metal Nanoparçacıkların Çevresel Etkileri",
+      "test_count": 1,
+      "topic": "Nanoparçacıklar ve Ekolojik Sürdürülebilirlik"
+    },
+    {
+      "label": "Nanoparçacıklar ve Ekolojik Sürdürülebilirlik — Fark Attıran Sorular",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Kimyasal Tepkimelerin Oluşum Sürecinin Modellenmesi",
+      "test_count": 2,
+      "topic": "Kimyasal Tepkimelerin Oluşumu"
+    },
+    {
+      "label": "Çökelme Tepkimeleri",
+      "test_count": 1,
+      "topic": "Kimyasal Tepkime Türleri"
+    },
+    {
+      "label": "İndirgenme–Yükseltgenme Tepkimeleri",
+      "test_count": 1,
+      "topic": "Kimyasal Tepkime Türleri"
+    },
+    {
+      "label": "Asit–Baz Tepkimeleri",
+      "test_count": 1,
+      "topic": "Kimyasal Tepkime Türleri"
+    },
+    {
+      "label": "Kimyasal Tepkimeler ve Tepkime Türleri — Fark Attıran Sorular",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Mol–Tanecik İlişkisi",
+      "test_count": 2,
+      "topic": "Mol Kavramı"
+    },
+    {
+      "label": "Mol–Kütle İlişkisi",
+      "test_count": 3,
+      "topic": "Mol Kavramı"
+    },
+    {
+      "label": "Mol Hesaplamaları - Karışım Problemleri",
+      "test_count": 1,
+      "topic": "Mol Kavramı"
+    },
+    {
+      "label": "Mol Kavramı — Fark Attıran Sorular",
+      "test_count": 3,
+      "topic": "Mol Kavramı"
+    },
+    {
+      "label": "Kimyasal Tepkime Denklemlerinin Denkleştirilmesi",
+      "test_count": 1,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Kimyasal Tepkimeler ve Stokiyometrik Hesaplamalar",
+      "test_count": 1,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Artan Madde Problemleri",
+      "test_count": 2,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Yüzde Verim Problemleri",
+      "test_count": 1,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Denkleştirme ve Hesaplamalar — Fark Attıran Sorular",
+      "test_count": 5,
+      "topic": "Denklem Denkleştirme ve Stokiyometri"
+    },
+    {
+      "label": "Gazların Genel Özellikleri",
+      "test_count": 1,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "Gaz Yasaları (Basınç – Hacim İlişkisi)",
+      "test_count": 1,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "Gaz Yasaları (Sıcaklık - Hacim İlişkisi)",
+      "test_count": 1,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "Gaz Yasaları (Basınç - Sıcaklık İlişkisi)",
+      "test_count": 1,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "Gaz Yasaları (Hacim - Mol Sayısı İlişkisi)",
+      "test_count": 1,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "Gaz Yasaları",
+      "test_count": 2,
+      "topic": "Gazlar ve Gaz Yasaları"
+    },
+    {
+      "label": "Gazların Kinetik Moleküler Teorisi ve İdeal Gaz Denklemi",
+      "test_count": 1,
+      "topic": "İdeal Gaz Yasası"
+    },
+    {
+      "label": "Graham Difüzyon ve Efüzyon Yasası",
+      "test_count": 2,
+      "topic": "Difüzyon ve Efüzyon"
+    },
+    {
+      "label": "Gazlar — Fark Attıran Sorular",
+      "test_count": 5,
+      "topic": ""
+    },
+    {
+      "label": "Sıvı Ortamda Çözünme Olayı",
+      "test_count": 2,
+      "topic": "Çözünme Süreci ve Çözünürlük"
+    },
+    {
+      "label": "Çözünürlük / Çözünürlüğe Etki Eden Faktörler",
+      "test_count": 3,
+      "topic": "Çözünürlüğe Etki Eden Faktörler"
+    },
+    {
+      "label": "Çözeltilerin Sınıflandırılması / Çözünürlük Hesaplamaları",
+      "test_count": 3,
+      "topic": "Çözeltilerin Sınıflandırılması"
+    },
+    {
+      "label": "Derişim Birimleri",
+      "test_count": 1,
+      "topic": "Derişim Birimleri (Molarite, ppm)"
+    },
+    {
+      "label": "Çözeltilerin Seyreltilmesi veya Derişiminin Artırılması",
+      "test_count": 2,
+      "topic": "Derişim Birimleri (Molarite, ppm)"
+    },
+    {
+      "label": "İyon Derişimi",
+      "test_count": 1,
+      "topic": "Koligatif Özellikler"
+    },
+    {
+      "label": "Koligatif Özellikler",
+      "test_count": 3,
+      "topic": "Koligatif Özellikler"
+    },
+    {
+      "label": "Çözeltiler — Fark Attıran Sorular",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Makro ve Mikro Ölçekli Deneyler",
+      "test_count": 1,
+      "topic": "Yeşil Kimya ve Atmosferdeki Tepkimeler"
+    },
+    {
+      "label": "Atmosferdeki Tepkimeler ve Küresel Sorunlar",
+      "test_count": 1,
+      "topic": "Yeşil Kimya ve Atmosferdeki Tepkimeler"
+    },
+    {
+      "label": "Yeşil Kimya ve Çevresel Ekolojik Sürdürülebilirlik — Fark Attıran Sorular",
+      "test_count": 3,
+      "topic": "Yeşil Kimya ve Atmosferdeki Tepkimeler"
+    }
+  ],
+  "warnings": [
+    "İçindekilerde test satırı yok; testler gövde üst şeritlerinden (TEST N bantları) tüm kitap taranarak sayıldı.",
+    "Kimya Hayattır ve her grubun 'Fark Attıran Sorular' blokları şıklı 'Konu Tarama' testleri olduğu için test sayıldı (TEST N bandı taşıyor).",
+    "Kitap 9. sınıf (1. yarı, 65 test) ve 10. sınıf (2. yarı, 64 test) temalarını birleşik içerir.",
+    "Satırlar TOC alt başlıklarıdır; aynı gruptaki bazı satırların (Mol-Kütle 3 test vb.) testleri şerit alt etiketinden ayrıştırıldı.",
+    "TYT (1. Basamak) hazırlık: içerik 9-10. sınıf Maarif konuları; 11. sınıf öğrencisi de kullandığı için hedef sınıf 9-11 yazıldı."
+  ],
+  "evidence": "Tüm 319 sayfanın üst şeritleri 6 kontak föyde tarandı. Her test 2 sayfa (TEST bandı + devam sayfası); Konu Özeti sayfaları sayılmadı. 9. sınıf: Kimya Hayattır 12, Atom/Modern Atom 6, Periyodik 11, Etkileşimler 11, Moleküller Arası 5 (1-5), Katılar+Sıvılar 14 (Katılar 1-2, Sıvılar 3-14 kesintisiz), Nanoparçacıklar 6 = 65. 10. sınıf: Tepkimeler 7, Mol 9, Denkleştirme 10, Gazlar 15, Çözeltiler 18, Yeşil Kimya 5 = 64. Toplam 129; ofset printed=idx+2 (TOC sayfalarıyla birebir uyumlu).",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapak '1. Basamak Maarif Modeli ve Uyumlu Kimya, 9 ve 10. Sınıf'; ünite yapısı 1. Tema Etkileşim / 2. Tema Çeşitlilik / 3. Tema Sürdürülebilirlik, konu adları (Kimya Hayattır, Atomdan Periyodik Tabloya, Etkileşimden Maddeye, Nanoparçacıklar ve Ekolojik Sürdürülebilirlik, Yeşil Kimya) topics.txt Maarif 9-10 Kimya temalarıyla örtüşüyor."
+  }
+}

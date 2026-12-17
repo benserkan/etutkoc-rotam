@@ -1,0 +1,149 @@
+{
+  "name": "Hız ve Renk 10. Sınıf Matematik HİT Soru Bankası (Maarif)",
+  "publisher": "Hız ve Renk Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Matematik",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 10,
+  "target_grade_max": 10,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Dik Üçgende Trigonometrik Oranlar ve Trigonometrik Özdeşlikler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Üçgenin Yardımcı Elemanları: Açıortay",
+      "test_count": 1,
+      "topic": "Üçgende Yardımcı Elemanlar"
+    },
+    {
+      "label": "Üçgenin Yardımcı Elemanları: Kenarortay, Kenar Orta Dik, Yükseklik",
+      "test_count": 1,
+      "topic": "Üçgende Yardımcı Elemanlar"
+    },
+    {
+      "label": "Üçgenin Alanı",
+      "test_count": 1,
+      "topic": "Üçgende Alan"
+    },
+    {
+      "label": "Sinüs ve Kosinüs Teoremi",
+      "test_count": 1,
+      "topic": "Sinüs ve Kosinüs Teoremleri"
+    },
+    {
+      "label": "İki Kategorik Değişkenin İlişkisini İçeren İstatistiksel Problem Oluşturma",
+      "test_count": 1,
+      "topic": "İki Kategorik Değişken (İki Yönlü Tablo, Koşullu Sıklık)"
+    },
+    {
+      "label": "İki Kategorik Değişkenin İlişkisini İçeren İstatistiksel Veri Toplama",
+      "test_count": 1,
+      "topic": "İki Kategorik Değişken (İki Yönlü Tablo, Koşullu Sıklık)"
+    },
+    {
+      "label": "İki Kategorik Değişkenin İlişkisini İçeren İstatistiksel Problem Analiz Etme",
+      "test_count": 1,
+      "topic": "İki Kategorik Değişken (İki Yönlü Tablo, Koşullu Sıklık)"
+    },
+    {
+      "label": "Başkaları Tarafından Oluşturulan İki Kategorik Değişkenli Verilerin İstatistiği",
+      "test_count": 1,
+      "topic": "İki Kategorik Değişken (İki Yönlü Tablo, Koşullu Sıklık)"
+    },
+    {
+      "label": "Bir Doğal Sayı ile Asal Çarpanları ve Bölenleri Arasındaki İlişkiler",
+      "test_count": 1,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "En Büyük Ortak Bölen - En Küçük Ortak Kat",
+      "test_count": 1,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "Bölünebilme Özelliklerini Kullanarak Kalan Bulma",
+      "test_count": 2,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "Gerçek Sayılarda Tanımlı Fonksiyonların Nitel Özellikleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Gerçek Sayılarda Tanımlı Karesel Fonksiyonlar ve Nitel Özellikleri",
+      "test_count": 2,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "Gerçek Sayılarda Tanımlı Karekök Fonksiyonlar ve Nitel Özellikleri",
+      "test_count": 1,
+      "topic": "Karekök ve Rasyonel Fonksiyonlar"
+    },
+    {
+      "label": "Gerçek Sayılarda Tanımlı Rasyonel Fonksiyonlar ve Nitel Özellikleri",
+      "test_count": 1,
+      "topic": "Karekök ve Rasyonel Fonksiyonlar"
+    },
+    {
+      "label": "Doğrusal, Karesel, Karekök ve Rasyonel Referans Fonksiyonların Ters Fonksiyonları",
+      "test_count": 1,
+      "topic": "Fonksiyonların Tersi"
+    },
+    {
+      "label": "Denklem ve Eşitsizlikler İçeren Problemlerin Çözümü",
+      "test_count": 1,
+      "topic": "İlgili Denklem ve Eşitsizlikler"
+    },
+    {
+      "label": "Sayma Stratejileri",
+      "test_count": 4,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Cebirsel ve Fonksiyonel İşlemlerin Algoritmik Yapısı",
+      "test_count": 1,
+      "topic": "Cebirsel İşlemlerin Algoritmik Yapısı"
+    },
+    {
+      "label": "İki Nokta Arasındaki Uzaklık ve Bir Doğru Parçasını Belli Oranda Bölme",
+      "test_count": 2,
+      "topic": "İki Nokta Arası Uzaklık"
+    },
+    {
+      "label": "Dik Koordinat Sisteminde Doğrunun Özellikleri ve Analitik İncelenmesi",
+      "test_count": 2,
+      "topic": "Doğrunun Analitiği"
+    },
+    {
+      "label": "Koşullu Olasılık",
+      "test_count": 1,
+      "topic": "Koşullu Olasılık"
+    },
+    {
+      "label": "Bağımlı ve Bağımsız Olaylar",
+      "test_count": 1,
+      "topic": "Bağımlı ve Bağımsız Olaylar"
+    },
+    {
+      "label": "Koşullu Olasılık, Bağımlı ve Bağımsız Olaylar, Bayes Teoremi",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Kitapta içindekiler sayfası yok; bölümler her HİT (Haftalık İzleme Testi) başlık sayfasından okundu. Her HİT = 8 sayfa: konu başlığı + 3-4 sayfa açık uçlu sorular + 4 sayfa şıklı test (1 test sayıldı).",
+    "Açık uçlu soru sayfaları, konu anlatımı ve 4 adet 'Konu Anlatımı ve Dönem Yazılı' bloğu (açık uçlu yazılı) test sayılmadı.",
+    "Sayma Stratejileri -1,-2,-3 ve -4 ardışık değil (arada 2. dönem 1. yazılı bloğu var) ama tek satırda toplandı.",
+    "TAHMİNİ: Her HİT'in tek bir test sayıldığı (şıklı soru sayfası 4 sayfa, 20-24 soru) örneklemeyle doğrulandı, tüm sayfa tek tek incelenmedi.",
+    "Dik Üçgende Trigonometrik Oranlar ve Özdeşlikler, Gerçek Sayılarda Fonksiyonların Nitel Özellikleri ve Bayes birleşik satırları iki konuyu kapsadığından topic boş bırakıldı."
+  ],
+  "evidence": "329 sayfa taranmış PDF; sayfa 1-304 içerik, 305-328 cevap anahtarı. Başlık sayfaları 1+8k (k=0..37): 38 blok, 4 yazılı bloğu (sayfa 65,137,217,297) çıkarılınca 34 HİT. Birim sırasıyla: trigonometri 2, açıortay 1, kenarortay 1, alan 1, sinüs-kosinüs 1, istatistik 4, bölünebilme/asal 1, OBEB-OKEK 1, kalan bulma 2, nitel özellikler 2, karesel 2, karekök 1, rasyonel 1, ters fonksiyon 1, problem 1, sayma 4, algoritmik 1, uzaklık 2, doğru 2, koşullu olasılık 1, bağımlı-bağımsız 1, Bayes 1 = 34.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Tema adları (Geometrik Şekiller, İstatistiksel Araştırma Süreci, Sayılar, Nicelikler ve Değişimler, Sayma Algoritma ve Bilişim, Analitik İnceleme, Veriden Olasılığa) topics.txt'teki 10. sınıf Maarif tema adlarıyla birebir."
+  }
+}

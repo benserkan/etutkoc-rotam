@@ -1,0 +1,232 @@
+{
+  "name": "4K 11. Sınıf Coğrafya Soru Bankası (Maarif)",
+  "publisher": "4K Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Coğrafya",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Mekânsal Sorunların Çözümünde Coğrafya Biliminin Katkıları",
+      "test_count": 3,
+      "topic": "Mekânsal Sorunlar ve Coğrafya Bilimi"
+    },
+    {
+      "label": "Coğrafyanın Doğası — Tarama Testi",
+      "test_count": 1,
+      "topic": "Mekânsal Sorunlar ve Coğrafya Bilimi"
+    },
+    {
+      "label": "Coğrafyanın Doğası — Bağlam Temelli Test",
+      "test_count": 1,
+      "topic": "Mekânsal Sorunlar ve Coğrafya Bilimi"
+    },
+    {
+      "label": "Web Tabanlı CBS Aracılığı ile Harita Uygulamaları Yapabilme",
+      "test_count": 2,
+      "topic": "Web Tabanlı CBS"
+    },
+    {
+      "label": "Mekânsal Bilgi Teknolojileri — Bağlam Temelli Test",
+      "test_count": 1,
+      "topic": "Web Tabanlı CBS"
+    },
+    {
+      "label": "Okyanuslar ve Denizler",
+      "test_count": 2,
+      "topic": "Su Kaynakları"
+    },
+    {
+      "label": "Göller",
+      "test_count": 3,
+      "topic": "Su Kaynakları"
+    },
+    {
+      "label": "Doğal Sistemler — Bağlam Temelli Test I",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Akarsular",
+      "test_count": 3,
+      "topic": "Su Kaynakları"
+    },
+    {
+      "label": "Yer Altı Suları ve Kaynakları",
+      "test_count": 2,
+      "topic": "Su Kaynakları"
+    },
+    {
+      "label": "Su Kaynaklarının Çevresel, Ekonomik, Politik ve Sosyokültürel Etkileri",
+      "test_count": 3,
+      "topic": "Su Kaynakları"
+    },
+    {
+      "label": "Doğal Sistemler — Tarama Testleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Doğal Sistemler — Bağlam Temelli Test II",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Yerleşmelerin Mekânsal Organizasyonu",
+      "test_count": 5,
+      "topic": "Yerleşmelerin Mekânsal Organizasyonu"
+    },
+    {
+      "label": "Yerleşmelerin Etki Alanları",
+      "test_count": 3,
+      "topic": "Yerleşmelerin Etki Alanları"
+    },
+    {
+      "label": "Türkiye ve Dünyadaki Yerleşmelerin Etki Alanları",
+      "test_count": 1,
+      "topic": "Yerleşmelerin Etki Alanları"
+    },
+    {
+      "label": "Beşerî Sistemler — Ünite Tarama Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Beşerî Sistemler — Bağlam Temelli Test",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Tarımsal Faaliyetler",
+      "test_count": 2,
+      "topic": "Tarımsal Faaliyetler ve Sürdürülebilirlik"
+    },
+    {
+      "label": "Ekonomik Faaliyetler — Bağlam Temelli Test I",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Tarımsal Faaliyetler ve Sürdürülebilirlik",
+      "test_count": 3,
+      "topic": "Tarımsal Faaliyetler ve Sürdürülebilirlik"
+    },
+    {
+      "label": "Tarımsal Faaliyetler ve Hayvancılık",
+      "test_count": 1,
+      "topic": "Tarımsal Faaliyetler ve Sürdürülebilirlik"
+    },
+    {
+      "label": "Stratejik ve Kritik Maddeler",
+      "test_count": 2,
+      "topic": "Madenler ve Enerji Kaynakları"
+    },
+    {
+      "label": "Enerji Kaynakları",
+      "test_count": 2,
+      "topic": "Madenler ve Enerji Kaynakları"
+    },
+    {
+      "label": "Ekonomik Faaliyetler — Bağlam Temelli Test II",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sanayileşmenin Mekânsal Etkileri",
+      "test_count": 2,
+      "topic": "Sanayileşmenin Mekânsal Etkileri"
+    },
+    {
+      "label": "Ekonomik Faaliyetler — Tarama Testleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Ekonomik Faaliyetler — Bağlam Temelli Test III",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Gezegen Sınırı",
+      "test_count": 3,
+      "topic": "Gezegen Sınırı ve Küresel İklim Değişikliği"
+    },
+    {
+      "label": "Afetler ve Sürdürülebilir Çevre — Bağlam Temelli Test I",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Küresel İklim Değişikliği",
+      "test_count": 2,
+      "topic": "Gezegen Sınırı ve Küresel İklim Değişikliği"
+    },
+    {
+      "label": "Afetler ve Sürdürülebilir Çevre — Bağlam Temelli Test II",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Türkiye'de Suyun Sürdürülebilir Kullanımı",
+      "test_count": 2,
+      "topic": "Suyun Sürdürülebilir Kullanımı"
+    },
+    {
+      "label": "Afetler ve Sürdürülebilir Çevre — Ünite Tarama Testleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Türkiye'nin Kültürel Hinterlandı",
+      "test_count": 3,
+      "topic": "Türkiye'nin Kültürel Hinterlandı"
+    },
+    {
+      "label": "Tarımsal Üretim: Hollanda",
+      "test_count": 3,
+      "topic": "Örnek Ülkeler (Tarım, Sanayi, Enerji)"
+    },
+    {
+      "label": "Sanayileşme Süreci: Almanya ve Mısır",
+      "test_count": 4,
+      "topic": "Örnek Ülkeler (Tarım, Sanayi, Enerji)"
+    },
+    {
+      "label": "Bölgeler, Ülkeler ve Küresel Bağlantılar — Bağlam Temelli Test I",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Madencilik Faaliyetleri: Avustralya",
+      "test_count": 2,
+      "topic": "Örnek Ülkeler (Tarım, Sanayi, Enerji)"
+    },
+    {
+      "label": "Enerji Kaynakları: Rusya ve Suudi Arabistan",
+      "test_count": 4,
+      "topic": "Örnek Ülkeler (Tarım, Sanayi, Enerji)"
+    },
+    {
+      "label": "Bölgeler, Ülkeler ve Küresel Bağlantılar — Bağlam Temelli Test II",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Bölgeler, Ülkeler ve Küresel Bağlantılar — Ünite Tarama Testi",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "6. Ünite (Afetler ve Sürdürülebilir Çevre) ve 7. Ünite (Bölgeler, Ülkeler ve Küresel Bağlantılar) topics.txt'teki 11. sınıf Maarif Coğrafya konularında yok; topic boş bırakıldı.",
+    "Su kaynakları alt başlıkları (Okyanuslar, Göller, Akarsular, Yer Altı Suları) 'Su Kaynakları' konusuna bağlandı (tahmini eşleme).",
+    "Yazılıya Hazırlık 1-17, Üniteye Giriş sayfaları sayılmadı."
+  ],
+  "evidence": "Tüm kitap idx 6-207 üst şeritle tarandı, her test 2 sayfa; içindekiler sayfa aralıklarıyla (ör. Ü5 Sanayileşme 125-128) örtüşüyor. Ü1: 3+1+1=5; Ü2: 2+1=3; Ü3: 2+3+1+3+2+3+2+1=17; Ü4: 5+3+1+1+1=11; Ü5: 2+1+3+1+2+2+1+2+2+1=17; Ü6: 3+1+2+1+2+2=11; Ü7: 3+3+4+1+2+4+1+1=19. Toplam 83.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "7 ünite: Coğrafyanın Doğası, Mekânsal Bilgi Teknolojileri, Doğal Sistemler ve Süreçler, Beşerî Sistemler ve Süreçler, Ekonomik Faaliyetler ve Etkileri, Afetler ve Sürdürülebilir Çevre, Bölgeler Ülkeler ve Küresel Bağlantılar; ilk 5 ünite topics.txt Maarif 11. sınıf ile birebir; Bağlam Temelli Test yapısı."
+  }
+}

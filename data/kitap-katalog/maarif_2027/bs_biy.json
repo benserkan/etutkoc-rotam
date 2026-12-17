@@ -1,0 +1,212 @@
+{
+  "name": "Bilgi Sarmal 11. Sınıf Biyoloji Soru Bankası (Maarif)",
+  "publisher": "Bilgi Sarmal Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Biyoloji",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Canlılarda Tepki Mekanizmaları",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Bitkisel Hormonlar",
+      "test_count": 4,
+      "topic": "Bitkilerde Tepki (Hormonlar, Tropizma, Nasti)"
+    },
+    {
+      "label": "Bitkilerde Tepki Mekanizması",
+      "test_count": 3,
+      "topic": "Bitkilerde Tepki (Hormonlar, Tropizma, Nasti)"
+    },
+    {
+      "label": "Bitkilerde Yönelme Hareketleri",
+      "test_count": 4,
+      "topic": "Bitkilerde Tepki (Hormonlar, Tropizma, Nasti)"
+    },
+    {
+      "label": "Tema Testleri 1-5 (Tepki — Bitkiler)",
+      "test_count": 5,
+      "topic": "Bitkilerde Tepki (Hormonlar, Tropizma, Nasti)"
+    },
+    {
+      "label": "Sinir Hücreleri, Nöronlarda ve Sinapsta Sinyal İletimi",
+      "test_count": 3,
+      "topic": "Sinir Sistemi"
+    },
+    {
+      "label": "Duyu Organları (Göz, Kulak, Burun, Dil, Deri)",
+      "test_count": 6,
+      "topic": "Duyu Organları"
+    },
+    {
+      "label": "Tema Testleri 6-8 (Tepki)",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 1 (1. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hayvanlarda ve İnsanda Sinir Sistemi",
+      "test_count": 6,
+      "topic": "Sinir Sistemi"
+    },
+    {
+      "label": "Refleks Mekanizması",
+      "test_count": 1,
+      "topic": "Refleks ve Hareketin Kontrolü (Kas-İskelet)"
+    },
+    {
+      "label": "Tema Testleri 9-12 (Tepki)",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 2 (1. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "İskelet ve Kas Sistemi (Kemik, Kıkırdak, Kas, Kasılma)",
+      "test_count": 7,
+      "topic": "Refleks ve Hareketin Kontrolü (Kas-İskelet)"
+    },
+    {
+      "label": "Tema Testleri 13-15 (Tepki)",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Bağışıklık ve Alerji",
+      "test_count": 3,
+      "topic": "Bağışıklık Sistemi"
+    },
+    {
+      "label": "Tema Testleri 16-17 (Tepki)",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Tepki — Beceri Temelli Testler",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 3 (1. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Homeostazinin Önemi, Homeostatik Süreçler ve Geri Bildirim",
+      "test_count": 3,
+      "topic": "Homeostazi ve Geri Bildirim Mekanizmaları"
+    },
+    {
+      "label": "Sinir Sistemi ve Homeostazi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Homeostazi — Tema Testleri 1-3",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Endokrin Sistem ve Homeostazi",
+      "test_count": 6,
+      "topic": "Endokrin Sistem"
+    },
+    {
+      "label": "Homeostazi — Tema Testleri 4-8",
+      "test_count": 5,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 4 (2. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Dolaşım Sistemi ve Homeostazi",
+      "test_count": 3,
+      "topic": "Dolaşım Sistemi"
+    },
+    {
+      "label": "Homeostazi — Tema Testleri 9-11",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 5 (2. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Solunum Sistemi ve Homeostazi",
+      "test_count": 3,
+      "topic": "Solunum Sistemi"
+    },
+    {
+      "label": "Homeostazi — Tema Testleri 12-15",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 6 (2. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Boşaltım Sistemi ve Homeostazi",
+      "test_count": 2,
+      "topic": "Boşaltım Sistemi"
+    },
+    {
+      "label": "Homeostazi — Tema Testleri 16-20",
+      "test_count": 5,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 7 (2. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sistemlerin Eş Güdümlü Çalışması ve Homeostazinin Sağlanamadığı Durumlar",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Homeostazi — Tema Testleri 21-22",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 8 (2. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Homeostazi — Beceri Temelli Testler",
+      "test_count": 7,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Birden çok konuyu kapsayan Tema/Sarmal/Beceri Temelli testler topic boş.",
+    "Etkinlik (6 adet), Yazılıya Hazırlık (3 adet), Bilgi Alanı sayfaları test sayılmadı.",
+    "Gövde şeritleri 2 sayfa/test aralığıyla içindekiler ile uyumlu; her testin numarası tek tek sayfadan okunmadı (zincir ve sayfa aritmetiği)."
+  ],
+  "evidence": "Taranmış PDF, metin katmanı yok. İçindekiler idx 3-5 test satırlı okundu (basılı sayfa no = PDF idx). 1. Tema: TEST 1-64 kesintisiz (idx 8-160; Beceri Temelli 60-63, Sarmal Test 1/2/3 = test 32/44/64). 2. Tema: TEST 1-54 kesintisiz (idx 163-289; Beceri Temelli 48-54, Sarmal 4-8). Toplam 64+54=118 test, her test 2 sayfa. Doğrulama: üst şerit föyleri (idx 7-66 genel, 158-169, 284-301): Sarmal Test 3 idx 160, 2. Tema kapağı 161, Homeostazi testleri 163-169, Beceri Temelli 5/6/7 idx 285/287/289, Yazılıya Hazırlık-2 idx 291, cevap anahtarı 301 içindekilerle birebir. Tema 1 satırları: 3+4+3+4+5+3+6+3+1+6+1+4+1+7+3+3+2+4+1=64; Tema 2: 3+1+3+6+5+1+3+3+1+3+4+1+2+5+1+2+2+1+7=54.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Tema adları (1. Tema Tepki, 2. Tema Homeostazi) ve kazanım kodları 11.1.1-11.1.12 Maarif 11 Biyoloji ile birebir; kapakta 11. sınıf yeni müfredat."
+  }
+}

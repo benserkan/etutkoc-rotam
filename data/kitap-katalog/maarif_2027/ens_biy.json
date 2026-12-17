@@ -1,0 +1,132 @@
+{
+  "name": "ENS 11. Sınıf Biyoloji Konu Özetli Etkinlikli Soru Bankası (Maarif)",
+  "publisher": "ENS Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Biyoloji",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Canlılık ve Tepki",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Bitkilerde Tepki",
+      "test_count": 3,
+      "topic": "Bitkilerde Tepki (Hormonlar, Tropizma, Nasti)"
+    },
+    {
+      "label": "Bitkilerde Tepki Mekanizmaları",
+      "test_count": 2,
+      "topic": "Bitkilerde Tepki (Hormonlar, Tropizma, Nasti)"
+    },
+    {
+      "label": "Bitkilerde Yönelme Hareketleri",
+      "test_count": 2,
+      "topic": "Bitkilerde Tepki (Hormonlar, Tropizma, Nasti)"
+    },
+    {
+      "label": "Duyu Reseptörleri ve Duyu Organları",
+      "test_count": 3,
+      "topic": "Duyu Organları"
+    },
+    {
+      "label": "Hayvanlarda Sinir Sistemi",
+      "test_count": 3,
+      "topic": "Sinir Sistemi"
+    },
+    {
+      "label": "İnsanda Sinir Sisteminin Yapısı",
+      "test_count": 3,
+      "topic": "Sinir Sistemi"
+    },
+    {
+      "label": "Refleks Mekanizması",
+      "test_count": 2,
+      "topic": "Refleks ve Hareketin Kontrolü (Kas-İskelet)"
+    },
+    {
+      "label": "Harekete Dayalı Tepki",
+      "test_count": 2,
+      "topic": "Refleks ve Hareketin Kontrolü (Kas-İskelet)"
+    },
+    {
+      "label": "İskelet Kaslarının Yapısı",
+      "test_count": 1,
+      "topic": "Refleks ve Hareketin Kontrolü (Kas-İskelet)"
+    },
+    {
+      "label": "Bağışıklık Sistemi",
+      "test_count": 1,
+      "topic": "Bağışıklık Sistemi"
+    },
+    {
+      "label": "Alerjik Tepkiler",
+      "test_count": 1,
+      "topic": "Bağışıklık Sistemi"
+    },
+    {
+      "label": "Homeostazinin Canlılar İçin Önemi",
+      "test_count": 2,
+      "topic": "Homeostazi ve Geri Bildirim Mekanizmaları"
+    },
+    {
+      "label": "Homeostatik Süreçler",
+      "test_count": 2,
+      "topic": "Homeostazi ve Geri Bildirim Mekanizmaları"
+    },
+    {
+      "label": "Pozitif ve Negatif Geri Bildirim",
+      "test_count": 1,
+      "topic": "Homeostazi ve Geri Bildirim Mekanizmaları"
+    },
+    {
+      "label": "Homeostazinin Sağlanmasında Sinir Sisteminin Etkileri",
+      "test_count": 1,
+      "topic": "Homeostazi ve Geri Bildirim Mekanizmaları"
+    },
+    {
+      "label": "Endokrin Sistemin Homeostazi İşlevi",
+      "test_count": 3,
+      "topic": "Endokrin Sistem"
+    },
+    {
+      "label": "Dolaşım Sistemi ve Homeostazi Arasındaki İlişki",
+      "test_count": 2,
+      "topic": "Dolaşım Sistemi"
+    },
+    {
+      "label": "Solunum Sisteminin Homeostazinin Sağlanmasındaki Rolü",
+      "test_count": 3,
+      "topic": "Solunum Sistemi"
+    },
+    {
+      "label": "Boşaltım Sisteminin Homeostazi İşlevi",
+      "test_count": 2,
+      "topic": "Boşaltım Sistemi"
+    },
+    {
+      "label": "Homeostazinin Sağlanmasında Sistemlerin Eş Güdümlü Çalışması",
+      "test_count": 1,
+      "topic": "Homeostazi ve Geri Bildirim Mekanizmaları"
+    },
+    {
+      "label": "Homeostazinin Sağlanamadığı Durumlar",
+      "test_count": 2,
+      "topic": "Homeostazi ve Geri Bildirim Mekanizmaları"
+    }
+  ],
+  "warnings": [
+    "Kitapta 'Süreç Pekiştirme' bloğu yok; yalnız 'Süreç Değerlendirme Testi' var. İçindekilerde test satırı yok; sayım tüm sayfaların üst şeridinden yapıldı.",
+    "Alt başlıklar içindekilerdeki konu başlıklarıdır; 'Canlılık ve Tepki' topic'e bağlanmadı (11. sınıf konu listesinde karşılığı yok).",
+    "'Homeostazinin Sağlanmasında Sinir Sisteminin Etkileri', 'Eş Güdümlü Çalışma' ve 'Sağlanamadığı Durumlar' Homeostazi konusuna bağlandı (tahmini eşleme)."
+  ],
+  "evidence": "Taranmış PDF (metin katmanı yok), 273 sayfa. Her sayfanın üst şeridi okundu (s.5-272). Her test 2 sayfa (Süreç Değerlendirme Testi - N). Sayılar: Canlılık ve Tepki s.12-15 T1-2; Bitkilerde Tepki s.22-27 T1-3; Mekanizmaları s.34-37 T1-2; Yönelme s.42-45 T1-2; Duyu s.58-63 T1-3; Hayvanlarda sinir s.70-75 T1-3; İnsanda sinir s.86-91 T1-3; Refleks s.96-99 T1-2; Harekete dayalı s.110-113 T1-2; İskelet kası s.122-123 T1; Bağışıklık s.132-133 T1; Alerjik s.138-139 T1; Homeostazinin önemi s.150-153 T1-2; Homeostatik süreçler s.160-163 T1-2; Pozitif/negatif geri bildirim s.170-171 T1; Sinir sisteminin etkileri s.178-179 T1; Endokrin s.190-195 T1-3; Dolaşım s.212-215 T1-2; Solunum s.224-229 T1-3; Boşaltım s.236-239 T1-2; Eş güdüm s.244-245 T1; Sağlanamadığı durumlar s.250-253 T1-2. Toplam 44 test. Yazılı sayfaları (s.76-78, 140-142, 196-197, 254-256) ve cevap anahtarı (s.257-272) sayılmadı. Zincirler 1..N kopuksuz.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapak 'Türkiye Yüzyılı Maarif Modeli'ne uygun'; İçindekiler 'TEMA 1: Canlılık, Tepki ve Düzenleme' ve 'TEMA 2: Sistemler ve Homeostazi İlişkisi'; konu başlıkları (Bitkilerde tepki, duyu organları, sinir sistemi, refleks, bağışıklık, homeostazi, endokrin, dolaşım, solunum, boşaltım) topics.txt 11. sınıf Maarif Biyoloji (Tepki, Homeostazi temaları) ile örtüşüyor."
+  }
+}

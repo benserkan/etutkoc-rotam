@@ -1,0 +1,136 @@
+{
+  "name": "ENS 11. Sınıf Türk Dili ve Edebiyatı Konu Özetli Etkinlikli Soru Bankası (Maarif)",
+  "publisher": "ENS Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Türk Dili ve Edebiyatı",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Geleneksel Türk Tiyatrosu",
+      "test_count": 2,
+      "topic": "Karagöz Oyunu"
+    },
+    {
+      "label": "Mektup - Dilekçe - E-posta",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Anlatım Biçimleri - Düşünceyi Geliştirme Yolları - Anlatımın Nitelikleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Paragrafta Konu - Ana Düşünce - Yardımcı Düşünceler - Başlık - Yapı",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Fiilimsiler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Türk Dünyası Hikâye Yazarları - Hikâyenin Unsurları",
+      "test_count": 2,
+      "topic": "Hikâye (Türk Dünyası)"
+    },
+    {
+      "label": "Fiilde Çatı",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Yazılı Dönem (Orhun Yazıtları)",
+      "test_count": 2,
+      "topic": "Orhun Abideleri ve Dîvânu Lugâti't-Türk"
+    },
+    {
+      "label": "Geçiş Dönemi Eserleri - Âşık Atışmaları",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Anlatım Bozukluğu (Anlama Dayalı)",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Anlatım Bozukluğu (Yapıya Dayalı)",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Roman (Genel Özellikler)",
+      "test_count": 2,
+      "topic": "Roman"
+    },
+    {
+      "label": "Roman (Tanzimat - Servetifünun - Millî Edebiyat Dönemi)",
+      "test_count": 2,
+      "topic": "Roman"
+    },
+    {
+      "label": "Roman (Cumhuriyet Dönemi)",
+      "test_count": 2,
+      "topic": "Roman"
+    },
+    {
+      "label": "Biyografi - Tezkire",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Mülakat",
+      "test_count": 2,
+      "topic": "Mülakat"
+    },
+    {
+      "label": "Radyo Tiyatrosu",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Cümlenin Ögeleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Anlatım Özelliklerine Göre Cümleler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Tiyatro (Genel Özellikler)",
+      "test_count": 2,
+      "topic": "Tiyatro"
+    },
+    {
+      "label": "Tiyatro (Tanzimat - Servetifünun - Millî Edebiyat - Cumhuriyet Dönemi)",
+      "test_count": 2,
+      "topic": "Tiyatro"
+    },
+    {
+      "label": "Küçerek Hikâye",
+      "test_count": 2,
+      "topic": "Küçürek Hikâye"
+    },
+    {
+      "label": "Cümle Türleri - Afiş Hazırlama",
+      "test_count": 2,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Dönem yazılı sayfaları (idx77, 165, 295, 365) açık uçlu, sayılmadı.",
+    "Dil bilgisi konuları (Fiilimsiler, Fiilde Çatı, Cümlenin Ögeleri vb.) Maarif 11 TDE konu listesinde karşılığı olmadığı için topic boş; Radyo Tiyatrosu da bilinçli boş."
+  ],
+  "evidence": "İçindekiler idx3-4'te her konunun altında 'Süreç Değerlendirme Testi - 1' ve '- 2' satırları yazılı: 23 konu x 2 = 46 test (Tema 1: 5 konu, Tema 2: 6, Tema 3: 8, Tema 4: 4). Şerit föyleriyle doğrulandı (idx10-69, 120-179, 300-359): her test 2 sayfa, test-1/test-2 sıralı, TOC sayfalarıyla birebir (ör. 16/18, 32/34, 130/132, 310/312, 336/338, 344/346). Baskı sayfa no = PDF idx; cevap anahtarı 370'ten; kitap 385 sayfa.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Temalar 1. Bir Diyeceğim Var, 2. Kültür Yolculuğu, 3. Yaşamın İzinde, 4. Hayatın Aynası; topics.txt Maarif 11 TDE temalarıyla birebir (Karagöz, Mektup, Orhun, Roman, Biyografi, Tiyatro, Küçürek Hikâye)."
+  }
+}

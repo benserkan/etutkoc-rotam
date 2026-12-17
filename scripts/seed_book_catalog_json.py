@@ -132,6 +132,14 @@ def main() -> int:
                 Topic.name.in_([js["topic"], f"{js['topic']} (Karma)"])).all()
             want = data.get("target_grade_max")
             cands.sort(key=lambda x: (x.grade_level != want, -(x.grade_level or 0)))
+            # Aynı konu adı birden çok ünitede olabilir (Maarif Tarih "Siyasi ve Askerî
+            # Mücadeleler" üç ünitede) → JSON "topic_grade" / "topic_unit" (üst başlıkta
+            # geçen metin) verirse yalnız o eşleşir; eşleşmezse hata (sessizce kaymaz).
+            if js.get("topic_grade"):
+                cands = [c for c in cands if c.grade_level == js["topic_grade"]]
+            if js.get("topic_unit"):
+                cands = [c for c in cands if c.parent_id
+                         and js["topic_unit"] in db.get(Topic, c.parent_id).name]
             t = cands[0] if cands else None
             if t is None:
                 print(f"HATA: '{js['topic']}' konusu {subj.name} dersinde yok.")

@@ -1,0 +1,283 @@
+{
+  "name": "Bilgi Sarmal 11. Sınıf Matematik Soru Bankası (Maarif)",
+  "publisher": "Bilgi Sarmal Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Matematik",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "İki Nicel Değişkenli İstatistiksel Problem Oluşturma, Veri Toplama ve Yorumlama",
+      "test_count": 7,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "Başkaları Tarafından Oluşturulan Verilerin Değerlendirilmesi",
+      "test_count": 1,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreci — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreci — Tema Testleri",
+      "test_count": 3,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreci — Beceri Temelli Testler",
+      "test_count": 2,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "Dörtgenlerin Açı, Kenar, Köşegen, Simetri ve Alan Özellikleri",
+      "test_count": 19,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Özel Dörtgenlerin Açı, Kenar, Köşegen ve Simetri Özellikleri Arasındaki İlişkiler",
+      "test_count": 1,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Dörtgenler — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Dörtgenler — Tema Testleri",
+      "test_count": 5,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Dörtgenler — Beceri Temelli Testler",
+      "test_count": 4,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Çokgenlerin Sınıflandırılması",
+      "test_count": 1,
+      "topic": "Çokgenler"
+    },
+    {
+      "label": "Dışbükey Çokgenlerin Özellikleri",
+      "test_count": 5,
+      "topic": "Çokgenler"
+    },
+    {
+      "label": "Çokgenlerin Özelliklerini İçeren Problemlerin Çözümü",
+      "test_count": 1,
+      "topic": "Çokgenler"
+    },
+    {
+      "label": "Çokgenler — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": "Çokgenler"
+    },
+    {
+      "label": "Çokgenler — Tema Testleri",
+      "test_count": 2,
+      "topic": "Çokgenler"
+    },
+    {
+      "label": "Çokgenler — Beceri Temelli Testler",
+      "test_count": 2,
+      "topic": "Çokgenler"
+    },
+    {
+      "label": "Sarmal Test 1 (Geometrik Şekiller)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Trigonometrik Referans Fonksiyonlar ve Nitel Özellikleri",
+      "test_count": 19,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Referans Fonksiyonlar — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Referans Fonksiyonlar — Tema Testleri",
+      "test_count": 4,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Referans Fonksiyonlar — Beceri Temelli Testler",
+      "test_count": 4,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Fonksiyonlarla İfade Edilebilen Denklemleri İçeren Problemler",
+      "test_count": 4,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Denklem Problemleri — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Denklem Problemleri — Tema Testleri",
+      "test_count": 3,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Denklem Problemleri — Beceri Temelli Testler",
+      "test_count": 2,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Sarmal Test 2 (Trigonometri)",
+      "test_count": 1,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel Referans Fonksiyonlar ve Nitel Özellikleri",
+      "test_count": 5,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel Fonksiyonlar — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel Fonksiyonlar — Tema Testleri",
+      "test_count": 2,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel Fonksiyonlar — Beceri Temelli Test",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel Fonksiyonların Ters Fonksiyonları",
+      "test_count": 3,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel Fonksiyonların Ters Fonksiyonları — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel Fonksiyonların Ters Fonksiyonları — Tema Testi",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel Fonksiyonların Ters Fonksiyonları — Beceri Temelli Test",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Logaritmik Referans Fonksiyonlar ve Nitel Özellikleri",
+      "test_count": 7,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Logaritmik Fonksiyonlar — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Logaritmik Fonksiyonlar — Tema Testleri",
+      "test_count": 4,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Logaritmik Fonksiyonlar — Beceri Temelli Testler",
+      "test_count": 3,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel ve Logaritmik Fonksiyonlardan Elde Edilen Denklem ve Eşitsizlikler",
+      "test_count": 4,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel ve Logaritmik Denklem ve Eşitsizlikler — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel ve Logaritmik Denklem ve Eşitsizlikler — Tema Testleri",
+      "test_count": 3,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel ve Logaritmik Denklem ve Eşitsizlikler — Beceri Temelli Testler",
+      "test_count": 2,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Sarmal Test 3 (Üstel ve Logaritmik Fonksiyonlar)",
+      "test_count": 1,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Fonksiyonların Bileşkesi",
+      "test_count": 4,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Fonksiyonların Bileşkesi — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Fonksiyonların Bileşkesi — Tema Testleri",
+      "test_count": 2,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Fonksiyonların Bileşkesi — Beceri Temelli Test",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Fonksiyonlarda Dört İşlem",
+      "test_count": 3,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Fonksiyonlarda Dört İşlem — Bağlam Temelli Sorular",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Fonksiyonlarda Dört İşlem — Tema Testleri",
+      "test_count": 2,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Fonksiyonlarda Dört İşlem — Beceri Temelli Test",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Sarmal Testler 4-6 (Nicelikler ve Değişimler 3)",
+      "test_count": 3,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Öğrenme Alanı (ÖA) numaralı bloklar Bilgi Alanı + 2 sayfalık şıklı test; her ÖA 1 test sayıldı (ÖA 8 üç sayfa, yine 1).",
+    "KARAR: Bağlam Temelli Sorular blokları şıklı soru seti olduğundan her blok 1 test sayıldı (ilk üçü 4 sayfa, diğerleri 2 sayfa; 4 sayfalık bloklar 2 test sayılırsa 3 test fazla olur).",
+    "Yazılıya Hazırlık (1 sayfalık açık uçlu), Bilgi Alanı ve cevap anahtarı sayılmadı.",
+    "İçindekilerde tema sırası 1. Tema İstatistik, 2. Tema Geometrik Şekiller, 3. Tema Nicelikler ve Değişimler 1-3; topics.txt'te farklı numaralanmış ama konu adları aynı."
+  ],
+  "evidence": "Test satırlı içindekiler (idx 3-7, basılı sayfa = idx+1) ile gövde şerit föyleri (idx 24-47, 172-231, 296-357) ve ÖA/Bağlam/Tema bantları uyuştu. İst. Araştırma: ÖA 1-8 (8) + Bağlam 1 + Tema 3 + Beceri 2 = 14. Geometrik Şekiller: ÖA 1-27 (27) + Bağlam 2 + Test 1-14 (tema 7, beceri 6, sarmal 1) = 43 (Dörtgen: ÖA 20 + Bağlam 1 + Tema 5 + Beceri 4 = 30; Çokgen: ÖA 7 + Bağlam 1 + Tema 2 + Beceri 2 = 12; Sarmal 1). Nicelikler-1 (Trigonometri): ÖA 1-23 + Bağlam 2 + Test 1-14 = 39. Nicelikler-2: ÖA 24-42 (19) + Bağlam 4 + Test 15-32 (18) = 41. Nicelikler-3: ÖA 43-49 (7) + Bağlam 2 + Test 33-41 (9) = 18. Toplam 155. Sarmal Testler 1-6; cevap anahtarı s.356.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Tema adları İstatistiksel Araştırma Süreci / Geometrik Şekiller / Nicelikler ve Değişimler ve alt başlıklar (Trigonometrik referans fonksiyonlar, Üstel ve logaritmik fonksiyonlar, Fonksiyonların bileşkesi, Dörtgenler-Çokgenler, İki nicel değişken) topics.txt 11. sınıf Maarif Matematik ile birebir; sunuş yazısı Maarif Modeli'ne atıf yapıyor."
+  }
+}

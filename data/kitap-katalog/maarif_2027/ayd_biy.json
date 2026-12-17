@@ -1,0 +1,279 @@
+{
+  "name": "Aydın 1. Basamak Biyoloji Soru Bankası (TYT Maarif)",
+  "publisher": "Aydın Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Biyoloji",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 9,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Biyolojideki Dönüm Noktalarının İnsan Hayatına Katkıları",
+      "test_count": 1,
+      "topic": "Biyolojinin Doğası ve Bilim Etiği"
+    },
+    {
+      "label": "Bilimin Doğası",
+      "test_count": 1,
+      "topic": "Biyolojinin Doğası ve Bilim Etiği"
+    },
+    {
+      "label": "Bilimin Doğası ve Bilim Etiği",
+      "test_count": 2,
+      "topic": "Biyolojinin Doğası ve Bilim Etiği"
+    },
+    {
+      "label": "Canlıların Ortak Özellikleri",
+      "test_count": 3,
+      "topic": "Canlıların Ortak Özellikleri"
+    },
+    {
+      "label": "Yaşam Teması 1 — Fark Attıran Sorular",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Virüsler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "İnorganik Maddeler",
+      "test_count": 1,
+      "topic": "İnorganik Bileşikler (Su, Mineraller, Asit-Baz)"
+    },
+    {
+      "label": "Organik Moleküller",
+      "test_count": 1,
+      "topic": "Organik Bileşikler (Karbonhidrat, Lipit, Protein, Enzim, Nükleik Asit, ATP)"
+    },
+    {
+      "label": "Karbohidratlar",
+      "test_count": 2,
+      "topic": "Organik Bileşikler (Karbonhidrat, Lipit, Protein, Enzim, Nükleik Asit, ATP)"
+    },
+    {
+      "label": "Lipitler",
+      "test_count": 2,
+      "topic": "Organik Bileşikler (Karbonhidrat, Lipit, Protein, Enzim, Nükleik Asit, ATP)"
+    },
+    {
+      "label": "Proteinler",
+      "test_count": 2,
+      "topic": "Organik Bileşikler (Karbonhidrat, Lipit, Protein, Enzim, Nükleik Asit, ATP)"
+    },
+    {
+      "label": "Yaşam Teması 2 — Fark Attıran Sorular",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Enzimler",
+      "test_count": 3,
+      "topic": "Organik Bileşikler (Karbonhidrat, Lipit, Protein, Enzim, Nükleik Asit, ATP)"
+    },
+    {
+      "label": "Nükleik Asitler",
+      "test_count": 2,
+      "topic": "Organik Bileşikler (Karbonhidrat, Lipit, Protein, Enzim, Nükleik Asit, ATP)"
+    },
+    {
+      "label": "Vitaminler",
+      "test_count": 1,
+      "topic": "Organik Bileşikler (Karbonhidrat, Lipit, Protein, Enzim, Nükleik Asit, ATP)"
+    },
+    {
+      "label": "Organik Moleküllerin Tayininde Kullanılan Ayraçlar",
+      "test_count": 1,
+      "topic": "Organik Bileşikler (Karbonhidrat, Lipit, Protein, Enzim, Nükleik Asit, ATP)"
+    },
+    {
+      "label": "Prokaryot ve Ökaryot Hücrelerin Yapısı ve Bileşenleri",
+      "test_count": 1,
+      "topic": "Hücre ve Organeller"
+    },
+    {
+      "label": "Hücre ve Alt Birimleri (Organeller)",
+      "test_count": 2,
+      "topic": "Hücre ve Organeller"
+    },
+    {
+      "label": "Hücre Zarından Madde Geçişleri",
+      "test_count": 2,
+      "topic": "Hücre Zarından Madde Geçişleri"
+    },
+    {
+      "label": "Organizasyon Teması 1 — Fark Attıran Sorular",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sınıflandırma, Temel Yaklaşımlar ve Modern Sınıflandırma",
+      "test_count": 2,
+      "topic": "Canlıların Sınıflandırılması"
+    },
+    {
+      "label": "Bakteri ve Arke",
+      "test_count": 2,
+      "topic": "Üç Âlem (Domain) Sistemi"
+    },
+    {
+      "label": "Organizasyon Teması 2 — Fark Attıran Sorular",
+      "test_count": 1,
+      "topic": "Üç Âlem (Domain) Sistemi"
+    },
+    {
+      "label": "Protista",
+      "test_count": 2,
+      "topic": "Üç Âlem (Domain) Sistemi"
+    },
+    {
+      "label": "Bitkiler",
+      "test_count": 2,
+      "topic": "Üç Âlem (Domain) Sistemi"
+    },
+    {
+      "label": "Mantarlar",
+      "test_count": 1,
+      "topic": "Üç Âlem (Domain) Sistemi"
+    },
+    {
+      "label": "Hayvanlar",
+      "test_count": 2,
+      "topic": "Üç Âlem (Domain) Sistemi"
+    },
+    {
+      "label": "Organizasyon Teması 3 — Fark Attıran Sorular",
+      "test_count": 1,
+      "topic": "Üç Âlem (Domain) Sistemi"
+    },
+    {
+      "label": "Canlıların Biyolojik ve Ekonomik Önemi - Biyoçeşitlilik",
+      "test_count": 1,
+      "topic": "Biyoçeşitlilik"
+    },
+    {
+      "label": "ATP'nin Yapısı ve Enerji Aktarımındaki Rolü",
+      "test_count": 2,
+      "topic": "Canlılıkta Enerji ve ATP"
+    },
+    {
+      "label": "Fotosentez",
+      "test_count": 2,
+      "topic": "Fotosentez"
+    },
+    {
+      "label": "Fotosentezin Işığa Bağımlı ve Işıktan Bağımsız Tepkimeleri",
+      "test_count": 2,
+      "topic": "Fotosentez"
+    },
+    {
+      "label": "Fotosentez Hızına Etki Eden Çevresel Faktörler",
+      "test_count": 1,
+      "topic": "Fotosentez"
+    },
+    {
+      "label": "Kemosentez",
+      "test_count": 1,
+      "topic": "Kemosentez"
+    },
+    {
+      "label": "Fotosentez - Kemosentez — Fark Attıran Sorular",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Canlılarda Sindirim Çeşitleri ve Yapıları",
+      "test_count": 1,
+      "topic": "Sindirim Sistemleri"
+    },
+    {
+      "label": "İnsanda Sindirim, Emilim ve Taşıma",
+      "test_count": 2,
+      "topic": "Sindirim Sistemleri"
+    },
+    {
+      "label": "Hücresel Solunum",
+      "test_count": 3,
+      "topic": "Hücresel Solunum (Oksijenli Solunum)"
+    },
+    {
+      "label": "Fermantasyon",
+      "test_count": 2,
+      "topic": "Fermantasyon"
+    },
+    {
+      "label": "Hücresel Solunum - Fermantasyon",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Enerji Teması — Fark Attıran Sorular",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Ekosistemin Canlı ve Cansız Bileşenleri",
+      "test_count": 2,
+      "topic": "Ekosistemin Bileşenleri"
+    },
+    {
+      "label": "Komünite Ekolojisi",
+      "test_count": 3,
+      "topic": "Komünite ve Popülasyon Ekolojisi"
+    },
+    {
+      "label": "Popülasyon Dinamikleri",
+      "test_count": 3,
+      "topic": "Komünite ve Popülasyon Ekolojisi"
+    },
+    {
+      "label": "Ekosistemdeki Enerji Akışı",
+      "test_count": 3,
+      "topic": "Madde Döngüleri ve Enerji Akışı"
+    },
+    {
+      "label": "Madde Döngüleri",
+      "test_count": 3,
+      "topic": "Madde Döngüleri ve Enerji Akışı"
+    },
+    {
+      "label": "Ekolojik Sürdürülebilirliğin Önemi",
+      "test_count": 3,
+      "topic": "Ekolojik Sürdürülebilirlik ve Çevre Sorunları"
+    },
+    {
+      "label": "Biyoçeşitlilik (Ekoloji Teması)",
+      "test_count": 1,
+      "topic": "Biyoçeşitliliğin Korunması"
+    },
+    {
+      "label": "Atık Yönetimi",
+      "test_count": 1,
+      "topic": "Ekolojik Sürdürülebilirlik ve Çevre Sorunları"
+    },
+    {
+      "label": "Ekoloji Teması — Fark Attıran Sorular",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Deneme Sınavları",
+      "test_count": 2,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "İçindekilerde test satırı yok; testler gövdedeki TEST N bantlarından sayıldı. Test numaraları kitap boyunca küresel akıyor (1-87).",
+    "'Fark Attıran Sorular' blokları şıklı TEST bandı taşıdığı için test sayıldı (10 test: 8,19,32,37,45,55,65,66,86,87).",
+    "Kitap sonundaki 'Deneme Sınavları' 2 deneme (her biri 2 sayfa, şıklı sorular) 1'er test sayıldı; TAHMİNİ: Deneme Sınavı - 1 ve 2 ayrı başlıklı birer 2 sayfalık şıklı soru seti; 'Deneme' olarak 1'er test sayıldı.",
+    "Bir satırda birden çok alt konunun karışık testi olduğu yerlerde (Fark Attıran Sorular, Hücresel Solunum - Fermantasyon) topic boş bırakıldı.",
+    "TYT (1. Basamak) hazırlık: içerik 9-10. sınıf Maarif konuları; 11. sınıf öğrencisi de kullandığı için hedef sınıf 9-11 yazıldı."
+  ],
+  "evidence": "Tüm 184 sayfanın üst şeritleri 3 kontak föyde tarandı; her test 2 sayfa (TEST bandı çift idx'te, devam sayfası altında alt başlık). Numara zinciri 1..87 kesintisiz. Tema bazında: Yaşam 1-26 (26), Organizasyon 27-46 (20), Enerji 47-66 (20), Ekoloji 67-87 (21) + 2 deneme = 89. İçindekilerdeki sayfa aralıklarıyla (printed = idx+1) satır satır uyum doğrulandı.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapak 'TYT Üniversiteye Hazırlık 1. Basamak Maarif Modeli'ne Uygun, 9 ve 10. Sınıf Tekrarı'; temalar Yaşam/Organizasyon/Enerji/Ekoloji topics.txt Maarif Biyoloji 9-10 temalarıyla birebir."
+  }
+}

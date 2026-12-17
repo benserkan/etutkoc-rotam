@@ -1,0 +1,74 @@
+{
+  "name": "Aydın 11. Sınıf Kimya Ders İşleyiş Modülleri - DİM (Maarif)",
+  "publisher": "Aydın Yayınları",
+  "type": "konu_anlatimli",
+  "subject": "Kimya",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Enerji 1 (Ders İşleyiş Modülü 1)",
+      "test_count": 7,
+      "topic": ""
+    },
+    {
+      "label": "Enerji 2 (Ders İşleyiş Modülü 2)",
+      "test_count": 5,
+      "topic": ""
+    },
+    {
+      "label": "Kimyasal Tepkimelerde Hız 1 (Ders İşleyiş Modülü 3)",
+      "test_count": 7,
+      "topic": "Kimyasal Tepkimelerde Hız"
+    },
+    {
+      "label": "Kimyasal Tepkimelerde Hız 2 (Ders İşleyiş Modülü 4)",
+      "test_count": 6,
+      "topic": ""
+    },
+    {
+      "label": "Denge 1 (Ders İşleyiş Modülü 5)",
+      "test_count": 14,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Denge 2 (Ders İşleyiş Modülü 6)",
+      "test_count": 5,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Asit ve Baz Çözeltilerinde Denge 1 (Ders İşleyiş Modülü 7)",
+      "test_count": 11,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Asit ve Baz Çözeltilerinde Denge 2 (Ders İşleyiş Modülü 8)",
+      "test_count": 10,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Çözünürlük Dengesi (Ders İşleyiş Modülü 9)",
+      "test_count": 7,
+      "topic": "Çözünürlük Dengesi (Kçç)"
+    },
+    {
+      "label": "Nanoteknoloji ve Sürdürülebilirlik (Ders İşleyiş Modülü 10)",
+      "test_count": 4,
+      "topic": "Nanoteknoloji, Yeşil Hidrojen ve Mikroplastikler"
+    }
+  ],
+  "warnings": [
+    "DİM = 'Ders İşleyiş Modülü': konu anlatımı + mini etkinlik + 'Öğreten Test' + 'Kazandıran Test' içeren ders defteri/föy; tek PDF'te 10 ayrı modül (her biri kendi kapağıyla) birleşik.",
+    "Her modülde Öğreten ve Kazandıran Testler TEK SAYFALIK (≈4-6 şıklı soru) olup TEST-N bandı taşıdığı için 1'er test sayıldı; boyutları klasik 2 sayfalık testten küçük. İsterseniz birimleri farklı sayabilirsiniz (TAHMİNİ birim kararı).",
+    "Etkinlik, Mini Etkinlik, Özetleyelim, Cevap Anahtarı sayfaları sayılmadı.",
+    "İçindekiler yok; modül kapakları (idx 0,24,40,72,88,120,136,168,200,224) ve üst şeritler tarandı.",
+    "Enerji 1/2 ve Hız 2 modülleri iki resmi konuyu birlikte kapsadığı için topic boş bırakıldı."
+  ],
+  "evidence": "Tüm 240 sayfanın üst şeritleri 4 kontak föyde tarandı. Modül başına test (Öğreten+Kazandıran): M1 Enerji 1 = 7 (4+3), M2 Enerji 2 = 5 (3+2), M3 Hız 1 = 7 (5+2), M4 Hız 2 = 6 (2+4), M5 Denge 1 = 14 (10+4), M6 Denge 2 = 5 (2+3), M7 Asit-Baz 1 = 11 (6+5), M8 Asit-Baz 2 = 10 (4+6), M9 Çözünürlük Dengesi = 7 (2+5), M10 Nanoteknoloji = 4 (3+1). Her modülde TEST-N zinciri 1'den kesintisiz; toplam 76.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapak: 'Yeni Maarif Modeli ve Tematik Yaklaşıma %100 Uygun', 11. Sınıf 1. Tema Etkileşim / 2. Tema Çeşitlilik / 3. Tema Sürdürülebilirlik; modül konuları topics.txt Maarif 11 Kimya temalarıyla (Enerji, Hız, Denge, Asit-Baz, Çözünürlük, Nanoteknoloji) örtüşüyor."
+  }
+}

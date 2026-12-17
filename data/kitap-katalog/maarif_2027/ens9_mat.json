@@ -1,0 +1,178 @@
+{
+  "name": "ENS 9. Sınıf Matematik Konu Özetli Etkinlikli Soru Bankası (Maarif)",
+  "publisher": "ENS Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Matematik",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 9,
+  "target_grade_max": 9,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Gerçek Sayıların Üslü Gösterimi",
+      "test_count": 1,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Gerçek Sayıların Köklü Gösterimi",
+      "test_count": 1,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Gerçek Sayı Aralıkları",
+      "test_count": 1,
+      "topic": "Gerçek Sayı Aralıkları"
+    },
+    {
+      "label": "Sayı Kümelerinin Özellikleri",
+      "test_count": 1,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Gerçek Sayıların İşlem Özellikleri",
+      "test_count": 1,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Cebirsel İfadeler",
+      "test_count": 1,
+      "topic": "İki Kare Farkı ve Tam Kare Özdeşlikleri"
+    },
+    {
+      "label": "Gerçek Sayılarda Tanımlı Doğrusal Fonksiyonlar ve Nitel Özellikleri - 1",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Gerçek Sayılarda Tanımlı Doğrusal Fonksiyonlar ve Nitel Özellikleri - 2",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Gerçek Sayılarda Tanımlı Doğrusal Fonksiyonlar ve Nitel Özellikleri - 3",
+      "test_count": 2,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Gerçek Sayılarda Tanımlı Mutlak Değer Fonksiyonu ve Nitel Özellikleri - 1",
+      "test_count": 1,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Gerçek Sayılarda Tanımlı Mutlak Değer Fonksiyonu ve Nitel Özellikleri - 2",
+      "test_count": 2,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Doğrusal Fonksiyonlarla İfade Edilebilen Denklem ve Eşitsizlikler İçeren Problemler",
+      "test_count": 2,
+      "topic": "Doğrusal Denklem ve Eşitsizlikler"
+    },
+    {
+      "label": "Üçgende Açılar",
+      "test_count": 1,
+      "topic": "Üçgende Açı Özellikleri"
+    },
+    {
+      "label": "Üçgende Açı-Kenar İlişkileri",
+      "test_count": 1,
+      "topic": "Üçgende Kenar Özellikleri"
+    },
+    {
+      "label": "Geometrik Dönüşümler",
+      "test_count": 1,
+      "topic": "Geometrik Dönüşümler (Yansıma, Öteleme, Dönme)"
+    },
+    {
+      "label": "İki Üçgenin Eş veya Benzer Olması İçin Gerekli Olan Koşullar",
+      "test_count": 1,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Bir Üçgenden Hareketle Ona Benzer Üçgenler Oluşturma",
+      "test_count": 1,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Öklid ve Pisagor Teoremleri",
+      "test_count": 1,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Algoritma Temelli Yaklaşımlarla Problem Çözme - 1",
+      "test_count": 1,
+      "topic": "Algoritma Temelli Problemler"
+    },
+    {
+      "label": "Algoritma Temelli Yaklaşımlarla Problem Çözme - 2",
+      "test_count": 1,
+      "topic": "Algoritma Temelli Problemler"
+    },
+    {
+      "label": "Algoritma Temelli Yaklaşımlarla Problem Çözme - 3",
+      "test_count": 1,
+      "topic": "Algoritma Temelli Problemler"
+    },
+    {
+      "label": "Algoritmik Yapılar İçerisindeki Mantık Bağlaçları ve Niceleyiciler",
+      "test_count": 1,
+      "topic": "Mantık Bağlaçları ve Niceleyiciler"
+    },
+    {
+      "label": "Algoritmalarda ve Matematiksel İspatlarda Mantık Bağlaçları ve Niceleyiciler",
+      "test_count": 1,
+      "topic": "Mantık Bağlaçları ve Niceleyiciler"
+    },
+    {
+      "label": "Tek Nicel Değişkenli Veri Dağılımları ile Çalışma ve Veriye Dayalı Karar Verme - 1",
+      "test_count": 1,
+      "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+    },
+    {
+      "label": "Tek Nicel Değişkenli Veri Dağılımları ile Çalışma ve Veriye Dayalı Karar Verme - 2",
+      "test_count": 1,
+      "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+    },
+    {
+      "label": "İstatistiksel Veri - 1",
+      "test_count": 1,
+      "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+    },
+    {
+      "label": "İstatistiksel Veri - 2",
+      "test_count": 1,
+      "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+    },
+    {
+      "label": "Grafik Türleri",
+      "test_count": 1,
+      "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+    },
+    {
+      "label": "Olayların Olasılığını Gözleme Dayalı Tahmin Etme",
+      "test_count": 1,
+      "topic": "Deneysel ve Teorik Olasılık"
+    },
+    {
+      "label": "Olayların Olasılığına İlişkin Tümevarımsal Akıl Yürütme",
+      "test_count": 1,
+      "topic": "Deneysel ve Teorik Olasılık"
+    },
+    {
+      "label": "Deneysel ve Teorik Olasılık",
+      "test_count": 1,
+      "topic": "Deneysel ve Teorik Olasılık"
+    }
+  ],
+  "warnings": [
+    "Kitapta her alt başlığın sonunda 1 (bazılarında 2) 'Süreç Değerlendirme Testi' var; testler 12 soruluk, 2 sayfa. Her 'Ön Değerlendirme Soruları' sayfası (s.6, 64, 126, 142, 198, 240, 284) açık uçlu işlem/boşluk doldurma olduğundan SAYILMADI.",
+    "'Eşlik ve Benzerlik ile İlgili Problemler' bölümünde (s.188-195) süreç değerlendirme testi yok.",
+    "Yazılı sayfaları (I. Dönem I. Yazılı s.82-90, I. Dönem II. s.163-171, II. Dönem I. s.232-238, II. Dönem II. s.313-317) açık uçlu, sayılmadı.",
+    "TAHMİNİ eşleme: 'Cebirsel İfadeler' → İki Kare Farkı ve Tam Kare Özdeşlikleri; 'Tümevarımsal Akıl Yürütme' → Deneysel ve Teorik Olasılık; Tek nicel değişkenli veri, istatistiksel veri ve grafik türleri → Tek Değişkenli Veri Analizi."
+  ],
+  "evidence": "Taranmış PDF (metin katmansız), 345 sayfa. Tüm sayfaların üst şeridi okundu (s.5-344). Her test 2 sayfa, tek numarasız 'Süreç Değerlendirme Testi' (numaralı olanlar: Doğrusal-3, Mutlak değer-2 ve denklem problemleri 1-2). Test başlangıç sayfaları: Üslü 14-15, Köklü 25-26, Aralık 35-36, Kümeler 43-44, İşlem 53-54, Cebirsel 61-62 (Tema 1: 6 test); Doğrusal-1 71-72, -2 79-80, -3 97-100 (2), Mutlak-1 106-107, -2 114-117 (2), Denklem problemleri 121-124 (2) (Tema 2: 9); Üçgende açılar 132-133, açı-kenar 138-139 (Tema 3: 2); Dönüşümler 150-151, eş/benzer 160-161, benzer üçgen oluşturma 178-179, Öklid-Pisagor 186-187 (Tema 4: 4); Algoritma 203-204, 211-212, 219-220 ve mantık 224-225, 229-230 (Tema 5: 5); Tek nicel 246-247, 254-255, istatistiksel veri 262-263, 270-271, grafik 280-281 (Tema 6: 5); Olasılık 292-293, 302-303, 310-311 (Tema 7: 3). Toplam 34 test. Cevap anahtarı s.318-344 sayılmadı. İçindekilerdeki sayfa numaraları gövde başlıklarıyla birebir uyuşuyor.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapak 'Türkiye Yüzyılı Maarif Modeli'ne uygun'; içindekiler 7 tema: Sayılar, Nicelikler ve Değişimler, Geometrik Şekiller, Eşlik ve Benzerlik, Algoritma ve Bilişim, İstatistiksel Araştırma Süreci, Veriden Olasılığa; topics.txt 9. sınıf Maarif Matematik (Üslü ve Köklü İfadeler, Doğrusal Fonksiyonlar ve Mutlak Değer, Algoritma, İstatistik, Olasılık vb.) ile örtüşüyor."
+  }
+}

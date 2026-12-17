@@ -1,0 +1,121 @@
+{
+  "name": "Bilgi Sarmal 11. Sınıf Felsefe Soru Bankası (Maarif)",
+  "publisher": "Bilgi Sarmal Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Felsefe",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Çevre İle İlgili Problemler",
+      "test_count": 2,
+      "topic": "Çevre Problemleri ve Sürdürülebilirlik"
+    },
+    {
+      "label": "Çevre Etiği",
+      "test_count": 2,
+      "topic": "Çevre Etiği"
+    },
+    {
+      "label": "Çevre Sorunları ve Felsefe — Ünite Testleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Teknoloji ve İnsan Hayatı",
+      "test_count": 2,
+      "topic": "Teknoloji ve İnsan Hayatı"
+    },
+    {
+      "label": "Teknoloji Bağlamında Ontolojik Problemler",
+      "test_count": 2,
+      "topic": "Ontolojik ve Aksiyolojik Problemler"
+    },
+    {
+      "label": "Teknoloji Bağlamında Aksiyolojik Problemler",
+      "test_count": 2,
+      "topic": "Ontolojik ve Aksiyolojik Problemler"
+    },
+    {
+      "label": "Teknoloji ve Hayat — Ünite Testleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 1 (2. Ünite)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Akıl - İnanç İlişkisi",
+      "test_count": 3,
+      "topic": "Akıl-İnanç İlişkisine Yönelik Görüşler"
+    },
+    {
+      "label": "Akıl ve İnanç — Ünite Testi",
+      "test_count": 1,
+      "topic": "Akıl-İnanç İlişkisine Yönelik Görüşler"
+    },
+    {
+      "label": "Akıl ve İnanç — Beceri Temelli Test",
+      "test_count": 1,
+      "topic": "Akıl-İnanç İlişkisine Yönelik Görüşler"
+    },
+    {
+      "label": "Sarmal Test 2 (3. Ünite)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Edebiyat ve Felsefe",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Edebiyat ve Felsefe — Beceri Temelli Test",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 3 (4. Ünite)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hayatın Anlamı",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Hayatın Anlamı — Ünite Testi",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 4 (5. Ünite)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hukuk ve Felsefe",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 5 (6. Ünite)",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Ünite testleri/sarmal testler birden çok konuyu kapsadığı için topic boş; 4., 5., 6. ünitelerde ünite iki konuya bölündüğünden konu satırları da boş bırakıldı.",
+    "Etkinlik, Bilgi Alanı, Yazılıya Hazırlık (4 adet), Bulmaca Etkinliği test sayılmadı (açık uçlu/anlatım)."
+  ],
+  "evidence": "Taranmış PDF (metin katmanı yok). İçindekiler idx 3-7 test satırlı okundu; basılı sayfa no = PDF idx (ofset 0). Üst şerit föyleriyle idx 9-159 tarandı: tüm TEST başlangıç sayfaları içindekilerle birebir (14,16,21,23,27,29,31 | 37,39,43,45,49,51,55,57,59 | 67,69,71,75,78,80 | 91,93,95,97,99 | 118,120,122,124 | 139,141,143,145); cevap anahtarı 149+. 1. ünite 7 test (Çevre Problemleri 2, Çevre Etiği 2, Ünite 3), 2. ünite 9 (2+2+2+2 ünite+1 sarmal), 3. ünite 6 (3+1+1 beceri+1 sarmal), 4. ünite 5 (3+1 beceri+1 sarmal), 5. ünite 4 (2+1 ünite+1 sarmal), 6. ünite 4 (3+1 sarmal) = 35 test. Sarmal Test 1-5 numaraları kesintisiz, 1. ünite sarmalsız.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapakta '11. Sınıf Yeni Müfredat Tam Uyumlu'; ünite adları (Çevre Sorunları ve Felsefe, Teknoloji ve Hayat, Akıl ve İnanç, Edebiyat ve Felsefe, Hayatın Anlamı, Hukuk ve Felsefe) topics.txt Maarif 11 Felsefe üniteleriyle birebir."
+  }
+}

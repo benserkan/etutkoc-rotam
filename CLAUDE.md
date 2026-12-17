@@ -6,6 +6,15 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 
 ---
 
+## KATALOG: 40 YENİ KİTAP (9-11 MAARİF + TYT MAARİF) + FİZİK KONU SINIFI DÜZELTMESİ (2026-12-16/17, migration YOK)
+
+- Canlı katalog id 423-462 (1.362 bölüm / 3.271 test), JSON `data/kitap-katalog/maarif_2027/`, prod `--no-map` (konu JSON'da sabit;
+  aynı adlı konu için `topic_unit` / `topic_grade`). 37'si Maarif; Mert Hoca PKOB, Eyüp B Mini Deneme, Karekök TYT Türkçe klasik TYT.
+  Eklenmedi: Orijinal 11 Süreç Değerlendirme (çok dersli deneme). Eski koç katkıları #91/#92 gizlendi (aynı kitabın eksik hâli).
+- **Resmî program (tymm.meb.gov.tr, 2026-08-19 sürümü) 8 derste sistemle karşılaştırıldı.** Serbest Düşme + İki Boyutta Hareket
+  YALNIZ 11. sınıfta → 10'dan 11'e taşındı (seed seçeneği `moved_from_grade`, konu kimliği korunur).
+- AÇIK (kullanıcı kararı): Yarı İletkenler + Süper İletkenler resmîde 12. sınıf, sistemde 11.
+
 ## VELİ RAPORU = PROGRAM HAFTASI + VELİ BİLDİRİM KURALLARI (2026-12-16, CANLI, migration `h8j1o4p5o00k` + `i9k2p5q6p11l`)
 
 - **Vaka (Ahmet #258):** "Veliye haftalık rapor" listesi tarayıcıda takvimden üretiliyordu: kayıt öncesi 4 boş hafta vardı, dolu

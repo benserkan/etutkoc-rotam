@@ -1,0 +1,226 @@
+{
+  "name": "Bilgi Sarmal İlk Aşama Matematik Soru Bankası (TYT Maarif)",
+  "evidence": "İçindekilerden 176 test satırı okundu (1. tema 48, 2. tema 65, 3. tema 20, 4. tema 22, 5. tema 21); her temada test numarası 1..N kopuksuz. Metin katmanıyla 176 testin tamamının başlangıç sayfasında basılı sayfa numarası içindekilerle birebir eşleşti ve her test 2 sayfa; içindekiler dışında kalan tek sayfalar tema ayraçları/Tema Notlarım (104-105, 236-237, 278-279, 324-325). Aritmetik: 368 sayfa, son test 366-367, 367 Tema Notlarım. Konu satırı etiketleri gövde sayfa başlıklarıyla uyumlu. ISBN 978-625-6712-59-1. Beceri Odaklı/Öğrenme/Tema/Sarmal testlerin tümü şıklı test, hepsi sayıldı.",
+  "warnings": [
+    "Kitap 9 ve 10. sınıfı kapsayan 'İlk Aşama' kitabıdır (5 tema: Sayılar, Nicelikler ve Değişimler, İstatistiksel Araştırma Süreci, Algoritma ve Bilişim, Sayma ve Olasılık); geometri konuları yok (ayrı Geometri kitabı).",
+    "Sınıf ayrımı kitapta yok; hedef sınıf 9-10 verildi. Tema 5'teki Sayma ve Olasılık 10. sınıf konularıyla eşlendi.",
+    "Tema 3'te 'İstatistiksel Araştırma Süreci - Beceri Odaklı Test 1-4' ve '5-8' başlıkları konu adı taşımıyor: konusuz (\"\") bırakıldı, iki satıra ayrıldı (1-4 ve 5-8 ardışık değil, arada İki Kategorik testleri var).",
+    "Tema Testleri ve Sarmal Testler çok konulu: topic boş. Tema 2'de 'Tema Testleri 1-2' (test 15-16) Doğrusal Fonksiyonlar bölümünün ortasındadır, 3-20 (test 47-64) tema sonundadır.",
+    "Seçme Sayısı ve Pascal Üçgeni 'Sayma Stratejileri'ne, Koşullu Olasılık ve Bayes 'Koşullu Olasılık'a bağlandı (yaklaşık eşleme).",
+    "TYT (1. Basamak) hazırlık: içerik 9-10. sınıf Maarif konuları; 11. sınıf öğrencisi de kullandığı için hedef sınıf 9-11 yazıldı.",
+    "Aynı kitabın 2026 adlı taranmış dosyası (aynı ISBN 978-625-6712-59-1, aynı sayfalar) ayrı kayıt yapılmadı."
+  ],
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapakta 'Yeni Maarif Modeli İlk Aşama Matematik'; temalar (Sayılar, Nicelikler ve Değişimler, İstatistiksel Araştırma Süreci, Algoritma ve Bilişim, Sayma ve Olasılık) ve alt başlıklar (Nitel Özellikler, Algoritmik Yapı, Bayes Teoremi) topics.txt Maarif 9-10 tema adlarıyla örtüşüyor; klasik TYT konu dizisi yok."
+  },
+  "publisher": "Bilgi Sarmal Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Matematik",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 9,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Sayılar — Üslü Sayılar",
+      "test_count": 7,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Sayılar — Köklü Sayılar",
+      "test_count": 7,
+      "topic": "Üslü ve Köklü İfadeler"
+    },
+    {
+      "label": "Sayılar — Gerçek Sayı Aralıkları ve Sayı Kümelerinin Özellikleri",
+      "test_count": 8,
+      "topic": "Gerçek Sayı Aralıkları"
+    },
+    {
+      "label": "Sayılar — Gerçek Sayıların İşlem Özellikleri",
+      "test_count": 3,
+      "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+    },
+    {
+      "label": "Sayılar — Asal Çarpanlar ve Bölenler",
+      "test_count": 4,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "Sayılar — EBOB - EKOK",
+      "test_count": 4,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "Sayılar — Bölünebilme",
+      "test_count": 4,
+      "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+    },
+    {
+      "label": "Sayılar — Tema Testleri",
+      "test_count": 11,
+      "topic": ""
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Doğrusal Fonksiyonlar ve Nitel Özellikleri",
+      "test_count": 5,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Mutlak Değer Fonksiyonları ve Nitel Özellikleri",
+      "test_count": 4,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Doğrusal Fonksiyonlarla İfade Edilebilen Problemler",
+      "test_count": 5,
+      "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Tema Testleri 1-2",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Gerçek Sayılarda Tanımlı Fonksiyonların Nitel Özellikleri",
+      "test_count": 6,
+      "topic": ""
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Karesel Fonksiyonlar ve Nitel Özellikleri",
+      "test_count": 5,
+      "topic": "Karesel Fonksiyonlar"
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Karekök Fonksiyonlar ve Nitel Özellikleri",
+      "test_count": 5,
+      "topic": "Karekök ve Rasyonel Fonksiyonlar"
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Rasyonel Fonksiyonlar ve Nitel Özellikleri",
+      "test_count": 5,
+      "topic": "Karekök ve Rasyonel Fonksiyonlar"
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Ters Fonksiyonlar",
+      "test_count": 4,
+      "topic": "Fonksiyonların Tersi"
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Fonksiyonlarla İfade Edilebilen Problemler",
+      "test_count": 5,
+      "topic": ""
+    },
+    {
+      "label": "Nicelikler ve Değişimler — Tema Testleri 3-20",
+      "test_count": 18,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 1 (2. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreci — Tek Nicel Değişkenli Veri Dağılımları ile Çalışma ve Veriye Dayalı Karar Verebilme",
+      "test_count": 3,
+      "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreci — Beceri Odaklı Testler 1-4",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreci — İki Kategorik Değişkenin İlişkisini İçeren İstatistiksel Problem Oluşturma, Veri Toplama, Analiz ve Yorumlama",
+      "test_count": 3,
+      "topic": "İki Kategorik Değişken (İki Yönlü Tablo, Koşullu Sıklık)"
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreci — Başkaları Tarafından Oluşturulan İki Kategorik Değişkenli Verilerin Yorumlarını Tartışma",
+      "test_count": 1,
+      "topic": "İki Kategorik Değişken (İki Yönlü Tablo, Koşullu Sıklık)"
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreci — Beceri Odaklı Testler 5-8",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreci — Tema Testleri",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 2 (3. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Algoritma ve Bilişim — Algoritma Temelli Yaklaşımlarla Problem Çözme",
+      "test_count": 9,
+      "topic": "Algoritma Temelli Problemler"
+    },
+    {
+      "label": "Algoritma ve Bilişim — Algoritmik Yapılar İçerisinde Mantık Bağlaçları ve Niceleyiciler",
+      "test_count": 3,
+      "topic": "Mantık Bağlaçları ve Niceleyiciler"
+    },
+    {
+      "label": "Algoritma ve Bilişim — Algoritmalarda ve Matematiksel İspatlarda Mantık Bağlaçları ve Niceleyiciler",
+      "test_count": 2,
+      "topic": "Mantık Bağlaçları ve Niceleyiciler"
+    },
+    {
+      "label": "Algoritma ve Bilişim — Cebirsel ve Fonksiyonel İşlemlerin Algoritmik Yapısı",
+      "test_count": 5,
+      "topic": "Cebirsel İşlemlerin Algoritmik Yapısı"
+    },
+    {
+      "label": "Algoritma ve Bilişim — Tema Testleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 3 (4. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sayma ve Olasılık — Sayma Yöntemleri ve Sıralama",
+      "test_count": 4,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Sayma ve Olasılık — Seçme Sayısı ve Pascal Üçgeni",
+      "test_count": 3,
+      "topic": "Sayma Stratejileri"
+    },
+    {
+      "label": "Sayma ve Olasılık — Deneysel Olasılık",
+      "test_count": 3,
+      "topic": "Deneysel ve Teorik Olasılık"
+    },
+    {
+      "label": "Sayma ve Olasılık — Teorik Olasılık / Bağımlı ve Bağımsız Olaylar",
+      "test_count": 4,
+      "topic": "Bağımlı ve Bağımsız Olaylar"
+    },
+    {
+      "label": "Sayma ve Olasılık — Koşullu Olasılık ve Bayes Teoremi",
+      "test_count": 3,
+      "topic": "Koşullu Olasılık"
+    },
+    {
+      "label": "Sayma ve Olasılık — Tema Testleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 4 (5. Tema)",
+      "test_count": 1,
+      "topic": ""
+    }
+  ]
+}

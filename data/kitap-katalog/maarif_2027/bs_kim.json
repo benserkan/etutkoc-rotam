@@ -1,0 +1,226 @@
+{
+  "name": "Bilgi Sarmal 11. Sınıf Kimya Soru Bankası (Maarif)",
+  "publisher": "Bilgi Sarmal Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Kimya",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Tepkimelerde Meydana Gelen Enerji Değişimi",
+      "test_count": 2,
+      "topic": "Tepkimelerde Enerji (Entalpi)"
+    },
+    {
+      "label": "Maddelerin Enerji Kaynağı Olma Potansiyeli",
+      "test_count": 1,
+      "topic": "Tepkimelerde Enerji (Entalpi)"
+    },
+    {
+      "label": "Bağ Enerjileriyle Tepkime Entalpisinin Hesaplanması",
+      "test_count": 3,
+      "topic": "Bağ Enerjileri ve Oluşum Entalpileri"
+    },
+    {
+      "label": "Standart Oluşum Entalpisi",
+      "test_count": 3,
+      "topic": "Bağ Enerjileri ve Oluşum Entalpileri"
+    },
+    {
+      "label": "Enerji — Tema Testleri",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Enerji — Beceri Temelli Testler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Çarpışma Teorisi",
+      "test_count": 1,
+      "topic": "Kimyasal Tepkimelerde Hız"
+    },
+    {
+      "label": "Aktivasyon Enerjisi",
+      "test_count": 2,
+      "topic": "Kimyasal Tepkimelerde Hız"
+    },
+    {
+      "label": "Ortalama Tepkime Hızlarının Hesaplanması",
+      "test_count": 3,
+      "topic": "Kimyasal Tepkimelerde Hız"
+    },
+    {
+      "label": "Tepkime Hızına Etki Eden Faktörler",
+      "test_count": 6,
+      "topic": "Hıza Etki Eden Faktörler"
+    },
+    {
+      "label": "Hız Denklemi",
+      "test_count": 6,
+      "topic": "Kimyasal Tepkimelerde Hız"
+    },
+    {
+      "label": "Kimyasal Tepkimelerde Hız — Tema Testleri",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Kimyasal Tepkimelerde Hız — Beceri Temelli Testler",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test I (1. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Tersinir Tepkimelerin Özellikleri",
+      "test_count": 1,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Fiziksel ve Kimyasal Tepkimelerde Denge",
+      "test_count": 2,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Denge Sabiti İfadesinin Yazılması",
+      "test_count": 4,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Tepkime Oranı",
+      "test_count": 2,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Dengeyi Etkileyen Faktörler",
+      "test_count": 7,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Kimyasal Tepkimelerde Denge — Tema Testleri",
+      "test_count": 4,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Kimyasal Tepkimelerde Denge — Beceri Temelli Testler",
+      "test_count": 2,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Sarmal Test II (2. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Saf Suyun Otoiyonizasyonu",
+      "test_count": 1,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Asit - Baz Teorilerinin Karşılaştırılması",
+      "test_count": 2,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Asitlerin ve Bazların Kuvveti",
+      "test_count": 1,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Kuvvetli ve Zayıf Asit - Baz Çözeltilerindeki pH Hesaplamaları",
+      "test_count": 4,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Nötralleşme Tepkimeleri",
+      "test_count": 3,
+      "topic": "Tampon Çözeltiler ve Titrasyon"
+    },
+    {
+      "label": "Kuvvetli Asit - Kuvvetli Baz Titrasyonları",
+      "test_count": 3,
+      "topic": "Tampon Çözeltiler ve Titrasyon"
+    },
+    {
+      "label": "Asidik ve Bazik Ürünlerin Seçiminde Dikkat Edilmesi Gerekenler",
+      "test_count": 1,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Asit ve Baz Çözeltilerinde Denge — Tema Testleri",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Asit ve Baz Çözeltilerinde Denge — Beceri Temelli Testler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test III (2. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Suda Az Çözünen Tuzların Molar Çözünürlükleri",
+      "test_count": 4,
+      "topic": "Çözünürlük Dengesi (Kçç)"
+    },
+    {
+      "label": "Suda Az Çözünen Tuzların Çözünürlüğüne Etki Eden Faktörler",
+      "test_count": 3,
+      "topic": "Çözünürlük Dengesi (Kçç)"
+    },
+    {
+      "label": "Çözünürlük Dengesi — Tema Testleri",
+      "test_count": 2,
+      "topic": "Çözünürlük Dengesi (Kçç)"
+    },
+    {
+      "label": "Çözünürlük Dengesi — Beceri Temelli Test",
+      "test_count": 1,
+      "topic": "Çözünürlük Dengesi (Kçç)"
+    },
+    {
+      "label": "Sarmal Test IV (2. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Yeşil Hidrojen Enerjisi",
+      "test_count": 1,
+      "topic": "Nanoteknoloji, Yeşil Hidrojen ve Mikroplastikler"
+    },
+    {
+      "label": "Nanoteknolojik Ürünlerin Potansiyel Faydaları ve Olası Zararları",
+      "test_count": 1,
+      "topic": "Nanoteknoloji, Yeşil Hidrojen ve Mikroplastikler"
+    },
+    {
+      "label": "Mikroplastikler ve Nanoplastikler",
+      "test_count": 1,
+      "topic": "Nanoteknoloji, Yeşil Hidrojen ve Mikroplastikler"
+    },
+    {
+      "label": "Nanoteknoloji ve Sürdürülebilirlik — Tema Testi",
+      "test_count": 1,
+      "topic": "Nanoteknoloji, Yeşil Hidrojen ve Mikroplastikler"
+    }
+  ],
+  "warnings": [
+    "Etkinlik, Yazılıya Hazırlık ve Cevap Anahtarı sayfaları sayılmadı (açık uçlu/etkinlik).",
+    "Sarmal Testler (I-IV) kümülatif karma testtir; içindekilerde ilgili bölümün sonunda listelenir, ayrı satır yapıldı."
+  ],
+  "evidence": "Test satırlı içindekiler (idx 3-7, basılı sayfa = idx+1) ile gövde şerit föyleri (idx 8-67, 116-160, 280-335) birebir uyuştu. Numaralar bölüm başına 1'den başlar. 1. tema Enerji 15 test (öğrenme 9 + tema 4 + beceri 2); 1. tema Hız 25 test (öğrenme 18, tema 4, beceri 3) + Sarmal I (26. numara); 2. tema Denge 22 + Sarmal II; Asit-Baz 21 + Sarmal III; Çözünürlük 10 (öğrenme 7, tema 2, beceri 1) + Sarmal IV; 3. tema Nanoteknoloji 4. Toplam 101. Her test 2 sayfa. Sarmal I basılı s.135, II 217, III 287, IV 321; cevap anahtarı s.334.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "İçindekilerde 1. Tema Enerji (Tepkimelerde Enerji, Hız), 2. Tema Kimyasal Tepkimelerde Denge / Asit ve Baz Çözeltilerinde Denge / Çözünürlük Dengesi, 3. Tema Nanoteknoloji ve Sürdürülebilirlik (Yeşil Hidrojen, Mikroplastikler); topics.txt 11. sınıf Maarif Kimya ünite adlarıyla birebir."
+  }
+}

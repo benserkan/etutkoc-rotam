@@ -1,0 +1,127 @@
+{
+  "name": "Orijinal 11. Sınıf Matematik ODF (Orijinal Ders Föyleri)",
+  "publisher": "Orijinal Yayınları",
+  "type": "konu_anlatimli",
+  "subject": "Matematik",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "İstatistiksel Araştırma Süreci — Konu Föyü (20 sayfa)",
+      "test_count": 10,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "İstatistiksel Araştırma Süreci — Tema Testleri",
+      "test_count": 6,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "İstatistiksel Görsel, Özet ve Sonuçları Değerlendirme — Konu Föyü (3 sayfa)",
+      "test_count": 2,
+      "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+    },
+    {
+      "label": "Dörtgenlerin Özellikleri — Konu Föyü (44 sayfa)",
+      "test_count": 22,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Dörtgenlerin Özellikleri — Tema Testleri",
+      "test_count": 15,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Özel Dörtgenler Arasındaki İlişkiler — Konu Föyü (4 sayfa)",
+      "test_count": 2,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Özel Dörtgenler Arasındaki İlişkiler — Tema Testleri",
+      "test_count": 1,
+      "topic": "Dörtgenler ve Özel Dörtgenler"
+    },
+    {
+      "label": "Çokgenler — Konu Föyü (13 sayfa)",
+      "test_count": 7,
+      "topic": "Çokgenler"
+    },
+    {
+      "label": "Çokgenler — Tema Testleri",
+      "test_count": 7,
+      "topic": "Çokgenler"
+    },
+    {
+      "label": "Trigonometrik Fonksiyonlar — Konu Föyü (54 sayfa)",
+      "test_count": 27,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Fonksiyonlar — Tema Testleri",
+      "test_count": 12,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Denklemler — Konu Föyü (6 sayfa)",
+      "test_count": 3,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Trigonometrik Denklemler — Tema Testleri",
+      "test_count": 2,
+      "topic": "Trigonometrik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel Fonksiyon — Konu Föyü (13 sayfa)",
+      "test_count": 7,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Üstel Fonksiyon — Tema Testleri",
+      "test_count": 2,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Logaritma Fonksiyonu — Konu Föyü (52 sayfa)",
+      "test_count": 26,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Logaritma Fonksiyonu — Tema Testleri",
+      "test_count": 16,
+      "topic": "Üstel ve Logaritmik Fonksiyonlar"
+    },
+    {
+      "label": "Fonksiyonların Bileşkesi — Konu Föyü (17 sayfa)",
+      "test_count": 9,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Fonksiyonların Bileşkesi — Tema Testleri",
+      "test_count": 3,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Fonksiyonlarda Dört İşlem — Konu Föyü (10 sayfa)",
+      "test_count": 5,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    },
+    {
+      "label": "Fonksiyonlarda Dört İşlem — Tema Testleri",
+      "test_count": 1,
+      "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+    }
+  ],
+  "warnings": [
+    "Ders föyü: konu föyü satırlarında 2 sayfa = 1 birim (9. sınıf ODF ile aynı kural; sayfa sayısı satır adında).",
+    "Temel Kabul Soruları, Etkinlik, cevap anahtarı ve tema kapakları sayılmadı.",
+    "Trigonometrik Denklemler föyünün başlangıcı (idx 262) test sırasından çıkarıldı."
+  ],
+  "evidence": "433 sayfanın köşe rengi (sarı föy / camgöbeği-mavi test) tarandı; her testin başlangıcı 1. soru numarasıyla gözle sayıldı: tema başına 6 / 23 / 14 / 18 / 4 = 65 test.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapakta 'Yeni maarif müfredat programına göre hazırlanmıştır'; 'Tema' düzeni (İstatistiksel Araştırma Süreçleri, Geometrik Şekiller, Nicelikler ve Değişimler) ve kazanım numaraları (11.x.x) topics.txt 11. sınıf Maarif temalarıyla uyumlu."
+  }
+}

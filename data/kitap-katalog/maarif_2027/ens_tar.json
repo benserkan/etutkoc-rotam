@@ -1,0 +1,76 @@
+{
+  "name": "ENS 11. Sınıf Tarih Konu Özetli Etkinlikli Soru Bankası (Maarif)",
+  "publisher": "ENS Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Tarih",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "1683-1789 Yılları Arasındaki Siyasi ve Askerî Mücadeleler (I-III. Bölüm)",
+      "test_count": 3,
+      "topic": "Siyasi ve Askerî Mücadeleler"
+    },
+    {
+      "label": "Lale Devri'nin Devlet ve Toplum Hayatına Etkileri",
+      "test_count": 1,
+      "topic": "Lale Devri"
+    },
+    {
+      "label": "1755 Lizbon ve 1766 İstanbul Depremlerinin Etkileri",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sanayi Devrimi ve Sonrası Meydana Gelen Gelişmeler",
+      "test_count": 1,
+      "topic": "Sanayi Devrimi'nin Etkileri"
+    },
+    {
+      "label": "Fransız İhtilali'nin Devlet ve Toplum Hayatında Meydana Getirdiği Değişim",
+      "test_count": 1,
+      "topic": "Fransız İhtilali'nin Etkileri"
+    },
+    {
+      "label": "1789-1908 Siyasi, Askerî ve İdari Gelişmeler (I-IV. Bölüm)",
+      "test_count": 4,
+      "topic": "Siyasi, Askerî ve İdari Gelişmeler"
+    },
+    {
+      "label": "1789-1908 Bilim, Sanat ve Teknoloji Alanlarında Meydana Gelen Gelişmeler",
+      "test_count": 1,
+      "topic": "Bilim, Sanat, Teknoloji ve Sanayileşme Çabaları"
+    },
+    {
+      "label": "Osmanlı Devleti'nde Sanayileşme Çabaları",
+      "test_count": 1,
+      "topic": "Bilim, Sanat, Teknoloji ve Sanayileşme Çabaları"
+    },
+    {
+      "label": "1908-1918 Siyasi ve Askerî Gelişmeler (I-V. Bölüm)",
+      "test_count": 5,
+      "topic": "Siyasi ve Askerî Gelişmeler"
+    },
+    {
+      "label": "1908-1918 Kitlesel Göçler ve Salgınlar",
+      "test_count": 1,
+      "topic": "Kitlesel Göç ve Salgınlar"
+    },
+    {
+      "label": "Osmanlı Devleti'nin İnsanlık Tarihine Katkıları",
+      "test_count": 1,
+      "topic": "Osmanlı'nın İnsanlık Tarihine Katkıları"
+    }
+  ],
+  "warnings": [
+    "Dönem yazılı hazırlık sınavları (idx 50, 94, 112, 172) açık uçlu, sayılmadı.",
+    "1755 Lizbon ve 1766 İstanbul Depremleri topics.txt'te net karşılık olmadığı için topic boş."
+  ],
+  "evidence": "İçindekilerde test satırı yok; tüm kitap (idx5-184) şerit föyleriyle tarandı. Her konu bölümü sonunda şıklı 'Süreç Değerlendirme Testi-N' (2 sayfa; idx10 örneklendi, şıklı), numara ünite içinde sürekli. 1. ünite testleri 1-6 (idx 10, 16, 22, 28, 38, 48), 2. ünite 1-7 (62, 68, 74, 82, 92, 100, 110), 3. ünite 1-7 (126, 132, 140, 148, 156, 164, 170): 6+7+7=20 test, zincirler kopuksuz. Baskı sayfa numarası = PDF idx (ofset 0), cevap anahtarı idx174'ten, kitap 185 sayfa.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Üniteler 1. Değişen Dünyada Osmanlı (1683-1789), 2. Dönüşüm Sürecinde Osmanlı (1789-1908), 3. Savaşlar Sarmalında Osmanlı (1908-1918); topics.txt Maarif 11 Tarih ünite adlarıyla birebir."
+  }
+}

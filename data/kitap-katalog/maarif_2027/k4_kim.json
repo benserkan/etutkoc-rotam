@@ -1,0 +1,206 @@
+{
+  "name": "4K 11. Sınıf Kimya Soru Bankası (Maarif)",
+  "publisher": "4K Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Kimya",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Tepkimelerde Meydana Gelen Enerji Değişimi",
+      "test_count": 3,
+      "topic": "Tepkimelerde Enerji (Entalpi)"
+    },
+    {
+      "label": "Maddelerin Enerji Kaynağı Olma Potansiyelleri",
+      "test_count": 2,
+      "topic": "Tepkimelerde Enerji (Entalpi)"
+    },
+    {
+      "label": "Bağ Enerjileri ile Tepkime Entalpisinin Hesaplanması",
+      "test_count": 3,
+      "topic": "Bağ Enerjileri ve Oluşum Entalpileri"
+    },
+    {
+      "label": "Oluşum Entalpisi - Tepkime Entalpisi",
+      "test_count": 4,
+      "topic": "Bağ Enerjileri ve Oluşum Entalpileri"
+    },
+    {
+      "label": "Enerji — Tarama Testleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Enerji — Bağlam Temelli Testler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Çarpışma Teorisi - Aktivasyon Enerjisi",
+      "test_count": 3,
+      "topic": "Kimyasal Tepkimelerde Hız"
+    },
+    {
+      "label": "Tepken ve Ürün Derişimleri ile Ortalama Tepkime Hızı Hesabı",
+      "test_count": 2,
+      "topic": "Kimyasal Tepkimelerde Hız"
+    },
+    {
+      "label": "Tepkime Hızını Etkileyen Faktörler",
+      "test_count": 4,
+      "topic": "Hıza Etki Eden Faktörler"
+    },
+    {
+      "label": "Kimyasal Tepkimelerin Hız Denklemi - Çok Basamaklı Tepkimeler",
+      "test_count": 4,
+      "topic": "Kimyasal Tepkimelerde Hız"
+    },
+    {
+      "label": "Kimyasal Tepkimelerde Hız — Tarama Testleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Kimyasal Tepkimelerde Hız — Bağlam Temelli Testler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Tersinir Tepkimelerin Özellikleri",
+      "test_count": 2,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Fiziksel ve Kimyasal Değişimlerde Denge",
+      "test_count": 2,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Denge Sabiti İfadesinin Yazılması",
+      "test_count": 4,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Tepkime Oranı (Qc)",
+      "test_count": 1,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Dengeyi Etkileyen Faktörler",
+      "test_count": 4,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Denge — Tarama Testleri",
+      "test_count": 3,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Denge — Bağlam Temelli Test",
+      "test_count": 1,
+      "topic": "Kimyasal Denge ve Dengeyi Etkileyen Faktörler"
+    },
+    {
+      "label": "Saf Suyun Otoiyonizasyonu",
+      "test_count": 2,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Asit-Baz Teorilerinin Karşılaştırılması",
+      "test_count": 2,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Asitlerin ve Bazların Kuvveti",
+      "test_count": 1,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Kuvvetli-Zayıf Asit-Baz - Ka-Kb / pH Hesaplamaları",
+      "test_count": 2,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Kuvvetli Asit ve Kuvvetli Bazların Nötralleşme Tepkimeleri",
+      "test_count": 3,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Kuvvetli Asit-Kuvvetli Baz Titrasyonları",
+      "test_count": 2,
+      "topic": "Tampon Çözeltiler ve Titrasyon"
+    },
+    {
+      "label": "Asidik ve Bazik Ürünlerin Seçiminde Dikkat Edilmesi Gerekenler",
+      "test_count": 1,
+      "topic": "Asit-Baz Dengesi ve pH"
+    },
+    {
+      "label": "Asit-Baz Çözeltilerinde Denge — Tarama Testleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Asit-Baz Çözeltilerinde Denge — Bağlam Temelli Test",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Suda Az Çözünen Tuzların Molar Çözünürlükleri",
+      "test_count": 4,
+      "topic": "Çözünürlük Dengesi (Kçç)"
+    },
+    {
+      "label": "Suda Az Çözünen Tuzların Çözünürlüğüne Etki Eden Faktörler",
+      "test_count": 2,
+      "topic": "Çözünürlük Dengesi (Kçç)"
+    },
+    {
+      "label": "Çözünürlük Dengesi — Tarama Testleri",
+      "test_count": 3,
+      "topic": "Çözünürlük Dengesi (Kçç)"
+    },
+    {
+      "label": "Çözünürlük Dengesi — Bağlam Temelli Test",
+      "test_count": 1,
+      "topic": "Çözünürlük Dengesi (Kçç)"
+    },
+    {
+      "label": "Yeşil Hidrojen Enerjisi",
+      "test_count": 1,
+      "topic": "Nanoteknoloji, Yeşil Hidrojen ve Mikroplastikler"
+    },
+    {
+      "label": "Mikroplastik ve Nanoplastikler",
+      "test_count": 1,
+      "topic": "Nanoteknoloji, Yeşil Hidrojen ve Mikroplastikler"
+    },
+    {
+      "label": "Nanoteknolojik Ürünlerin Potansiyel Faydaları ve Olası Zararları",
+      "test_count": 1,
+      "topic": "Nanoteknoloji, Yeşil Hidrojen ve Mikroplastikler"
+    },
+    {
+      "label": "Sürdürülebilirlik — Tarama Testleri",
+      "test_count": 2,
+      "topic": "Nanoteknoloji, Yeşil Hidrojen ve Mikroplastikler"
+    },
+    {
+      "label": "Sürdürülebilirlik — Bağlam Temelli Test",
+      "test_count": 1,
+      "topic": "Nanoteknoloji, Yeşil Hidrojen ve Mikroplastikler"
+    }
+  ],
+  "warnings": [
+    "PDF'te Denge Sabiti T01 (2 sayfa) ve Kuvvetli Asit-Kuvvetli Baz Titrasyonları T01 (2 sayfa) sayfaları kitabın sonuna (idx 188-191) taşınmış; basılı sıraya göre yerlerinde sayıldı. Dengeyi Etkileyen Faktörler T04 ikinci sayfası idx 187'de. Asidik ve Bazik Ürünler testinin 2. sayfası PDF'te görünmüyor; TOC'ye göre 1 test.",
+    "Yazılıya Hazırlık-1/2/3 (açık uçlu) ve Temaya Giriş sayfaları sayılmadı."
+  ],
+  "evidence": "Test zinciri TEST bantlarıyla tüm kitap (idx 8-191) taranıp içindekilerdeki sayfa aralıklarıyla (her test 2 sayfa) doğrulandı. 1. Tema Etkileşim: 17 test (Enerji konuları 12 + Tarama 3 + Bağlam 2) ... Etkileşim toplam 35 (Enerji 17, Hız 18); Çeşitlilik 44 (Denge 17, Asit-Baz 17, Çözünürlük 10); Sürdürülebilirlik 6. Toplam 85. Basılı sayfa = idx+1 (ilk bölüm), sonra eksik/ taşınan sayfalar nedeniyle kayma. Bağlam Temelli Test I-II (Enerji, Hız) ve Tarama I-III ayrı satır.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Üniteler 1. Tema Etkileşim / 2. Tema Çeşitlilik / 3. Tema Sürdürülebilirlik; konular (Entalpi, Hız, Denge, Asit-Baz, Kçç, Yeşil Hidrojen) topics.txt 11. sınıf Maarif Kimya ile birebir; kapakta 'Maarif' ibaresi, Bağlam Temelli testler var."
+  }
+}

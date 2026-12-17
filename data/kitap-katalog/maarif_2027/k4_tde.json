@@ -1,0 +1,198 @@
+{
+  "name": "4K 11. Sınıf Türk Dili ve Edebiyatı Soru Bankası (Maarif)",
+  "publisher": "4K Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Türk Dili ve Edebiyatı",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Geleneksel Türk Tiyatrosu",
+      "test_count": 2,
+      "topic": "Karagöz Oyunu"
+    },
+    {
+      "label": "Karagöz",
+      "test_count": 4,
+      "topic": "Karagöz Oyunu"
+    },
+    {
+      "label": "Mektup",
+      "test_count": 5,
+      "topic": "Mektup"
+    },
+    {
+      "label": "Dilekçe - E-posta",
+      "test_count": 2,
+      "topic": "Dilekçe ve E-Posta"
+    },
+    {
+      "label": "Fiilimsi",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Yazım Kuralları (1. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Noktalama İşaretleri (1. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Bir Diyeceğim Var! — Tema Değerlendirme Testleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Bir Diyeceğim Var! — Bağlam Temelli Testler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Türk Dünyası Edebiyatında Hikâye",
+      "test_count": 3,
+      "topic": "Hikâye (Türk Dünyası)"
+    },
+    {
+      "label": "Orhun Abideleri",
+      "test_count": 2,
+      "topic": "Orhun Abideleri ve Dîvânu Lugâti't-Türk"
+    },
+    {
+      "label": "Anı",
+      "test_count": 5,
+      "topic": "Anı"
+    },
+    {
+      "label": "Kutadgu Bilig - Dîvânu Lugâti't-Türk",
+      "test_count": 2,
+      "topic": "Orhun Abideleri ve Dîvânu Lugâti't-Türk"
+    },
+    {
+      "label": "Fiilde Kip",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Fiilde Çatı",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Anlatım Bozukluğu",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Yazım Kuralları (2. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Noktalama İşaretleri (2. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Kültür Yolculuğu — Tema Değerlendirme Testleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Kültür Yolculuğu — Bağlam Temelli Testler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Roman",
+      "test_count": 8,
+      "topic": "Roman"
+    },
+    {
+      "label": "Biyografi",
+      "test_count": 5,
+      "topic": "Biyografi"
+    },
+    {
+      "label": "Tezkire",
+      "test_count": 2,
+      "topic": "Tezkire"
+    },
+    {
+      "label": "Cümlenin Ögeleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Yazım Kuralları (3. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Noktalama İşaretleri (3. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Yaşamın İzinde — Tema Değerlendirme Testleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Yaşamın İzinde — Bağlam Temelli Testler",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Tiyatro",
+      "test_count": 8,
+      "topic": "Tiyatro"
+    },
+    {
+      "label": "Küçürek Hikâye",
+      "test_count": 5,
+      "topic": "Küçürek Hikâye"
+    },
+    {
+      "label": "Cümle Türleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Yazım Kuralları (4. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Noktalama İşaretleri (4. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Hayatın Aynası — Tema Değerlendirme Testleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Hayatın Aynası — Bağlam Temelli Testler",
+      "test_count": 2,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Tema Değerlendirme (her temada 3) ve Bağlam Temelli Test (her temada 2) birer 4 sayfalık, tek TEST numaralı testtir (TrigonoLab benzeri zincir testler); her biri 1 test sayıldı.",
+    "Dil bilgisi konuları (Fiilimsi, Fiilde Kip/Çatı, Anlatım Bozukluğu, Cümlenin Ögeleri, Cümle Türleri, Yazım, Noktalama) topics.txt 11. sınıf Maarif listesinde yok; topic boş.",
+    "Geleneksel Türk Tiyatrosu ve Kutadgu Bilig - Dîvânu Lugâti't-Türk testleri topic boş bırakıldı (eşleme emin değil).",
+    "Temaya Giriş ve Yazılıya Hazırlık sayfaları sayılmadı."
+  ],
+  "evidence": "Tüm kitap idx 7-255 üst şeritle tarandı. Test numaraları temada 1'den kesintisiz akıyor: 1. Tema T01-T22 (22), 2. Tema T01-T25 (25), 3. Tema T01-T24 (24), 4. Tema T01-T22 (22) = 93. Konu testleri 2 sayfa, Tema Değerlendirme/Bağlam 4 sayfa; içindekiler sayfa aralıklarıyla örtüşüyor (ör. Tema Değerlendirme 43-54 = 3x4 sayfa, Bağlam 55-62).",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Temalar: Bir Diyeceğim Var!, Kültür Yolculuğu, Yaşamın İzinde, Hayatın Aynası = topics.txt 11. sınıf Maarif TDE temaları; konular (Karagöz, Mektup, Orhun Abideleri, Anı, Roman, Biyografi, Tezkire, Tiyatro, Küçürek Hikâye) birebir."
+  }
+}

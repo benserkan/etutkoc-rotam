@@ -1,0 +1,217 @@
+{
+  "name": "Bilgi Sarmal 11. Sınıf Coğrafya Soru Bankası (Maarif)",
+  "publisher": "Bilgi Sarmal Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Coğrafya",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Mekânsal Sorunlar Karşısında Coğrafya Bilimi",
+      "test_count": 2,
+      "topic": "Mekânsal Sorunlar ve Coğrafya Bilimi"
+    },
+    {
+      "label": "Coğrafyanın Doğası — Tema Testi",
+      "test_count": 1,
+      "topic": "Mekânsal Sorunlar ve Coğrafya Bilimi"
+    },
+    {
+      "label": "Coğrafyanın Doğası — Beceri Temelli Testler",
+      "test_count": 2,
+      "topic": "Mekânsal Sorunlar ve Coğrafya Bilimi"
+    },
+    {
+      "label": "Web Tabanlı CBS",
+      "test_count": 1,
+      "topic": "Web Tabanlı CBS"
+    },
+    {
+      "label": "Mekânsal Bilgi Teknolojileri — Tema Testi",
+      "test_count": 1,
+      "topic": "Web Tabanlı CBS"
+    },
+    {
+      "label": "Mekânsal Bilgi Teknolojileri — Beceri Temelli Testler",
+      "test_count": 2,
+      "topic": "Web Tabanlı CBS"
+    },
+    {
+      "label": "Sarmal Test 1 (2. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Su Kaynakları",
+      "test_count": 3,
+      "topic": "Su Kaynakları"
+    },
+    {
+      "label": "Doğal Sistemler ve Süreçler — Tema Testleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Doğal Sistemler ve Süreçler — Beceri Temelli Test",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 2 (3. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Yerleşmenin Mekânsal Organizasyonu",
+      "test_count": 2,
+      "topic": "Yerleşmelerin Mekânsal Organizasyonu"
+    },
+    {
+      "label": "Yerleşmelerin Etki Alanları",
+      "test_count": 2,
+      "topic": "Yerleşmelerin Etki Alanları"
+    },
+    {
+      "label": "Beşerî Sistemler ve Süreçler — Tema Testleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Beşerî Sistemler ve Süreçler — Beceri Temelli Test",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 3 (4. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Tarımsal Faaliyetler ve Tarım Uygulamalarında Sürdürülebilirlik",
+      "test_count": 2,
+      "topic": "Tarımsal Faaliyetler ve Sürdürülebilirlik"
+    },
+    {
+      "label": "Türkiye'nin Önemli Tarım Ürünleri (Üretim, Tüketim, Dış Ticaret)",
+      "test_count": 3,
+      "topic": "Tarımsal Faaliyetler ve Sürdürülebilirlik"
+    },
+    {
+      "label": "Türkiye'de Hayvansal Üretim ve Tarımsal Ormancılık",
+      "test_count": 1,
+      "topic": "Tarımsal Faaliyetler ve Sürdürülebilirlik"
+    },
+    {
+      "label": "Stratejik ve Kritik Madenler",
+      "test_count": 1,
+      "topic": "Madenler ve Enerji Kaynakları"
+    },
+    {
+      "label": "Enerji Kaynakları",
+      "test_count": 1,
+      "topic": "Madenler ve Enerji Kaynakları"
+    },
+    {
+      "label": "Sanayileşmenin Mekânsal Etkileri",
+      "test_count": 1,
+      "topic": "Sanayileşmenin Mekânsal Etkileri"
+    },
+    {
+      "label": "Ekonomik Faaliyetler ve Etkileri — Tema Testleri",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Ekonomik Faaliyetler ve Etkileri — Beceri Temelli Testler",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 4 (5. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Gezegen Sınırları",
+      "test_count": 2,
+      "topic": "Gezegen Sınırı ve Küresel İklim Değişikliği"
+    },
+    {
+      "label": "Küresel İklim Değişikliği",
+      "test_count": 2,
+      "topic": "Gezegen Sınırı ve Küresel İklim Değişikliği"
+    },
+    {
+      "label": "Türkiye'de Suyun Sürdürülebilir Kullanımı",
+      "test_count": 2,
+      "topic": "Suyun Sürdürülebilir Kullanımı"
+    },
+    {
+      "label": "Afetler ve Sürdürülebilir Çevre — Tema Testleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Afetler ve Sürdürülebilir Çevre — Beceri Temelli Testler",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 5 (6. Tema)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Türkiye'nin Kültürel Hinterlandı",
+      "test_count": 1,
+      "topic": "Türkiye'nin Kültürel Hinterlandı"
+    },
+    {
+      "label": "Tarımsal Üretim: Hollanda",
+      "test_count": 1,
+      "topic": "Örnek Ülkeler (Tarım, Sanayi, Enerji)"
+    },
+    {
+      "label": "Sanayileşme Süreci: Almanya ve Mısır",
+      "test_count": 1,
+      "topic": "Örnek Ülkeler (Tarım, Sanayi, Enerji)"
+    },
+    {
+      "label": "Madencilik Faaliyetleri: Avustralya",
+      "test_count": 1,
+      "topic": "Örnek Ülkeler (Tarım, Sanayi, Enerji)"
+    },
+    {
+      "label": "Enerji Kaynakları: Rusya ve Suudi Arabistan",
+      "test_count": 1,
+      "topic": "Örnek Ülkeler (Tarım, Sanayi, Enerji)"
+    },
+    {
+      "label": "Bölgeler, Ülkeler ve Küresel Bağlantılar — Tema Testleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Bölgeler, Ülkeler ve Küresel Bağlantılar — Beceri Temelli Test",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 6 (7. Tema)",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Tema/Sarmal/Beceri Temelli testler birden çok konuyu kapsadığında topic boş; tek konulu temalarda (1. ve 2. Tema) o konuya bağlandı.",
+    "Etkinlik, Bilgi Alanı, Yazılıya Hazırlık (7 adet) test sayılmadı.",
+    "Kitabın temaları topics.txt'teki ünite adlarından biraz farklı olabilir (ör. 4. Tema 'Beşerî Sistemler ve Süreçler')."
+  ],
+  "evidence": "Taranmış PDF (metin katmanı yok). İçindekiler idx 3-5 test satırlı; basılı sayfa no = PDF idx. Tema bazında: 1. Tema 5 (10,14,16,18,20), 2. Tema 5 (30,32,34,36,44), 3. Tema 7 (49,51,53,55,57,59,69), 4. Tema 8 (74,76,80,82,84,86,88,98), 5. Tema 17 (TEST 1-17: 103...152), 6. Tema 12 (157-193), 7. Tema 9 (197-227) = 63 test, her tema içinde TEST numaraları 1..N kesintisiz. Üst şerit föyleriyle idx 9-239 tarandı: Tema kapakları (70, 99, 194), Sarmal Test 3 idx 97, Sarmal 5 idx 192, Sarmal 6 idx 226, Tema/Beceri/Etkinlik bantları ve cevap anahtarı 229 içindekilerle uyumlu.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Tema adları (Coğrafyanın Doğası, Mekânsal Bilgi Teknolojileri, Doğal Sistemler ve Süreçler, Beşerî Sistemler ve Süreçler, Ekonomik Faaliyetler ve Etkileri, Afetler ve Sürdürülebilir Çevre, Bölgeler Ülkeler ve Küresel Bağlantılar) Maarif 11 Coğrafya ünite adlarıyla birebir."
+  }
+}

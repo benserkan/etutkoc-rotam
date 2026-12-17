@@ -1,0 +1,217 @@
+{
+  "name": "4K 11. Sınıf Fizik Soru Bankası (Maarif)",
+  "publisher": "4K Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Fizik",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Serbest Düşme Hareketi Yapan Cisimlerin İvmesi",
+      "test_count": 1,
+      "topic": "Serbest Düşme"
+    },
+    {
+      "label": "Serbest Düşme Hareketi",
+      "test_count": 4,
+      "topic": "Serbest Düşme"
+    },
+    {
+      "label": "İki Boyutta Sabit İvmeli Hareket",
+      "test_count": 5,
+      "topic": "İki Boyutta Hareket (Atışlar)"
+    },
+    {
+      "label": "Serbest Düşme ve İki Boyutta Hareket — Bağlam Temelli Testler",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Newton Birinci Hareket Yasası (Eylemsizlik Kanunu)",
+      "test_count": 2,
+      "topic": "Newton'un Hareket Yasaları"
+    },
+    {
+      "label": "Newton İkinci Hareket Yasası (Dinamiğin Temel Kanunu)",
+      "test_count": 3,
+      "topic": "Newton'un Hareket Yasaları"
+    },
+    {
+      "label": "Sürtünme Kuvveti",
+      "test_count": 1,
+      "topic": "Sürtünme Kuvveti"
+    },
+    {
+      "label": "Newton Hareket Kanunları",
+      "test_count": 3,
+      "topic": "Newton'un Hareket Yasaları"
+    },
+    {
+      "label": "Newton Hareket Kanunları — Bağlam Temelli Testler",
+      "test_count": 4,
+      "topic": "Newton'un Hareket Yasaları"
+    },
+    {
+      "label": "Limit Hız",
+      "test_count": 3,
+      "topic": "Limit Hız"
+    },
+    {
+      "label": "Limit Hız — Bağlam Temelli Test",
+      "test_count": 1,
+      "topic": "Limit Hız"
+    },
+    {
+      "label": "Çembersel Hareket",
+      "test_count": 4,
+      "topic": "Çembersel Hareket"
+    },
+    {
+      "label": "Çembersel Hareket Uygulamaları",
+      "test_count": 3,
+      "topic": "Çembersel Hareket"
+    },
+    {
+      "label": "Çembersel Hareket — Bağlam Temelli Testler",
+      "test_count": 5,
+      "topic": "Çembersel Hareket"
+    },
+    {
+      "label": "Kuvvet ve Hareket — Ünite Değerlendirme Testleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Elektriksel Kuvvet",
+      "test_count": 4,
+      "topic": "Elektriksel Kuvvet ve Elektriksel Alan"
+    },
+    {
+      "label": "Elektrik Alan",
+      "test_count": 3,
+      "topic": "Elektriksel Kuvvet ve Elektriksel Alan"
+    },
+    {
+      "label": "Elektriksel Kuvvet ve Elektrik Alan",
+      "test_count": 3,
+      "topic": "Elektriksel Kuvvet ve Elektriksel Alan"
+    },
+    {
+      "label": "Elektriksel Kuvvet ve Elektrik Alan — Bağlam Temelli Testler",
+      "test_count": 4,
+      "topic": "Elektriksel Kuvvet ve Elektriksel Alan"
+    },
+    {
+      "label": "Mıknatıs",
+      "test_count": 1,
+      "topic": "Manyetik Alan ve Manyetik Kuvvet"
+    },
+    {
+      "label": "Manyetik Alan",
+      "test_count": 4,
+      "topic": "Manyetik Alan ve Manyetik Kuvvet"
+    },
+    {
+      "label": "Mıknatıs ve Manyetik Alan",
+      "test_count": 2,
+      "topic": "Manyetik Alan ve Manyetik Kuvvet"
+    },
+    {
+      "label": "Manyetik Kuvvet",
+      "test_count": 5,
+      "topic": "Manyetik Alan ve Manyetik Kuvvet"
+    },
+    {
+      "label": "Manyetik İndüksiyon",
+      "test_count": 7,
+      "topic": "İndüksiyon Akımı"
+    },
+    {
+      "label": "Alternatif Akım",
+      "test_count": 2,
+      "topic": "İndüksiyon Akımı"
+    },
+    {
+      "label": "Transformatör",
+      "test_count": 3,
+      "topic": "Transformatörler"
+    },
+    {
+      "label": "Elektrik ve Manyetizma — Bağlam Temelli Testler",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Elektrik ve Manyetizma — Ünite Değerlendirme Testleri",
+      "test_count": 5,
+      "topic": ""
+    },
+    {
+      "label": "Işık Şiddeti, Işık Akısı ve Aydınlanma",
+      "test_count": 4,
+      "topic": "Aydınlanma"
+    },
+    {
+      "label": "Işık Şiddeti, Işık Akısı ve Aydınlanma — Bağlam Temelli Testler",
+      "test_count": 2,
+      "topic": "Aydınlanma"
+    },
+    {
+      "label": "Düzlem Ayna",
+      "test_count": 7,
+      "topic": "Düzlem ve Küresel Aynalar"
+    },
+    {
+      "label": "Düzlem Ayna — Bağlam Temelli Testler",
+      "test_count": 2,
+      "topic": "Düzlem ve Küresel Aynalar"
+    },
+    {
+      "label": "Küresel Aynalar",
+      "test_count": 7,
+      "topic": "Düzlem ve Küresel Aynalar"
+    },
+    {
+      "label": "Küresel Aynalar — Bağlam Temelli Testler",
+      "test_count": 3,
+      "topic": "Düzlem ve Küresel Aynalar"
+    },
+    {
+      "label": "Işığın Kırılması",
+      "test_count": 7,
+      "topic": "Işığın Kırılması"
+    },
+    {
+      "label": "Işığın Kırılması — Bağlam Temelli Testler",
+      "test_count": 3,
+      "topic": "Işığın Kırılması"
+    },
+    {
+      "label": "Mercekler",
+      "test_count": 6,
+      "topic": "Mercekler"
+    },
+    {
+      "label": "Mercekler — Bağlam Temelli Testler",
+      "test_count": 2,
+      "topic": "Mercekler"
+    },
+    {
+      "label": "Optik — Ünite Değerlendirme Testleri",
+      "test_count": 4,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Kitapta 3. Ünite Optik; topics.txt'te Optik 4. ünite, aralarındaki 'Madde ve Doğası' bu kitapta yok. Serbest Düşme / İki Boyutta Sabit İvmeli Hareket testleri için topics.txt'te konu olmadığından topic boş.",
+    "Prizmalar ve Fiber Optik konusu kitapta ayrı test yok.",
+    "Temaya/Üniteye Giriş ve Yazılıya Hazırlık sayfaları sayılmadı. Test numaraları her alt başlıkta 1'den başlıyor."
+  ],
+  "evidence": "Tüm kitap idx 6-303 üst şeritle tarandı; her test 2 sayfa; içindekiler sayfa aralıklarıyla örtüşüyor (ör. Manyetik Alan 141-148 = 4 test, Bağlam Çembersel 89-98 = 5 test). Ünite 1 (Kuvvet ve Hareket): 45; Ünite 2 (Elektrik ve Manyetizma): 47; Ünite 3 (Optik): 47. Toplam 139.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Üniteler Kuvvet ve Hareket, Elektrik ve Manyetizma, Optik; konular (Limit Hız, Çembersel Hareket, Manyetik İndüksiyon, Transformatör, Işığın Kırılması, Mercekler) topics.txt 11. sınıf Maarif Fizik ile uyumlu; Bağlam Temelli Test + Ünite Değerlendirme yapısı."
+  }
+}

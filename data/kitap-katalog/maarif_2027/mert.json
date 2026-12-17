@@ -1,0 +1,121 @@
+{
+  "name": "Mert Hoca TYT-AYT PKOB Konu Denemeleri",
+  "publisher": "Mert Hoca Yayınları",
+  "type": "brans_denemesi",
+  "subject": "TYT Matematik",
+  "curriculum_model": null,
+  "target_grade_min": 11,
+  "target_grade_max": 12,
+  "target_graduate": true,
+  "sections": [
+    {
+      "label": "PKOB Konu Denemesi 1 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 2 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 3 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 4 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 5 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 6 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 7 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 8 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 9 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 10 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 11 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 12 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 13 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 14 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 15 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 16 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 17 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 18 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 19 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "PKOB Konu Denemesi 20 (12 soru)",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Kapakta 'TYT-AYT Matematik PKOB (Permütasyon-Kombinasyon-Olasılık-Binom Açılımı) Konu Denemeleri'; hem TYT hem AYT hedefli, subject TYT Matematik seçildi (AYT konu adları topics.txt'te yok). Her deneme P/K/O/B konularını karıştırdığı için topic boş.",
+    "Yayınevi adı kapakta 'Merthoca Yayınları' logosu olarak okundu (yazım kesin değil)."
+  ],
+  "evidence": "81 sayfa metin katmanlı PDF. İçindekiler Deneme 1-20; her deneme 'Bu testte 12 soru vardır' bandıyla 4 sayfa (başlıklar sayfa idx 2,6,10,...,76); 20 başlık bulundu, toplam 240 soru (kapak: 20 Deneme 240 Soru). Son sayfa cevap anahtarı. Kitabın tamamı mevcut.",
+  "maarif_check": {
+    "sonuc": "klasik",
+    "kanit": "Maarif ibaresi ve Maarif tema düzeni yok; konu bazlı (PKOB) TYT-AYT deneme kitabı."
+  }
+}

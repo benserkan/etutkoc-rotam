@@ -1,0 +1,149 @@
+{
+  "name": "Bilgi Sarmal İlk Aşama Geometri Soru Bankası (TYT Maarif)",
+  "publisher": "Bilgi Sarmal Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Matematik",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 9,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Geometrik Şekiller 1 — Üçgende Açılar",
+      "test_count": 4,
+      "topic": "Üçgende Açı Özellikleri"
+    },
+    {
+      "label": "Geometrik Şekiller 1 — Üçgende Açı Kenar Bağıntıları",
+      "test_count": 3,
+      "topic": "Üçgende Kenar Özellikleri"
+    },
+    {
+      "label": "Geometrik Şekiller 1 — Tema Testleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Geometrik Şekiller 2 — Dik Üçgen",
+      "test_count": 9,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Geometrik Şekiller 2 — Trigonometri",
+      "test_count": 5,
+      "topic": "Dik Üçgende Trigonometrik Oranlar"
+    },
+    {
+      "label": "Geometrik Şekiller 2 — İkizkenar / Eşkenar Üçgen",
+      "test_count": 5,
+      "topic": ""
+    },
+    {
+      "label": "Geometrik Şekiller 2 — Tema Testleri",
+      "test_count": 8,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 1 (Geometrik Şekiller 2)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Eşlik ve Benzerlik — Geometrik Dönüşümler",
+      "test_count": 3,
+      "topic": "Geometrik Dönüşümler (Yansıma, Öteleme, Dönme)"
+    },
+    {
+      "label": "Eşlik ve Benzerlik — Eşlik",
+      "test_count": 3,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Eşlik ve Benzerlik — Benzerlik",
+      "test_count": 13,
+      "topic": "Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)"
+    },
+    {
+      "label": "Eşlik ve Benzerlik — Tema Testleri",
+      "test_count": 7,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 2 (Eşlik ve Benzerlik)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Geometrik Şekiller 3 — Üçgende Açıortay",
+      "test_count": 4,
+      "topic": "Üçgende Yardımcı Elemanlar"
+    },
+    {
+      "label": "Geometrik Şekiller 3 — Üçgende Kenarortay",
+      "test_count": 4,
+      "topic": "Üçgende Yardımcı Elemanlar"
+    },
+    {
+      "label": "Geometrik Şekiller 3 — Merkezler",
+      "test_count": 2,
+      "topic": "Üçgende Yardımcı Elemanlar"
+    },
+    {
+      "label": "Geometrik Şekiller 3 — Tema Testleri",
+      "test_count": 3,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 3 (Geometrik Şekiller 3)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Geometrik Şekiller 4 — Üçgende Alan",
+      "test_count": 9,
+      "topic": "Üçgende Alan"
+    },
+    {
+      "label": "Geometrik Şekiller 4 — Tema Testleri",
+      "test_count": 4,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 4 (Geometrik Şekiller 4)",
+      "test_count": 1,
+      "topic": ""
+    },
+    {
+      "label": "Analitik İnceleme — Noktanın Analitik İncelenmesi",
+      "test_count": 5,
+      "topic": "Noktanın Analitiği"
+    },
+    {
+      "label": "Analitik İnceleme — Doğrunun Analitik İncelenmesi",
+      "test_count": 10,
+      "topic": "Doğrunun Analitiği"
+    },
+    {
+      "label": "Analitik İnceleme — Tema Testleri",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Sarmal Test 5 (Analitik İnceleme)",
+      "test_count": 1,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Kitap 9 ve 10. sınıf 'İlk Aşama' Geometri kitabıdır (6 tema); konular Matematik/maarif_lise 9-10 temalarıyla (Üçgende Açı/Kenar, Eşlik-Benzerlik, Yardımcı Elemanlar, Alan, Analitik, Trigonometrik Oranlar) uyumlu, bu yüzden Matematik dersine bağlandı.",
+    "Dik Üçgen (9 test; Pisagor/Öklid içerdiği tahmin edilir) ve İkizkenar/Eşkenar Üçgen satırları kesin bir resmi konuya bağlanmadı (\"\").",
+    "Tema Testleri ve Sarmal Testler çok konulu; topic boş. Tema adları etiketlerde 'Geometrik Şekiller 1-4' olarak kitaptaki gibi bırakıldı.",
+    "Eşlik/Benzerlik satırları 'Üçgenlerde Eşlik ve Benzerlik (Tales, Öklid, Pisagor)' konusuna bağlandı; Açıortay/Kenarortay/Merkezler 'Üçgende Yardımcı Elemanlar'a bağlandı (yaklaşık eşleme).",
+    "TYT (1. Basamak) hazırlık: içerik 9-10. sınıf Maarif konuları; 11. sınıf öğrencisi de kullandığı için hedef sınıf 9-11 yazıldı."
+  ],
+  "evidence": "İçindekilerden 111 test satırı okundu: Geometrik Şekiller 1 = 10, Geometrik Şekiller 2 = 28, Eşlik ve Benzerlik = 27, Geometrik Şekiller 3 = 14, Geometrik Şekiller 4 = 14, Analitik İnceleme = 18; her temada test numarası 1..N kopuksuz. Metin katmanıyla 111 testin tamamının başlangıç sayfasında basılı sayfa numarası içindekilerle eşleşti, her test 2 sayfa; içindekiler dışında kalan sayfalar tema ayraçları/Tema Notlarım ve kapak dışı (28-29, 86-87, 142-143, 172-173, 202-203, 240). Aritmetik: 240 sayfa, son test 238-239. Tema/Sarmal test başlıkları gövde sayfalarında 'TEMA TESTİ - n'/'SARMAL TEST - n' olarak doğrulandı. ISBN 978-625-6712-60-7 (baskı yılı dosya adında 2027).",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapakta 'Yeni Maarif Modeli İlk Aşama Geometri'; 6 tema (Geometrik Şekiller 1-4, Eşlik ve Benzerlik, Analitik İnceleme) topics.txt Maarif Matematik 9-10 temalarının geometri konularıyla (Üçgende Açı/Kenar Özellikleri, Eşlik ve Benzerlik, Dik Üçgende Trigonometrik Oranlar, Üçgende Yardımcı Elemanlar, Üçgende Alan, Noktanın/Doğrunun Analitiği) örtüşüyor."
+  }
+}

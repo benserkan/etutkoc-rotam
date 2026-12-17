@@ -524,8 +524,7 @@ MAARIF_LISE_CURRICULUM: dict[str, dict] = {
                 "İç Enerji, Isı ve Sıcaklık", "Öz Isı ve Isı Sığası",
                 "Hâl Değişimleri", "Isıl Denge", "Isı Aktarma Yolları"]),
             (1, "Kuvvet ve Hareket", 10, [
-                "Sabit Hızlı Hareket", "Sabit İvmeli Hareket",
-                "Serbest Düşme", "İki Boyutta Hareket (Atışlar)"]),
+                "Sabit Hızlı Hareket", "Sabit İvmeli Hareket"]),
             (2, "Enerji", 10, [
                 "İş, Enerji ve Güç", "Enerji Biçimleri",
                 "Mekanik Enerji", "Enerji Kaynakları"]),
@@ -536,9 +535,14 @@ MAARIF_LISE_CURRICULUM: dict[str, dict] = {
                 "Dalgaların Temel Kavramları", "Dalga Çeşitleri",
                 "Periyodik Hareketler", "Su Dalgalarında Yansıma ve Kırılma",
                 "Rezonans ve Deprem"]),
+            # Serbest düşme + iki boyutta hareket: resmî program (tymm.meb.gov.tr,
+            # 2026-08-19 sürümü) 10. sınıftan 11'e aldı; seed satırı (id) taşır.
             (1, "Kuvvet ve Hareket", 11, [
+                "Serbest Düşme", "İki Boyutta Hareket (Atışlar)",
                 "Newton'un Hareket Yasaları", "Sürtünme Kuvveti",
-                "Limit Hız", "Çembersel Hareket"]),
+                "Limit Hız", "Çembersel Hareket"],
+                {"moved_from_grade": {
+                    "Serbest Düşme": 10, "İki Boyutta Hareket (Atışlar)": 10}}),
             (2, "Elektrik ve Manyetizma", 11, [
                 "Elektriksel Kuvvet ve Elektriksel Alan",
                 "Manyetik Alan ve Manyetik Kuvvet", "İndüksiyon Akımı", "Transformatörler"]),

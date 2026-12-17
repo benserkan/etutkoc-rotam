@@ -1,0 +1,152 @@
+{
+  "name": "Biyotik 11. Sınıf Biyoloji Soru Bankası (Maarif)",
+  "publisher": "Biyotik Yayınları",
+  "type": "soru_bankasi",
+  "subject": "Biyoloji",
+  "curriculum_model": "maarif_lise",
+  "target_grade_min": 11,
+  "target_grade_max": 11,
+  "target_graduate": false,
+  "sections": [
+    {
+      "label": "Farklı Canlıların Uyaranlara Karşı Oluşturduğu Tepki Mekanizmaları",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Bitkilerde Hormonların Etkileri",
+      "test_count": 3,
+      "topic": "Bitkilerde Tepki (Hormonlar, Tropizma, Nasti)"
+    },
+    {
+      "label": "Bitkilerdeki Tepki Mekanizmaları",
+      "test_count": 4,
+      "topic": "Bitkilerde Tepki (Hormonlar, Tropizma, Nasti)"
+    },
+    {
+      "label": "Bitkilerde Yönelme Hareketleri",
+      "test_count": 4,
+      "topic": "Bitkilerde Tepki (Hormonlar, Tropizma, Nasti)"
+    },
+    {
+      "label": "Bölüm Değerlendirme (1. Tema, 1. Bölüm — Canlılık ve Tepki, Bitkilerde Tepki)",
+      "test_count": 11,
+      "topic": ""
+    },
+    {
+      "label": "Duyu Reseptörleri ve Duyu Organları",
+      "test_count": 8,
+      "topic": "Duyu Organları"
+    },
+    {
+      "label": "Hayvanlarda Sinir Sistemi Farklılıkları",
+      "test_count": 2,
+      "topic": "Sinir Sistemi"
+    },
+    {
+      "label": "İnsanda Sinir Sistemi",
+      "test_count": 8,
+      "topic": "Sinir Sistemi"
+    },
+    {
+      "label": "Refleks Mekanizması",
+      "test_count": 1,
+      "topic": "Refleks ve Hareketin Kontrolü (Kas-İskelet)"
+    },
+    {
+      "label": "Harekete Dayalı Tepki",
+      "test_count": 4,
+      "topic": "Refleks ve Hareketin Kontrolü (Kas-İskelet)"
+    },
+    {
+      "label": "İskelet Kaslarının Kasılma ve Gevşeme Mekanizması",
+      "test_count": 6,
+      "topic": "Refleks ve Hareketin Kontrolü (Kas-İskelet)"
+    },
+    {
+      "label": "Bağışıklık Sistemi",
+      "test_count": 4,
+      "topic": "Bağışıklık Sistemi"
+    },
+    {
+      "label": "Alerjik Tepkiler",
+      "test_count": 1,
+      "topic": "Bağışıklık Sistemi"
+    },
+    {
+      "label": "Bölüm Değerlendirme (1. Tema, 2. Bölüm — Hayvanlarda Tepki)",
+      "test_count": 11,
+      "topic": ""
+    },
+    {
+      "label": "Homeostazinin Canlılar İçin Önemi",
+      "test_count": 1,
+      "topic": "Homeostazi ve Geri Bildirim Mekanizmaları"
+    },
+    {
+      "label": "Homeostatik Süreçler",
+      "test_count": 1,
+      "topic": "Homeostazi ve Geri Bildirim Mekanizmaları"
+    },
+    {
+      "label": "Pozitif ve Negatif Geri Bildirim",
+      "test_count": 1,
+      "topic": "Homeostazi ve Geri Bildirim Mekanizmaları"
+    },
+    {
+      "label": "Homeostazinin Sağlanmasında Sinir Sisteminin Etkileri",
+      "test_count": 1,
+      "topic": "Homeostazi ve Geri Bildirim Mekanizmaları"
+    },
+    {
+      "label": "Endokrin Sisteminin Homeostazi İşlevi",
+      "test_count": 7,
+      "topic": "Endokrin Sistem"
+    },
+    {
+      "label": "Dolaşım Sistemi ve Homeostazi Arasındaki İlişki",
+      "test_count": 8,
+      "topic": "Dolaşım Sistemi"
+    },
+    {
+      "label": "Solunum Sisteminin Homeostazinin Sağlanmasındaki Rolü",
+      "test_count": 7,
+      "topic": "Solunum Sistemi"
+    },
+    {
+      "label": "Boşaltım Sisteminin Homeostazi İşlevi",
+      "test_count": 8,
+      "topic": "Boşaltım Sistemi"
+    },
+    {
+      "label": "Homeostazinin Sağlanmasında Sistemlerin Eşgüdümlü Çalışması",
+      "test_count": 1,
+      "topic": "Homeostazi ve Geri Bildirim Mekanizmaları"
+    },
+    {
+      "label": "Bölüm Değerlendirme (2. Tema, 1. Bölüm — Homeostazi ve Canlılar İçin Önemi)",
+      "test_count": 11,
+      "topic": ""
+    },
+    {
+      "label": "Homeostazinin Sağlanamadığı Durumlar",
+      "test_count": 2,
+      "topic": ""
+    },
+    {
+      "label": "Bölüm Değerlendirme (2. Tema, 2. Bölüm — Sağlık Problemleri)",
+      "test_count": 2,
+      "topic": ""
+    }
+  ],
+  "warnings": [
+    "Test başına 2 sayfa; 'ANALİZ N' (konu testleri) ve 'SENTEZ N' (Bölüm Değerlendirme) bantları test sayıldı; her bölümde numaralar 1'den başlar.",
+    "Kitap sonunda ayrı 'Deneme' yok; içindekilerdeki 'Bölüm Değerlendirme' = SENTEZ testleri.",
+    "Karma/genel kapsamlı satırlarda (Bölüm Değerlendirme, Homeostazinin Sağlanamadığı Durumlar, Farklı Canlıların Uyaranlara Karşı Tepkileri) topic boş bırakıldı."
+  ],
+  "evidence": "Tüm sayfaların üst şeritleri 5 kontak föyde tarandı. Tema 1 Bölüm 1: ANALİZ 1-13 + SENTEZ 14-24 = 24 test (idx10-57); Tema 1 Bölüm 2: ANALİZ 1-34 + SENTEZ 35-45 = 45 (idx60-149: Duyu 8, Hayvan sinir 2, İnsan sinir 8, Refleks 1, Harekete 4, İskelet 6, Bağışıklık 4, Alerjik 1, Bölüm Değ. 11); Tema 2 Bölüm 1: ANALİZ 1-35 + SENTEZ 36-46 = 46 (idx154-245); Tema 2 Bölüm 2: ANALİZ 1-2 + SENTEZ 3-4 = 4 (idx248-255). Toplam 119. İçindekilerdeki sayfa numaralarıyla (printed = idx+1) tüm konu başlangıçları birebir uyuştu; numara zincirleri kopuksuz.",
+  "maarif_check": {
+    "sonuc": "maarif",
+    "kanit": "Kapak '11. Sınıf Biyoloji, Bağlam/Beceri Temelli Sorular, Tematik ve Konu Kavrama Soruları'; Tema 1 Tepki / Tema 2 Homeostazi + bölüm yapısı topics.txt Maarif 11 Biyoloji temalarıyla (Tepki, Homeostazi) birebir uyuşuyor."
+  }
+}
