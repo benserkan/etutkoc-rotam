@@ -11,6 +11,8 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 - Canlı katalog id 423-462 (1.362 bölüm / 3.271 test), JSON `data/kitap-katalog/maarif_2027/`, prod `--no-map` (konu JSON'da sabit;
   aynı adlı konu için `topic_unit` / `topic_grade`). 37'si Maarif; Mert Hoca PKOB, Eyüp B Mini Deneme, Karekök TYT Türkçe klasik TYT.
   Eklenmedi: Orijinal 11 Süreç Değerlendirme (çok dersli deneme). Eski koç katkıları #91/#92 gizlendi (aynı kitabın eksik hâli).
+- 2026-12-17 eki: canlı id 463-469, 7 kitap (406 bölüm / 970 test): Bilgi Sarmal İlk Aşama Fizik/Kimya/Biyoloji · Paraf 1. Oturum Fizik ·
+  Orijinal 1. Aşama Fizik ve Matematik · Mikro Orijinal 11 Matematik. Orijinal serisinde tema haritası hatalı olabiliyor: gövdedeki TEST rozeti esas.
 - **Resmî program (tymm.meb.gov.tr, 2026-08-19 sürümü) 8 derste sistemle karşılaştırıldı.** Serbest Düşme + İki Boyutta Hareket
   YALNIZ 11. sınıfta → 10'dan 11'e taşındı (seed seçeneği `moved_from_grade`, konu kimliği korunur).
 - Yarı İletkenler + Süper İletkenler 11'den 12. sınıf 4. üniteye taşındı (kullanıcı onayı 2026-12-17); 11. sınıf Optik artık 3. ünite
