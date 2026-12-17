@@ -1,0 +1,308 @@
+{
+ "name": "Bilgi Sarmal İlk Aşama Biyoloji Soru Bankası (TYT Maarif)",
+ "publisher": "Bilgi Sarmal Yayınları",
+ "type": "soru_bankasi",
+ "subject": "Biyoloji",
+ "curriculum_model": "maarif_lise",
+ "target_grade_min": 9,
+ "target_grade_max": 11,
+ "target_graduate": false,
+ "sections": [
+  {
+   "label": "Biyolojinin Önemi ve Biyolojideki Dönüm Noktaları",
+   "test_count": 1,
+   "topic": "Biyolojinin Doğası ve Bilim Etiği"
+  },
+  {
+   "label": "Bilim, Bilimin Doğası ve Bilimsel Araştırma Süreçleri",
+   "test_count": 1,
+   "topic": "Biyolojinin Doğası ve Bilim Etiği"
+  },
+  {
+   "label": "Bilimsel Yöntem Basamakları ile Bilimsel Araştırmalar ve Etik",
+   "test_count": 1,
+   "topic": "Biyolojinin Doğası ve Bilim Etiği"
+  },
+  {
+   "label": "Canlıların Ortak Özellikleri",
+   "test_count": 6,
+   "topic": "Canlıların Ortak Özellikleri"
+  },
+  {
+   "label": "Virüsler",
+   "test_count": 1,
+   "topic": ""
+  },
+  {
+   "label": "Canlıların Sınıflandırılması",
+   "test_count": 3,
+   "topic": "Canlıların Sınıflandırılması"
+  },
+  {
+   "label": "Canlıların Sınıflandırılması — Bakteriler Âlemi",
+   "test_count": 2,
+   "topic": "Canlıların Sınıflandırılması"
+  },
+  {
+   "label": "Canlıların Sınıflandırılması — Arkeler Âlemi",
+   "test_count": 1,
+   "topic": "Canlıların Sınıflandırılması"
+  },
+  {
+   "label": "Canlıların Sınıflandırılması — Protista Âlemi",
+   "test_count": 1,
+   "topic": "Canlıların Sınıflandırılması"
+  },
+  {
+   "label": "Canlıların Sınıflandırılması — Bitkiler Âlemi",
+   "test_count": 1,
+   "topic": "Canlıların Sınıflandırılması"
+  },
+  {
+   "label": "Canlıların Sınıflandırılması — Mantarlar Âlemi",
+   "test_count": 1,
+   "topic": "Canlıların Sınıflandırılması"
+  },
+  {
+   "label": "Canlıların Sınıflandırılması — Canlılar Âlemi",
+   "test_count": 1,
+   "topic": "Canlıların Sınıflandırılması"
+  },
+  {
+   "label": "Canlıların Sınıflandırılması — Hayvanlar Âlemi",
+   "test_count": 1,
+   "topic": "Canlıların Sınıflandırılması"
+  },
+  {
+   "label": "Canlıların Sınıflandırılması — Omurgasız Hayvanlar",
+   "test_count": 1,
+   "topic": "Canlıların Sınıflandırılması"
+  },
+  {
+   "label": "Canlıların Sınıflandırılması — Omurgalı Hayvanlar",
+   "test_count": 3,
+   "topic": "Canlıların Sınıflandırılması"
+  },
+  {
+   "label": "Canlıların Sınıflandırılması — Biyoçeşitlilik ve Hayvanlar",
+   "test_count": 1,
+   "topic": "Biyoçeşitlilik"
+  },
+  {
+   "label": "Yaşam — Tema Testleri",
+   "test_count": 5,
+   "topic": ""
+  },
+  {
+   "label": "İnorganik Moleküller — Su ve Mineral",
+   "test_count": 3,
+   "topic": "İnorganik Bileşikler (Su, Mineraller, Asit-Baz)"
+  },
+  {
+   "label": "Organik Moleküller — Karbonhidrat",
+   "test_count": 2,
+   "topic": "Organik Bileşikler (Karbonhidrat, Lipit, Protein, Enzim, Nükleik Asit, ATP)"
+  },
+  {
+   "label": "Organik Moleküller — Lipit",
+   "test_count": 1,
+   "topic": "Organik Bileşikler (Karbonhidrat, Lipit, Protein, Enzim, Nükleik Asit, ATP)"
+  },
+  {
+   "label": "Organik Moleküller — Protein",
+   "test_count": 2,
+   "topic": "Organik Bileşikler (Karbonhidrat, Lipit, Protein, Enzim, Nükleik Asit, ATP)"
+  },
+  {
+   "label": "Organik Moleküller — Enzim",
+   "test_count": 3,
+   "topic": "Organik Bileşikler (Karbonhidrat, Lipit, Protein, Enzim, Nükleik Asit, ATP)"
+  },
+  {
+   "label": "Organik Moleküller — Nükleik Asitler",
+   "test_count": 1,
+   "topic": "Organik Bileşikler (Karbonhidrat, Lipit, Protein, Enzim, Nükleik Asit, ATP)"
+  },
+  {
+   "label": "Organik Moleküller — Vitamin",
+   "test_count": 2,
+   "topic": "Organik Bileşikler (Karbonhidrat, Lipit, Protein, Enzim, Nükleik Asit, ATP)"
+  },
+  {
+   "label": "Organik Moleküllerin Ayıraçları",
+   "test_count": 1,
+   "topic": "Organik Bileşikler (Karbonhidrat, Lipit, Protein, Enzim, Nükleik Asit, ATP)"
+  },
+  {
+   "label": "Prokaryot ve Ökaryot Hücre",
+   "test_count": 1,
+   "topic": "Hücre ve Organeller"
+  },
+  {
+   "label": "Hücrenin Kısımları",
+   "test_count": 3,
+   "topic": "Hücre ve Organeller"
+  },
+  {
+   "label": "Hücre Zarından Madde Geçişleri",
+   "test_count": 3,
+   "topic": "Hücre Zarından Madde Geçişleri"
+  },
+  {
+   "label": "Hücre, Doku, Organ ve Sistemlerin Organizasyonu",
+   "test_count": 1,
+   "topic": "Hücre-Doku-Organ-Sistem Organizasyonu"
+  },
+  {
+   "label": "Organizasyon — Tema Testleri",
+   "test_count": 5,
+   "topic": ""
+  },
+  {
+   "label": "Sarmal Testler 1-2 (1-2. Tema)",
+   "test_count": 2,
+   "topic": ""
+  },
+  {
+   "label": "Canlılarda Yaşamın Devam Etmesi İçin Enerjinin Gerekliliği",
+   "test_count": 2,
+   "topic": "Canlılıkta Enerji ve ATP"
+  },
+  {
+   "label": "Fotosentez ve Pigmentler",
+   "test_count": 1,
+   "topic": "Fotosentez"
+  },
+  {
+   "label": "Fotosentez Reaksiyonları",
+   "test_count": 2,
+   "topic": "Fotosentez"
+  },
+  {
+   "label": "Fotosentez Hızına Etki Eden Faktörler",
+   "test_count": 2,
+   "topic": "Fotosentez"
+  },
+  {
+   "label": "Fotosentezde Üretilen ve Kullanılan Maddeler ile Kemosentez",
+   "test_count": 1,
+   "topic": ""
+  },
+  {
+   "label": "Fotosentez ve Kemosentez",
+   "test_count": 2,
+   "topic": ""
+  },
+  {
+   "label": "Sindirim",
+   "test_count": 7,
+   "topic": "Sindirim Sistemleri"
+  },
+  {
+   "label": "Oksijenli Solunum",
+   "test_count": 6,
+   "topic": "Hücresel Solunum (Oksijenli Solunum)"
+  },
+  {
+   "label": "Fermantasyon",
+   "test_count": 2,
+   "topic": "Fermantasyon"
+  },
+  {
+   "label": "Enerji ve Metabolizma İlişkisi",
+   "test_count": 1,
+   "topic": "Canlılıkta Enerji ve ATP"
+  },
+  {
+   "label": "Enerji — Tema Testleri",
+   "test_count": 5,
+   "topic": ""
+  },
+  {
+   "label": "Sarmal Testler 3-4 (1-3. Tema)",
+   "test_count": 2,
+   "topic": ""
+  },
+  {
+   "label": "Ekosistemin Cansız Faktörleri",
+   "test_count": 1,
+   "topic": "Ekosistemin Bileşenleri"
+  },
+  {
+   "label": "Ekosistemin Canlı Faktörleri",
+   "test_count": 1,
+   "topic": "Ekosistemin Bileşenleri"
+  },
+  {
+   "label": "Komünitede Tür İçi ve Türler Arası Etkileşimler",
+   "test_count": 4,
+   "topic": "Komünite ve Popülasyon Ekolojisi"
+  },
+  {
+   "label": "Popülasyon Dinamikleri",
+   "test_count": 2,
+   "topic": "Komünite ve Popülasyon Ekolojisi"
+  },
+  {
+   "label": "Ekosistemde Madde ve Enerji Akışı",
+   "test_count": 1,
+   "topic": "Madde Döngüleri ve Enerji Akışı"
+  },
+  {
+   "label": "Besin Zinciri ve Besin Ağı",
+   "test_count": 1,
+   "topic": "Madde Döngüleri ve Enerji Akışı"
+  },
+  {
+   "label": "Ekolojik Piramitler",
+   "test_count": 2,
+   "topic": "Madde Döngüleri ve Enerji Akışı"
+  },
+  {
+   "label": "Biyolojik Birikim ve Etkileri",
+   "test_count": 1,
+   "topic": "Madde Döngüleri ve Enerji Akışı"
+  },
+  {
+   "label": "Madde Döngüleri",
+   "test_count": 5,
+   "topic": "Madde Döngüleri ve Enerji Akışı"
+  },
+  {
+   "label": "Ekolojik Sürdürülebilirlik",
+   "test_count": 6,
+   "topic": "Ekolojik Sürdürülebilirlik ve Çevre Sorunları"
+  },
+  {
+   "label": "Ekolojik Ayak İzinin Küçültülmesi",
+   "test_count": 1,
+   "topic": "Ekolojik Sürdürülebilirlik ve Çevre Sorunları"
+  },
+  {
+   "label": "Doğal Kaynakların ve Biyoçeşitliliğin Korunması",
+   "test_count": 1,
+   "topic": "Biyoçeşitliliğin Korunması"
+  },
+  {
+   "label": "Atık Yönetimi",
+   "test_count": 1,
+   "topic": "Ekolojik Sürdürülebilirlik ve Çevre Sorunları"
+  },
+  {
+   "label": "Ekoloji — Tema Testleri",
+   "test_count": 6,
+   "topic": ""
+  },
+  {
+   "label": "Sarmal Testler 5-6 (Genel)",
+   "test_count": 2,
+   "topic": ""
+  }
+ ],
+ "warnings": [],
+ "evidence": "Test satırlı içindekiler; gövde üst şerit taraması (idx 7-271): her test 2 sayfa, bant renkleri ve tema kapakları içindekilerle aynı. Temalar 26+5, 23+5+2, 26+5+2, 27+6+2.",
+ "maarif_check": {
+  "sonuc": "maarif",
+  "kanit": "Temalar Yaşam, Organizasyon, Enerji, Ekoloji: 9 ve 10. sınıf Maarif biyoloji temalarıyla birebir."
+ }
+}

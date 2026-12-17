@@ -1,0 +1,311 @@
+{
+ "name": "Orijinal 1. Aşama Fizik Soru Bankası (TYT Maarif)",
+ "publisher": "Orijinal Yayınları",
+ "type": "soru_bankasi",
+ "subject": "Fizik",
+ "curriculum_model": "maarif_lise",
+ "target_grade_min": 9,
+ "target_grade_max": 11,
+ "target_graduate": false,
+ "sections": [
+  {
+   "label": "Fizik Bilimi",
+   "test_count": 1,
+   "topic": "Fizik Bilimi ve Alt Dalları"
+  },
+  {
+   "label": "Fizik Bilimi ve Diğer Disiplinlerle İlişkileri",
+   "test_count": 1,
+   "topic": "Fizik Bilimi ve Alt Dalları"
+  },
+  {
+   "label": "Fizik Biliminin Alt Dalları",
+   "test_count": 1,
+   "topic": "Fizik Bilimi ve Alt Dalları"
+  },
+  {
+   "label": "Fizik Bilimine Yön Verenler",
+   "test_count": 1,
+   "topic": "Fizikte Kariyer Keşfi"
+  },
+  {
+   "label": "Fizik Bilimi ile İlgili Kariyer Keşfi",
+   "test_count": 1,
+   "topic": "Fizikte Kariyer Keşfi"
+  },
+  {
+   "label": "Fizik Bilimi ve Kariyer Keşfi — Ünite Genel Testleri",
+   "test_count": 7,
+   "topic": ""
+  },
+  {
+   "label": "Kuvvet ve Hareket 1 — Temel ve Türetilmiş Nicelikler",
+   "test_count": 1,
+   "topic": "Temel ve Türetilmiş Büyüklükler (SI)"
+  },
+  {
+   "label": "Kuvvet ve Hareket 1 — Skaler ve Vektörel Nicelikler",
+   "test_count": 1,
+   "topic": "Skaler ve Vektörel Büyüklükler"
+  },
+  {
+   "label": "Kuvvet ve Hareket 1 — Vektörlerin Gösterimi ve Temel Özellikleri",
+   "test_count": 1,
+   "topic": "Vektörler"
+  },
+  {
+   "label": "Kuvvet ve Hareket 1 — Vektörlerin Toplanması",
+   "test_count": 1,
+   "topic": "Vektörler"
+  },
+  {
+   "label": "Kuvvet ve Hareket 1 — Vektörlerin Bileşenlerine Ayrılması",
+   "test_count": 1,
+   "topic": "Vektörler"
+  },
+  {
+   "label": "Kuvvet ve Hareket 1 — Fiziksel Nicelikler ve Vektörel İşlemler, Genel Testler",
+   "test_count": 3,
+   "topic": ""
+  },
+  {
+   "label": "Kuvvet ve Hareket 1 — Doğadaki Temel Kuvvetler",
+   "test_count": 1,
+   "topic": "Doğadaki Temel Kuvvetler"
+  },
+  {
+   "label": "Kuvvet ve Hareket 1 — Hareketin Temel Kavramları",
+   "test_count": 3,
+   "topic": "Hareket Çeşitleri"
+  },
+  {
+   "label": "Kuvvet ve Hareket 1 — Hareket Türleri",
+   "test_count": 1,
+   "topic": "Hareket Çeşitleri"
+  },
+  {
+   "label": "Kuvvet ve Hareket 1 — Ünite Genel Testleri",
+   "test_count": 9,
+   "topic": ""
+  },
+  {
+   "label": "Akışkanlar — Katılarda Basınç",
+   "test_count": 1,
+   "topic": "Basınç"
+  },
+  {
+   "label": "Akışkanlar — Sıvılarda Basınç",
+   "test_count": 1,
+   "topic": "Sıvılarda Basınç"
+  },
+  {
+   "label": "Akışkanlar — Sıvılarda Basınç, Pascal Yasası",
+   "test_count": 1,
+   "topic": "Sıvılarda Basınç"
+  },
+  {
+   "label": "Akışkanlar — Açık Hava Basıncı",
+   "test_count": 1,
+   "topic": "Açık Hava Basıncı"
+  },
+  {
+   "label": "Akışkanlar — Basınç, Genel Testler",
+   "test_count": 4,
+   "topic": ""
+  },
+  {
+   "label": "Akışkanlar — Kaldırma Kuvveti",
+   "test_count": 4,
+   "topic": "Kaldırma Kuvveti"
+  },
+  {
+   "label": "Akışkanlar — Bernoulli İlkesi",
+   "test_count": 2,
+   "topic": "Bernoulli İlkesi"
+  },
+  {
+   "label": "Akışkanlar — Ünite Genel Testleri",
+   "test_count": 9,
+   "topic": ""
+  },
+  {
+   "label": "Enerji 1 — Isı, Sıcaklık ve İç Enerji",
+   "test_count": 1,
+   "topic": "İç Enerji, Isı ve Sıcaklık"
+  },
+  {
+   "label": "Enerji 1 — Sıcaklık Ölçümü",
+   "test_count": 1,
+   "topic": "İç Enerji, Isı ve Sıcaklık"
+  },
+  {
+   "label": "Enerji 1 — Öz Isı ve Isı Sığası",
+   "test_count": 1,
+   "topic": "Öz Isı ve Isı Sığası"
+  },
+  {
+   "label": "Enerji 1 — Hâl Değişimi",
+   "test_count": 1,
+   "topic": "Hâl Değişimleri"
+  },
+  {
+   "label": "Enerji 1 — Isıl Denge",
+   "test_count": 1,
+   "topic": "Isıl Denge"
+  },
+  {
+   "label": "Enerji 1 — Isı Aktarım Yolları",
+   "test_count": 1,
+   "topic": "Isı Aktarma Yolları"
+  },
+  {
+   "label": "Enerji 1 — Isı İletim Hızı",
+   "test_count": 1,
+   "topic": "Isı Aktarma Yolları"
+  },
+  {
+   "label": "Enerji 1 — Ünite Genel Testleri",
+   "test_count": 11,
+   "topic": ""
+  },
+  {
+   "label": "Kuvvet ve Hareket 2 — Sabit Hızlı Hareket",
+   "test_count": 1,
+   "topic": "Sabit Hızlı Hareket"
+  },
+  {
+   "label": "Kuvvet ve Hareket 2 — Bir Boyutta Hareket, İvme ve Hız Değişimi",
+   "test_count": 1,
+   "topic": "Sabit İvmeli Hareket"
+  },
+  {
+   "label": "Kuvvet ve Hareket 2 — Bir Boyutta Hareket, Grafik ve Denklemler",
+   "test_count": 2,
+   "topic": "Sabit İvmeli Hareket"
+  },
+  {
+   "label": "Kuvvet ve Hareket 2 — Bir Boyutta Sabit İvmeli Hareket",
+   "test_count": 1,
+   "topic": "Sabit İvmeli Hareket"
+  },
+  {
+   "label": "Kuvvet ve Hareket 2 — Ünite Genel Testleri",
+   "test_count": 9,
+   "topic": ""
+  },
+  {
+   "label": "Enerji 2 — İş Kavramı",
+   "test_count": 1,
+   "topic": "İş, Enerji ve Güç"
+  },
+  {
+   "label": "Enerji 2 — Enerji ve Güç",
+   "test_count": 1,
+   "topic": "İş, Enerji ve Güç"
+  },
+  {
+   "label": "Enerji 2 — Enerji Biçimleri",
+   "test_count": 1,
+   "topic": "Enerji Biçimleri"
+  },
+  {
+   "label": "Enerji 2 — Mekanik Enerji",
+   "test_count": 1,
+   "topic": "Mekanik Enerji"
+  },
+  {
+   "label": "Enerji 2 — Enerji Kaynakları",
+   "test_count": 1,
+   "topic": "Enerji Kaynakları"
+  },
+  {
+   "label": "Enerji 2 — Ünite Genel Testleri",
+   "test_count": 10,
+   "topic": ""
+  },
+  {
+   "label": "Elektrik — Basit Elektrik Devreleri",
+   "test_count": 1,
+   "topic": "Basit Elektrik Devreleri"
+  },
+  {
+   "label": "Elektrik — Elektrik Akımı",
+   "test_count": 1,
+   "topic": "Elektrik Akımı"
+  },
+  {
+   "label": "Elektrik — Ohm Yasası",
+   "test_count": 1,
+   "topic": "Ohm Yasası"
+  },
+  {
+   "label": "Elektrik — Dirençlerin Bağlanması",
+   "test_count": 1,
+   "topic": "Dirençlerin Bağlanması"
+  },
+  {
+   "label": "Elektrik — Üreteçlerin Bağlanması",
+   "test_count": 1,
+   "topic": "Üreteçlerin Bağlanması"
+  },
+  {
+   "label": "Elektrik — Elektrik Akımının Tehlikeleri",
+   "test_count": 1,
+   "topic": ""
+  },
+  {
+   "label": "Elektrik — Topraklamanın Önemi",
+   "test_count": 1,
+   "topic": ""
+  },
+  {
+   "label": "Elektrik — Ünite Genel Testleri",
+   "test_count": 11,
+   "topic": ""
+  },
+  {
+   "label": "Dalgalar — Dalgaların Temel Kavramları",
+   "test_count": 1,
+   "topic": "Dalgaların Temel Kavramları"
+  },
+  {
+   "label": "Dalgalar — Dalgaların Sınıflandırılması",
+   "test_count": 1,
+   "topic": "Dalga Çeşitleri"
+  },
+  {
+   "label": "Dalgalar — Dalgaların Yayılma Sürati",
+   "test_count": 1,
+   "topic": "Dalgaların Temel Kavramları"
+  },
+  {
+   "label": "Dalgalar — Periyodik Hareketler",
+   "test_count": 1,
+   "topic": "Periyodik Hareketler"
+  },
+  {
+   "label": "Dalgalar — Su Dalgalarında Yansıma ve Kırılma",
+   "test_count": 1,
+   "topic": "Su Dalgalarında Yansıma ve Kırılma"
+  },
+  {
+   "label": "Dalgalar — Rezonans ve Deprem",
+   "test_count": 1,
+   "topic": "Rezonans ve Deprem"
+  },
+  {
+   "label": "Dalgalar — Ünite Genel Testleri",
+   "test_count": 11,
+   "topic": ""
+  }
+ ],
+ "warnings": [
+  "Ünite genel testleri içinde 1 sayfalık \"Bağlamsal Veri\" testleri de numaralı testtir, sayıldı.",
+  "Serbest düşme ve iki boyutta hareket bu kitapta yok."
+ ],
+ "evidence": "8 ünite haritasındaki test numaraları; ünite sonu sayfalarındaki son test rozetleri (12, 22, 23, 18, 14, 15, 18) haritayla aynı; 8. ünite 17 test kitabın son sayfası 287 ile bitiyor. ISBN 978-625-5708-31-1.",
+ "maarif_check": {
+  "sonuc": "maarif",
+  "kanit": "8 ünite adı Maarif fizik üniteleriyle aynı; iç kapak Maarif Model 1. Aşama."
+ }
+}

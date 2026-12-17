@@ -1,0 +1,376 @@
+{
+ "name": "Orijinal 1. Aşama Matematik Soru Bankası (TYT Maarif)",
+ "publisher": "Orijinal Yayınları",
+ "type": "soru_bankasi",
+ "subject": "Matematik",
+ "curriculum_model": "maarif_lise",
+ "target_grade_min": 9,
+ "target_grade_max": 11,
+ "target_graduate": false,
+ "sections": [
+  {
+   "label": "Üslü İfadeler",
+   "test_count": 8,
+   "topic": "Üslü ve Köklü İfadeler"
+  },
+  {
+   "label": "Üslü İfadeler — Beceri ve Bağlam Temelli Testler",
+   "test_count": 5,
+   "topic": "Üslü ve Köklü İfadeler"
+  },
+  {
+   "label": "Köklü İfadeler",
+   "test_count": 6,
+   "topic": "Üslü ve Köklü İfadeler"
+  },
+  {
+   "label": "Köklü İfadeler — Beceri ve Bağlam Temelli Testler",
+   "test_count": 6,
+   "topic": "Üslü ve Köklü İfadeler"
+  },
+  {
+   "label": "Sayı Kümeleri ve Gösterimi",
+   "test_count": 2,
+   "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+  },
+  {
+   "label": "Gerçek Sayı Aralıkları ve Eşitsizlikler",
+   "test_count": 3,
+   "topic": "Gerçek Sayı Aralıkları"
+  },
+  {
+   "label": "Mutlak Değer ve Aralıkların Mutlak Değer Gösterimi",
+   "test_count": 2,
+   "topic": "Gerçek Sayı Aralıkları"
+  },
+  {
+   "label": "Sayılar 1 — Karma Testler",
+   "test_count": 2,
+   "topic": ""
+  },
+  {
+   "label": "Sayılar 1 — Beceri ve Bağlam Temelli Testler",
+   "test_count": 3,
+   "topic": ""
+  },
+  {
+   "label": "Sayı Kümelerinin Sıralı Olma, Arada Olma ve Kapalılık Özellikleri",
+   "test_count": 1,
+   "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+  },
+  {
+   "label": "Önerme Kavramı, Önermenin Değili, Niceleyiciler ve Bağlaçlar",
+   "test_count": 1,
+   "topic": "Mantık Bağlaçları ve Niceleyiciler"
+  },
+  {
+   "label": "Sayı Kümelerinin İşlem Özellikleri",
+   "test_count": 1,
+   "topic": "Sayı Kümeleri ve İşlem Özellikleri"
+  },
+  {
+   "label": "Tam Kare Özdeşliği",
+   "test_count": 1,
+   "topic": "İki Kare Farkı ve Tam Kare Özdeşlikleri"
+  },
+  {
+   "label": "İki Kare Farkı Özdeşliği",
+   "test_count": 1,
+   "topic": "İki Kare Farkı ve Tam Kare Özdeşlikleri"
+  },
+  {
+   "label": "Sayılar 2 — Karma Testler",
+   "test_count": 2,
+   "topic": ""
+  },
+  {
+   "label": "Sayılar 2 — Beceri ve Bağlam Temelli Testler",
+   "test_count": 4,
+   "topic": ""
+  },
+  {
+   "label": "Bir Doğal Sayının Asal Çarpanları ve Bölen Sayıları",
+   "test_count": 6,
+   "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+  },
+  {
+   "label": "Asal Çarpanlar ve Bölen Sayıları — Beceri ve Bağlam Temelli Testler",
+   "test_count": 2,
+   "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+  },
+  {
+   "label": "EBOB ve EKOK",
+   "test_count": 4,
+   "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+  },
+  {
+   "label": "EBOB ve EKOK — Beceri ve Bağlam Temelli Testler",
+   "test_count": 5,
+   "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+  },
+  {
+   "label": "Bölme ve Bölünebilme Kuralları",
+   "test_count": 6,
+   "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+  },
+  {
+   "label": "Bölme ve Bölünebilme — Beceri ve Bağlam Temelli Testler",
+   "test_count": 4,
+   "topic": "Bölünebilme, Asal Çarpanlar, OBEB ve OKEK"
+  },
+  {
+   "label": "Fonksiyon Olma Şartı, Tanım ve Görüntü Kümesi",
+   "test_count": 1,
+   "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+  },
+  {
+   "label": "Doğrusal Referans Fonksiyonu",
+   "test_count": 1,
+   "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+  },
+  {
+   "label": "Fonksiyonun Sıfırı, Pozitif ve Negatif Değer Aldığı Aralıklar",
+   "test_count": 1,
+   "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+  },
+  {
+   "label": "Fonksiyonların Maksimum, Minimum Değerleri ile Artan ve Azalan Olduğu Aralıklar",
+   "test_count": 1,
+   "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+  },
+  {
+   "label": "Sabit Fonksiyon, Bire Bir ve Örten Fonksiyonlar",
+   "test_count": 1,
+   "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+  },
+  {
+   "label": "Doğrusal Fonksiyonların Eğimi",
+   "test_count": 1,
+   "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+  },
+  {
+   "label": "Fonksiyonların Ötelenmesi",
+   "test_count": 1,
+   "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+  },
+  {
+   "label": "Parçalı Fonksiyonlar",
+   "test_count": 1,
+   "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+  },
+  {
+   "label": "Mutlak Değer Fonksiyonu",
+   "test_count": 2,
+   "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+  },
+  {
+   "label": "Tek ve Çift Fonksiyonlar",
+   "test_count": 1,
+   "topic": ""
+  },
+  {
+   "label": "Doğrusal Fonksiyonlarda Denklem ve Eşitsizlikler",
+   "test_count": 2,
+   "topic": "Doğrusal Denklem ve Eşitsizlikler"
+  },
+  {
+   "label": "Doğrusal Fonksiyonlar — Karma Testler",
+   "test_count": 6,
+   "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+  },
+  {
+   "label": "Doğrusal Fonksiyonlar — Beceri ve Bağlam Temelli Testler",
+   "test_count": 4,
+   "topic": "Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonu"
+  },
+  {
+   "label": "Karesel Fonksiyonlar",
+   "test_count": 16,
+   "topic": "Karesel Fonksiyonlar"
+  },
+  {
+   "label": "Karesel Fonksiyonlar — Beceri ve Bağlam Temelli Testler",
+   "test_count": 5,
+   "topic": "Karesel Fonksiyonlar"
+  },
+  {
+   "label": "Karekök Fonksiyonlar",
+   "test_count": 6,
+   "topic": "Karekök ve Rasyonel Fonksiyonlar"
+  },
+  {
+   "label": "Karekök Fonksiyonlar — Beceri ve Bağlam Temelli Testler",
+   "test_count": 3,
+   "topic": "Karekök ve Rasyonel Fonksiyonlar"
+  },
+  {
+   "label": "Rasyonel Fonksiyonlar",
+   "test_count": 5,
+   "topic": "Karekök ve Rasyonel Fonksiyonlar"
+  },
+  {
+   "label": "Rasyonel Fonksiyonlar — Beceri ve Bağlam Temelli Testler",
+   "test_count": 3,
+   "topic": "Karekök ve Rasyonel Fonksiyonlar"
+  },
+  {
+   "label": "Ters Fonksiyonlar",
+   "test_count": 7,
+   "topic": "Fonksiyonların Tersi"
+  },
+  {
+   "label": "Ters Fonksiyonlar — Beceri ve Bağlam Temelli Testler",
+   "test_count": 4,
+   "topic": "Fonksiyonların Tersi"
+  },
+  {
+   "label": "Fonksiyonlarla İfade Edilebilen Denklem ve Eşitsizlikler İçeren Problemler",
+   "test_count": 4,
+   "topic": "İlgili Denklem ve Eşitsizlikler"
+  },
+  {
+   "label": "Fonksiyon ve Eşitsizlik — Beceri ve Bağlam Temelli Testler",
+   "test_count": 3,
+   "topic": "İlgili Denklem ve Eşitsizlikler"
+  },
+  {
+   "label": "Algoritma ve Bilişim — Algoritmanın İfade Biçimleri ve Akış Şeması (Test 1-4)",
+   "test_count": 4,
+   "topic": "Algoritma Temelli Problemler"
+  },
+  {
+   "label": "Algoritma ve Bilişim — Beceri ve Bağlam Temelli Testler (Test 5-11)",
+   "test_count": 7,
+   "topic": "Algoritma Temelli Problemler"
+  },
+  {
+   "label": "Algoritma ve Bilişim — Döngü İçeren Algoritmalar (Test 12-16)",
+   "test_count": 5,
+   "topic": "Algoritma Temelli Problemler"
+  },
+  {
+   "label": "Algoritma ve Bilişim — Çizge Kuramı ve Uygulamaları (Test 17-22)",
+   "test_count": 6,
+   "topic": "Algoritma Temelli Problemler"
+  },
+  {
+   "label": "Algoritma ve Bilişim — Mantık Bağlaçları ve Niceleyiciler (Test 23-25)",
+   "test_count": 3,
+   "topic": "Mantık Bağlaçları ve Niceleyiciler"
+  },
+  {
+   "label": "İstatistiksel Araştırma Süreci — Tek Nicel Değişkenli Veriler (Test 1-10)",
+   "test_count": 10,
+   "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+  },
+  {
+   "label": "İstatistiksel Araştırma Süreci — Beceri ve Bağlam Temelli Testler (Test 11-13)",
+   "test_count": 3,
+   "topic": "Tek Değişkenli Veri Analizi (Histogram, Kutu Grafiği, Standart Sapma)"
+  },
+  {
+   "label": "İstatistiksel Araştırma Süreci — İki Kategorik Değişkenli Veriler (Test 14-17)",
+   "test_count": 4,
+   "topic": "İki Kategorik Değişken (İki Yönlü Tablo, Koşullu Sıklık)"
+  },
+  {
+   "label": "İstatistiksel Araştırma Süreci — Beceri ve Bağlam Temelli Testler (Test 18-19)",
+   "test_count": 2,
+   "topic": "İki Kategorik Değişken (İki Yönlü Tablo, Koşullu Sıklık)"
+  },
+  {
+   "label": "Toplama ve Çarpma Yoluyla Sayma",
+   "test_count": 3,
+   "topic": "Sayma Stratejileri"
+  },
+  {
+   "label": "Faktöriyel",
+   "test_count": 1,
+   "topic": "Sayma Stratejileri"
+  },
+  {
+   "label": "Sıralama (Permütasyon)",
+   "test_count": 2,
+   "topic": "Sayma Stratejileri"
+  },
+  {
+   "label": "Tekrarlı Nesnelerde Sıralama",
+   "test_count": 1,
+   "topic": "Sayma Stratejileri"
+  },
+  {
+   "label": "Sayma — Beceri ve Bağlam Temelli Testler",
+   "test_count": 3,
+   "topic": "Sayma Stratejileri"
+  },
+  {
+   "label": "Seçme (Kombinasyon)",
+   "test_count": 3,
+   "topic": "Sayma Stratejileri"
+  },
+  {
+   "label": "Pascal Üçgeni",
+   "test_count": 1,
+   "topic": "Sayma Stratejileri"
+  },
+  {
+   "label": "Güvercin Yuvası İlkesi ve Gruplama",
+   "test_count": 1,
+   "topic": "Sayma Stratejileri"
+  },
+  {
+   "label": "Seçme — Beceri ve Bağlam Temelli Testler",
+   "test_count": 6,
+   "topic": "Sayma Stratejileri"
+  },
+  {
+   "label": "Olasılık ile İlgili Kavramlar",
+   "test_count": 1,
+   "topic": "Deneysel ve Teorik Olasılık"
+  },
+  {
+   "label": "Deneysel Olasılık",
+   "test_count": 1,
+   "topic": "Deneysel ve Teorik Olasılık"
+  },
+  {
+   "label": "Teorik Olasılık",
+   "test_count": 1,
+   "topic": "Deneysel ve Teorik Olasılık"
+  },
+  {
+   "label": "Koşullu Olasılık",
+   "test_count": 1,
+   "topic": "Koşullu Olasılık"
+  },
+  {
+   "label": "Bağımsız Olayların Olasılıkları",
+   "test_count": 1,
+   "topic": "Bağımlı ve Bağımsız Olaylar"
+  },
+  {
+   "label": "Bileşik Olayların Olasılığı",
+   "test_count": 1,
+   "topic": ""
+  },
+  {
+   "label": "Bayes Teoremi",
+   "test_count": 1,
+   "topic": "Bayes Teoremi"
+  },
+  {
+   "label": "Olasılık — Beceri ve Bağlam Temelli Testler",
+   "test_count": 3,
+   "topic": ""
+  }
+ ],
+ "warnings": [
+  "Tema haritasında dizgi hataları var; gövdedeki TEST rozetleri esas alındı: EBOB-EKOK bağlam testi 9 (haritada 12), Karesel Fonksiyonlar 21 test (haritada 20), Seçme 21. teste kadar (haritada 20).",
+  "Geometri konuları bu kitapta yok."
+ ],
+ "evidence": "Tema haritaları ile 401 sayfanın üst şerit rozetleri tek tek karşılaştırıldı. Temalar 75 + 79 + 44 + 31 = 229. ISBN 978-625-5708-30-4.",
+ "maarif_check": {
+  "sonuc": "maarif",
+  "kanit": "Temalar Sayılar, Nicelikler ve Değişimler, Algoritma ve Bilişim, İstatistiksel Araştırma Süreci, Sayma ve Olasılık; kapak Yeni Maarif Model Birinci Aşama."
+ }
+}

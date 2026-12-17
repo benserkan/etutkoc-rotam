@@ -1,0 +1,356 @@
+{
+ "name": "Mikro Orijinal 11. Sınıf Matematik Soru Bankası (Maarif)",
+ "publisher": "Orijinal Yayınları",
+ "type": "soru_bankasi",
+ "subject": "Matematik",
+ "curriculum_model": "maarif_lise",
+ "target_grade_min": 11,
+ "target_grade_max": 11,
+ "target_graduate": false,
+ "sections": [
+  {
+   "label": "İki Nicel Değişkenli Veri ile Çalışma ve Karar Verme",
+   "test_count": 1,
+   "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+  },
+  {
+   "label": "İki Nicel Değişkenli Veriye Dayalı Araştırma Sorusu Oluşturma",
+   "test_count": 1,
+   "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+  },
+  {
+   "label": "İki Nicel Değişkenli Veri Toplama Planı ve Analize Hazırlama",
+   "test_count": 1,
+   "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+  },
+  {
+   "label": "Serpme Diyagramı (Pozitif ve Negatif İlişki)",
+   "test_count": 2,
+   "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+  },
+  {
+   "label": "Korelasyon Katsayısı ve Bölgelere Göre Sayım Oranı",
+   "test_count": 1,
+   "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+  },
+  {
+   "label": "İstatistiksel Araştırma Süreci — Beceri ve Bağlam Temelli Tema Testleri",
+   "test_count": 6,
+   "topic": "İki Nicel Değişken (Serpme Diyagramı, Korelasyon)"
+  },
+  {
+   "label": "Dörtgenlerde Açı — Dörtgenler",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Açı — Yamuk",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Açı — Paralelkenar",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Açı — Dikdörtgen",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Açı — Eşkenar Dörtgen",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Açı — Kare",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Açı — Deltoid",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Açı — Beceri ve Bağlam Temelli Tema Testleri",
+   "test_count": 2,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Uzunluk — Dörtgenler",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Uzunluk — Yamuk",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Uzunluk — Paralelkenar",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Uzunluk — Dikdörtgen",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Uzunluk — Eşkenar Dörtgen",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Uzunluk — Kare",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Uzunluk — Deltoid",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Uzunluk — Beceri Temelli Tema Testi",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Alan — Dörtgenler",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Alan — Yamuk",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Alan — Paralelkenar",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Alan — Dikdörtgen",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Alan — Eşkenar Dörtgen",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Alan — Kare",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Alan — Deltoid",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Dörtgenlerde Alan — Beceri Temelli Tema Testi",
+   "test_count": 1,
+   "topic": "Dörtgenler ve Özel Dörtgenler"
+  },
+  {
+   "label": "Çokgenler ve Düzgün Çokgenler",
+   "test_count": 1,
+   "topic": "Çokgenler"
+  },
+  {
+   "label": "Düzgün Beşgen",
+   "test_count": 1,
+   "topic": "Çokgenler"
+  },
+  {
+   "label": "Düzgün Altıgen",
+   "test_count": 1,
+   "topic": "Çokgenler"
+  },
+  {
+   "label": "Düzgün Çokgenlerin Köşegen Özellikleri",
+   "test_count": 1,
+   "topic": "Çokgenler"
+  },
+  {
+   "label": "Düzgün Çokgenlerde Alan",
+   "test_count": 1,
+   "topic": "Çokgenler"
+  },
+  {
+   "label": "Çokgenler — Beceri ve Bağlam Temelli Tema Testleri",
+   "test_count": 2,
+   "topic": "Çokgenler"
+  },
+  {
+   "label": "Yönlü Açılar, Birim Çember ve Esas Ölçü",
+   "test_count": 1,
+   "topic": "Trigonometrik Fonksiyonlar"
+  },
+  {
+   "label": "Birim Çemberde Trigonometrik Oranlar",
+   "test_count": 2,
+   "topic": "Trigonometrik Fonksiyonlar"
+  },
+  {
+   "label": "Trigonometrik Fonksiyonların İşaretleri ve Sıralama",
+   "test_count": 1,
+   "topic": "Trigonometrik Fonksiyonlar"
+  },
+  {
+   "label": "Trigonometrik Referans Fonksiyonlar ve Nitel Özellikleri",
+   "test_count": 2,
+   "topic": "Trigonometrik Fonksiyonlar"
+  },
+  {
+   "label": "Periyodik Fonksiyonlar",
+   "test_count": 1,
+   "topic": "Trigonometrik Fonksiyonlar"
+  },
+  {
+   "label": "Trigonometrik Referans Fonksiyonlardan Türetilen Fonksiyonların Nitel Özellikleri",
+   "test_count": 2,
+   "topic": "Trigonometrik Fonksiyonlar"
+  },
+  {
+   "label": "Bir Açının Trigonometrik Değerlerinin Dar Açı Türünden Yazılması (İndirgeme)",
+   "test_count": 1,
+   "topic": "Trigonometrik Fonksiyonlar"
+  },
+  {
+   "label": "Trigonometrik Denklemler",
+   "test_count": 1,
+   "topic": "Trigonometrik Fonksiyonlar"
+  },
+  {
+   "label": "Trigonometrik Fonksiyonlar — Beceri ve Bağlam Temelli Tema Testleri",
+   "test_count": 6,
+   "topic": "Trigonometrik Fonksiyonlar"
+  },
+  {
+   "label": "Üstel Fonksiyon ve Nitel Özellikleri",
+   "test_count": 1,
+   "topic": "Üstel ve Logaritmik Fonksiyonlar"
+  },
+  {
+   "label": "Üstel Referans Fonksiyonlardan Türetilen Fonksiyonların Nitel Özellikleri",
+   "test_count": 1,
+   "topic": "Üstel ve Logaritmik Fonksiyonlar"
+  },
+  {
+   "label": "Logaritma Referans Fonksiyonu",
+   "test_count": 1,
+   "topic": "Üstel ve Logaritmik Fonksiyonlar"
+  },
+  {
+   "label": "Onluk ve Doğal Logaritma, Logaritma Fonksiyonunun Nitel Özellikleri",
+   "test_count": 1,
+   "topic": "Üstel ve Logaritmik Fonksiyonlar"
+  },
+  {
+   "label": "Logaritma Fonksiyonunun İşlem Özellikleri",
+   "test_count": 7,
+   "topic": "Üstel ve Logaritmik Fonksiyonlar"
+  },
+  {
+   "label": "Logaritmik Fonksiyon İçeren Günlük Hayat Problemleri",
+   "test_count": 1,
+   "topic": "Üstel ve Logaritmik Fonksiyonlar"
+  },
+  {
+   "label": "Logaritma — Beceri ve Bağlam Temelli Tema Testleri",
+   "test_count": 3,
+   "topic": "Üstel ve Logaritmik Fonksiyonlar"
+  },
+  {
+   "label": "Logaritmik Fonksiyonlardan Türetilen Fonksiyonlar ve Nitel Özellikleri",
+   "test_count": 1,
+   "topic": "Üstel ve Logaritmik Fonksiyonlar"
+  },
+  {
+   "label": "Üstel Denklemler",
+   "test_count": 1,
+   "topic": "Üstel ve Logaritmik Fonksiyonlar"
+  },
+  {
+   "label": "Logaritmik Denklemler",
+   "test_count": 1,
+   "topic": "Üstel ve Logaritmik Fonksiyonlar"
+  },
+  {
+   "label": "Üstel Eşitsizlikler",
+   "test_count": 3,
+   "topic": "Üstel ve Logaritmik Fonksiyonlar"
+  },
+  {
+   "label": "Üstel ve Logaritmik Denklem, Eşitsizlikler — Beceri ve Bağlam Temelli Tema Testleri",
+   "test_count": 4,
+   "topic": "Üstel ve Logaritmik Fonksiyonlar"
+  },
+  {
+   "label": "Fonksiyonların Bileşkesi",
+   "test_count": 1,
+   "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+  },
+  {
+   "label": "Bileşke Fonksiyonun Cebirsel Temsili",
+   "test_count": 1,
+   "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+  },
+  {
+   "label": "Bileşke Fonksiyonun İşlem Özellikleri",
+   "test_count": 2,
+   "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+  },
+  {
+   "label": "Çoklu Bileşke İçeren Fonksiyonlar",
+   "test_count": 1,
+   "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+  },
+  {
+   "label": "Bileşke Fonksiyon İçeren Günlük Hayat Problemleri",
+   "test_count": 1,
+   "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+  },
+  {
+   "label": "Bileşke Fonksiyonların Nitel Özellikleri",
+   "test_count": 2,
+   "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+  },
+  {
+   "label": "Fonksiyonların Bileşkesi — Beceri ve Bağlam Temelli Tema Testleri",
+   "test_count": 2,
+   "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+  },
+  {
+   "label": "Fonksiyonlarda Dört İşlem, Tanım Kümesi ve Cebirsel Temsil",
+   "test_count": 1,
+   "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+  },
+  {
+   "label": "Fonksiyonlarda Dört İşlem ve Nitel Özellikleri",
+   "test_count": 1,
+   "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+  },
+  {
+   "label": "Fonksiyonlarda Dört İşlem — Beceri ve Bağlam Temelli Tema Testleri",
+   "test_count": 3,
+   "topic": "Fonksiyonlarla İşlemler ve Bileşke Fonksiyon"
+  }
+ ],
+ "warnings": [
+  "\"Mikro Bilgi Notu\" sayfalarındaki açık uçlu alıştırmalar test sayılmadı.",
+  "Üstel Eşitsizlikler satırında haritada Bilgi Temelli 16, 17 ve 18 birlikte veriliyor."
+ ],
+ "evidence": "Beş tema haritası: 1. tema 6+5+1, 2. tema 26+4+2, 3. tema 11+5+1, 4. tema 18+5+2, 5. tema 10+3+2 = 101. Haritadaki sayfa numaraları tema başı ve sonu sayfalarında gövdeyle aynı. ISBN 978-625-5708-54-0.",
+ "maarif_check": {
+  "sonuc": "maarif",
+  "kanit": "Temalar 11. sınıf Maarif matematik içerikleriyle aynı (iki nicel değişken, dörtgenler/çokgenler, trigonometrik, üstel/logaritmik, bileşke)."
+ }
+}

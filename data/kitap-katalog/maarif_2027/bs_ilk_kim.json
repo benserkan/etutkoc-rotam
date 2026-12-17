@@ -1,0 +1,303 @@
+{
+ "name": "Bilgi Sarmal İlk Aşama Kimya Soru Bankası (TYT Maarif)",
+ "publisher": "Bilgi Sarmal Yayınları",
+ "type": "soru_bankasi",
+ "subject": "Kimya",
+ "curriculum_model": "maarif_lise",
+ "target_grade_min": 9,
+ "target_grade_max": 11,
+ "target_graduate": false,
+ "sections": [
+  {
+   "label": "Günlük Hayatta Kimya",
+   "test_count": 3,
+   "topic": "Günlük Hayatta Kimya ve Kariyer"
+  },
+  {
+   "label": "Kimyanın Alt Disiplinleri",
+   "test_count": 2,
+   "topic": "Günlük Hayatta Kimya ve Kariyer"
+  },
+  {
+   "label": "Kimyasal Maddelerin Kullanımı ve Güvenlik",
+   "test_count": 5,
+   "topic": "Günlük Hayatta Kimya ve Kariyer"
+  },
+  {
+   "label": "Kimya Hayattır — Tema Testleri",
+   "test_count": 3,
+   "topic": "Günlük Hayatta Kimya ve Kariyer"
+  },
+  {
+   "label": "Atom Teorileri ve Atomun Yapısı",
+   "test_count": 2,
+   "topic": "Atom Teorileri ve Atomun Yapısı"
+  },
+  {
+   "label": "Atom Orbitalleri ve Elektron Dizilimi",
+   "test_count": 1,
+   "topic": "Atom Orbitalleri ve Elektron Dizilimi"
+  },
+  {
+   "label": "Atom Orbital Türleri ve Elektron Dağılımı",
+   "test_count": 3,
+   "topic": "Atom Orbitalleri ve Elektron Dizilimi"
+  },
+  {
+   "label": "Periyodik Tabloda Yer Bulma, Bazı Gruplar ve Özellikleri",
+   "test_count": 3,
+   "topic": "Periyodik Tablo ve Periyodik Özellikler"
+  },
+  {
+   "label": "Atomdan İyona",
+   "test_count": 2,
+   "topic": ""
+  },
+  {
+   "label": "Periyodik Özellikler",
+   "test_count": 3,
+   "topic": "Periyodik Tablo ve Periyodik Özellikler"
+  },
+  {
+   "label": "Atomdan Periyodik Tabloya — Tema Testleri",
+   "test_count": 3,
+   "topic": ""
+  },
+  {
+   "label": "Sarmal Test 1 (1. Tema)",
+   "test_count": 1,
+   "topic": ""
+  },
+  {
+   "label": "Metalik Bağ",
+   "test_count": 1,
+   "topic": "Metalik, İyonik ve Kovalent Bağ"
+  },
+  {
+   "label": "İyonik Bağ",
+   "test_count": 1,
+   "topic": "Metalik, İyonik ve Kovalent Bağ"
+  },
+  {
+   "label": "Kovalent Bağ",
+   "test_count": 1,
+   "topic": "Metalik, İyonik ve Kovalent Bağ"
+  },
+  {
+   "label": "Lewis Nokta Yapısı",
+   "test_count": 3,
+   "topic": "Lewis Yapısı ve Molekül Polarlığı"
+  },
+  {
+   "label": "Molekül Polarlığı ve Apolarlığı",
+   "test_count": 3,
+   "topic": "Lewis Yapısı ve Molekül Polarlığı"
+  },
+  {
+   "label": "İyonik Bağlı Bileşiklerin Adlandırılması",
+   "test_count": 1,
+   "topic": "Bileşiklerin Adlandırılması"
+  },
+  {
+   "label": "Kovalent Bağlı Bileşiklerin Adlandırılması",
+   "test_count": 1,
+   "topic": "Bileşiklerin Adlandırılması"
+  },
+  {
+   "label": "Moleküller Arası Etkileşimler",
+   "test_count": 4,
+   "topic": "Moleküller Arası Etkileşimler"
+  },
+  {
+   "label": "Katılar",
+   "test_count": 1,
+   "topic": "Katılar ve Sıvılar"
+  },
+  {
+   "label": "Buharlaşma ve Denge Buhar Basıncı",
+   "test_count": 2,
+   "topic": "Katılar ve Sıvılar"
+  },
+  {
+   "label": "Denge Buhar Basıncı ve Kaynama Sıcaklığı",
+   "test_count": 2,
+   "topic": "Katılar ve Sıvılar"
+  },
+  {
+   "label": "Viskozite",
+   "test_count": 2,
+   "topic": "Katılar ve Sıvılar"
+  },
+  {
+   "label": "Adezyon ve Kohezyon Kuvvetleri",
+   "test_count": 1,
+   "topic": "Katılar ve Sıvılar"
+  },
+  {
+   "label": "Sıvıların Yüzey Gerilimi",
+   "test_count": 1,
+   "topic": "Katılar ve Sıvılar"
+  },
+  {
+   "label": "Etkileşimler — Tema Testleri",
+   "test_count": 4,
+   "topic": ""
+  },
+  {
+   "label": "Sarmal Test 2 (1-2. Tema)",
+   "test_count": 1,
+   "topic": ""
+  },
+  {
+   "label": "Nanoparçacıklar ve Ekolojik Sürdürülebilirlik",
+   "test_count": 2,
+   "topic": "Nanoparçacıklar ve Ekolojik Sürdürülebilirlik"
+  },
+  {
+   "label": "Sarmal Test 3 (1-3. Tema)",
+   "test_count": 1,
+   "topic": ""
+  },
+  {
+   "label": "Kimyasal Değişim Kanıtları",
+   "test_count": 2,
+   "topic": "Kimyasal Tepkimelerin Oluşumu"
+  },
+  {
+   "label": "Kimyasal Tepkimelerin Oluşumu",
+   "test_count": 2,
+   "topic": "Kimyasal Tepkimelerin Oluşumu"
+  },
+  {
+   "label": "Kimyasal Tepkime Türleri",
+   "test_count": 4,
+   "topic": "Kimyasal Tepkime Türleri"
+  },
+  {
+   "label": "Mol Kavramı",
+   "test_count": 6,
+   "topic": "Mol Kavramı"
+  },
+  {
+   "label": "Kimyasal Tepkime Denklemlerinin Denkleştirilmesi",
+   "test_count": 2,
+   "topic": "Denklem Denkleştirme ve Stokiyometri"
+  },
+  {
+   "label": "Kimyasal Hesaplamalar — Denklemli Mol Hesaplamaları",
+   "test_count": 2,
+   "topic": "Denklem Denkleştirme ve Stokiyometri"
+  },
+  {
+   "label": "Kimyasal Hesaplamalar — Sınırlayıcı Bileşen Hesaplamaları",
+   "test_count": 2,
+   "topic": "Denklem Denkleştirme ve Stokiyometri"
+  },
+  {
+   "label": "Kimyasal Hesaplamalar — Verim Hesaplamaları",
+   "test_count": 2,
+   "topic": "Denklem Denkleştirme ve Stokiyometri"
+  },
+  {
+   "label": "Gazların Genel Özellikleri",
+   "test_count": 2,
+   "topic": "Gazlar ve Gaz Yasaları"
+  },
+  {
+   "label": "Gaz Yasaları (Boyle, Charles, Gay-Lussac, Avogadro)",
+   "test_count": 3,
+   "topic": "Gazlar ve Gaz Yasaları"
+  },
+  {
+   "label": "İdeal Gaz Yasası",
+   "test_count": 3,
+   "topic": "İdeal Gaz Yasası"
+  },
+  {
+   "label": "Graham Difüzyon ve Efüzyon Yasası",
+   "test_count": 2,
+   "topic": "Difüzyon ve Efüzyon"
+  },
+  {
+   "label": "Kimyasal Tepkimeler ve Gazlar — Tema Testleri",
+   "test_count": 3,
+   "topic": ""
+  },
+  {
+   "label": "Sarmal Test 4 (1-4. Tema)",
+   "test_count": 1,
+   "topic": ""
+  },
+  {
+   "label": "Çözünme Süreci",
+   "test_count": 2,
+   "topic": "Çözünme Süreci ve Çözünürlük"
+  },
+  {
+   "label": "Maddelerin Birbiri İçerisinde Çözünebilirliği",
+   "test_count": 2,
+   "topic": "Çözünme Süreci ve Çözünürlük"
+  },
+  {
+   "label": "Çözünme Olayının Sınıflandırılması",
+   "test_count": 2,
+   "topic": "Çözünme Süreci ve Çözünürlük"
+  },
+  {
+   "label": "Çözünürlük",
+   "test_count": 3,
+   "topic": "Çözünme Süreci ve Çözünürlük"
+  },
+  {
+   "label": "Çözünürlüğe Etki Eden Faktörler",
+   "test_count": 2,
+   "topic": "Çözünürlüğe Etki Eden Faktörler"
+  },
+  {
+   "label": "Çözeltilerin Sınıflandırılması",
+   "test_count": 3,
+   "topic": "Çözeltilerin Sınıflandırılması"
+  },
+  {
+   "label": "Derişim Birimleri",
+   "test_count": 2,
+   "topic": "Derişim Birimleri (Molarite, ppm)"
+  },
+  {
+   "label": "Koligatif Özellikler",
+   "test_count": 3,
+   "topic": "Koligatif Özellikler"
+  },
+  {
+   "label": "Çözeltiler — Tema Testleri",
+   "test_count": 3,
+   "topic": ""
+  },
+  {
+   "label": "Sarmal Test 5 (1-5. Tema)",
+   "test_count": 1,
+   "topic": ""
+  },
+  {
+   "label": "Makro ve Mikro Ölçekli Deneyler",
+   "test_count": 2,
+   "topic": ""
+  },
+  {
+   "label": "Atmosferdeki Tepkimeler ve Küresel Sorunlar",
+   "test_count": 1,
+   "topic": "Yeşil Kimya ve Atmosferdeki Tepkimeler"
+  },
+  {
+   "label": "Sarmal Test 6 (Genel)",
+   "test_count": 1,
+   "topic": ""
+  }
+ ],
+ "warnings": [],
+ "evidence": "Test satırlı içindekiler; gövde üst şerit taraması (idx 7-271): her test 2 sayfa, bant renkleri (beceri/tema/sarmal) ve tema kapakları içindekilerle aynı. ISBN 978-625-6712-57-7.",
+ "maarif_check": {
+  "sonuc": "maarif",
+  "kanit": "Tema içerikleri 9 ve 10. sınıf Maarif kimya temalarıyla aynı; kapak Yeni Maarif Modeli İlk Aşama."
+ }
+}
