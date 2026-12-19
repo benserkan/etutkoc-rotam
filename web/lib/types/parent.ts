@@ -270,6 +270,8 @@ export interface WeeklyReportResponse {
   question_completed?: number;
   test_planned: number;
   active_days: number;
+  /** Görev var ama hiçbiri işaretlenmemiş ("çalışmadı" denmez) */
+  no_marks?: boolean;
   daily: WeeklyReportDaily[];
   subjects: WeeklyReportSubject[];
   most_completed_subject: string | null;

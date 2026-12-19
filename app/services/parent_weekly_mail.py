@@ -239,6 +239,7 @@ def build_mail_payload(db: Session, parent: User | None, student: User, *, today
         "test_completed": rep["test_completed"], "test_planned": rep["test_planned"],
         "question_completed": rep["question_completed"],
         "active_days": rep["active_days"],
+        "no_marks": rep["no_marks"],
         "planned_days": rep["planned_days"],
         "comparison": rep["comparison"],
         "normal": {k: normal.get(k) for k in ("pct_low", "pct_high", "tests_low", "tests_high")},

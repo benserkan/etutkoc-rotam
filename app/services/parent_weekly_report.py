@@ -109,6 +109,8 @@ def _verdict(level: str, direction: str, gorev_total: int) -> tuple[str, str]:
 
 NORMAL_WEEKS = 8            # olağan aralık: önceki 8 hafta (programlı haftalar)
 NORMAL_MIN_WEEKS = 4        # daha azında aralık hesaplanmaz
+NORMAL_MAX_PCT_SPAN = 50    # görev uyumu aralığı bundan genişse "olağan" denmez
+NORMAL_MAX_TEST_RATIO = 3   # test aralığının üst ucu alt ucunun 3 katını aşarsa "olağan" denmez
 
 
 def _quartiles(vals: list[float]) -> tuple[float, float]:
@@ -139,8 +141,15 @@ def _normal_band(db: Session, student_id: int, week: Week, past: list[Week]) -> 
         return {"weeks": weeks, "pct_low": None, "pct_high": None, "tests_low": None, "tests_high": None}
     pl, ph = _quartiles([b[0] for b in base])
     tl, th = _quartiles([b[1] for b in base])
-    return {"weeks": weeks, "pct_low": round(pl), "pct_high": round(ph),
-            "tests_low": round(tl * week.days), "tests_high": round(th * week.days)}
+    pct_low, pct_high = round(pl), round(ph)
+    tests_low, tests_high = round(tl * week.days), round(th * week.days)
+    # 2026-12-16: "olağanı 0–33 test" hiçbir şey söylemez → çok geniş aralık gösterilmez, kıyasa da girmez
+    if pct_high - pct_low > NORMAL_MAX_PCT_SPAN:
+        pct_low = pct_high = None
+    if tests_low <= 0 or tests_high > tests_low * NORMAL_MAX_TEST_RATIO:
+        tests_low = tests_high = None
+    return {"weeks": weeks, "pct_low": pct_low, "pct_high": pct_high,
+            "tests_low": tests_low, "tests_high": tests_high}
 
 
 def _position(v: float | None, lo: float | None, hi: float | None) -> str | None:
@@ -156,7 +165,7 @@ def _position(v: float | None, lo: float | None, hi: float | None) -> str | None
 def _verdict_v2(name: str, *, gorev_total: int, gorev_done: int, pct: int, active_days: int,
                 tests: int, last_tests: int | None, last_pct: int | None,
                 normal: dict | None, planned_days: int | None = None,
-                terms: dict[str, str] | None = None) -> tuple[str, str]:
+                terms: dict[str, str] | None = None, no_marks: bool = False) -> tuple[str, str]:
     """Kendi olağanıyla kıyaslayan, sayı uydurmayan değerlendirme (2026-11-12).
 
     Eski tablo yalnız tamamlama yüzdesine bakıyordu: test sayısı 121 → 92 düşmüşken
@@ -165,6 +174,10 @@ def _verdict_v2(name: str, *, gorev_total: int, gorev_done: int, pct: int, activ
     first = (name or "").split()[0] if name else "Öğrenci"
     if gorev_total == 0:
         return ("warn", "Bu tarihler için yayınlanmış bir program görünmüyor. Koçunuzla iletişime geçebilirsiniz.")
+    if no_marks:
+        # Bildiğimiz yalnız İŞARETLEME olmadığı; "hiç çalışmadı" demek haksızlık olabilir.
+        return ("warn", f"{first} için {tr['this']} {gorev_total} görev verildi; tamamlandı olarak işaretlenen "
+                        "görev yok. Çalışıp işaretlemeyi unutmuş da olabilir.")
     worked = (f"görev verilen {planned_days} günün {active_days} tanesinde çalıştı" if planned_days
               else f"{active_days} gün çalıştı")
     parts = [f"{first} {tr['this']} {worked} ve {gorev_total} görevin {gorev_done} tanesini "
@@ -410,11 +423,15 @@ def build_weekly_report_for_student(
 
     # --- Genel değerlendirme (öğrencinin kendi olağanıyla) ---
     normal = _normal_band(db, student.id, week, past)
+    no_marks = bool(this_sum.gorev_total and not this_sum.gorev_done and not this_sum.test_completed
+                    and not this_sum.question_completed and not this_sum.deneme_completed)
+    if no_marks:  # "en çok aksatılan ders" da çalışmadığını varsayar
+        most_neglected_subject = most_neglected_pct = None
     verdict_level, verdict_text = _verdict_v2(
         student.full_name, gorev_total=this_sum.gorev_total, gorev_done=this_sum.gorev_done,
         pct=this_pct, active_days=active_days, tests=this_sum.test_completed,
         last_tests=(comparison["last_test_completed"] if comparison["test_delta"] is not None else None),
-        last_pct=last_pct, normal=normal, planned_days=planned_days, terms=tr)
+        last_pct=last_pct, normal=normal, planned_days=planned_days, terms=tr, no_marks=no_marks)
 
     return {
         "student": {"id": student.id, "full_name": student.full_name},
@@ -436,6 +453,7 @@ def build_weekly_report_for_student(
         "test_planned": this_sum.test_planned,
         "question_completed": this_sum.question_completed,
         "active_days": active_days,
+        "no_marks": no_marks,
         "daily": daily,
         "subjects": subjects,
         "most_completed_subject": most_completed_subject,

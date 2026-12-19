@@ -169,6 +169,8 @@ def _program_bundle(db: Session, parent: User, student: User, today: date) -> di
             "test_completed": report["test_completed"],
             "test_planned": report["test_planned"],
             "active_days": report["active_days"],
+            **({"not": "Hiçbir görev işaretlenmemiş. Öğrencinin çalışmadığı KESİN DEĞİL, işaretlemeyi unutmuş "
+                       "olabilir; 'çalışmadı' deme, 'işaretlenen görev yok' de."} if report["no_marks"] else {}),
         },
         "daily": report["daily"],
         "subjects": report["subjects"],

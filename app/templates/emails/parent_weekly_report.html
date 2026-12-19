@@ -1,4 +1,4 @@
-Subject: {{ student_gen or (student_name ~ ' için') }} {{ (terms or {}).get('noun') or 'haftası' }} · {{ week_label or week_start }}{% if gorev_total %} · görev uyumu %{{ completion_pct }}{% endif %}
+Subject: {{ student_gen or (student_name ~ ' için') }} {{ (terms or {}).get('noun') or 'haftası' }} · {{ week_label or week_start }}{% if no_marks %} · işaretlenen görev yok{% elif gorev_total %} · görev uyumu %{{ completion_pct }}{% endif %}
 
 <!DOCTYPE html>
 <html lang="tr">
@@ -43,8 +43,8 @@ Subject: {{ student_gen or (student_name ~ ' için') }} {{ (terms or {}).get('no
       </tr>
     {% endfor %}
     </table>
-    {% if parent_ask %}<div style="font-size:14px;line-height:1.5;color:#334155;margin-top:8px;">{{ parent_ask }}</div>{% endif %}
     {% endif %}
+    {% if parent_ask %}<div style="font-size:14px;line-height:1.5;color:#334155;margin-top:8px;">{{ parent_ask }}</div>{% endif %}
   </td></tr></table>
 </td></tr>
 
@@ -55,7 +55,7 @@ Subject: {{ student_gen or (student_name ~ ' için') }} {{ (terms or {}).get('no
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #d5dbe1;border-radius:10px;"><tr><td style="padding:11px;">
         <div style="font-size:12px;color:#475569;">Görev uyumu</div>
         <div style="font-size:24px;font-weight:800;line-height:1.25;">%{{ completion_pct }}</div>
-        <div style="font-size:12px;color:#334155;">{{ gorev_total }} görevin {{ gorev_done }} tanesi</div>
+        <div style="font-size:12px;color:#334155;">{% if no_marks %}{{ gorev_total }} görevden işaretlenen yok{% else %}{{ gorev_total }} görevin {{ gorev_done }} tanesi{% endif %}</div>
         <div style="font-size:11px;color:#475569;margin-top:5px;">{% if cmp.last_completion_pct is not none %}{{ tr.prev_label or 'Geçen hafta' }} %{{ cmp.last_completion_pct }}{% endif %}{% if nr.pct_low is not none %}<br>Olağanı %{{ nr.pct_low }}–{{ nr.pct_high }}{% endif %}</div>
       </td></tr></table>
     </td>
@@ -71,11 +71,11 @@ Subject: {{ student_gen or (student_name ~ ' için') }} {{ (terms or {}).get('no
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #d5dbe1;border-radius:10px;"><tr><td style="padding:11px;">
         <div style="font-size:12px;color:#475569;">Çalıştığı gün</div>
         <div style="font-size:24px;font-weight:800;line-height:1.25;">{{ adays }}/{{ pdays }}</div>
-        <div style="font-size:12px;color:#334155;">{% if adays >= pdays %}programlı her gün{% else %}programlı {{ pdays - adays }} gün boş geçti{% endif %}</div>
+        <div style="font-size:12px;color:#334155;">{% if no_marks %}işaretleme yapılan gün yok{% elif adays >= pdays %}programlı her gün{% else %}programlı {{ pdays - adays }} gün boş geçti{% endif %}</div>
       </td></tr></table>
     </td>
   </tr></table>
-  {% if nr.pct_low is not none and nr.pct_low is defined %}<div style="font-size:11px;color:#475569;margin-top:6px;">"Olağanı": öğrencinin önceki 8 program haftasının orta yarısı — kendi temposu, sınıf ortalaması değil.</div>{% endif %}
+  {% if (nr.pct_low is defined and nr.pct_low is not none) or (nr.tests_low is defined and nr.tests_low is not none) %}<div style="font-size:11px;color:#475569;margin-top:6px;">"Olağanı": öğrencinin önceki 8 program haftasının orta yarısı — kendi temposu, sınıf ortalaması değil.</div>{% endif %}
 </td></tr>
 
 <!-- Haftalar -->
@@ -94,7 +94,7 @@ Subject: {{ student_gen or (student_name ~ ' için') }} {{ (terms or {}).get('no
   </tr>
   <tr>{% for w in history %}<td align="center" style="font-size:10px;color:{% if loop.last %}#0B6178;font-weight:700{% else %}#475569{% endif %};padding-top:4px;">{{ w.label }}</td>{% endfor %}</tr>
   </table>
-  <div style="font-size:12px;color:#475569;margin-top:6px;">Altındaki tarih haftanın son günü. Kırmızı sütunlar öğrencinin olağan aralığının altında kalan haftalar.</div>
+  <div style="font-size:12px;color:#475569;margin-top:6px;">Altındaki tarih haftanın son günü.{% if nr.pct_low is defined and nr.pct_low is not none %} Kırmızı sütunlar öğrencinin olağan aralığının altında kalan haftalar.{% endif %}</div>
 </td></tr>
 {% endif %}
 
@@ -105,7 +105,7 @@ Subject: {{ student_gen or (student_name ~ ' için') }} {{ (terms or {}).get('no
   {% for s in lagging %}
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:14px;"><tr>
     <td style="padding:5px 0;font-weight:600;color:#b45309;">{{ s.subject_name }}</td>
-    <td align="right" style="padding:5px 0;color:#334155;">{{ s.planned }} testin {{ s.completed }} tanesi çözüldü</td>
+    <td align="right" style="padding:5px 0;color:#334155;">{% if no_marks %}{{ s.planned }} test · işaretlenen yok{% else %}{{ s.planned }} testin {{ s.completed }} tanesi çözüldü{% endif %}</td>
   </tr></table>
   {% endfor %}
   {% if done_all %}<div style="font-size:13px;line-height:1.55;color:#047857;margin-top:6px;">Verilen testlerin tamamı çözülen dersler: {{ done_all|join(", ") }}.</div>{% endif %}

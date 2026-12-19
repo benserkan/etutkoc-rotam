@@ -291,6 +291,7 @@ class WeeklyReportResponse(BaseModel):
     test_planned: int
     question_completed: int = 0   # çözülen soru (test değil)
     active_days: int    # görev tamamlanan gün sayısı (0..planned_days)
+    no_marks: bool = False  # görev var ama hiçbiri işaretlenmemiş ("çalışmadı" denmez)
     daily: list[WeeklyReportDaily]
     # ders kırılımı (completed desc)
     subjects: list[WeeklyReportSubject]

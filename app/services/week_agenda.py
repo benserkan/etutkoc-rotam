@@ -47,6 +47,9 @@ def _candidates(rep: dict, prev: dict | None) -> list[dict]:
 
     tr = rep.get("terms") or _terms("takvim")  # "bu programda" / "geçen hafta" …
     out: list[dict] = []
+    if rep.get("no_marks"):
+        # Hiç işaretleme yok: ders ders "0/12 yapılmadı" dökümü çalışmadığını varsayar → yalnız deneme kalır
+        rep = {**rep, "subjects": [], "active_days": None, "normal": {}}
     start, end = rep.get("start"), rep.get("end")
     subs = {s["subject_name"]: s for s in rep.get("subjects") or []}
     prev_lag = _lagging(prev)
@@ -126,6 +129,9 @@ def _candidates(rep: dict, prev: dict | None) -> list[dict]:
     return out
 
 
+#: Hiç işaretleme yokken kapanış — suçlama değil, öğrenme sorusu
+_NO_MARKS_ASK = "Önce haftasının nasıl geçtiğini sormanız iyi bir başlangıç olur."
+
 _ASKS: dict[str, list[tuple[str, str]]] = {
     "exam": [
         ("exam_talk", "Denemenin nasıl geçtiğini kendisinden dinlemeniz ona iyi gelir."),
@@ -167,6 +173,10 @@ def build_agenda(rep: dict, prev: dict | None = None, *, from_coach: bool = Fals
     if not rep.get("gorev_total"):
         return {"items": [], "sentence": "", "ask_key": None, "ask": ""}
     cands = sorted(_candidates(rep, prev), key=lambda c: -c["score"])
+    if rep.get("no_marks") and from_coach:  # raporda bu cümle zaten özetin kendisi
+        cands.insert(0, {"kind": "no_marks", "tone": "info", "score": 100,
+                         "text": f"verilen {rep['gorev_total']} görevden tamamlandı olarak işaretlenen yok, "
+                                 "çalışıp işaretlemeyi unutmuş da olabilir"})
     items: list[dict] = []
     seen_subjects: set[str] = set()
     for c in cands:
@@ -184,7 +194,7 @@ def build_agenda(rep: dict, prev: dict | None = None, *, from_coach: bool = Fals
         week_no = date.fromisoformat(rep["start"]).isocalendar()[1]
     except Exception:  # noqa: BLE001
         week_no = 0
-    ask_key, ask = _ask_for(items, week_no, from_coach)
+    ask_key, ask = (("no_marks", _NO_MARKS_ASK) if rep.get("no_marks") else _ask_for(items, week_no, from_coach))
     texts = [i["text"] for i in items]
     sentence = ("Öne çıkanlar: " + "; ".join(texts) + ".") if texts else ""
     return {"items": [{"kind": i["kind"], "tone": i["tone"], "text": i["text"][0].upper() + i["text"][1:]} for i in items],

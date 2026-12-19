@@ -235,11 +235,14 @@ def _build_daily_breakdown(
                 or (first.label if first and not first.book else None)
                 or (first.book.name if first and first.book else "Deneme")
             )
+            # exam_kind'lı kalemde 1 kalem = 1 deneme (soru sayısı başlıkta yazar); yalnız eski
+            # kitapsız kayıtta planned_count soru adedidir.
+            counted = bool(t.book_items) and all(i.exam_kind for i in t.book_items)
             by_day_denemeler.setdefault(t.date, []).append({
                 "title": name,
                 "planned": planned,
                 "completed": done,
-                "is_tam": cat == "tam_deneme",   # True → birim "soru"; False → "deneme"
+                "is_tam": cat == "tam_deneme" and not counted,   # True → birim "soru"; False → "deneme"
                 "is_done": gorev_stats.gorev_done(t),
             })
             by_day_tasks.setdefault(t.date, []).append({
@@ -259,14 +262,18 @@ def _build_daily_breakdown(
             total_c += done
             book = it.book
             book_name = it.label if not book else (book.name if book else "")
-            section_name = it.section.name if (it.section and hasattr(it.section, "name")) else ""
-            subj = book.subject if (book and getattr(book, "subject", None)) else None
+            # Konu adı: kitap bölümünün adı (`BookSection.label`); kaynaksız görevde müfredat konusu
+            topic = it.topic if not book else None
+            section_name = (it.section.label if it.section else "") or (topic.name if topic else "")
+            if topic and book_name == topic.name:
+                book_name = ""
+            subj = (book.subject if book else None) or (topic.subject if topic else None)
             subj_name = subj.name if subj else "Diğer"
             subj_key = subj.id if subj else -1
             subj_order = (subj.order, subj.id) if subj else (10**9, 10**9)
 
             row = {
-                "book": book_name or "—",
+                "book": book_name or ("" if section_name else "—"),
                 "section": section_name or "",
                 "planned": planned,
                 "completed": done,

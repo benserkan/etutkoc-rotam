@@ -584,9 +584,10 @@ def build_weekly_data(db: Session, student: User, week_start: date, week_end: da
             continue
         p = int(s.get("pct") or 0)
         level, lab = (("strong", "Tamam") if p >= 90 else ("ok", "Kısmen") if p >= 60
-                      else ("support", "Eksik kaldı"))
+                      else ("support", "İşaretlenmedi" if pl.get("no_marks") else "Eksik kaldı"))
         lv.append({"name": s["subject_name"], "pct": p, "level": level, "level_label": lab,
-                   "sentence": f"Programdaki {planned} testin {s['completed']} tanesini çözdü.",
+                   "sentence": (f"Programdaki {planned} testten işaretlenen yok." if pl.get("no_marks")
+                                else f"Programdaki {planned} testin {s['completed']} tanesini çözdü."),
                    "meta": ""})
     if lv:
         sections.append({"type": "levels", "title": "Ders ders", "items": lv,
@@ -635,7 +636,10 @@ def build_weekly_data(db: Session, student: User, week_start: date, week_end: da
         sections.append({"type": "bullets", "title": "Koçunuzdan not", "items": notes})
 
     tips: list[str] = []
-    if pct >= 80:
+    if pl.get("no_marks"):
+        tips.append("İşaretlenen görev görünmüyor; çalışıp işaretlemeyi unutmuş da olabilir. Birlikte uygulamayı "
+                    "açıp yaptıklarını işaretlemesi koçunun da doğru plan yapmasını sağlar.")
+    elif pct >= 80:
         tips.append(f"Haftayı iyi kapattı; bunu {first} ile paylaşın. Düzenin fark edilmesi devam etmeyi kolaylaştırır.")
     elif pct >= 50:
         tips.append("Görevlerin bir kısmı kaldı. Hangi günlerin zor geçtiğini konuşmak, sıradaki programın "
@@ -643,7 +647,7 @@ def build_weekly_data(db: Session, student: User, week_start: date, week_end: da
     else:
         tips.append("Programın önemli bir kısmı yapılamadı. Sitem yerine \"Seni ne zorladı?\" "
                     "diye sormak, sorunun kaynağını bulmanın en kolay yoludur.")
-    if planned_days >= 4 and int(pl.get("active_days") or 0) * 2 <= planned_days:
+    if not pl.get("no_marks") and planned_days >= 4 and int(pl.get("active_days") or 0) * 2 <= planned_days:
         tips.append("Az sayıda günde yoğun çalışmak yerine her gün kısa da olsa düzenli çalışmak "
                     "daha kalıcı sonuç verir; sabit bir çalışma saati bunu kolaylaştırır.")
     tips.append(_CLOSING_TIP)
@@ -654,12 +658,12 @@ def build_weekly_data(db: Session, student: User, week_start: date, week_end: da
     speech = [f"{data['student_gen']} {pl.get('week_label') or ''} {'programını' if week.kind == 'program' else 'haftasını'} "
               "sizin için özetliyorum.",
               pl.get("verdict_text") or ""]
-    if trend_text:
+    if trend_text and not pl.get("no_marks"):
         speech.append(trend_text + ".")
     if pl.get("highlights_sentence"):
         speech.append(pl["highlights_sentence"])
     weak = [x["name"] for x in lv if x["level"] == "support"]
-    if weak:
+    if weak and not pl.get("no_marks"):
         speech.append("Eksik kalan dersler: " + ", ".join(weak) + ".")
     speech.extend(exam_lines[:2])
     speech.append("Evde neler yapabilirsiniz? " + " ".join(tips))
