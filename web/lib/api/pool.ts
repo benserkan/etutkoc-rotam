@@ -501,6 +501,8 @@ export interface SessionItemOut extends PoolItemOut {
   /** Seansta konu kapatma: kalemin konusu (kendi ya da kitap bölümünün eşli konusu) */
   closure_topic_id?: number | null;
   topic_closed?: boolean;
+  /** Seans anında kapta açık duran birim (devredilirse sonradan bitirilen kadar yeni kalem azalır) */
+  open_in_cup?: number;
 }
 
 export interface PoolSessionResponse {
@@ -755,6 +757,19 @@ export interface PoolPeriodDay {
   weekday: number;
   tasks: PoolPeriodDayTask[];
   done_units: number;
+  /** Seans günü: o gün başka dönemin kalemleriyle işaretlenen görevler (o döneme sayılır). */
+  other_period_tasks?: number;
+  other_period_done?: number;
+}
+
+/** Görevsiz gün etiketi: seans günü başka döneme sayılan işi söyler, yoksa "kap boş". */
+export function emptyDayLabel(d: PoolPeriodDay, opened_on?: string | null): string {
+  const n = d.other_period_tasks ?? 0;
+  if (n > 0) {
+    const where = opened_on && d.date === opened_on ? "önceki dönemde" : "diğer dönemde";
+    return `seans günü · ${where} ${d.other_period_done ?? 0}/${n} görev`;
+  }
+  return "kap boş";
 }
 
 export interface PoolPeriodDetailResponse {

@@ -787,7 +787,8 @@ def _session_item(db: Session, it: PoolItem, names: dict, avoided: dict[int, str
     tid = it.topic_id or (it.section.topic_id if it.section is not None else None)
     return SessionItemOut(**base_item.model_dump(), session_marked=int(it.session_marked or 0),
                           done_units=it.done_units, avoided=it.id in avoided, avoided_reason=avoided.get(it.id),
-                          closure_topic_id=tid, topic_closed=bool(tid and tid in closed))
+                          closure_topic_id=tid, topic_closed=bool(tid and tid in closed),
+                          open_in_cup=pm._open_cup_units(db, it) if it.period is not None and it.period.is_open else 0)
 
 
 def _headline(summary: pm.PeriodSummary, avoided_n: int, pending_n: int) -> str:

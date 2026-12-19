@@ -142,7 +142,9 @@ function DaysTab({ data }: { data: PoolPeriodDetailResponse }) {
           <View className="flex-row items-center">
             <Text className="text-sm font-semibold text-slate-800">{DAY_SHORT[d.weekday]} {fmtDate(d.date)}</Text>
             {d.tasks.length === 0
-              ? <Text className="ml-2 text-xs text-slate-500">kap boş</Text>
+              ? <Text className="ml-2 text-xs text-slate-500">
+                  {(d.other_period_tasks ?? 0) > 0 ? `seans günü · diğer dönemde ${d.other_period_done ?? 0}/${d.other_period_tasks} görev` : "kap boş"}
+                </Text>
               : <Text className="ml-auto text-xs text-slate-500">{d.done_units} birim</Text>}
           </View>
           {d.tasks.map((t) => {

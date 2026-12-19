@@ -606,15 +606,7 @@ def item_min_quantity(db: Session, item: PoolItem) -> int:
     öğrencinin kabında hâlâ açık duran (henüz yapılmamış) birimler. Altına inilirse kap görevi
     havuzda olmayan birimi taşır."""
     sync_item_progress(db, item)
-    open_in_cup = 0
-    for t in _cup_tasks(db, item):
-        if t.status == TaskStatus.COMPLETED:
-            continue
-        if t.book_items:
-            open_in_cup += sum(max(0, int(bi.planned_count or 0) - int(bi.completed_count or 0)) for bi in t.book_items)
-        else:
-            open_in_cup += _units_from_title(t)
-    return max(1, item.done_units + open_in_cup)
+    return max(1, item.done_units + _open_cup_units(db, item))
 
 
 def set_item_quantity(db: Session, item: PoolItem, quantity: int, actor: User) -> PoolItem:
@@ -744,9 +736,7 @@ def _cup_tasks(db: Session, item: PoolItem) -> list[Task]:
             .filter(Task.pool_item_id == item.id).all())
 
 
-def sync_item_progress(db: Session, item: PoolItem) -> PoolItem:
-    """Kalemin `completed` değerini kap görevlerinden yeniden kurar (tek yön: görev → kalem).
-    K42: kitaplı/konulu kalemde çözülen test; kalemsiz etkinlik görevinde tamam = kaba konan miktar."""
+def _recompute_completed(db: Session, item: PoolItem) -> None:
     total = 0
     for t in _cup_tasks(db, item):
         if t.book_items:
@@ -754,8 +744,62 @@ def sync_item_progress(db: Session, item: PoolItem) -> PoolItem:
         elif t.status == TaskStatus.COMPLETED:
             total += _units_from_title(t)
     item.completed = min(item.quantity, total)
+
+
+def _open_cup_units(db: Session, item: PoolItem) -> int:
+    n = 0
+    for t in _cup_tasks(db, item):
+        if t.status == TaskStatus.COMPLETED:
+            continue
+        if t.book_items:
+            n += sum(max(0, int(bi.planned_count or 0) - int(bi.completed_count or 0)) for bi in t.book_items)
+        else:
+            n += _units_from_title(t)
+    return n
+
+
+def sync_item_progress(db: Session, item: PoolItem) -> PoolItem:
+    """Kalemin `completed` değerini kap görevlerinden yeniden kurar (tek yön: görev → kalem).
+    K42: kitaplı/konulu kalemde çözülen test; kalemsiz etkinlik görevinde tamam = kaba konan miktar.
+
+    Devredilmiş kalem (2026-12-19, erken seans): seans anında kapta açık duran görev devirden SONRA
+    işaretlenirse aynı iş yeni dönemde ikinci kez istenmesin — eski kalemde artan yapılan, yeni
+    dönemdeki devir kaleminin miktarından düşülür (geri alınırsa geri eklenir)."""
+    before = int(item.completed or 0)
+    _recompute_completed(db, item)
     db.flush()
+    delta = int(item.completed or 0) - before
+    if delta and item.id is not None and item.period is not None and not item.period.is_open:
+        _propagate_to_carried(db, item, delta)
     return item
+
+
+def _propagate_to_carried(db: Session, parent: PoolItem, delta: int) -> None:
+    children = (db.query(PoolItem).filter(PoolItem.parent_item_id == parent.id,
+                                          PoolItem.source == SOURCE_CARRY).order_by(PoolItem.id).all())
+    for ch in children:
+        if ch.removed_at is not None and ch.removed_by_id is not None:
+            continue  # rehber elle kaldırmış: dokunma
+        _recompute_completed(db, ch)
+        if delta > 0:
+            floor = int(ch.completed or 0) + int(ch.session_marked or 0) + _open_cup_units(db, ch)
+            if ch.removed_at is not None:
+                continue
+            new_q = int(ch.quantity) - delta
+            if new_q < 1 and floor == 0:
+                # Devredilen işin tamamı eski kapta bitti → yeni dönemden kalem kendiliğinden çekilir
+                # (rehber kaldırması değil: removed_by boş; geri alınırsa geri gelir).
+                ch.removed_at = _now()
+                ch.removed_by_id = None
+            else:
+                ch.quantity = max(new_q, floor, 1)
+        else:
+            if ch.removed_at is not None:
+                ch.removed_at = None
+                ch.quantity = -delta
+            else:
+                ch.quantity = int(ch.quantity) + (-delta)
+        db.flush()
 
 
 def _units_from_title(task: Task) -> int:

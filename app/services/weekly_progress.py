@@ -379,24 +379,39 @@ def build_weekly_progress(db: Session, student: User, *, today: date | None = No
              .filter(Task.student_id == student.id, Task.is_draft.is_(False),
                      Task.date >= lo_date, Task.date <= cur.end).all())
 
-    def tasks_in(a: date, b: date) -> list[Task]:
-        return [t for t in tasks if a <= t.date <= b]
-
     # Havuz dönemleri: görev = kaba alınan kalem (yapılmayan kap gece silinir) → görev uyumu hep
     # %100'e yapışırdı. Dönem haftasında uyum/yük/boş gün havuz birimiyle ölçülür (pool_metrics).
     pool_periods: dict[int, object] = {}
+    item_week: dict[int, int] = {}  # havuz kalemi → kalemin döneminin hafta anahtarı
     if any(w.kind == "donem" for w in weeks):
         from app.models.pool import StudyPeriod
         for p in (db.query(StudyPeriod).options(joinedload(StudyPeriod.items))
                   .filter(StudyPeriod.student_id == student.id).all()):
             pool_periods[-1_000_000 - p.id] = p
+            for it in p.items:
+                item_week[it.id] = -1_000_000 - p.id
+
+    def _belongs(t: Task, w: Week | None) -> bool:
+        # Seans günü iki döneme birden düşer: o gün eski dönemin kalemiyle işaretlenen kap görevi
+        # ESKİ döneme aittir (havuz penceresi ve dönem yüzdesi de öyle sayar), yeni dönemde sayılmaz.
+        if w is None or w.kind != "donem" or t.pool_item_id is None:
+            return True
+        return item_week.get(t.pool_item_id, w.program_id) == w.program_id
+
+    def tasks_in(a: date, b: date, w: Week | None = None) -> list[Task]:
+        return [t for t in tasks if a <= t.date <= b and _belongs(t, w)]
+
+    def other_period_tasks(d: date, w: Week) -> list[Task]:
+        if w.kind != "donem":
+            return []
+        return [t for t in tasks if t.date == d and not _belongs(t, w)]
 
     def slice_metrics(w: Week, n: int) -> dict:
         n = max(0, min(n, w.days))
         end = w.start + timedelta(days=n - 1)
         dates = [w.start + timedelta(days=i) for i in range(n)]
-        m = _metrics(tasks_in(w.start, end) if n > 0 else [], dates)
-        m["load"] = len(tasks_in(w.start, w.end))
+        m = _metrics(tasks_in(w.start, end, w) if n > 0 else [], dates)
+        m["load"] = len(tasks_in(w.start, w.end, w))
         pp = pool_periods.get(w.program_id) if w.kind == "donem" else None
         if pp is not None:
             from app.services import pool_metrics
@@ -404,7 +419,7 @@ def build_weekly_progress(db: Session, student: User, *, today: date | None = No
             m["gorev_done"], m["gorev_total"] = done_u, total_u
             m["gorev_pct"] = _pct(done_u, total_u) if n > 0 and total_u > 0 else None
             m["load"] = total_u
-            act = {t.date for t in tasks_in(w.start, end) if _is_done(t) or
+            act = {t.date for t in tasks_in(w.start, end, w) if _is_done(t) or
                    any(int(i.completed_count or 0) > 0 for i in t.book_items)} if n > 0 else set()
             m["empty_days"] = sum(1 for d in dates if d not in act)
         return m
@@ -536,7 +551,7 @@ def build_weekly_progress(db: Session, student: User, *, today: date | None = No
     else:
         for w in recent:
             wk = {}
-            for nm, d_, t_ in _metrics(tasks_in(w.start, w.end), [])["subjects"]:
+            for nm, d_, t_ in _metrics(tasks_in(w.start, w.end, w), [])["subjects"]:
                 subj_tot[nm][0] += d_
                 subj_tot[nm][1] += t_
                 wk[nm] = (d_, t_)
@@ -658,10 +673,11 @@ def build_weekly_progress(db: Session, student: User, *, today: date | None = No
     days = []
     for i in range(cur.days):
         d = cur.start + timedelta(days=i)
-        ts = sorted(tasks_in(d, d), key=lambda t: (t.order or 0, t.id))
+        ts = sorted(tasks_in(d, d, cur), key=lambda t: (t.order or 0, t.id))
         done = [t for t in ts if _is_done(t)]
         missing = [{"title": t.title, "tests": max(0, gorev_stats._planned(t) - gorev_stats._completed(t)) or None}
                    for t in ts if not _is_done(t)]
+        prev_ts = other_period_tasks(d, cur)
         if d > today:
             state = "future"
         elif d == today and not ended:
@@ -681,6 +697,9 @@ def build_weekly_progress(db: Session, student: User, *, today: date | None = No
             "date": d.isoformat(), "day": DAY_SHORT[d.weekday()], "label": _d(d), "state": state,
             "total": len(ts), "done": len(done), "missing": missing,
             "first_tick": first.strftime("%H:%M") if first else None,
+            "prev_period": ({"total": len(prev_ts), "done": sum(1 for t in prev_ts if _is_done(t)),
+                             "titles": [t.title for t in sorted(prev_ts, key=lambda t: (t.order or 0, t.id))]}
+                            if prev_ts else None),
         })
 
     week_info = {

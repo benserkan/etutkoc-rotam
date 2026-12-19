@@ -41,6 +41,8 @@ export interface WPDay {
   done: number;
   missing: { title: string; tests: number | null }[];
   first_tick: string | null;
+  /** Seans günü: önceki dönemin kalemleriyle işaretlenen görevler (önceki döneme sayılır). */
+  prev_period?: { total: number; done: number; titles: string[] } | null;
 }
 
 export interface WeeklyProgressResponse {

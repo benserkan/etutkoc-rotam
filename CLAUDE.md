@@ -6,6 +6,25 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 
 ---
 
+## HAVUZ SEANS GÜNÜ SAHİPLİĞİ + ERKEN SEANSTA DEVİR (2026-12-19, YERELDE — commit/deploy kullanıcı onayı bekliyor, migration YOK)
+
+- **Vaka (Taha #84):** seans 17 Ara; öğrenci aynı gün seanstan önce ESKİ dönemin kalemlerinden 2 görev işaretledi, yeni
+  dönem 17 Ara'da açıldı. Veri doğruydu (görevler eski dönemin Gün gün sekmesinde + %84'te), ama Genel sekmesi bu işi YENİ
+  döneme sayıyordu ("2/2 · 3 test"), havuz İzle aynı günü "kap boş" gösteriyordu.
+- **Kural:** kap görevi, kalemini aldığı döneme sayılır — her yüzeyde. `weekly_progress` havuz haftasında başka dönemin
+  kalemine bağlı görevi saymaz (`_belongs`); gün satırına `prev_period` {total, done, titles} (durum değeri DEĞİŞMEDİ —
+  eski mobil sürümler yeni durumu tanımadığı için). Dönem ayrıntısı (`period_detail_response`) günlere
+  `other_period_tasks/done`. Web: koç gün kartı "Seans günü · önceki dönemde 2/2 görev" + açılır liste · İzle şeridi
+  "seans günü" · dönem penceresi + mobil dönem sayfası aynı etiket · öğrenci Gelişim "seans günü".
+- **Erken seans (kopyada bulundu):** kapta açık görev devredilip öğrenci eski görevi sonradan bitirince aynı iş yeni
+  havuzda ikinci kez isteniyordu. `sync_item_progress` artık kapalı dönemdeki kalemde artan yapılanı devir kaleminden
+  düşer (`_propagate_to_carried`; geri alınırsa geri ekler; kaptaki açık birimin altına inmez; tamamı bittiyse kalem
+  kendiliğinden çekilir — `removed_by` boş, geri alınırsa geri gelir; rehberin elle kaldırdığına dokunmaz).
+  "Seansı bitir" penceresi kapta açık birimi gösterir (`SessionItemOut.open_in_cup`).
+- Bilinen sınır: devir kalemi kaba alınmışken eski iş bitip sonra geri alınırsa kalem ilk miktarın üstüne çıkabilir (nadir).
+- Test YENİ `test_pool_session_day_ownership.py` 17/17 · havuz + haftalık ilerleme suite'leri (22 dosya) yeşil · web tsc+eslint ·
+  mobil tsc. Yerel kopya betiği + ekran görüntüleri scratchpad `havuz/` (seed_taha.py, shots.py).
+
 ## KATALOG: 40 YENİ KİTAP (9-11 MAARİF + TYT MAARİF) + FİZİK KONU SINIFI DÜZELTMESİ (2026-12-16/17, migration YOK)
 
 - Canlı katalog id 423-462 (1.362 bölüm / 3.271 test), JSON `data/kitap-katalog/maarif_2027/`, prod `--no-map` (konu JSON'da sabit;

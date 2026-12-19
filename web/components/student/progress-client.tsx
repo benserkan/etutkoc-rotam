@@ -308,14 +308,16 @@ function ThisWeek({ data }: { data: WeeklyProgressResponse }) {
               key={dd.date}
               className={cn("rounded-lg px-1 py-2 text-center", st.cls)}
               title={
-                dd.missing.length > 0
+                dd.total === 0 && dd.prev_period
+                  ? `Seans günü · önceki dönemde ${dd.prev_period.done}/${dd.prev_period.total} görev`
+                  : dd.missing.length > 0
                   ? `Yapılmayan: ${dd.missing.map((m) => m.title).join(", ")}`
                   : `${dd.label} · ${st.label}`
               }
             >
               <div className="text-[11px] font-bold uppercase">{dd.day}</div>
               <div className="text-sm font-extrabold tabular-nums">{dd.total > 0 ? `${dd.done}/${dd.total}` : "—"}</div>
-              <div className="text-[10px] opacity-90">{st.label}</div>
+              <div className="text-[10px] opacity-90">{dd.total === 0 && dd.prev_period ? "seans günü" : st.label}</div>
             </div>
           );
         })}

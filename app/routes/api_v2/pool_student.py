@@ -495,6 +495,15 @@ def period_detail_response(db: Session, period, *, audience: str, today: date | 
             continue
         live_items.append(out(it))
     visible_ids = {o.id for o in live_items}
+    own_ids = [it.id for it in items]
+    other: dict[date, list[Task]] = {}
+    if det.days:
+        q = (db.query(Task).filter(Task.student_id == period.student_id, Task.pool_item_id.isnot(None),
+                                   Task.date >= det.days[0][0], Task.date <= det.days[-1][0]))
+        if own_ids:
+            q = q.filter(Task.pool_item_id.notin_(own_ids))
+        for t in q.all():
+            other.setdefault(t.date, []).append(t)
     days: list[PoolPeriodDay] = []
     for d, tasks in det.days:
         rows = [_day_task_out(t) for t in tasks if t.pool_item_id in visible_ids]
@@ -503,7 +512,10 @@ def period_detail_response(db: Session, period, *, audience: str, today: date | 
         for t, r in zip([t for t in tasks if t.pool_item_id in visible_ids], rows):
             it = next((i for i in items if i.id == t.pool_item_id), None)
             units += 1 if (it is not None and it.unit == UNIT_ETKINLIK and r.done > 0) else r.done
-        days.append(PoolPeriodDay(date=d.isoformat(), weekday=d.weekday(), tasks=rows, done_units=units))
+        ot = other.get(d, [])
+        days.append(PoolPeriodDay(date=d.isoformat(), weekday=d.weekday(), tasks=rows, done_units=units,
+                                  other_period_tasks=len(ot),
+                                  other_period_done=sum(1 for t in ot if t.status == TaskStatus.COMPLETED)))
     return PoolPeriodDetailResponse(period=history_row_out(det.row, coach=audience == "teacher"), items=live_items, removed_items=removed_items,
                                     days=days, audience=audience, today=today.isoformat())
 

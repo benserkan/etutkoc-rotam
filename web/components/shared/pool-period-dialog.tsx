@@ -22,7 +22,7 @@ import { Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import {
-  SOURCE_LABELS, UNIT_LABELS, type PoolPeriodDayTask, type PoolPeriodDetailItem, type PoolPeriodDetailResponse,
+  SOURCE_LABELS, UNIT_LABELS, emptyDayLabel, type PoolPeriodDayTask, type PoolPeriodDetailItem, type PoolPeriodDetailResponse,
 } from "@/lib/api/pool";
 import { ClosingFlagsPanel } from "@/components/shared/pool-closing-flags";
 
@@ -205,7 +205,7 @@ function DaysTab({ data }: { data: PoolPeriodDetailResponse }) {
             <div className="flex items-center gap-2">
               <span className="font-medium text-foreground">{DAY_SHORT[d.weekday]} {fmtDate(d.date)}</span>
               {d.tasks.length === 0
-                ? <span className="text-xs text-muted-foreground">kap boş</span>
+                ? <span className="text-xs text-muted-foreground">{emptyDayLabel(d, data.period.opened_on)}</span>
                 : <span className="ml-auto text-xs text-muted-foreground">{d.done_units} birim</span>}
             </div>
             {d.tasks.length > 0 && (

@@ -11,7 +11,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { SubjectTag, subjectColors } from "@/components/shared/subject-tag";
 import { cn } from "@/lib/utils";
-import { getPoolPeriodDetail, poolPeriodDetailKey, type PoolItemOut } from "@/lib/api/pool";
+import { emptyDayLabel, getPoolPeriodDetail, poolPeriodDetailKey, type PoolItemOut } from "@/lib/api/pool";
 
 /** Backend `date.weekday()` sırası: Pazartesi = 0. */
 export const DAY_SHORT = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
@@ -197,7 +197,14 @@ export function DayStrip({ studentId, periodId, items, today, expectedNextOn }: 
                     <div key={n} title={`${n}: ${v}`} style={{ height: `${(56 * v) / max}px`, backgroundColor: subjectColors(n).rail }} />
                   ))}
                 </div>
-                <span className="text-[11px] text-muted-foreground">{empty ? "kap boş" : `${d.done_units} birim`}</span>
+                {empty && (d.other_period_tasks ?? 0) > 0 ? (
+                  <span className="text-[11px] leading-tight text-muted-foreground" title={emptyDayLabel(d, detail.data?.period.opened_on)}>
+                    <span className="block font-semibold text-cyan-800">seans günü</span>
+                    {d.other_period_tasks} görev önceki dönemde
+                  </span>
+                ) : (
+                  <span className="text-[11px] text-muted-foreground">{empty ? "kap boş" : `${d.done_units} birim`}</span>
+                )}
                 {open > 0 && <span className="text-[11px] text-amber-700">{open} açık</span>}
               </button>
             );
@@ -220,7 +227,11 @@ export function DayStrip({ studentId, periodId, items, today, expectedNextOn }: 
         <div className="mt-3 rounded-lg border bg-background p-3 text-sm" data-section="pool:days:detail">
           <div className="font-medium text-foreground">{DAY_SHORT[active.weekday]} {fmtShort(active.date)}</div>
           {active.tasks.length === 0 ? (
-            <p className="text-xs text-muted-foreground">Bu gün kap boş kaldı.</p>
+            <p className="text-xs text-muted-foreground">
+              {(active.other_period_tasks ?? 0) > 0
+                ? `Seans günü: o gün işaretlenen ${active.other_period_tasks} görev önceki dönemin kalemleriydi; önceki dönemin yüzdesine sayıldı (Program geçmişi → o dönem → Gün gün).`
+                : "Bu gün kap boş kaldı."}
+            </p>
           ) : (
             <div className="mt-1 space-y-1">
               {active.tasks.map((t) => {

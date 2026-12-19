@@ -407,6 +407,9 @@ class SessionItemOut(PoolItemOut):
     # Seansta konu kapatma (2026-10-14): kalemin konusu (kendi konusu ya da kitap bölümünün eşli konusu)
     closure_topic_id: int | None = None
     topic_closed: bool = False
+    # Seans anında kapta açık duran (henüz işaretlenmemiş) birim — devredilirse öğrenci eski görevi
+    # sonradan bitirince yeni dönemdeki kalem kendiliğinden o kadar azalır (2026-12-19).
+    open_in_cup: int = 0
 
 
 class PoolSessionResponse(BaseModel):
@@ -830,6 +833,10 @@ class PoolPeriodDay(BaseModel):
     weekday: int                      # 0 = Pazartesi
     tasks: list[PoolPeriodDayTask] = []
     done_units: int = 0
+    # Seans günü iki döneme düşer: o gün BAŞKA dönemin kalemleriyle işaretlenen kap görevleri
+    # (o döneme sayılır; bu dönemde "kap boş" yerine "seans günü" yazılsın diye).
+    other_period_tasks: int = 0
+    other_period_done: int = 0
 
 
 class PoolPeriodDetailResponse(BaseModel):

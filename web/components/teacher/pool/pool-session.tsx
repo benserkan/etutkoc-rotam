@@ -479,7 +479,15 @@ function FinishDialog({ studentId, data, open, onOpenChange }: {
               {leftovers.map((it) => (
                 <li key={it.id} className="flex flex-wrap items-center gap-2 rounded-md border px-2 py-1.5">
                   <input type="checkbox" checked={it.id in carry} onChange={() => toggle(it)} aria-label="Devret" />
-                  <span className="min-w-0 flex-1 break-words text-foreground">{itemTitle(it)} <span className="text-xs text-muted-foreground">· kalan {it.remaining} {UNIT_LABELS[it.unit]}</span></span>
+                  <span className="min-w-0 flex-1 break-words text-foreground">
+                    {itemTitle(it)} <span className="text-xs text-muted-foreground">· kalan {it.remaining} {UNIT_LABELS[it.unit]}</span>
+                    {(it.open_in_cup ?? 0) > 0 && (
+                      <span className="mt-0.5 block text-xs text-amber-800" data-testid="finish-open-cup">
+                        Bunun {it.open_in_cup} {UNIT_LABELS[it.unit]} öğrencinin kabında açık duruyor. Devredersen ve öğrenci
+                        o görevi sonradan bitirirse, yeni dönemdeki kalem kendiliğinden o kadar azalır.
+                      </span>
+                    )}
+                  </span>
                   {it.id in carry && it.unit !== "etkinlik" && (
                     <Input
                       value={String(carry[it.id] ?? "")}

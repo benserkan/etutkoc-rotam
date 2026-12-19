@@ -307,6 +307,8 @@ export interface PoolPeriodDay {
   weekday: number;
   tasks: PoolPeriodDayTask[];
   done_units: number;
+  other_period_tasks?: number;
+  other_period_done?: number;
 }
 
 export interface PoolPeriodDetailResponse {

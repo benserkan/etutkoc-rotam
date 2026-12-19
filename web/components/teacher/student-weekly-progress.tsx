@@ -248,8 +248,12 @@ function DayCard({
   }[d.state];
   const pct = d.total ? Math.round((100 * d.done) / d.total) : 0;
   const bar = d.state === "partial" ? "bg-orange-600" : d.state === "missed" ? "bg-rose-600" : "bg-cyan-700";
-  const note =
-    d.state === "today"
+  // Seans günü: o gün yapılanlar önceki dönemin kalemleri → önceki döneme sayıldı (bu dönemde 0).
+  const prev = d.total === 0 && d.prev_period ? d.prev_period : null;
+  const prevNote = prev ? `Seans günü · önceki dönemde ${prev.done}/${prev.total} görev` : null;
+  const note = prevNote
+    ? prevNote
+    : d.state === "today"
       ? usualStart
       : d.state === "pending"
         ? `İşaretleme bekleniyor${markTime ? ` (genelde ${markTime} civarı)` : ""}`
@@ -262,15 +266,17 @@ function DayCard({
             : d.first_tick
               ? `Tamamlandı · ilk işaret ${d.first_tick}`
               : "Tamamlandı";
-  const popTitle =
-    d.state === "today"
+  const popTitle = prev
+    ? "Önceki dönemin görevleri (bu döneme sayılmaz)"
+    : d.state === "today"
       ? "Bugünün görevleri (gün sürüyor)"
       : d.state === "future"
         ? "Planlı görevler"
         : d.state === "pending"
           ? "Henüz işaretlenmemiş görevler"
           : `Yapılmayan ${d.missing.length} görev`;
-  const hasPop = d.missing.length > 0;
+  const popItems = prev ? prev.titles.map((title) => ({ title, tests: null as number | null })) : d.missing;
+  const hasPop = popItems.length > 0;
   return (
     <div className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
       <button
@@ -299,14 +305,14 @@ function DayCard({
         <div className="absolute left-0 top-[calc(100%+6px)] z-20 w-64 rounded-lg bg-slate-900 p-3 text-white shadow-xl">
           <div className="mb-1.5 text-xs font-bold">{popTitle}</div>
           <ul className="space-y-1">
-            {d.missing.slice(0, 8).map((m, i) => (
+            {popItems.slice(0, 8).map((m, i) => (
               <li key={i} className="flex justify-between gap-2 border-t border-white/10 pt-1 text-xs">
                 <span className="break-words">{m.title}</span>
                 {m.tests ? <span className="shrink-0 text-slate-300">{m.tests} test</span> : null}
               </li>
             ))}
-            {d.missing.length > 8 ? (
-              <li className="border-t border-white/10 pt-1 text-xs text-slate-300">+{d.missing.length - 8} görev daha</li>
+            {popItems.length > 8 ? (
+              <li className="border-t border-white/10 pt-1 text-xs text-slate-300">+{popItems.length - 8} görev daha</li>
             ) : null}
           </ul>
         </div>

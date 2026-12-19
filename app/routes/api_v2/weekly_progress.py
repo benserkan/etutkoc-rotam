@@ -59,6 +59,13 @@ class WPMissing(BaseModel):
     tests: int | None = None
 
 
+class WPPrevPeriod(BaseModel):
+    """Seans günü: o gün önceki dönemin kalemleriyle işaretlenen kap görevleri (önceki döneme sayılır)."""
+    total: int
+    done: int
+    titles: list[str] = []
+
+
 class WPDay(BaseModel):
     date: str
     day: str
@@ -68,6 +75,7 @@ class WPDay(BaseModel):
     done: int
     missing: list[WPMissing]
     first_tick: str | None = None
+    prev_period: WPPrevPeriod | None = None
 
 
 class WPChartPoint(BaseModel):
