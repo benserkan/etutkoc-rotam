@@ -131,6 +131,13 @@ function fmtDate(iso: string): string {
   return new Date(y, m - 1, d).toLocaleDateString("tr-TR", { day: "2-digit", month: "short", weekday: "short" });
 }
 
+function missedLabel(iso: string, today: string): string {
+  const d = new Date(`${iso}T00:00:00`);
+  const diff = Math.round((new Date(`${today}T00:00:00`).getTime() - d.getTime()) / 86_400_000);
+  const name = d.toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
+  return diff === 1 ? `Dün (${name})` : name;
+}
+
 function PoolBody({
   data, busy, refreshing, onRefresh, showProjection, onToggleProjection, onPick, onReturn, onEarlier,
 }: {
@@ -148,12 +155,29 @@ function PoolBody({
     groups.set(it.subject_name, g);
   }
   const paceColor = s.pace === "geride" ? "text-amber-100" : "text-brand-100";
+  const missed = (data.missed_days ?? [])[0] ?? null;
+  const [skipped, setSkipped] = React.useState<string | null>(null);
+  const showMissed = !!missed && skipped !== missed && !!onEarlier && data.items.some((i) => i.counts && i.remaining > 0);
   return (
     <ScrollView
       className="flex-1"
       contentContainerClassName="px-4 pb-10 gap-4"
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#0e7490" />}
     >
+      {/* Aksaklık sonrası telafi (2026-12-19): kabı boş kalan gün */}
+      {showMissed ? (
+        <View className="rounded-2xl border border-amber-300 bg-amber-50 p-4">
+          <Text className="font-semibold text-amber-950">
+            {missedLabel(missed!, data.today)} kabın boş kaldı.
+          </Text>
+          <Text className="mt-1 text-sm text-amber-900">
+            O gün çalıştıysan, yaptığın kalemin altındaki “Daha önce yaptım” ile o güne yaz. Çalışmadıysan geç.
+          </Text>
+          <Pressable onPress={() => setSkipped(missed)} className="mt-3 self-start rounded-xl border border-amber-400 bg-white px-4 py-2 active:bg-amber-100">
+            <Text className="text-sm font-semibold text-amber-950">O gün çalışmadım, geç</Text>
+          </Pressable>
+        </View>
+      ) : null}
       {/* Özet (K41) */}
       <View className="rounded-2xl bg-brand-700 p-5">
         <Text className="text-xs font-semibold uppercase tracking-wider text-brand-100">Bu haftanın havuzu</Text>

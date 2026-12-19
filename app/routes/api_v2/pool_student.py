@@ -207,6 +207,9 @@ def student_pool(user: User = Depends(_require_student), db: Session = Depends(g
                 id=sub.id, name=sub.name, book_count=book_counts.get(sub.id, 0),
                 group="sinav" if (sub.exam_section is not None and sub.curriculum_model is None) else "okul",
                 is_ayt=sub.exam_section in _AYT and sub.curriculum_model is None))
+    earlier = pm.earlier_entry_days(period, today)
+    worked_days = {d for (d,) in db.query(Task.date).filter(
+        Task.student_id == user.id, Task.pool_item_id.isnot(None), Task.date.in_(earlier)).distinct()} if earlier else set()
     # K41/K46/K48: yönlendirme cümleleri — kırmızı/yargı yok
     from app.services import pool_flags as pf
     hints = [StudentPoolHint(**h) for h in pf.student_hints(pf.evaluate_pool_flags(db, user, today))]
@@ -221,7 +224,8 @@ def student_pool(user: User = Depends(_require_student), db: Session = Depends(g
         items=items, cup=cup, projection=projection, lesson_today=lesson_today, subjects=subs,
         hints=hints, previous=previous, on_break=on_break, units=list(POOL_UNITS), today=today.isoformat(),
         lesson_days_set=any(v for v in lesson_days.values()),
-        earlier_days=[d.isoformat() for d in pm.earlier_entry_days(period, today)],
+        earlier_days=[d.isoformat() for d in earlier],
+        missed_days=[d.isoformat() for d in earlier if d not in worked_days],
     )
 
 
@@ -504,6 +508,7 @@ def period_detail_response(db: Session, period, *, audience: str, today: date | 
             q = q.filter(Task.pool_item_id.notin_(own_ids))
         for t in q.all():
             other.setdefault(t.date, []).append(t)
+    exc = pm.excused_days(db, period.student_id, det.days[0][0], det.days[-1][0]) if det.days else {}
     days: list[PoolPeriodDay] = []
     for d, tasks in det.days:
         rows = [_day_task_out(t) for t in tasks if t.pool_item_id in visible_ids]
@@ -515,7 +520,10 @@ def period_detail_response(db: Session, period, *, audience: str, today: date | 
         ot = other.get(d, [])
         days.append(PoolPeriodDay(date=d.isoformat(), weekday=d.weekday(), tasks=rows, done_units=units,
                                   other_period_tasks=len(ot),
-                                  other_period_done=sum(1 for t in ot if t.status == TaskStatus.COMPLETED)))
+                                  other_period_done=sum(1 for t in ot if t.status == TaskStatus.COMPLETED),
+                                  excused_reason=exc[d].reason if d in exc else None,
+                                  excused_label=exc[d].reason_label if d in exc else None,
+                                  excused_note=exc[d].note if d in exc else None))
     return PoolPeriodDetailResponse(period=history_row_out(det.row, coach=audience == "teacher"), items=live_items, removed_items=removed_items,
                                     days=days, audience=audience, today=today.isoformat())
 

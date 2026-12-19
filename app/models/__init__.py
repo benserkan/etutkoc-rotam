@@ -348,6 +348,7 @@ from app.models.pool import (
     PROGRAM_MODE_LABELS,
     PROGRAM_MODES,
     ClassGroup,
+    PoolExcusedDay,
     PoolItem,
     StudyPeriod,
     ProgramModeChange,
@@ -535,7 +536,8 @@ from app.models.user import (
 
 __all__ = [
     "PROGRAM_MODE_GUN_GUN", "PROGRAM_MODE_HAVUZ", "PROGRAM_MODE_LABELS", "PROGRAM_MODES",
-    "ClassGroup", "PoolItem", "StudyPeriod", "ProgramModeChange",
+    "ClassGroup", "PoolExcusedDay",
+    "PoolItem", "StudyPeriod", "ProgramModeChange",
     "SignupAttribution",
     "SIGNUP_SOURCE_LANDING",
     "SIGNUP_SOURCE_DIRECT",

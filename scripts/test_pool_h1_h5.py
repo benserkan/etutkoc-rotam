@@ -131,6 +131,7 @@ def cleanup():
 def cup_done(db, item, day: date, count: int, at: datetime):
     t = pm.put_in_cup(db, item=item, day=day, count=count)
     t.status = TaskStatus.COMPLETED
+    t.created_at = at  # kap o gün kuruldu (sonradan geriye yazılmadı)
     t.completed_at = at
     for bi in t.book_items:
         bi.completed_count = bi.planned_count

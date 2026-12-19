@@ -15,7 +15,7 @@ import { ShareExperiencePrompt } from "@/components/testimonials/share-experienc
 import { ErrorState } from "@/components/error-state";
 
 import { DayHeader } from "./day-header";
-import { PoolBanner } from "./pool-banner";
+import { PoolBanner, PoolMissedDay } from "./pool-banner";
 import { getStudentPool, studentPoolKey } from "@/lib/api/pool-student";
 import { ResourceSidebar } from "./resource-sidebar";
 import { TaskCard } from "./task-card";
@@ -87,6 +87,7 @@ export function DayClient({ initial, demoHint }: Props) {
       {/* Haftalık havuz modu (dershane): havuz öğrencisinin asıl çalışma yeri — sayfanın EN ÜSTÜNDE,
           tarih gezgini ve düğmelerden önce (yalnız havuz öğrencisinde render olur) */}
       <PoolBanner />
+      {day.is_today ? <PoolMissedDay /> : null}
 
       {demoHint ? <div key="demo-hint">{demoHint}</div> : null}
 

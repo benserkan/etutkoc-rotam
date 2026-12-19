@@ -1015,10 +1015,32 @@ def record_earlier_done(db: Session, *, item: PoolItem, day: date, today: date, 
     tamamlanır. Gün gün tablo, ritim ve gece ölçüleri gerçek günü gösterir; işaretleme anı
     (`completed_at`) ayrıca saklandığı için "gününde tamamlama" ölçüsü ve toplu işaretleme
     uyarısı sonradan girişi yine görür."""
-    from app.services.task_service import complete_task
-
     if day not in earlier_entry_days(item.period, today):
         raise PoolError("bad_day", f"Yalnız dönem içindeki son {EARLIER_ENTRY_DAYS} günü seçebilirsin.")
+    return _record_done(db, item=item, day=day, count=count, correct=correct, wrong=wrong)
+
+
+def record_done_on_by_coach(db: Session, *, item: PoolItem, day: date, today: date, count: int | None = None,
+                            correct: int | None = None, wrong: int | None = None, note: str | None = None) -> Task:
+    """Rehber öğrenci adına açık dönemin İSTEDİĞİ gününe kayıt yazar (2026-12-19: giriş sorunu yaşayan
+    öğrenci kağıttan çalıştı). Öğrencinin 2 gün sınırı rehbere uygulanmaz; gün dönem içinde ve bugün ya da
+    önceki bir gün olmalı. Görev notunda koç kaydı olduğu yazar."""
+    p = item.period
+    if p is None or not p.is_open:
+        raise PoolError("period_closed", "Yalnız açık dönemin günlerine kayıt yazılır.")
+    if day > today or day < p.opened_on:
+        raise PoolError("bad_day", "Gün dönem içinde ve bugün ya da öncesi olmalı.")
+    task = _record_done(db, item=item, day=day, count=count, correct=correct, wrong=wrong)
+    stamp = "Rehber kaydı" + (f": {note.strip()[:200]}" if note and note.strip() else "")
+    task.notes = f"{task.notes}\n{stamp}" if task.notes else stamp
+    db.flush()
+    return task
+
+
+def _record_done(db: Session, *, item: PoolItem, day: date, count: int | None,
+                 correct: int | None, wrong: int | None) -> Task:
+    from app.services.task_service import complete_task
+
     try:
         task = put_in_cup(db, item=item, day=day, count=count)
     except PoolError as e:
@@ -1030,6 +1052,50 @@ def record_earlier_done(db: Session, *, item: PoolItem, day: date, today: date, 
     db.flush()
     sync_item_progress(db, item)
     return task
+
+
+# ---------------------------------------------------------------- mazeretli gün (2026-12-19)
+
+def excused_days(db: Session, student_id: int, start: date | None = None, end: date | None = None) -> dict:
+    """{gün: PoolExcusedDay} — rehberin "teknik sorun / hastalık" diye işaretlediği günler."""
+    from app.models.pool import PoolExcusedDay
+    q = db.query(PoolExcusedDay).filter(PoolExcusedDay.student_id == student_id)
+    if start is not None:
+        q = q.filter(PoolExcusedDay.day >= start)
+    if end is not None:
+        q = q.filter(PoolExcusedDay.day <= end)
+    return {r.day: r for r in q.all()}
+
+
+def set_excused(db: Session, *, student: User, day: date, reason: str, note: str | None, actor: User,
+                today: date):
+    """Günü mazeretli say (varsa gerekçeyi günceller). Gün bugün ya da öncesi ve bir havuz döneminin içinde."""
+    from app.models.pool import EXCUSE_REASONS, PoolExcusedDay
+    if reason not in EXCUSE_REASONS:
+        raise PoolError("bad_reason", "Geçersiz gerekçe.")
+    if day > today:
+        raise PoolError("bad_day", "Gelecek gün mazeretli sayılamaz.")
+    inside = db.query(StudyPeriod.id).filter(
+        StudyPeriod.student_id == student.id, StudyPeriod.opened_on <= day,
+        (StudyPeriod.closed_on.is_(None)) | (StudyPeriod.closed_on >= day)).first()
+    if inside is None:
+        raise PoolError("bad_day", "Bu gün bir havuz döneminin içinde değil.")
+    row = db.query(PoolExcusedDay).filter(PoolExcusedDay.student_id == student.id, PoolExcusedDay.day == day).first()
+    if row is None:
+        row = PoolExcusedDay(student_id=student.id, day=day)
+        db.add(row)
+    row.reason = reason
+    row.note = (note or "").strip()[:300] or None
+    row.created_by_id = actor.id
+    db.flush()
+    return row
+
+
+def clear_excused(db: Session, *, student: User, day: date) -> bool:
+    from app.models.pool import PoolExcusedDay
+    n = db.query(PoolExcusedDay).filter(PoolExcusedDay.student_id == student.id, PoolExcusedDay.day == day).delete()
+    db.flush()
+    return bool(n)
 
 
 def cup_max_count(db: Session, task: Task) -> int | None:

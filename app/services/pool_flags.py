@@ -69,7 +69,7 @@ DAY_HEAVY_NO_BASELINE = 25
 
 COACH_ONLY_CODES = ("pool_no_period", "pool_empty", "pool_session_overdue", "pool_session_late",
                     "pool_dy_missing", "pool_avoided", "pool_exam_cross", "pool_bulk_mark",
-                    "pool_prev_period", "book_overflow")
+                    "pool_prev_period", "book_overflow", "pool_backfill")
 # H2 (2026-11-01, Taha #84): bayraklar yalnız açık dönemden hesaplanıyordu; seans kapanınca
 # önceki dönemin uyarıları iz bırakmadan kayboluyordu. Kapanışta anlık görüntü saklanır ve
 # yeni dönemin ilk PREV_PERIOD_DAYS gününde koça tek kart olarak taşınır.
@@ -358,10 +358,14 @@ def evaluate_pool_flags(db: Session, student: User, today: date, *,
         # ---------------------------------------------------------------- K. katılım
         days = _participation_days(db, student, period, today, cup_tasks)
         today_tick = any(t.date == today and _task_done(t) for t in cup_tasks)
+        from app.services.pool_mode import excused_days as _exc
+        excused = set(_exc(db, student.id, period.opened_on, today)) if days else set()
         streak = 0
         if not today_tick:
             for d in sorted(days, reverse=True):
                 r = days[d]
+                if d in excused:  # rehber mazeretli saydı (teknik sorun / hastalık): seriyi ne artırır ne bozar
+                    continue
                 if r["login"] or r["cup"] or r["tick"]:
                     break
                 streak += 1
@@ -431,6 +435,9 @@ def evaluate_pool_flags(db: Session, student: User, today: date, *,
         if bulk:
             add("F", "amber", "pool_bulk_mark", "Toplu işaretleme — seansta kaynağa bak",
                 bulk["detail"], bulk["evidence"])
+        bf = backfill_summary(cup_tasks)
+        if bf:
+            add("F", "green", "pool_backfill", "Geçmiş güne sonradan kayıt", bf["detail"], bf["evidence"])
 
     try:
         from app.services.book_overflow import overflow_flag
@@ -521,6 +528,30 @@ def previous_closing_flags(db: Session, student_id: int, period: StudyPeriod) ->
     return parse_closing_flags(prev.closing_flags_json) if prev is not None else []
 
 
+def is_backfilled(t: Task) -> bool:
+    """Kap görevi GÜNÜNDEN SONRA oluşturulduysa geçmiş güne kayıttır ("Daha önce yaptım" / koç kaydı)."""
+    return t.created_at is not None and _tr_day(t.created_at) > t.date
+
+
+def backfill_summary(cup_tasks: list[Task]) -> dict | None:
+    """Son girilen geçmiş güne kayıtlar: hangi güne, ne zaman, kaç görev/test."""
+    rows = [t for t in cup_tasks if is_backfilled(t)]
+    if not rows:
+        return None
+    by_day: dict[date, list[Task]] = {}
+    for t in rows:
+        by_day.setdefault(t.date, []).append(t)
+    parts, ev = [], []
+    for d in sorted(by_day):
+        ts = by_day[d]
+        tests = sum(int(bi.completed_count or 0) for t in ts for bi in t.book_items)
+        when = max(_aw(t.created_at) for t in ts) + timedelta(hours=3)
+        parts.append(f"{_dstr(d)} gününe {len(ts)} görev" + (f" / {tests} test" if tests else ""))
+        ev.append((_dstr(d), f"{len(ts)} görev · {tests} test · girildi {when.strftime('%d.%m %H:%M')}"))
+    return {"days": sorted(by_day), "detail": "; ".join(parts) + " sonradan yazıldı (aksaklık sonrası telafi). "
+            "Toplu işaretleme sayılmadı; istersen seansta kaynağa bak.", "evidence": ev}
+
+
 def bulk_marking(cup_tasks: list[Task], items_by_id: dict[int, PoolItem], baseline: float | None) -> dict | None:
     """Havuzu "eritme" kuşkusu: (1) BULK_WINDOW_MIN dakikada ≥BULK_MIN_TASKS kap görevi ve ≥BULK_MIN_UNITS test
     tamamlandı ya da (2) bir günde işaretlenen test alışkanlığın DAY_HEAVY_FACTOR katını (ve DAY_HEAVY_MIN_UNITS'i) aştı.
@@ -529,6 +560,10 @@ def bulk_marking(cup_tasks: list[Task], items_by_id: dict[int, PoolItem], baseli
     for t in cup_tasks:
         it = items_by_id.get(t.pool_item_id)
         if it is None or it.unit not in (UNIT_TEST,) or t.completed_at is None:
+            continue
+        if is_backfilled(t):
+            # Geçmiş güne sonradan yazılan kayıt (aksaklık sonrası telafi) toplu işaretleme sayılmaz;
+            # koça ayrı bilgi satırı (pool_backfill) gösterilir (2026-12-19).
             continue
         u = sum(int(bi.completed_count or 0) for bi in t.book_items)
         if u > 0:

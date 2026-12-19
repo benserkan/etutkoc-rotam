@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { subjectColors } from "@/components/shared/subject-tag";
 import { cn } from "@/lib/utils";
+import { MissedDayCard } from "./missed-day-card";
 import { PoolPeriodDialog } from "@/components/shared/pool-period-dialog";
 import { StudentPoolAddDialog } from "@/components/student/pool-add-dialog";
 import {
@@ -57,11 +58,16 @@ function Bar({ pct, color, className }: { pct: number; color?: string; className
   );
 }
 
-export function PoolClient({ initial, openAdd = false }: { initial: StudentPoolResponse; openAdd?: boolean }) {
+export function PoolClient({ initial, openAdd = false, openTelafi = null }: {
+  initial: StudentPoolResponse; openAdd?: boolean; openTelafi?: string | null;
+}) {
   const q = useQuery({ queryKey: studentPoolKey, queryFn: getStudentPool, initialData: initial });
   const data = q.data ?? initial;
   const [pick, setPick] = React.useState<StudentPoolItem | null>(null);
   const [earlier, setEarlier] = React.useState<StudentPoolItem | null>(null);
+  // Aksaklık sonrası telafi (2026-12-19): kabı boş kalan güne yazma listesi
+  const [telafiDay, setTelafiDay] = React.useState<string | null>(
+    openTelafi && (initial.earlier_days ?? []).includes(openTelafi) ? openTelafi : null);
   const onEarlier = (data.earlier_days ?? []).length > 0 ? setEarlier : undefined;
   const [addOpen, setAddOpen] = React.useState(openAdd);
   const router = useRouter();
@@ -142,6 +148,14 @@ export function PoolClient({ initial, openAdd = false }: { initial: StudentPoolR
         ) : null}
       </div>
 
+      <MissedDayCard data={data} where="pool" onWrite={() => setTelafiDay((data.missed_days ?? [])[0] ?? null)} />
+      {telafiDay && (
+        <TelafiList day={telafiDay} data={data} onPick={setEarlier} onClose={() => {
+          setTelafiDay(null);
+          if (openTelafi) router.replace("/student/pool", { scroll: false });
+        }} />
+      )}
+
       {/* K41/K46/K48: yönlendirme — kırmızı yok, yargı yok */}
       {data.hints.length > 0 && (
         <ul className="space-y-2" data-section="student:pool:hints">
@@ -212,10 +226,11 @@ export function PoolClient({ initial, openAdd = false }: { initial: StudentPoolR
         <CountDialog item={pick} onClose={() => setPick(null)}
                      cupUnits={data.cup.filter((c) => c.status !== "completed").reduce((a, c) => a + Math.max(0, c.planned - c.completed), 0)}
                      perDay={data.summary?.per_day_needed ?? 0}
+                     onEarlier={onEarlier ? () => { const it = pick; setPick(null); onEarlier(it); } : undefined}
                      onPick={(n) => cupAdd.mutate({ item_id: pick.id, count: n }, { onSuccess: () => setPick(null) })} busy={cupAdd.isPending} />
       )}
       {earlier && (
-        <EarlierDialog item={earlier} days={data.earlier_days ?? []} onClose={() => setEarlier(null)} />
+        <EarlierDialog item={earlier} days={data.earlier_days ?? []} initialDay={telafiDay} onClose={() => setEarlier(null)} />
       )}
       <StudentPoolAddDialog open={addOpen} data={data} studentId={data.student_id ?? 0}
                  studentGrade={data.grade_level ?? null}
@@ -464,8 +479,9 @@ function cupLimit(perDay: number): number {
   return Math.max(10, Math.ceil(perDay * 2));
 }
 
-function CountDialog({ item, onClose, onPick, busy, cupUnits, perDay }: {
+function CountDialog({ item, onClose, onPick, busy, cupUnits, perDay, onEarlier }: {
   item: StudentPoolItem; onClose: () => void; onPick: (n: number) => void; busy: boolean; cupUnits: number; perDay: number;
+  onEarlier?: () => void;
 }) {
   const opts = Array.from({ length: Math.min(item.remaining, 8) }, (_, i) => i + 1);
   const [confirmN, setConfirmN] = React.useState<number | null>(null);
@@ -512,6 +528,12 @@ function CountDialog({ item, onClose, onPick, busy, cupUnits, perDay }: {
             </div>
           </div>
         )}
+        {onEarlier && confirmN == null && (
+          <button type="button" onClick={onEarlier} className="text-left text-sm font-medium text-cyan-800 underline underline-offset-2"
+                  data-testid="cup-dialog-earlier">
+            Bunu bugün değil, daha önce mi yaptın? O güne yaz
+          </button>
+        )}
       </DialogContent>
     </Dialog>
   );
@@ -520,15 +542,50 @@ function CountDialog({ item, onClose, onPick, busy, cupUnits, perDay }: {
 
 // ---------------------------------------------------------------- H6: daha önce yaptım
 
+/** Kabı boş kalan güne yazma: o gün yapılan kalemi seç → "Daha önce yaptım" o gün seçili açılır. */
+function TelafiList({ day, data, onPick, onClose }: {
+  day: string; data: StudentPoolResponse; onPick: (it: StudentPoolItem) => void; onClose: () => void;
+}) {
+  const items = data.items.filter((i) => i.counts && i.remaining > 0 && !i.in_cup_today);
+  const name = new Date(`${day}T00:00:00`).toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
+  return (
+    <section className="rounded-xl border border-amber-300 bg-card p-4" data-section="student:pool:telafi">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="font-semibold text-foreground">{name} günü ne yaptın?</h2>
+        <button type="button" onClick={onClose} className="text-sm font-medium text-muted-foreground underline">Kapat</button>
+      </div>
+      <p className="mt-0.5 text-sm text-muted-foreground">
+        O gün yaptığın kalemi seç, kaç tane yaptığını yaz. Programında {name} günü görünür; ne zaman yazdığın da kaydedilir.
+      </p>
+      <ul className="mt-3 space-y-1.5">
+        {items.map((it) => (
+          <li key={it.id} className="flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2">
+            <SubjectPill name={it.subject_name} size="xs" />
+            <span className="min-w-0 flex-1 break-words text-sm text-foreground">{it.title}</span>
+            <span className="text-xs text-muted-foreground">kalan {it.remaining} {UNIT_LABELS[it.unit]}</span>
+            <Button size="sm" onClick={() => onPick(it)} className="bg-amber-700 text-white hover:bg-amber-800 hover:text-white"
+                    data-testid={`telafi-item-${it.id}`}>
+              Bu güne yaz
+            </Button>
+          </li>
+        ))}
+        {items.length === 0 && <li className="text-sm text-muted-foreground">Yazılabilecek kalem yok (bugünün kabındakiler önce Bugün sayfasında işaretlenir).</li>}
+      </ul>
+    </section>
+  );
+}
+
 function dayLabel(iso: string, idx: number): string {
   const d = new Date(`${iso}T00:00:00`);
   const name = d.toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
   return idx === 0 ? `Dün · ${name}` : `${idx + 1} gün önce · ${name}`;
 }
 
-function EarlierDialog({ item, days, onClose }: { item: StudentPoolItem; days: string[]; onClose: () => void }) {
+function EarlierDialog({ item, days, initialDay = null, onClose }: {
+  item: StudentPoolItem; days: string[]; initialDay?: string | null; onClose: () => void;
+}) {
   const mut = useDoneEarlier();
-  const [day, setDay] = React.useState(days[0] ?? "");
+  const [day, setDay] = React.useState(initialDay && days.includes(initialDay) ? initialDay : days[0] ?? "");
   const [count, setCount] = React.useState(item.remaining);
   const [correct, setCorrect] = React.useState("");
   const [wrong, setWrong] = React.useState("");

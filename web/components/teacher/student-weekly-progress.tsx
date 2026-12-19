@@ -252,7 +252,10 @@ function DayCard({
   // Seans günü: o gün yapılanlar önceki dönemin kalemleri → önceki döneme sayıldı (bu dönemde 0).
   const prev = d.total === 0 && d.prev_period ? d.prev_period : null;
   const prevNote = prev ? `Seans günü · önceki dönemde ${prev.done}/${prev.total} görev` : null;
-  const note = prevNote
+  const excusedNote = d.excused && d.total === 0 ? `Mazeretli · ${d.excused.label}` : null;
+  const note = excusedNote
+    ? excusedNote
+    : prevNote
     ? prevNote
     : d.state === "today"
       ? usualStart

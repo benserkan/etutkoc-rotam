@@ -62,6 +62,8 @@ export interface StudentPoolResponse {
   lesson_today: string[];
   /** H6: "daha önce yaptım" için seçilebilir günler (yeniden eskiye). */
   earlier_days?: string[];
+  /** Geriye yazılabilir günlerden kabı tamamen boş kalanlar (yeniden eskiye). */
+  missed_days?: string[];
   subjects: { id: number; name: string; group?: "okul" | "sinav"; is_ayt?: boolean; book_count?: number }[];
   student_id?: number;
   grade_level?: number | null;

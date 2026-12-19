@@ -85,6 +85,8 @@ export interface StudentPoolResponse {
   lesson_days_set?: boolean;
   /** H6: "daha önce yaptım" için seçilebilir günler (yeniden eskiye, en çok 2 gün geriye). */
   earlier_days?: string[];
+  /** Geriye yazılabilir günlerden kabı tamamen boş kalanlar (yeniden eskiye) — "dün kabın boş kaldı" kartı. */
+  missed_days?: string[];
 }
 
 export const UNIT_LABELS: Record<PoolUnit, string> = {

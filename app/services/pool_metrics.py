@@ -51,7 +51,8 @@ def period_ranges(db: Session, student_id: int, today: date,
 
 def pool_days(db: Session, student_id: int, start: date, end: date, today: date,
               periods: list[StudyPeriod] | None = None) -> set[date]:
-    """[start, end] içinde havuz dönemine düşen günler ('ara' tatili hariç)."""
+    """[start, end] içinde havuz dönemine düşen günler ('ara' tatili ve rehberin MAZERETLİ saydığı günler
+    hariç — 2026-12-19: mazeretli gün düzenlilik/boş gün/sessizlik hesabına girmez)."""
     out: set[date] = set()
     for p, a, b in period_ranges(db, student_id, today, periods):
         if p.status == PERIOD_BREAK:
@@ -60,6 +61,9 @@ def pool_days(db: Session, student_id: int, start: date, end: date, today: date,
         while d <= min(b, end):
             out.add(d)
             d += timedelta(days=1)
+    if out:
+        from app.services import pool_mode as pm
+        out -= set(pm.excused_days(db, student_id, min(out), max(out)))
     return out
 
 
@@ -177,9 +181,11 @@ def student_status(db: Session, student: User, today: date) -> PoolStatus | None
     streak = 0
     if today not in act:
         all_pd = pool_days(db, student.id, look, today - timedelta(days=1), today, periods)
+        excused = set(pm.excused_days(db, student.id, look, today))
         d = today - timedelta(days=1)
-        while d in all_pd and d not in act:
-            streak += 1
+        while (d in all_pd and d not in act) or d in excused:
+            if d not in excused:  # mazeretli gün seriyi ne artırır ne bozar
+                streak += 1
             d -= timedelta(days=1)
     planned = ((p.expected_next_on - p.opened_on).days if p.expected_next_on else 7) or 7
     return PoolStatus(

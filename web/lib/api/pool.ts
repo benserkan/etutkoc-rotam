@@ -452,6 +452,33 @@ export function useSetPoolItemQuantity(studentId: number) {
   );
 }
 
+/** Rehber öğrenci adına açık dönemin bir gününe kayıt yazar (2026-12-19). */
+export function useRecordDoneOn(studentId: number) {
+  return useBundleMutation<{ item_id: number; day: string; count?: number | null; correct?: number | null; wrong?: number | null; note?: string | null }>(
+    studentId, (b) => `${base(studentId)}/pool/items/${b.item_id}/done-on`, "O güne kaydedildi", "Kaydedilemedi",
+  );
+}
+
+export const EXCUSE_REASONS: { code: string; label: string }[] = [
+  { code: "teknik", label: "Teknik sorun" },
+  { code: "saglik", label: "Hastalık / sağlık" },
+  { code: "aile", label: "Aile / özel durum" },
+  { code: "diger", label: "Diğer" },
+];
+
+/** Günü mazeretli say: boş gün, düzenlilik ve sessizlik uyarısına girmez. */
+export function useSetExcusedDay(studentId: number) {
+  return useBundleMutation<{ day: string; reason: string; note?: string | null }>(
+    studentId, () => `${base(studentId)}/pool/excused`, "Gün mazeretli sayıldı", "Kaydedilemedi",
+  );
+}
+
+export function useClearExcusedDay(studentId: number) {
+  return useBundleMutation<{ day: string }>(
+    studentId, () => `${base(studentId)}/pool/excused/delete`, "Mazeret kaldırıldı", "Kaldırılamadı",
+  );
+}
+
 export function useApprovePoolItem(studentId: number) {
   return useBundleMutation<{ item_id: number; approved: boolean }>(
     studentId, (b) => `${base(studentId)}/pool/items/${b.item_id}/approve`, null, "Onay işlenemedi",
@@ -760,6 +787,10 @@ export interface PoolPeriodDay {
   /** Seans günü: o gün başka dönemin kalemleriyle işaretlenen görevler (o döneme sayılır). */
   other_period_tasks?: number;
   other_period_done?: number;
+  /** Rehberin mazeretli saydığı gün */
+  excused_reason?: string | null;
+  excused_label?: string | null;
+  excused_note?: string | null;
 }
 
 /** Görevsiz gün etiketi: seans günü başka döneme sayılan işi söyler, yoksa "kap boş". */

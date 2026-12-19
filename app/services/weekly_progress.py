@@ -401,6 +401,11 @@ def build_weekly_progress(db: Session, student: User, *, today: date | None = No
     def tasks_in(a: date, b: date, w: Week | None = None) -> list[Task]:
         return [t for t in tasks if a <= t.date <= b and _belongs(t, w)]
 
+    excused: dict = {}
+    if pool_periods:
+        from app.services import pool_mode as _pm
+        excused = _pm.excused_days(db, student.id, lo_date, cur.end)
+
     def other_period_tasks(d: date, w: Week) -> list[Task]:
         if w.kind != "donem":
             return []
@@ -421,7 +426,10 @@ def build_weekly_progress(db: Session, student: User, *, today: date | None = No
             m["load"] = total_u
             act = {t.date for t in tasks_in(w.start, end, w) if _is_done(t) or
                    any(int(i.completed_count or 0) > 0 for i in t.book_items)} if n > 0 else set()
-            m["empty_days"] = sum(1 for d in dates if d not in act)
+            # Seans günü: o günün işi önceki döneme sayıldı → bu dönemde "boş gün" değildir
+            # mazeretli gün (rehber: teknik sorun / hastalık) boş gün sayılmaz
+            m["empty_days"] = sum(1 for d in dates if d not in act and not other_period_tasks(d, w)
+                                  and d not in excused)
         return m
 
     # Yeni konu: konunun ilk çalışıldığı gün (tüm geçmiş)
@@ -692,11 +700,17 @@ def build_weekly_progress(db: Session, student: User, *, today: date | None = No
             state = "partial"
         else:
             state = "missed"
-        first = min((_tr(t.completed_at) for t in done if t.completed_at), default=None)
+        # geçmiş güne sonradan yazılan kayıt (öğrenci "Daha önce yaptım" / rehber kaydı) o günün
+        # "ilk işaret" saatine sayılmaz — saat ertesi gün 05:00'ten sonraysa yok sayılır (2026-12-19)
+        _cut = datetime.combine(d + timedelta(days=1), datetime.min.time()) + timedelta(hours=5)
+        first = min((x for x in (_tr(t.completed_at) for t in done if t.completed_at)
+                     if x.replace(tzinfo=None) < _cut), default=None)
         days.append({
             "date": d.isoformat(), "day": DAY_SHORT[d.weekday()], "label": _d(d), "state": state,
             "total": len(ts), "done": len(done), "missing": missing,
             "first_tick": first.strftime("%H:%M") if first else None,
+            "excused": ({"reason": excused[d].reason, "label": excused[d].reason_label, "note": excused[d].note}
+                        if d in excused else None),
             "prev_period": ({"total": len(prev_ts), "done": sum(1 for t in prev_ts if _is_done(t)),
                              "titles": [t.title for t in sorted(prev_ts, key=lambda t: (t.order or 0, t.id))]}
                             if prev_ts else None),

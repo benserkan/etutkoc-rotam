@@ -25,7 +25,7 @@ from app.models.user import TRACK_LABELS
 from app.routes.api_v2.schemas.common import MutationResponse
 from app.routes.api_v2.schemas.pool import (
     ClassPositionBody, LessonDaysBody, ParseBody, ParseChip, ParseResponse, PeriodCloseBody,
-    PeriodOpenBody, PoolApproveBody, PoolRelinkBody, PoolBundleResponse, PoolQuantityBody, PoolClassGroupOut, PoolItemBody,
+    PeriodOpenBody, PoolApproveBody, PoolDoneOnBody, PoolExcusedBody, PoolExcusedClearBody, PoolRelinkBody, PoolBundleResponse, PoolQuantityBody, PoolClassGroupOut, PoolItemBody,
     PoolItemOut, PoolPeriodBrief, PoolPeriodOut, PoolStudentOut, PoolSubjectOut, PoolSummaryOut,
     PoolTopicOut, PoolTopicSource, PoolTopicsResponse, PoolVolumeHint, ProgramModeBody,
 )
@@ -652,6 +652,51 @@ def set_item_quantity(student_id: int, item_id: int, body: PoolQuantityBody,
     except PoolError as e:
         raise _http(e)
     return _bundle_mut(db, user, student)
+
+
+def _day_keys(tid: int, sid: int) -> list[str]:
+    """Gün düzeyi değişiklik: havuz + haftalık ilerleme + öğrenci önbelleği."""
+    return [*_keys(tid, sid), f"teacher:{tid}:students:{sid}:weekly-progress", "student:me:pool"]
+
+
+@router.post("/students/{student_id}/pool/items/{item_id}/done-on",
+             response_model=MutationResponse[PoolBundleResponse])
+def record_done_on(student_id: int, item_id: int, body: PoolDoneOnBody,
+                   user: User = Depends(_require_teacher), db: Session = Depends(get_db)):
+    """Rehber öğrenci adına açık dönemin bir gününe kayıt yazar (giriş sorunu, kağıttan çalışma)."""
+    student = _get_owned_student(db, student_id, user.id)
+    item = _item_or_404(db, student, item_id)
+    day = _parse_iso_date(body.day)
+    try:
+        pm.record_done_on_by_coach(db, item=item, day=day, today=date.today(), count=body.count,
+                                   correct=body.correct, wrong=body.wrong, note=body.note)
+    except PoolError as e:
+        raise _http(e, 409 if e.code in ("in_cup_today", "item_done", "already_in_cup") else 422)
+    db.commit()
+    return MutationResponse(data=get_pool(student.id, user, db), invalidate=_day_keys(user.id, student.id))
+
+
+@router.post("/students/{student_id}/pool/excused", response_model=MutationResponse[PoolBundleResponse])
+def set_excused_day(student_id: int, body: PoolExcusedBody,
+                    user: User = Depends(_require_teacher), db: Session = Depends(get_db)):
+    """Günü mazeretli say: boş gün, düzenlilik ve sessizlik uyarısına girmez."""
+    student = _get_owned_student(db, student_id, user.id)
+    try:
+        pm.set_excused(db, student=student, day=_parse_iso_date(body.day), reason=body.reason,
+                       note=body.note, actor=user, today=date.today())
+    except PoolError as e:
+        raise _http(e)
+    db.commit()
+    return MutationResponse(data=get_pool(student.id, user, db), invalidate=_day_keys(user.id, student.id))
+
+
+@router.post("/students/{student_id}/pool/excused/delete", response_model=MutationResponse[PoolBundleResponse])
+def clear_excused_day(student_id: int, body: PoolExcusedClearBody,
+                      user: User = Depends(_require_teacher), db: Session = Depends(get_db)):
+    student = _get_owned_student(db, student_id, user.id)
+    pm.clear_excused(db, student=student, day=_parse_iso_date(body.day))
+    db.commit()
+    return MutationResponse(data=get_pool(student.id, user, db), invalidate=_day_keys(user.id, student.id))
 
 
 @router.post("/students/{student_id}/pool/items/{item_id}/relink",

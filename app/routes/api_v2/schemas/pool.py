@@ -304,6 +304,26 @@ class PoolQuantityBody(BaseModel):
     quantity: int = Field(ge=1, le=500)
 
 
+class PoolDoneOnBody(BaseModel):
+    """Rehber öğrenci adına açık dönemin bir gününe kayıt yazar (2026-12-19)."""
+    day: str
+    count: int | None = Field(default=None, ge=1, le=500)
+    correct: int | None = Field(default=None, ge=0, le=5000)
+    wrong: int | None = Field(default=None, ge=0, le=5000)
+    note: str | None = Field(default=None, max_length=200)
+
+
+class PoolExcusedBody(BaseModel):
+    """Günü mazeretli say (teknik | saglik | aile | diger)."""
+    day: str
+    reason: str = Field(default="teknik", max_length=20)
+    note: str | None = Field(default=None, max_length=300)
+
+
+class PoolExcusedClearBody(BaseModel):
+    day: str
+
+
 class PoolApproveBody(BaseModel):
     approved: bool = True
 
@@ -543,6 +563,9 @@ class StudentPoolResponse(BaseModel):
     today: str
     lesson_days_set: bool = False   # şube ders programı girilmiş mi (dağılım ona göre)
     earlier_days: list[str] = []    # H6: "daha önce yaptım" için seçilebilir günler (yeniden eskiye)
+    # 2026-12-19: geriye yazılabilir günlerden kabı tamamen BOŞ kalanlar (yeniden eskiye) — öğrenciye
+    # "dün kabın boş kaldı; çalıştıysan düne yaz" kartı (aksaklık sonrası telafi)
+    missed_days: list[str] = []
 
 
 class StudentCupBody(BaseModel):
@@ -837,6 +860,10 @@ class PoolPeriodDay(BaseModel):
     # (o döneme sayılır; bu dönemde "kap boş" yerine "seans günü" yazılsın diye).
     other_period_tasks: int = 0
     other_period_done: int = 0
+    # Rehberin mazeretli saydığı gün (2026-12-19): boş gün / düzenlilik / sessizlik hesabına girmez
+    excused_reason: str | None = None
+    excused_label: str | None = None
+    excused_note: str | None = None
 
 
 class PoolPeriodDetailResponse(BaseModel):

@@ -6,6 +6,7 @@ import { ArrowRight, CheckCircle2, Layers, PackageOpen } from "lucide-react";
 
 import { getStudentPool, studentPoolKey } from "@/lib/api/pool-student";
 import { cn } from "@/lib/utils";
+import { MissedDayCard } from "./missed-day-card";
 
 /**
  * Bugün sayfasının EN ÜSTÜNDEKİ havuz kartı — yalnız haftalık havuz modundaki öğrencide.
@@ -86,4 +87,11 @@ export function PoolBanner() {
       )}
     </Link>
   );
+}
+
+/** Bugün sayfası: dün kabı boş kaldıysa "o güne yaz / geç" kartı (Havuzum'a yönlendirir). */
+export function PoolMissedDay() {
+  const q = useQuery({ queryKey: studentPoolKey, queryFn: getStudentPool, staleTime: 30_000 });
+  if (!q.data) return null;
+  return <MissedDayCard data={q.data} where="day" />;
 }

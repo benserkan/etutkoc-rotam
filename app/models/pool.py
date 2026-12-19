@@ -344,3 +344,32 @@ class ProgramModeChange(Base):
             return json.loads(self.summary_json) if self.summary_json else {}
         except (ValueError, TypeError):
             return {}
+
+
+EXCUSE_REASONS: dict[str, str] = {
+    "teknik": "Teknik sorun",
+    "saglik": "Hastalık / sağlık",
+    "aile": "Aile / özel durum",
+    "diger": "Diğer",
+}
+
+
+class PoolExcusedDay(Base):
+    """Mazeretli gün (2026-12-19, Taha #84 giriş sorunu): rehber bir günü "teknik sorun / hastalık"
+    diye işaretler → o gün boş gün, düzenlilik ve sessizlik uyarısına girmez. Havuz birimi değişmez
+    (kalan iş kalan günlere bölünür). Öğrenci başına gün tekil."""
+
+    __tablename__ = "pool_excused_days"
+    __table_args__ = (UniqueConstraint("student_id", "day", name="uq_pool_excused_days_student_day"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    day: Mapped[date] = mapped_column(Date, nullable=False)
+    reason: Mapped[str] = mapped_column(String(20), nullable=False, default="teknik")
+    note: Mapped[str | None] = mapped_column(String(300), nullable=True)
+    created_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+    @property
+    def reason_label(self) -> str:
+        return EXCUSE_REASONS.get(self.reason, self.reason)

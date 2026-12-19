@@ -6,6 +6,28 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 
 ---
 
+## HAVUZ — AKSAKLIK SONRASI TELAFİ (2026-12-19, YERELDE — commit/deploy onay bekliyor, migration `j0l3q6r7q22m`)
+
+- **Vaka (Taha #84):** 18 Ara giriş sorunu → kap kurulamadı, gün boş kaldı. Simülasyon: işi bugünün kabına yazan da
+  "Daha önce yaptım"la düne yazan da sahte "Toplu işaretleme" alarmı alıyordu; seans günü de boş gün sayılıyordu.
+- **Öğrenci (web + mobil):** `StudentPoolResponse.missed_days` (geriye yazılabilir 2 günden kabı boş kalanlar) → Bugün ve
+  Havuzum'da amber kart "Dün kabın boş kaldı" · "Yaptıklarımı o güne yaz" (`/student/pool?telafi=GÜN` → kalem listesi →
+  mevcut "Daha önce yaptım" penceresi o gün seçili) · "O gün çalışmadım, geç" (tarayıcıda gizler). Kaba al penceresinde de
+  "daha önce mi yaptın? O güne yaz" bağlantısı.
+- **Toplu işaretleme:** geçmiş güne sonradan yazılan kap görevi (`created_at` TR günü > görev günü, `pool_flags.is_backfilled`)
+  sayılmaz; koça yeşil bilgi `pool_backfill` "Geçmiş güne sonradan kayıt" (koça özel). Bugünün kabında hızlı işaretleme
+  yine yakalanır. Haftalık ilerlemede sonradan yazılan kayıt o günün "ilk işaret" saatine sayılmaz.
+- **Seans günü** (işi önceki döneme sayılan gün) yeni dönemde boş gün değil.
+- **Rehber kaydı:** POST `/teacher/students/{id}/pool/items/{iid}/done-on` {day, count, correct, wrong, note} — açık
+  dönemin herhangi bir günü (2 gün sınırı yok), notta "Rehber kaydı: …" (`pm.record_done_on_by_coach`).
+- **Mazeretli gün:** tablo `pool_excused_days` (öğrenci+gün tekil; teknik/saglik/aile/diger + not). POST `.../pool/excused`
+  + `/excused/delete`. Etki: `pool_metrics.pool_days` (düzenlilik + analitik) çıkarır · sessizlik serisi mazeretli günü
+  atlar (seriyi ne artırır ne bozar) · haftalık ilerleme boş gün sayısı · gün listelerinde etiket. Havuz değişmez.
+- Koç UI: İzle/seans "Gün gün" şeridinde güne dokun → "Bu güne kayıt ekle" / "Mazeretli say" (`pool-day-actions.tsx`);
+  şeritte "mazeretli", Genel gün kartında "Mazeretli · Teknik sorun".
+- Test YENİ `test_pool_missed_day_recovery.py` 28/28 · havuz + haftalık ilerleme suite'leri yeşil (h1_h5 tohumu: kap
+  görevinin oluşturma anı = işaretleme anı). Görüntüler scratchpad `havuz/telafi2/`.
+
 ## GÖREVLER HANGİ GÜN KAPANDI? — günlük yük ve kalanlar (2026-12-19, CANLI, migration YOK)
 
 - **Vaka (Emir #113):** çarşambanın görevleri perşembe kapandı; bugün programda 10 görev yazarken 21'i açıktı, hiçbir ekranda yoktu.

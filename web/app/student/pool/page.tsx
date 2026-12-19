@@ -12,5 +12,7 @@ export default async function StudentPoolPage({
   const sp = await searchParams;
   const data = await apiServer<StudentPoolResponse>("/api/v2/student/pool");
   // ?ekle=1: Bugün sayfasındaki "Havuza kalem ekle" → Kalem ekle penceresi açık gelir
-  return <PoolClient initial={data} openAdd={sp.ekle === "1"} />;
+  // ?telafi=YYYY-MM-DD: Bugün sayfasındaki "kabın boş kaldı" kartından → o güne yazma listesi açık gelir
+  const telafi = typeof sp.telafi === "string" && /^\d{4}-\d{2}-\d{2}$/.test(sp.telafi) ? sp.telafi : null;
+  return <PoolClient initial={data} openAdd={sp.ekle === "1"} openTelafi={telafi} />;
 }

@@ -43,6 +43,8 @@ export interface WPDay {
   first_tick: string | null;
   /** Seans günü: önceki dönemin kalemleriyle işaretlenen görevler (önceki döneme sayılır). */
   prev_period?: { total: number; done: number; titles: string[] } | null;
+  /** Rehberin mazeretli saydığı gün (teknik sorun / hastalık …) */
+  excused?: { reason: string; label: string; note: string | null } | null;
 }
 
 export interface WPLoadDay {

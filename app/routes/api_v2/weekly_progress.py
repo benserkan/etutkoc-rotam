@@ -66,6 +66,13 @@ class WPPrevPeriod(BaseModel):
     titles: list[str] = []
 
 
+class WPExcused(BaseModel):
+    """Rehberin mazeretli saydığı gün (teknik sorun / hastalık …)."""
+    reason: str
+    label: str
+    note: str | None = None
+
+
 class WPDay(BaseModel):
     date: str
     day: str
@@ -76,6 +83,7 @@ class WPDay(BaseModel):
     missing: list[WPMissing]
     first_tick: str | None = None
     prev_period: WPPrevPeriod | None = None
+    excused: WPExcused | None = None
 
 
 class WPChartPoint(BaseModel):

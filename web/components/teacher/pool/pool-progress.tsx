@@ -11,6 +11,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { SubjectTag, subjectColors } from "@/components/shared/subject-tag";
 import { cn } from "@/lib/utils";
+import { PoolDayActions } from "./pool-day-actions";
 import { emptyDayLabel, getPoolPeriodDetail, poolPeriodDetailKey, type PoolItemOut } from "@/lib/api/pool";
 
 /** Backend `date.weekday()` sırası: Pazartesi = 0. */
@@ -133,12 +134,14 @@ export function SubjectProgress({ items, title = "Derslere göre ilerleme" }: { 
   );
 }
 
-export function DayStrip({ studentId, periodId, items, today, expectedNextOn }: {
+export function DayStrip({ studentId, periodId, items, today, expectedNextOn, editable = true }: {
   studentId: number;
   periodId: number;
   items: PoolItemOut[];
   today: string;
   expectedNextOn: string | null;
+  /** Açık dönemde rehber güne kayıt ekleyebilir / mazeretli sayabilir */
+  editable?: boolean;
 }) {
   const detail = useQuery({
     queryKey: poolPeriodDetailKey(studentId, periodId),
@@ -197,7 +200,12 @@ export function DayStrip({ studentId, periodId, items, today, expectedNextOn }: 
                     <div key={n} title={`${n}: ${v}`} style={{ height: `${(56 * v) / max}px`, backgroundColor: subjectColors(n).rail }} />
                   ))}
                 </div>
-                {empty && (d.other_period_tasks ?? 0) > 0 ? (
+                {empty && d.excused_reason ? (
+                  <span className="text-[11px] leading-tight text-slate-700" title={d.excused_note ?? d.excused_label ?? ""}>
+                    <span className="block font-semibold">mazeretli</span>
+                    {d.excused_label}
+                  </span>
+                ) : empty && (d.other_period_tasks ?? 0) > 0 ? (
                   <span className="text-[11px] leading-tight text-muted-foreground" title={emptyDayLabel(d, detail.data?.period.opened_on)}>
                     <span className="block font-semibold text-cyan-800">seans günü</span>
                     {d.other_period_tasks} görev önceki dönemde
@@ -251,6 +259,7 @@ export function DayStrip({ studentId, periodId, items, today, expectedNextOn }: 
               })}
             </div>
           )}
+          {editable && active.date <= today && <PoolDayActions key={active.date} studentId={studentId} day={active} items={items} />}
         </div>
       )}
     </section>
