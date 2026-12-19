@@ -6,7 +6,7 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 
 ---
 
-## HAVUZ SEANS GÜNÜ SAHİPLİĞİ + ERKEN SEANSTA DEVİR (2026-12-19, YERELDE — commit/deploy kullanıcı onayı bekliyor, migration YOK)
+## HAVUZ SEANS GÜNÜ SAHİPLİĞİ + ERKEN SEANSTA DEVİR (2026-12-19, CANLI, migration YOK)
 
 - **Vaka (Taha #84):** seans 17 Ara; öğrenci aynı gün seanstan önce ESKİ dönemin kalemlerinden 2 görev işaretledi, yeni
   dönem 17 Ara'da açıldı. Veri doğruydu (görevler eski dönemin Gün gün sekmesinde + %84'te), ama Genel sekmesi bu işi YENİ
