@@ -111,6 +111,12 @@ pages: /teacher/students
 
 Bir görevi girip satırdaki takvim simgesiyle "Haftaya yay" dersen kalan günlere kopyalar; kaynak bölüm biterse kitabın sıradaki bölümünden devam eder. Hafta ızgarasında görevi sürükleyip başka güne taşıyabilir, Ctrl basılı bırakarak kopyalayabilir ya da sağ tıklayıp taşı, kopyala, sil yapabilirsin. Geçen haftadan yapılmayan blok ve etkinlik görevleri sağ şeritteki "Devret" bölümünden bu haftaya eklenir.
 
+## Görevler hangi gün kapandı, kaç görev birikti?
+chip: Kalan görevleri nerede görürüm?
+pages: /teacher/students
+
+Öğrenci detayının Genel sekmesinde, "Gün gün" kartlarının altındaki "Görevler hangi gün kapandı?" bölümü bu haftanın her gününü bir satırda gösterir. Her kutu bir görevdir: işaretli kutu aynı gün kapandı, üstünde gün adı yazan kutu o gün geç kapandı, boş kutu hâlâ açık. Üstte bugün bekleyen toplam görev sayısı (bugünün görevleri ve önceki günlerden kalanlar) yazar. Satıra dokununca görev adları açılır. Zamanlar öğrencinin görevi işaretlediği andır. Havuz modundaki öğrencide bu bölüm görünmez.
+
 ## Haftalık iskelet (kalıptan program)
 chip: Haftalık iskelet nedir?
 pages: /teacher/students

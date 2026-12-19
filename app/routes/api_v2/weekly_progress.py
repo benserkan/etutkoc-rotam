@@ -185,6 +185,60 @@ class WPOverview(BaseModel):
     exam_note: str | None = None              # türüne uymayan denemeler gidişata katılmadı
 
 
+class WPLoadGroup(BaseModel):
+    kind: Literal["same", "morning", "late"]
+    days_late: int
+    day: str
+    day_long: str
+    label: str
+    time: str | None = None
+    count: int
+    titles: list[str] = []
+
+
+class WPLoadOpen(BaseModel):
+    title: str
+    moved: bool = False  # koç sonraki programa taşıdı
+
+
+class WPLoadSource(BaseModel):
+    date: str
+    label: str
+    own: bool
+    count: int
+    titles: list[str] = []
+
+
+class WPLoadDay(BaseModel):
+    date: str
+    day: str
+    day_long: str
+    label: str
+    state: Literal["past", "today", "future"]
+    awaiting: bool = False
+    planned: int
+    carried: int
+    own_closed: int
+    carried_closed: int
+    open_end: int
+    own_groups: list[WPLoadGroup] = []
+    own_open: list[WPLoadOpen] = []
+    closed_from: list[WPLoadSource] = []
+
+
+class WPDayLoad(BaseModel):
+    """Günlük yük ve kalanlar (app/services/day_load.py) — yalnız koç görür."""
+    text: str
+    insights: list[str] = []
+    has_backlog: bool
+    carried_open: int
+    today_open: int
+    late_closed: int
+    peak_day: str
+    marks_next_day: bool
+    days: list[WPLoadDay] = []
+
+
 class WeeklyProgressResponse(BaseModel):
     has_program: bool
     week: WPWeek | None = None
@@ -199,6 +253,7 @@ class WeeklyProgressResponse(BaseModel):
     deneme: DenemeAnalysisResponse | None = None
     last_week: WPLastWeek | None = None
     overview: WPOverview | None = None
+    day_load: WPDayLoad | None = None
 
 
 @router.get("/students/{student_id}/weekly-progress", response_model=WeeklyProgressResponse)

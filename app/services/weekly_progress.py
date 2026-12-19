@@ -702,6 +702,11 @@ def build_weekly_progress(db: Session, student: User, *, today: date | None = No
                             if prev_ts else None),
         })
 
+    # Havuzda yapılmayan kap gece silinir → önceki günden kalan görev kavramı yok
+    from app.services.day_load import build_day_load
+    day_load = None if cur.kind == "donem" else build_day_load(
+        tasks_in(cur.start, cur.end, cur), cur.start, cur.end, today, nextday=nextday, awaiting=awaiting)
+
     week_info = {
         "program_id": cur.program_id, "kind": cur.kind, "start": cur.start.isoformat(), "end": cur.end.isoformat(),
         "label": cur.label, "day_index": min(k + 1, cur.days) if not ended else cur.days,
@@ -730,6 +735,7 @@ def build_weekly_progress(db: Session, student: User, *, today: date | None = No
         "days": days, "chart": chart, "period_summary": summary, "groups": groups,
         "cards": cards, "actions": actions, "deneme": deneme,
         "weeks_table": weeks_table, "last_week": last_week, "overview": overview,
+        "day_load": day_load,
     }
 
 

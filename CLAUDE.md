@@ -6,6 +6,16 @@ Sohbet bitince son durumu buraya yaz; bir sonraki sohbet buradan devam eder.
 
 ---
 
+## GÖREVLER HANGİ GÜN KAPANDI? — günlük yük ve kalanlar (2026-12-19, CANLI, migration YOK)
+
+- **Vaka (Emir #113):** çarşambanın görevleri perşembe kapandı; bugün programda 10 görev yazarken 21'i açıktı, hiçbir ekranda yoktu.
+- `app/services/day_load.py` → haftalık ilerleme yanıtında `day_load` (yalnız koç; öğrenci ucunda ve havuz döneminde null).
+  Web `teacher/day-load-chart.tsx`, öğrenci detayı "Gün gün" kartlarının altında: her gün satır, her görev kutu (✓ aynı gün ·
+  "Per" = o gün kapandı · boş = açık) + cümle + hazır yorum. Yığılmış sütunlu ilk sürüm REDDEDİLDİ ("veriden maden çıkarmak"):
+  **koç grafiği çözmek zorunda kalmamalı; bilgi kutunun üstünde ve düz cümlede yazar.**
+- Ölçü İŞARETLEME anıdır ("yaptı" denmez). 05:00'e kadarki işaret önceki günün; alışkanlıkla ertesi gün işaretleyende ertesi sabah
+  13:00'e kadar gecikme sayılmaz. Test YENİ `test_day_load.py` 15/15. Mobilde yok.
+
 ## HAVUZ SEANS GÜNÜ SAHİPLİĞİ + ERKEN SEANSTA DEVİR (2026-12-19, CANLI, migration YOK)
 
 - **Vaka (Taha #84):** seans 17 Ara; öğrenci aynı gün seanstan önce ESKİ dönemin kalemlerinden 2 görev işaretledi, yeni

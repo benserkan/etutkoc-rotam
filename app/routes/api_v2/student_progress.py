@@ -38,6 +38,7 @@ def student_weekly_progress(user: User = Depends(_require_student), db: Session 
         if d.get("state") == "pending":
             d["state"] = "partial" if d.get("done") else "missed"
     data["overview"] = None  # Özet (toplu işaretleme, hedef gerçekçiliği) yalnız koçta
+    data["day_load"] = None  # kalan görev birikimi koçun planlama aracı
     return data
 
 

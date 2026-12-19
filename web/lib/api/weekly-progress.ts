@@ -45,6 +45,47 @@ export interface WPDay {
   prev_period?: { total: number; done: number; titles: string[] } | null;
 }
 
+export interface WPLoadDay {
+  date: string;
+  day: string;
+  day_long: string;
+  label: string;
+  state: "past" | "today" | "future";
+  awaiting: boolean;
+  planned: number;
+  /** Gün başında önceki günlerden açık olan görev */
+  carried: number;
+  own_closed: number;
+  carried_closed: number;
+  open_end: number;
+  own_groups: {
+    kind: "same" | "morning" | "late";
+    days_late: number;
+    /** İşaretlendiği gün (kısa / uzun ad) */
+    day: string;
+    day_long: string;
+    label: string;
+    time: string | null;
+    count: number;
+    titles: string[];
+  }[];
+  own_open: { title: string; moved: boolean }[];
+  closed_from: { date: string; label: string; own: boolean; count: number; titles: string[] }[];
+}
+
+/** Günlük yük ve kalanlar (yalnız koç; havuzda null) */
+export interface WPDayLoad {
+  text: string;
+  insights: string[];
+  has_backlog: boolean;
+  carried_open: number;
+  today_open: number;
+  late_closed: number;
+  peak_day: string;
+  marks_next_day: boolean;
+  days: WPLoadDay[];
+}
+
 export interface WeeklyProgressResponse {
   has_program: boolean;
   week: {
@@ -97,6 +138,7 @@ export interface WeeklyProgressResponse {
   last_week?: { label: string; start: string; end: string; kind?: string; cards: WPCard[] } | null;
   /** Genel sekmesinin üstü — yalnız koç görür. */
   overview?: WPOverview | null;
+  day_load?: WPDayLoad | null;
 }
 
 export type WPTone = "warn" | "info" | "ok" | "good";

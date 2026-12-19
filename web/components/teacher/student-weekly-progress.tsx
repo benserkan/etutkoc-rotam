@@ -13,6 +13,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, CalendarDays, Info, Plus } from "lucide-react";
 
+import { DayLoadChart } from "@/components/teacher/day-load-chart";
 import { ParentWeeklyShareBar } from "@/components/teacher/parent-weekly-share-bar";
 import { Button } from "@/components/ui/button";
 import { useAddAgendaItems } from "@/lib/hooks/use-exam-progress-mutations";
@@ -646,6 +647,7 @@ function ThisWeek({ data, studentId }: { data: WeeklyProgressResponse; studentId
           ))}
         </div>
       </div>
+      {data.day_load ? <DayLoadChart key={w.start} data={data.day_load} /> : null}
     </Zone>
   );
 }
